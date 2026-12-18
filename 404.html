@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https://mfaymuisnpfdolqogktx.supabase.co; font-src 'self'; connect-src https://mfaymuisnpfdolqogktx.supabase.co; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://mfaymuisnpfdolqogktx.supabase.co; font-src 'self'; connect-src https://mfaymuisnpfdolqogktx.supabase.co; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ENV-SPECIFIC. GitHub Pages project sites serve under /<repo>/ while the
@@ -40,105 +40,12 @@
     <meta property="og:title" content="Abrir en Orbiventt">
     <meta property="og:description" content="Descubre y crea eventos cerca de ti.">
     <meta property="og:site_name" content="Orbiventt">
-    <style>
-        :root { --bg: #05030A; --surface: #15101F; --surface-alt: #1E1630; --text: #E8E0F0; --muted: #9B8FB8; --primary: #A855F7; --accent: #EC4899; --accent-cyan: #22D3EE; --border: #27272F; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
-        .container { max-width: 460px; text-align: center; width: 100%; }
-        .logo { display: block; width: 280px; max-width: 78%; height: auto; margin: 0 auto 0.5rem; }
-        .tagline { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 1.5rem; margin-bottom: 1.25rem; }
-        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
-        .card-sub { color: var(--muted); font-size: 0.95rem; }
-        .btn { display: block; width: 100%; padding: 0.9rem 1.25rem; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border-radius: 12px; border: none; cursor: pointer; margin-bottom: 0.75rem; }
-        .btn.secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-        .btn.secondary:hover { border-color: var(--primary); }
-        /* Premium primary CTA — visual match to the mobile reference
-           (assets/new_button.png). STYLING ONLY: gradient, glass border,
-           outer + inner glow, soft depth shadow, hover lift. Layout, size,
-           padding, border-radius and typography are inherited from .btn and
-           left unchanged. Scoped to #openApp so the secondary and the generic
-           "Ir al inicio" .btn are not affected. box-sizing:border-box keeps the
-           1px border from altering the button's size. */
-        #openApp.btn, #rsvpCta.btn {
-            background: linear-gradient(100deg, #8A18EA 0%, #5A18D4 27%, #3826CE 50%, #2348D6 74%, #1E74E6 100%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow:
-                0 8px 28px rgba(84, 60, 232, 0.45),
-                0 2px 6px rgba(0, 0, 0, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25),
-                inset 0 0 20px rgba(140, 165, 255, 0.20);
-            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
-        }
-        #openApp.btn:hover, #rsvpCta.btn:hover {
-            filter: brightness(1.08);
-            transform: translateY(-2px);
-            box-shadow:
-                0 12px 34px rgba(96, 70, 240, 0.55),
-                0 3px 9px rgba(0, 0, 0, 0.42),
-                inset 0 1px 0 rgba(255, 255, 255, 0.30),
-                inset 0 0 24px rgba(150, 175, 255, 0.26);
-        }
-        #openApp.btn:active, #rsvpCta.btn:active {
-            transform: translateY(0);
-            filter: brightness(1.02);
-        }
-        .spinner { display: inline-block; width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.15); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 1rem; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; }
-        footer a { color: var(--muted); text-decoration: underline; }
-        .hidden { display: none !important; }
-
-        /* ── Provider Preview ─────────────────────────────────────────────── */
-        .preview { text-align: left; }
-        .pv-cover { width: 100%; height: 150px; border-radius: 16px 16px 0 0; background: linear-gradient(135deg, rgba(168,85,247,0.35), var(--surface)); background-size: cover; background-position: center; }
-        .pv-body { background: var(--surface); border: 1px solid var(--border); border-top: none; border-radius: 0 0 16px 16px; padding: 0 1.4rem 1.5rem; margin-bottom: 1.25rem; }
-        .pv-avatar { width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--bg); background: var(--surface-alt); margin-top: -42px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: var(--text); }
-        .pv-name { font-size: 1.4rem; font-weight: 800; margin-top: 0.6rem; }
-        .pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; }
-        .pv-chip { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-        .pv-city { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
-        .pv-bio { color: var(--text); font-size: 0.95rem; margin-top: 0.8rem; white-space: pre-wrap; }
-        .pv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 1rem; }
-        .pv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: var(--surface-alt); }
-        .pv-empty { margin-top: 1rem; padding: 1.5rem 1.25rem; text-align: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; }
-        .pv-empty-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-        .pv-empty-body { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
-        .pv-empty-body + .pv-empty-body { margin-top: 0.6rem; }
-
-        /* ── Event Preview ──────────────────────────────────────────────────── */
-        #evTitle { margin-top: 1.25rem; }
-        .ev-when { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
-        .ev-organizer { display: flex; align-items: center; gap: 8px; margin-top: 0.9rem; }
-        .ev-organizer img, .ev-org-fallback { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--surface-alt); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--text); flex: none; }
-        .ev-org-name { font-size: 0.9rem; color: var(--text); font-weight: 600; }
-        .ev-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 1rem; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-        .ev-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-        .ev-status.upcoming  { background: rgba(168,85,247,0.15); color: #C084FC; }
-        .ev-status.live      { background: rgba(34,197,94,0.15);  color: #4ADE80; }
-        .ev-status.finished  { background: rgba(155,143,184,0.15); color: var(--muted); }
-        .ev-status.cancelled { background: rgba(239,68,68,0.15);  color: #F87171; }
-        .ev-map { width: 100%; height: 160px; border: 1px solid var(--border); border-radius: 12px; margin-top: 1rem; overflow: hidden; }
-        /* Locked preview (Issue 1, Option A): pointer-events:none makes the map
-           a static coarse-location preview — no drag/zoom, so the view can never
-           drift off the intended area. Page scroll passes through, so a touch
-           user is never trapped on the map. */
-        .ev-map iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
-        .ev-map-cap { color: var(--muted); font-size: 0.78rem; margin-top: 0.4rem; text-align: center; }
-
-        /* Private-event conversion card (limited preview / state B). Left-aligned
-           with a primary accent edge so it reads as a "locked, open the app"
-           prompt rather than an error. */
-        .private-note { text-align: left; border-color: rgba(168,85,247,0.45); background: linear-gradient(180deg, rgba(168,85,247,0.10), var(--surface)); }
-        .private-note .card-title { margin-bottom: 0.4rem; }
-
-        /* Environment marker. Shared markup + styles in both deployments; only
-           env.js decides whether it is ever revealed, so production can never
-           show it and the DEV mirror can never be mistaken for production. */
-        .env-badge { position: fixed; top: 0; right: 0; z-index: 999; padding: 0.2rem 0.6rem; border-bottom-left-radius: 8px; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; opacity: 0.85; pointer-events: none; }
-    </style>
+    <!-- SHARED. The Orbiventt design tokens (one file for the whole site) and
+         the static-page styles that read them. -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261012c">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261012c">
 </head>
-<body>
+<body class="page-preview">
     <div class="env-badge hidden" id="envBadge">DEV</div>
     <div class="container">
         <img class="logo" src="assets/orbiventt-logo.png" alt="Orbiventt">
