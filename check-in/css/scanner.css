@@ -8,16 +8,18 @@
  */
 
 :root {
-    --bg: #05030A;
-    --surface: #15101F;
-    --surface-alt: #1E1630;
-    --text: #E8E0F0;
-    --muted: #9B8FB8;
-    --primary: #A855F7;
-    --border: #27272F;
-    --ok: #22C55E;
-    --warn: #F59E0B;
-    --error: #EF4444;
+    /* Local names, site values (assets/css/tokens.css, linked first by the
+     * page): nothing here declares a colour of its own. */
+    --bg: var(--orb-bg);
+    --surface: var(--orb-surface);
+    --surface-alt: var(--orb-surface-2);
+    --text: var(--orb-text);
+    --muted: var(--orb-text-muted);
+    --primary: var(--orb-brand);
+    --border: var(--orb-border);
+    --ok: var(--orb-ok);
+    --warn: var(--orb-warn);
+    --error: var(--orb-error);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,16 +28,22 @@ html, body {
     height: 100%;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--orb-font-body);
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
 }
+
+h1, h2, .result__title { font-family: var(--orb-font-display); letter-spacing: -0.01em; }
+
+/* Keyboard focus: always visible, never removed. */
+:focus-visible { outline: 2px solid var(--orb-focus); outline-offset: 3px; }
 
 body { display: flex; flex-direction: column; overflow: hidden; }
 [hidden] { display: none !important; }
 
 .brand {
-    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--primary); font-weight: 700;
+    font-family: var(--orb-font-display); font-size: 1rem; font-weight: 600;
+    color: var(--orb-brand-text);
 }
 
 /* ── Bootstrap / fatal panels ─────────────────────────────────────────────── */
@@ -49,11 +57,13 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 
 .btn {
     display: block; width: 100%; max-width: 420px; margin: 0.4rem auto 0;
-    padding: 1.05rem 1.25rem; border: none; border-radius: 14px;
-    background: var(--primary); color: #fff;
-    font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    padding: 1.05rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--orb-radius-sm);
+    background: var(--orb-gradient-primary); color: var(--orb-on-primary);
+    box-shadow: var(--orb-shadow-primary);
+    font-family: var(--orb-font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer;
 }
-.btn--ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+/* Every action that is not THE action of the screen is an outline button. */
+.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--orb-border-strong); box-shadow: none; }
 
 .counter {
     display: inline-block; margin: 0 auto; padding: 0.3rem 0.85rem;
@@ -72,19 +82,20 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 .scanner__bar {
     position: relative; z-index: 2; display: flex; align-items: center;
     justify-content: space-between; gap: 0.75rem;
-    padding: 0.7rem 1rem; background: rgba(5, 3, 10, 0.72);
+    padding: 0.35rem 0.6rem 0.35rem 1rem; background: rgba(10, 4, 16, 0.78);
 }
 .scanner__bar .name { font-size: 0.95rem; font-weight: 600; }
 .scanner__close {
-    background: none; border: none; color: var(--muted);
-    font-size: 0.9rem; padding: 0.4rem; cursor: pointer;
+    background: none; border: none; color: var(--text);
+    min-height: var(--orb-tap); min-width: var(--orb-tap);
+    font-family: var(--orb-font-body); font-size: 0.9375rem; font-weight: 600; padding: 0.4rem 0.6rem; cursor: pointer;
 }
 
 /* Reticle — a target, not decoration: it tells the operator where to aim. */
 .reticle {
     position: relative; z-index: 1; margin: auto;
     width: min(68vw, 260px); aspect-ratio: 1;
-    border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.9); border-radius: var(--orb-radius-lg);
     box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
 }
 
@@ -110,7 +121,7 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 
 .error-box {
     max-width: 420px; margin: 0 auto; padding: 1rem 1.1rem;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--orb-radius-md);
 }
 .error-box h2 { font-size: 1.05rem; margin-bottom: 0.35rem; }
 .error-box p  { color: var(--muted); font-size: 0.92rem; }
@@ -131,11 +142,11 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 
 .history-search {
     width: 100%; max-width: 480px; margin: 0.25rem auto 0;
-    padding: 0.85rem 1rem; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); font-size: 1rem;
+    min-height: 48px; padding: 0.85rem 1rem; border-radius: var(--orb-radius-sm);
+    border: 1px solid var(--orb-border-strong); background: var(--surface);
+    color: var(--text); font-family: var(--orb-font-body); font-size: 1rem;
 }
-.history-search::placeholder { color: var(--muted); }
+.history-search::placeholder { color: var(--muted); opacity: 1; }
 
 .history-list {
     width: 100%; max-width: 480px; margin: 0.25rem auto 0;
@@ -143,9 +154,18 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 }
 .history-row {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 0.7rem 0.9rem;
+    border-radius: var(--orb-radius-sm); padding: 0.7rem 0.9rem;
 }
-.history-row--reverted { opacity: 0.6; }
+/* Struck through and muted — no opacity, so the text keeps its contrast. */
+.history-row--reverted .history-row__title { color: var(--muted); }
 .history-row--reverted .history-row__title { text-decoration: line-through; }
 .history-row__title { font-size: 1rem; font-weight: 700; }
-.history-row__line { color: var(--muted); font-size: 0.85rem; margin-top: 1px; }
+.history-row__line { color: var(--muted); font-size: 0.875rem; margin-top: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
