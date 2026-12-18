@@ -132,13 +132,13 @@ describe('contrast', () => {
     const SURFACES = ['bg', 'surface', 'surface-2', 'surface-raised'];
 
     test('the palette is the app\'s', () => {
-        assert.equal(token('bg').toUpperCase(), '#0A0410');
-        assert.equal(token('surface').toUpperCase(), '#15101F');
-        assert.equal(token('surface-2').toUpperCase(), '#1E1630');
-        assert.equal(token('surface-raised').toUpperCase(), '#261B3A');
-        assert.equal(token('border').toUpperCase(), '#2A2336');
+        assert.equal(token('bg').toUpperCase(), '#120B1F');
+        assert.equal(token('surface').toUpperCase(), '#1D1530');
+        assert.equal(token('surface-2').toUpperCase(), '#271D3F');
+        assert.equal(token('surface-raised').toUpperCase(), '#33274F');
+        assert.equal(token('border').toUpperCase(), '#40345A');
         assert.equal(token('text').toUpperCase(), '#F9FAFB');
-        assert.equal(token('text-muted').toUpperCase(), '#9CA3AF');
+        assert.equal(token('text-muted').toUpperCase(), '#C2C6D3');
         assert.equal(token('brand').toUpperCase(), '#A855F7');
     });
 

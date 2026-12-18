@@ -53,11 +53,11 @@
 
 :root {
     /* ── Surfaces ─────────────────────────────────────────────────────────── */
-    --orb-bg: #0A0410;
-    --orb-surface: #15101F;
-    --orb-surface-2: #1E1630;
-    --orb-surface-raised: #261B3A;
-    --orb-border: #2A2336;
+    --orb-bg: #120B1F;
+    --orb-surface: #1D1530;
+    --orb-surface-2: #271D3F;
+    --orb-surface-raised: #33274F;
+    --orb-border: #40345A;
     /* Form controls and outlined buttons need a boundary that is visible on
      * its own (3:1 against every surface); the hairline above is decoration. */
     --orb-border-strong: #7C7391;
@@ -66,7 +66,7 @@
     /* Both stay at or above 4.5:1 on every surface above (asserted by the
      * test suite). Nothing dimmer than --orb-text-muted may carry text. */
     --orb-text: #F9FAFB;
-    --orb-text-muted: #9CA3AF;
+    --orb-text-muted: #C2C6D3;
 
     /* ── Brand ────────────────────────────────────────────────────────────── */
     --orb-brand: #A855F7;
