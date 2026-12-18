@@ -56,6 +56,12 @@ export const SHARED_FILES = [
  * lands, so template/section/asset files never need listing one by one.
  */
 export const SHARED_DIRS = [
+  // The design system: the tokens every page links (assets/css/tokens.css),
+  // the static-page stylesheet that reads them, and the self-hosted fonts.
+  // SHARED so the two deployments can never wear different palettes, and so a
+  // promotion never ships HTML whose stylesheet stayed behind.
+  'assets/css',
+  'assets/fonts',
   'invitation',
   // The public web scanner. SHARED for the same reason as the invitation
   // renderer: production must run the same decision code, and the capability

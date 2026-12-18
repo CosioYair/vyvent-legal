@@ -1816,7 +1816,12 @@ describe('entry points', () => {
         assert.ok(code.includes("show('rsvpCta')"));
         assert.equal(/rsvp\/\?code=/.test(code), false, 'the code travels as a query parameter');
         assert.equal(/rsvp\/#c=[^\n]*app_return/.test(code), false, 'the raw query name leaked into the fragment');
-        assert.match(LANDING, /#openApp\.btn, #rsvpCta\.btn \{/);
+        // Presentation lives in the shared site stylesheet: both are `.btn`
+        // (the primary treatment), and the app button steps down to an
+        // outline whenever the reply CTA is shown — one primary per screen.
+        const siteCss = readFileSync(join(RSVP, '..', 'assets', 'css', 'site.css'), 'utf8');
+        assert.match(LANDING, /<link rel="stylesheet" href="assets\/css\/site\.css(\?v=[0-9a-z.-]+)?">/);
+        assert.match(siteCss, /#rsvpCta:not\(\.hidden\) ~ #openApp \{/);
     });
 });
 
