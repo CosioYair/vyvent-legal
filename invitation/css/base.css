@@ -42,6 +42,30 @@
     --inv-radius: 14px;
 }
 
+/* ── The Orbiventt frame ────────────────────────────────────────────────── */
+/* When the page ends in its controlled state (not available, incomplete,
+ * failed) there is no invitation and no template on screen: what the guest
+ * sees is Orbiventt itself, so it wears the site's own look, from the shared
+ * tokens (assets/css/tokens.css, linked before this file). The selector
+ * outranks a template's `:root.tpl-*` block on purpose, so a state can never
+ * be drawn half in a template's palette.
+ *
+ * The LOADING state is deliberately left neutral: it is what a guest sees for
+ * a moment before a (usually light) invitation, and it must not flash dark.
+ * A browser without :has() simply keeps the neutral defaults above. */
+:root:has(#invitation-state:not([hidden])) {
+    --inv-bg: var(--orb-bg);
+    --inv-surface: var(--orb-surface);
+    --inv-ink: var(--orb-text);
+    --inv-muted: var(--orb-text-muted);
+    --inv-accent: var(--orb-brand);
+    --inv-accent-ink: var(--orb-brand-text);
+    --inv-line: var(--orb-border);
+    --inv-font-display: var(--orb-font-display);
+    --inv-font-body: var(--orb-font-body);
+    color-scheme: dark;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -232,14 +256,36 @@ a { color: var(--inv-accent-ink); }
 .inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; }
 .inv-state__actions { margin: 0; }
 
+/* The state's Orbiventt dress: the logo, a card on the app surface, a title
+ * in the display face and the site's one primary button. */
+.inv-state__logo { display: block; width: 240px; max-width: 70%; height: auto; margin: 0 auto 2rem; }
+:root:has(#invitation-state:not([hidden])) .inv-state { padding-top: 3rem; padding-bottom: 2rem; }
+:root:has(#invitation-state:not([hidden])) .inv-state__mark { display: none; }
+:root:has(#invitation-state:not([hidden])) .inv-state__title { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn {
+    min-width: min(100%, 16rem);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--orb-radius-sm);
+    background: var(--orb-gradient-primary);
+    color: var(--orb-on-primary);
+    box-shadow: var(--orb-shadow-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:hover { filter: brightness(1.08); }
+:root:has(#invitation-state:not([hidden])) :focus-visible { outline-color: var(--orb-focus); }
+
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .inv-footer {
     padding: 2rem var(--inv-gutter) 2.75rem;
     text-align: center;
     color: var(--inv-muted);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
 }
 .inv-footer p { margin: 0; }
+/* A 44 px tall target for the one link in the footer. */
+.inv-footer a { display: inline-block; padding: 0.75rem 0.25rem; }
 
 /* ── noscript ───────────────────────────────────────────────────────────── */
 .inv-noscript {
@@ -258,13 +304,12 @@ a { color: var(--inv-accent-ink); }
     z-index: 999;
     padding: 0.2rem 0.6rem;
     border-bottom-left-radius: 8px;
-    background: #EC4899;
-    color: #fff;
+    background: var(--orb-warn);
+    color: var(--orb-bg);
     font-family: var(--inv-font-body);
-    font-size: 0.7rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    opacity: 0.85;
     pointer-events: none;
 }
 

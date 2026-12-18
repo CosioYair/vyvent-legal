@@ -69,6 +69,10 @@
          Render-blocking on purpose — it is small, and it is what keeps the
          first paint from shifting. The TEMPLATE stylesheet is attached by
          main.js from the registry descriptor. -->
+    <!-- SHARED. The Orbiventt design tokens: custom properties and @font-face
+         only, so nothing in it can reach a template. The frame's controlled
+         state reads them; see css/base.css. -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261012c">
     <link rel="stylesheet" href="invitation/css/base.css?v=20261012c">
 
     <!-- ENV-SPECIFIC. The single environment boundary of the whole site: which
@@ -128,6 +132,7 @@
              one of these rather than one element per failure so no path can
              reveal two states at once. -->
         <div class="inv-state" id="invitation-state" hidden>
+            <img class="inv-state__logo" src="assets/orbiventt-logo.png" alt="Orbiventt" width="1398" height="493">
             <span class="inv-state__mark" aria-hidden="true"></span>
             <h1 class="inv-state__title" id="invitation-state-title"></h1>
             <p class="inv-state__body" id="invitation-state-body"></p>
