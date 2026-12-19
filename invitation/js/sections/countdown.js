@@ -12,9 +12,9 @@
  * visible units carry text labels too, so the meaning never depends on layout,
  * color or motion — and there is no animation to reduce.
  */
-import { el, setText } from '../dom.js?v=20261012c';
-import { countdownParts, countdownLabel, padUnit, UNITS } from '../countdown.js?v=20261012c';
-import { section } from './shell.js?v=20261012c';
+import { el, setText } from '../dom.js?v=20261219a';
+import { countdownParts, countdownLabel, padUnit, UNITS } from '../countdown.js?v=20261219a';
+import { section } from './shell.js?v=20261219a';
 
 /** How often the visible counter ticks. */
 const TICK_MS = 1000;

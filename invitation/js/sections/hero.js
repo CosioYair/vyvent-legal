@@ -9,11 +9,11 @@
  * the bytes arrive (no layout shift), and a failure degrades to the template's
  * own gradient rather than an empty hole.
  */
-import { el } from '../dom.js?v=20261012c';
-import { resolveImage } from '../security.js?v=20261012c';
-import { framedArt } from '../framing.js?v=20261012c';
-import { formatLongDate } from '../config.js?v=20261012c';
-import { timeEl } from './shell.js?v=20261012c';
+import { el } from '../dom.js?v=20261219a';
+import { resolveImage } from '../security.js?v=20261219a';
+import { framedArt } from '../framing.js?v=20261219a';
+import { formatLongDate } from '../config.js?v=20261219a';
+import { timeEl } from './shell.js?v=20261219a';
 
 export default function renderHero(data, ctx) {
     if (!data) return null;

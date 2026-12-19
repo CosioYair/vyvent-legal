@@ -15,16 +15,16 @@
  * `env.js` is loaded by the page for one reason only: the DEV badge. Its
  * Supabase fields are never read here.
  */
-import { parseRoute, MODE } from './route.js?v=20261012c';
+import { parseRoute, MODE } from './route.js?v=20261219a';
 import {
     resolveStored, RESULT, passSummaryRequest, normalizePassSummary,
-} from './resolve.js?v=20261012c';
-import { resolveTemplate } from './registry.js?v=20261012c';
-import { normalizeConfig } from './config.js?v=20261012c';
-import { renderInvitation } from './renderer.js?v=20261012c';
-import { moduleBases, templateResourceUrl } from './paths.js?v=20261012c';
-import { setText, clear } from './dom.js?v=20261012c';
-import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20261012c';
+} from './resolve.js?v=20261219a';
+import { resolveTemplate } from './registry.js?v=20261219a';
+import { normalizeConfig } from './config.js?v=20261219a';
+import { renderInvitation } from './renderer.js?v=20261219a';
+import { moduleBases, templateResourceUrl } from './paths.js?v=20261219a';
+import { setText, clear } from './dom.js?v=20261219a';
+import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20261219a';
 
 /* Both roots are derived from this module's own URL, so the same bytes work
  * under /vyvent-legal/invitation/ and under /invitation/. */
@@ -130,7 +130,7 @@ function revealDevBadge() {
  * The specifier is a constant. There is still no import path anywhere in this
  * module tree that is derived from input. */
 async function loadDemoConfig(demoId) {
-    const module = await import('./demo-data.js?v=20261012c');
+    const module = await import('./demo-data.js?v=20261219a');
     return module.demoConfig(demoId);
 }
 

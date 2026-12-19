@@ -72,8 +72,8 @@
     <!-- SHARED. The Orbiventt design tokens: custom properties and @font-face
          only, so nothing in it can reach a template. The frame's controlled
          state reads them; see css/base.css. -->
-    <link rel="stylesheet" href="assets/css/tokens.css?v=20261012c">
-    <link rel="stylesheet" href="invitation/css/base.css?v=20261012c">
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261219a">
+    <link rel="stylesheet" href="invitation/css/base.css?v=20261219a">
 
     <!-- ENV-SPECIFIC. The single environment boundary of the whole site: which
          Supabase project this deployment reads, and whether the DEV badge
@@ -81,7 +81,7 @@
          additionally read the project URL and the publishable anon key. There
          is deliberately no fallback project — a deployment whose env.js did not
          load fails closed rather than querying the wrong environment. -->
-    <script src="env.js?v=20261012c"></script>
+    <script src="env.js?v=20261219a"></script>
     <!-- The SHARED app-handoff resolver — the same classic script 404.html
          loads, exposing `window.__ORB_APP_RETURN__`. The pass-claim card's
          "Abrir Orbiventt" destination is resolved exclusively through it, so
@@ -89,7 +89,7 @@
          behavior: production links open `vyvent://`, the DEV mirror only ever
          opens a re-validated Expo Go return address, and never falls back
          across environments. Same-origin, so `script-src 'self'` allows it. -->
-    <script src="app-return.js?v=20261012c"></script>
+    <script src="app-return.js?v=20261219a"></script>
     <!-- The SHARED app-distribution module, exposing `window.__ORB_APP_LINKS__`.
          It turns the resolved handoff into the plan THIS device needs, so the
          one "Abrir Orbiventt" button also reaches the right store when Orbiventt
@@ -112,7 +112,7 @@
          page's public URL, read by the OG Worker) and it changes no Open
          Graph semantics: the same invitation link keeps working, and nothing
          needs resharing. -->
-    <script src="app-store-links.js?v=20261012c"></script>
+    <script src="app-store-links.js?v=20261219a"></script>
 </head>
 <body>
     <div class="env-badge" id="envBadge" hidden>DEV</div>
@@ -155,6 +155,6 @@
         </div>
     </noscript>
 
-    <script type="module" src="invitation/js/main.js?v=20261012c"></script>
+    <script type="module" src="invitation/js/main.js?v=20261219a"></script>
 </body>
 </html>
