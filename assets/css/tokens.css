@@ -52,43 +52,68 @@
 }
 
 :root {
+    /* LIGHT BASE — the app's (apps/mobile/src/theme/colors.ts). The page is a
+     * very light lavender, cards are white, text is a near-black indigo; the
+     * brand violet and its gradient stay for buttons, links and icons. Each
+     * layer is a clear step from the one below it. */
+
     /* ── Surfaces ─────────────────────────────────────────────────────────── */
-    --orb-bg: #120B1F;
-    --orb-surface: #1D1530;
-    --orb-surface-2: #271D3F;
-    --orb-surface-raised: #33274F;
-    --orb-border: #40345A;
+    --orb-bg: #F6F4FB;
+    --orb-surface: #FFFFFF;
+    --orb-surface-2: #F0ECF8;
+    --orb-surface-raised: #E7E1F3;
+    --orb-border: #DCD5EA;
+    /* The quieter line INSIDE a card or a document (between rows, above a
+     * heading); --orb-border is the edge of the card itself. */
+    --orb-divider: #E9E4F2;
     /* Form controls and outlined buttons need a boundary that is visible on
      * its own (3:1 against every surface); the hairline above is decoration. */
-    --orb-border-strong: #7C7391;
+    --orb-border-strong: #7E7698;
+    /* Cards lift off the page with a NEUTRAL shadow (the text ink at low
+     * opacity). No purple glow under a card: glows belong to the primary
+     * button only. */
+    --orb-shadow-card: 0 1px 2px rgba(23, 18, 43, 0.05), 0 6px 18px rgba(23, 18, 43, 0.06);
+    /* The deep violet behind the Orbiventt logo. The logo is a registered
+     * mark with light lettering and is never recoloured, so wherever it sits
+     * on the light page it sits on a chip of this colour (as in the app). */
+    --orb-logo-chip: #1D1530;
 
     /* ── Text ─────────────────────────────────────────────────────────────── */
     /* Both stay at or above 4.5:1 on every surface above (asserted by the
      * test suite). Nothing dimmer than --orb-text-muted may carry text. */
-    --orb-text: #F9FAFB;
-    --orb-text-muted: #C2C6D3;
+    --orb-text: #17122B;
+    --orb-text-muted: #403A57;
 
     /* ── Brand ────────────────────────────────────────────────────────────── */
-    --orb-brand: #A855F7;
-    /* The brand colour as TEXT (links, labels). #A855F7 itself drops under
-     * 4.5:1 on the two lighter surfaces, so text uses this lighter tint. */
-    --orb-brand-text: #C084FC;
-    --orb-brand-tint: rgba(168, 85, 247, 0.14);
-    --orb-brand-line: rgba(168, 85, 247, 0.45);
+    /* For fills, icons, indicators and selection borders. */
+    --orb-brand: #7C3AED;
+    /* The brand colour as TEXT (links, labels): a step deeper, so small copy
+     * keeps 4.5:1 on every surface. */
+    --orb-brand-text: #6D28D9;
+    --orb-brand-tint: rgba(124, 58, 237, 0.10);
+    --orb-brand-line: rgba(124, 58, 237, 0.45);
 
     /* THE primary button. One per screen; everything else is an outline
-     * button or a link. */
+     * button or a link. Its label is white and it is the only element that
+     * carries a brand-coloured glow. */
     --orb-gradient-primary: linear-gradient(100deg, #8A18EA 0%, #5A18D4 27%, #3826CE 50%, #2348D6 74%, #1E74E6 100%);
     --orb-on-primary: #FFFFFF;
-    --orb-shadow-primary: 0 8px 24px rgba(84, 60, 232, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --orb-shadow-primary: 0 8px 20px rgba(84, 60, 232, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
     /* ── Status ───────────────────────────────────────────────────────────── */
-    --orb-ok: #4ADE80;
-    --orb-ok-tint: rgba(34, 197, 94, 0.14);
-    --orb-warn: #FBBF24;
-    --orb-warn-tint: rgba(245, 158, 11, 0.14);
-    --orb-error: #F87171;
-    --orb-error-tint: rgba(239, 68, 68, 0.14);
+    /* TEXT tones: each reads at 4.5:1 or better on every surface. The bright
+     * versions of these colours are never used for copy on the light base.
+     * The *-tint is a wash behind a label; the *-surface is an opaque ground
+     * for a whole status panel (the scanner's result). */
+    --orb-ok: #046C4E;
+    --orb-ok-tint: rgba(4, 108, 78, 0.10);
+    --orb-ok-surface: #E3F4EC;
+    --orb-warn: #92400E;
+    --orb-warn-tint: rgba(217, 119, 6, 0.14);
+    --orb-warn-surface: #FCEFD9;
+    --orb-error: #C81E1E;
+    --orb-error-tint: rgba(200, 30, 30, 0.08);
+    --orb-error-surface: #FBE6E6;
 
     /* ── Type ─────────────────────────────────────────────────────────────── */
     --orb-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -112,5 +137,5 @@
 
     /* ── Interaction ──────────────────────────────────────────────────────── */
     --orb-tap: 44px;         /* minimum touch target */
-    --orb-focus: #D8B4FE;    /* keyboard focus ring */
+    --orb-focus: #7C3AED;    /* keyboard focus ring */
 }

@@ -51,7 +51,7 @@
  * be drawn half in a template's palette.
  *
  * The LOADING state is deliberately left neutral: it is what a guest sees for
- * a moment before a (usually light) invitation, and it must not flash dark.
+ * a moment before the invitation, and it must not flash a second look.
  * A browser without :has() simply keeps the neutral defaults above. */
 :root:has(#invitation-state:not([hidden])) {
     --inv-bg: var(--orb-bg);
@@ -63,7 +63,7 @@
     --inv-line: var(--orb-border);
     --inv-font-display: var(--orb-font-display);
     --inv-font-body: var(--orb-font-body);
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -256,9 +256,16 @@ a { color: var(--inv-accent-ink); }
 .inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; }
 .inv-state__actions { margin: 0; }
 
-/* The state's Orbiventt dress: the logo, a card on the app surface, a title
- * in the display face and the site's one primary button. */
-.inv-state__logo { display: block; width: 240px; max-width: 70%; height: auto; margin: 0 auto 2rem; }
+/* The state's Orbiventt dress: the logo, a title in the display face and the
+ * site's one primary button. The logo is a registered mark with light
+ * lettering: it is never recoloured, so on the light page it sits on the
+ * deep-violet chip (as in the app and on the rest of the site). */
+.inv-state__logo {
+    display: block; width: 240px; max-width: 70%; height: auto; margin: 0 auto 2rem;
+    padding: var(--orb-space-3) var(--orb-space-5);
+    border-radius: var(--orb-radius-lg);
+    background: var(--orb-logo-chip);
+}
 :root:has(#invitation-state:not([hidden])) .inv-state { padding-top: 3rem; padding-bottom: 2rem; }
 :root:has(#invitation-state:not([hidden])) .inv-state__mark { display: none; }
 :root:has(#invitation-state:not([hidden])) .inv-state__title { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }

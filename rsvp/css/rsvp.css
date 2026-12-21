@@ -1,7 +1,7 @@
 /* CONFIRMAR ASISTENCIA — the reply page for an EXISTING invitation.
  *
  * A guest opens this from a chat message, on a phone, often inside the
- * WhatsApp in-app browser. So: one column, the app's dark surfaces (every
+ * WhatsApp in-app browser. So: one column, the app's light surfaces (every
  * colour, font and radius is a site token from assets/css/tokens.css, which
  * the page links first), large tap targets (≥ 44 px), the canonical Orbiventt
  * purple→blue gradient on at most one primary control per screen (none on the
@@ -41,7 +41,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { min-width: 320px; background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+html { min-width: 320px; background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%; }
 
 body {
     margin: 0;
@@ -83,6 +83,7 @@ a { color: var(--accent-ink); }
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    box-shadow: var(--orb-shadow-card);
     padding: 1.25rem 1.1rem;
     margin: 0 0 1rem;
 }
@@ -162,7 +163,7 @@ a { color: var(--accent-ink); }
 
 .rsvp-btn--path-app {
     border-color: var(--orb-brand-line);
-    background: linear-gradient(135deg, rgba(138, 24, 234, 0.18) 0%, rgba(30, 116, 230, 0.18) 100%), var(--surface-alt);
+    background: linear-gradient(135deg, rgba(138, 24, 234, 0.10) 0%, rgba(30, 116, 230, 0.10) 100%), var(--surface-alt);
 }
 .rsvp-btn--path-app:hover { border-color: var(--accent); }
 .rsvp-btn--path-app .rsvp-path__text strong { color: var(--accent-ink); }
@@ -303,7 +304,7 @@ a { color: var(--accent-ink); }
     flex: none; padding: 0 0.55rem; height: 22px; line-height: 22px; border-radius: 999px;
     background: var(--surface-raised); font-weight: 600; font-size: 0.75rem; color: var(--muted);
 }
-.rsvp-itin__item[data-state="ongoing"] .rsvp-itin__dot { background: var(--accent); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.33); }
+.rsvp-itin__item[data-state="ongoing"] .rsvp-itin__dot { background: var(--accent); box-shadow: 0 0 0 2px var(--orb-brand-line); }
 .rsvp-itin__item[data-state="ongoing"] .rsvp-itin__chip { background: var(--orb-brand-tint); color: var(--accent-ink); }
 .rsvp-itin__item[data-state="completed"] .rsvp-itin__body { opacity: 0.55; }
 .rsvp-itin__place {
@@ -563,7 +564,7 @@ body.rsvp-viewer-open { overflow: hidden; }
 .rsvp-pass__checkin { margin: 0.6rem 1rem 0; color: var(--ok); font-weight: 700; font-size: 0.92rem; text-align: center; }
 
 /* ── Results ────────────────────────────────────────────────────────────── */
-.rsvp-result--ok { background: var(--ok-bg); border-color: rgba(74, 222, 128, 0.35); }
+.rsvp-result--ok { background: var(--orb-ok-surface); border-color: rgba(4, 108, 78, 0.30); }
 .rsvp-result--ok h2 { color: var(--ok); }
 .rsvp-result--declined { background: var(--surface-alt); }
 

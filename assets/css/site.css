@@ -16,7 +16,7 @@
 html {
     min-width: 320px;
     background: var(--orb-bg);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -51,7 +51,15 @@ strong { font-weight: 700; color: var(--orb-text); }
 
 .container { width: 100%; margin: 0 auto; }
 
-.logo { display: block; width: 280px; max-width: 78%; height: auto; margin: 0 auto var(--orb-space-3); }
+/* The logo is a registered mark with light lettering: it is never recoloured,
+ * so on the light page it sits on a deep-violet chip (as in the app). */
+.logo {
+    display: block; width: 280px; max-width: 78%; height: auto;
+    margin: 0 auto var(--orb-space-4);
+    padding: var(--orb-space-3) var(--orb-space-5);
+    border-radius: var(--orb-radius-lg);
+    background: var(--orb-logo-chip);
+}
 
 footer { margin-top: var(--orb-space-7); color: var(--orb-text-muted); font-size: 0.875rem; text-align: center; }
 footer a { color: var(--orb-text-muted); }
@@ -60,6 +68,8 @@ footer a:hover { color: var(--orb-text); }
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 /* `.btn` is THE primary action: one per screen. Every other action is
  * `.btn.secondary` (outline) or a plain link. */
+/* The translucent white hairline belongs to the gradient fill (a highlight on
+ * its edge), not to the page: outline buttons replace it below. */
 .btn, .stores a {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--orb-space-2);
     min-height: 48px;
@@ -100,6 +110,7 @@ footer a:hover { color: var(--orb-text); }
     background: var(--orb-surface);
     border: 1px solid var(--orb-border);
     border-radius: var(--orb-radius-md);
+    box-shadow: var(--orb-shadow-card);
     padding: var(--orb-space-5) var(--orb-space-4);
     margin-bottom: var(--orb-space-4);
 }
@@ -140,6 +151,7 @@ footer a:hover { color: var(--orb-text); }
     font-family: var(--orb-font-display);
     font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
     text-decoration: none;
+    box-shadow: var(--orb-shadow-card);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .links a:hover { border-color: var(--orb-brand); background: var(--orb-surface-2); }
@@ -183,7 +195,7 @@ footer a:hover { color: var(--orb-text); }
 .response-time { font-size: 0.875rem; margin-top: var(--orb-space-4); }
 
 /* Questions: each summary is a full-width, 48 px tall tap target. */
-details { border-top: 1px solid var(--orb-border); }
+details { border-top: 1px solid var(--orb-divider); }
 details:first-of-type { border-top: none; }
 summary {
     display: flex; justify-content: space-between; align-items: center; gap: var(--orb-space-4);
@@ -206,7 +218,7 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     background: var(--orb-brand-tint); border: 1px solid var(--orb-brand-line);
     color: var(--orb-text); font-family: var(--orb-font-display); font-weight: 600; font-size: 0.875rem;
 }
-.divider { border: none; border-top: 1px solid var(--orb-border); margin: var(--orb-space-4) 0; }
+.divider { border: none; border-top: 1px solid var(--orb-divider); margin: var(--orb-space-4) 0; }
 .page-help .card p.highlight { color: var(--orb-error); font-weight: 600; }
 
 /* ── Legal documents (privacy-policy.html, terms-of-service.html) ───────── */
@@ -282,12 +294,13 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     background: var(--orb-surface);
     border: 1px solid var(--orb-border); border-top: none;
     border-radius: 0 0 var(--orb-radius-md) var(--orb-radius-md);
+    box-shadow: var(--orb-shadow-card);
     padding: 0 var(--orb-space-5) var(--orb-space-5);
     margin-bottom: var(--orb-space-4);
 }
 .pv-avatar {
     width: 84px; height: 84px; margin-top: -42px;
-    border-radius: 50%; border: 4px solid var(--orb-bg);
+    border-radius: 50%; border: 4px solid var(--orb-surface);
     background: var(--orb-surface-2); object-fit: cover;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--orb-font-display); font-size: 1.75rem; font-weight: 700; color: var(--orb-text);
@@ -298,7 +311,10 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
 .pv-chip {
     padding: var(--orb-space-1) var(--orb-space-3);
     border: 1px solid var(--orb-border); border-radius: var(--orb-radius-pill);
-    color: var(--orb-text-muted); font-size: 0.8125rem; font-weight: 600;
+    /* A provider category brings its own colour as an inline style. On the
+     * light card that colour stays on the chip's outline only: the label is
+     * always the readable muted ink, never a bright accent as small text. */
+    color: var(--orb-text-muted) !important; font-size: 0.8125rem; font-weight: 600;
 }
 .pv-city { color: var(--orb-text-muted); font-size: 0.9375rem; margin-top: var(--orb-space-3); }
 .pv-bio { font-size: 0.9375rem; margin-top: var(--orb-space-3); white-space: pre-wrap; }
