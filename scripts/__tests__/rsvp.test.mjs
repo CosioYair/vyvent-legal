@@ -441,7 +441,8 @@ describe('states', () => {
         assert.match(out.text, /Cumple de Ana/);
         assert.match(out.text, /Familia Pérez/);
         assert.match(out.text, /Los esperamos con mucho cariño\./);
-        assert.match(out.text, /sábado, 17 de abril de 2027 · 17:00 h – 21:00 h/);
+        // The app's clock: 12-hour, a non-breaking space before the period.
+        assert.match(out.text, /sábado, 17 de abril de 2027 · 5:00 p\.m\. – 9:00 p\.m\./);
         assert.match(out.text, /Calle Hidalgo 12, Colima/);
         assert.match(out.text, /Habrá pastel\./);
 
@@ -519,21 +520,34 @@ describe('states', () => {
 
         // The lines: lead + full, or full alone.
         const near = ui.whenLines({ starts_at: '2026-10-16T00:00:00Z', ends_at: '2026-10-16T04:00:00Z', is_finished: false }, now);
-        assert.equal(near.lead, 'Este jueves · 18:00 h');
-        assert.equal(near.full, 'jueves, 15 de octubre de 2026 · 18:00 h – 22:00 h');
-        assert.equal(ui.whenLines({ starts_at: '2026-10-14T01:00:00Z', is_finished: false }, now).lead, 'Hoy · 19:00 h');
+        assert.equal(near.lead, 'Este jueves · 6:00 p.m.');
+        assert.equal(near.full, 'jueves, 15 de octubre de 2026 · 6:00 p.m. – 10:00 p.m.');
+        assert.equal(ui.whenLines({ starts_at: '2026-10-14T01:00:00Z', is_finished: false }, now).lead, 'Hoy · 7:00 p.m.');
         assert.equal(ui.whenLines({ starts_at: '2026-10-14T01:00:00Z', is_finished: true }, now).lead, null, 'a finished event reads as "Hoy"');
         assert.equal(ui.whenLines({ starts_at: '2027-04-17T23:00:00Z' }, now).lead, null);
         assert.deepEqual(ui.whenLines({ starts_at: null }, now), { lead: null, full: '' });
 
         // Rendered: the lead is a bold first line, the full date stays as <time>.
         const out = render(ready(payload({ event: { starts_at: '2026-10-16T00:00:00Z', ends_at: '2026-10-16T04:00:00Z' } })), {}, { now });
-        assert.equal(out.node.querySelector('.rsvp-event__when-lead').textContent, 'Este jueves · 18:00 h');
-        assert.equal(out.node.querySelector('.rsvp-event__when-full').textContent, 'jueves, 15 de octubre de 2026 · 18:00 h – 22:00 h');
+        assert.equal(out.node.querySelector('.rsvp-event__when-lead').textContent, 'Este jueves · 6:00 p.m.');
+        assert.equal(out.node.querySelector('.rsvp-event__when-full').textContent, 'jueves, 15 de octubre de 2026 · 6:00 p.m. – 10:00 p.m.');
         assert.equal(out.node.querySelector('time').getAttribute('datetime'), '2026-10-16T00:00:00Z');
         const far = render(ready(payload()), {}, { now });
         assert.equal(far.node.querySelectorAll('.rsvp-event__when-lead').length, 0);
-        assert.equal(far.node.querySelector('time').textContent, 'sábado, 17 de abril de 2027 · 17:00 h – 21:00 h');
+        assert.equal(far.node.querySelector('time').textContent, 'sábado, 17 de abril de 2027 · 5:00 p.m. – 9:00 p.m.');
+    });
+
+    test('the clock is the app\'s: 12-hour, no leading zero, a non-breaking space, midnight and noon right', () => {
+        // apps/mobile/src/lib/formatTime.ts — "2:00 p.m.", "12:00 a.m.".
+        assert.equal(ui.clockTime(Date.parse('2026-10-14T06:05:00Z')), '12:05 a.m.');   // 00:05 CDMX
+        assert.equal(ui.clockTime(Date.parse('2026-10-14T18:00:00Z')), '12:00 p.m.');   // noon
+        assert.equal(ui.clockTime(Date.parse('2026-10-14T15:30:00Z')), '9:30 a.m.');
+        assert.equal(ui.clockTime(Date.parse('2026-10-15T05:59:00Z')), '11:59 p.m.');
+        assert.equal(ui.clockTime(NaN), '');
+        // No 24-hour "h" suffix survives anywhere in the page's modules.
+        for (const file of jsFiles()) {
+            assert.equal(/' h'|\+ ' h|hour12: false/.test(stripComments(read('js', file))), false, `${file} still prints a 24-hour time`);
+        }
     });
 
     test('web path: the warning above, Sí/No, the app benefits inside, one primary', () => {
@@ -1128,7 +1142,9 @@ describe('gallery', () => {
         assert.match(CSS, /@media \(hover: none\) and \(pointer: coarse\) \{ \.rsvp-viewer__nav \{ display: none; \} \}/);
         assert.match(CSS, /\.rsvp-bring \{/);
         assert.match(CSS, /\.rsvp-bring__item \{[^}]*overflow-wrap: anywhere;/);
-        assert.match(CSS, /\.rsvp-pass\[data-state="active"\]::before \{ background: var\(--gradient\); \}/);
+        // The ticket is the app's plain pass card: no strip, no dashed perforation.
+        assert.equal(/\.rsvp-pass(\[[^\]]*\])?::before|\.rsvp-pass__qr::before/.test(CSS), false, 'the ticket strip came back');
+        assert.equal(/dashed/.test(CSS), false, 'a dashed placeholder border came back');
         assert.match(CSS, /\.rsvp-btn--path-app \{/);
         assert.match(CSS, /\.rsvp-manage \{ display: grid; justify-items: center;/);
         assert.equal(/\.rsvp-gallery img \{/.test(CSS), false, 'the old strip rule survives');
@@ -1151,6 +1167,8 @@ describe('itinerary', () => {
     const names = (node) => rows(node).map((r) => r.querySelector('.rsvp-itin__name').textContent);
     const chips = (node) => rows(node).map((r) => r.querySelector('.rsvp-itin__chip').textContent);
     const dayHeads = (node) => node.querySelectorAll('.rsvp-itin__day').map((h) => h.textContent);
+    // The rail's two stacked halves, read as one time ("5:00 p.m.").
+    const rail = (row) => row.querySelector('.rsvp-itin__clock').textContent + ' ' + row.querySelector('.rsvp-itin__period').textContent;
     const NOW = Date.parse('2026-10-11T18:00:00Z');
     const H = 3600000;
 
@@ -1204,9 +1222,12 @@ describe('itinerary', () => {
         assert.deepEqual(names(out.node), ['Llegada']);
         assert.deepEqual(dayHeads(out.node), [], 'the event date sits right above — a single same-day itinerary repeats nothing');
         const row = rows(out.node)[0];
-        assert.equal(row.querySelector('.rsvp-itin__time').textContent, '17:00');
+        // The rail stacks the app's 12-hour clock: "5:00" over "p.m.".
+        assert.equal(row.querySelector('.rsvp-itin__clock').textContent, '5:00');
+        assert.equal(row.querySelector('.rsvp-itin__period').textContent, 'p.m.');
+        assert.equal(rail(row), '5:00 p.m.');
         assert.equal(row.querySelector('.rsvp-itin__time').getAttribute('datetime'), T0.replace('Z', '.000Z'));
-        assert.equal(row.querySelector('.rsvp-itin__range').textContent, '17:00 – 18:00');
+        assert.equal(row.querySelector('.rsvp-itin__range').textContent, '5:00 p.m. – 6:00 p.m.');
         assert.equal(row.querySelector('.rsvp-itin__dot') !== null, true);
         assert.equal(row.querySelector('.rsvp-itin__line'), null);
         assert.equal(row.querySelectorAll('.rsvp-itin__place').length, 0);
@@ -1224,8 +1245,9 @@ describe('itinerary', () => {
         ])), {}, { now: NOW });
         assert.match(out.text, /Itinerario · 3 actividades/);
         assert.deepEqual(names(out.node), ['Recepción', 'Cena', 'Juegos']);
-        assert.deepEqual(rows(out.node).map((r) => r.querySelector('.rsvp-itin__time').textContent), ['17:00', '18:00', '20:00']);
-        assert.deepEqual(rows(out.node).map((r) => r.querySelector('.rsvp-itin__range').textContent), ['17:00 – 18:00', '18:00 – 19:30', '20:00 – 22:00']);
+        assert.deepEqual(rows(out.node).map(rail), ['5:00 p.m.', '6:00 p.m.', '8:00 p.m.']);
+        assert.deepEqual(rows(out.node).map((r) => r.querySelector('.rsvp-itin__range').textContent.replace(/ /g, ' ')),
+            ['5:00 p.m. – 6:00 p.m.', '6:00 p.m. – 7:30 p.m.', '8:00 p.m. – 10:00 p.m.']);
         assert.deepEqual(chips(out.node), ['Próxima', 'Próxima', 'Próxima']);
         assert.deepEqual(rows(out.node).map((r) => r.getAttribute('data-state')), ['upcoming', 'upcoming', 'upcoming']);
         assert.deepEqual(rows(out.node).map((r) => r.getAttribute('data-index')), ['0', '1', '2']);
@@ -1245,7 +1267,7 @@ describe('itinerary', () => {
         ], { starts_at: '2026-10-14T00:00:00Z', ends_at: '2026-10-14T07:00:00Z' })), {}, { now: NOW });
         assert.deepEqual(dayHeads(out.node), ['MARTES 13 DE OCTUBRE', 'MIÉRCOLES 14 DE OCTUBRE']);
         assert.deepEqual(names(out.node), ['Recepción', 'Cena', 'Juegos', 'Pastel']);
-        assert.deepEqual(rows(out.node).map((r) => r.querySelector('.rsvp-itin__time').textContent), ['18:00', '19:00', '21:00', '00:00']);
+        assert.deepEqual(rows(out.node).map(rail), ['6:00 p.m.', '7:00 p.m.', '9:00 p.m.', '12:00 a.m.']);
         const lists = out.node.querySelectorAll('.rsvp-itin__list');
         assert.equal(lists.length, 2);
         assert.equal(lists[0].querySelectorAll('.rsvp-itin__item').length, 3);
@@ -1259,7 +1281,9 @@ describe('itinerary', () => {
         assert.equal(itinerary.formatDayHeading(NaN, NOW), '');
         assert.equal(itinerary.dayKey(Date.parse('2026-10-14T05:59:00Z')), '2026-10-13');
         assert.equal(itinerary.dayKey(Date.parse('2026-10-14T06:00:00Z')), '2026-10-14');
-        assert.equal(itinerary.formatTime(Date.parse('2026-10-14T06:05:00Z')), '00:05');
+        assert.equal(itinerary.formatTime(Date.parse('2026-10-14T06:05:00Z')), '12:05 a.m.');
+        assert.deepEqual(itinerary.clockParts(Date.parse('2026-10-14T18:30:00Z')), { clock: '12:30', period: 'p.m.' });
+        assert.equal(itinerary.clockParts(NaN), null);
     });
 
     test('a single day that is NOT the event start day still gets its heading', () => {
@@ -1400,15 +1424,22 @@ describe('itinerary', () => {
             '.rsvp-itin__body {\n    flex: 1; min-width: 0;',
             '.rsvp-itin__item[data-state="ongoing"] .rsvp-itin__dot { background: var(--accent);',
             '.rsvp-itin__item[data-state="ongoing"] .rsvp-itin__chip',
-            '.rsvp-itin__item[data-state="completed"] .rsvp-itin__body { opacity: 0.55; }',
+            // A finished activity steps back by colour, never by fading its
+            // text under 4.5:1.
+            '.rsvp-itin__item[data-state="completed"] .rsvp-itin__name { color: var(--muted); }',
             '-webkit-line-clamp: 2;',
             '-webkit-line-clamp: 3;',
-            '.rsvp-itin__time {\n    font-weight: 800;',
+            // The rail stacks the 12-hour clock over its period, both in
+            // Hanken (the meta role) with tabular figures on the digits.
+            '.rsvp-itin__time {\n    display: flex; flex-direction: column; align-items: center;',
             'white-space: nowrap; margin-bottom: 4px;',
+            '.rsvp-itin__clock { font: var(--orb-type-meta); font-variant-numeric: tabular-nums;',
+            '.rsvp-itin__period { font: var(--orb-type-meta);',
             '.rsvp-itin__range {\n    flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
             '.rsvp-itin__chip {\n    flex: none;',
             '.rsvp-itin__rail { width: 2.8rem; }',
         ]) assert.ok(CSS.replace(/\r\n/g, '\n').includes(rule), rule);
+        assert.equal(/\.rsvp-itin[^{]*\{[^}]*opacity/.test(CSS), false, 'itinerary text is faded under 4.5:1');
         assert.ok((CSS.match(/overflow-wrap: anywhere/g) || []).length >= 4, 'name, place, description and the checklist wrap anywhere');
         const src = stripComments(read('js', 'itinerary.js'));
         assert.equal(/style=|innerHTML|fetch\(|supabase/.test(src), false, 'draws only; fetches nothing');
@@ -1479,8 +1510,11 @@ describe('passes', () => {
         assert.equal(cards[0].querySelector('.rsvp-pass__num').textContent, 'Pase 1 de 2');
         assert.equal(cards[0].querySelector('.rsvp-pass__kind').textContent, 'Titular');
         assert.equal(cards[0].querySelector('.rsvp-pass__who').textContent, 'Luis Pérez');
-        assert.equal(cards[0].querySelector('.rsvp-pass__badge').textContent, 'Activo');
-        assert.ok(cards[0].querySelector('.rsvp-pass__badge').getAttribute('class').includes('rsvp-pass__badge--active'));
+        // An active pass is the NORMAL state: the app labels only exceptions,
+        // so it carries no status pill at all.
+        assert.equal(cards[0].querySelector('.rsvp-pass__badge'), null);
+        assert.equal(out.node.querySelectorAll('.rsvp-pass__badge').length, 0);
+        assert.equal(/Activo/.test(out.text), false);
         assert.equal(cards[1].querySelector('.rsvp-pass__num').textContent, 'Pase 2 de 2');
         assert.equal(cards[1].querySelector('.rsvp-pass__kind').textContent, 'Acompañante');
         assert.equal(cards[1].querySelector('.rsvp-pass__who').textContent, 'Marta');
@@ -1541,8 +1575,10 @@ describe('passes', () => {
         });
         const out = render(managing({ event: { qr_enabled: true } }, { status: 'ok', data }));
         const cards = out.node.querySelectorAll('.rsvp-pass');
-        assert.equal(cards[0].querySelector('.rsvp-pass__checkin').textContent, 'Ingreso registrado · 18:05 h');
-        assert.equal(cards[0].querySelector('.rsvp-pass__badge').textContent, 'Ingresó · 18:05 h');
+        // The time is the Hanken line (the app's 12-hour clock); the pill says
+        // only the state, since a pill is set in mono and times never are.
+        assert.equal(cards[0].querySelector('.rsvp-pass__checkin').textContent, 'Ingreso registrado · 6:05 p.m.');
+        assert.equal(cards[0].querySelector('.rsvp-pass__badge').textContent, 'Ingresó');
         assert.ok(cards[0].querySelector('.rsvp-pass__badge').getAttribute('class').includes('--checked'));
         assert.equal(qrs(cards[0]).length, 1, 'a checked-in pass lost its QR');
         assert.equal(cards[1].querySelectorAll('.rsvp-pass__checkin').length, 0);

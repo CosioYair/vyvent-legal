@@ -50,6 +50,17 @@
     src: url('../fonts/HankenGrotesk-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* The app's mono, JetBrains Mono, in the ONE weight the type system uses
+ * (Bold). Only the eyebrow, status and code roles below ask for it, so a page
+ * that shows none of those labels never downloads it. WOFF (zlib) made from
+ * the app's own font file, unmodified. */
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/JetBrainsMono-Bold.woff') format('woff');
+}
 
 :root {
     /* LIGHT BASE — the app's (apps/mobile/src/theme/colors.ts). The page is a
@@ -63,15 +74,15 @@
     --orb-surface-2: #F0ECF8;
     --orb-surface-raised: #E7E1F3;
     --orb-border: #DCD5EA;
-    /* The quieter line INSIDE a card or a document (between rows, above a
-     * heading); --orb-border is the edge of the card itself. */
+    /* The quieter line INSIDE a card or a document (between rows); --orb-border
+     * is the edge of the card itself. Sections are separated by space, never
+     * by a line. */
     --orb-divider: #E9E4F2;
-    /* Form controls and outlined buttons need a boundary that is visible on
-     * its own (3:1 against every surface); the hairline above is decoration. */
+    /* Form fields need a boundary that is visible on its own (3:1 against
+     * every surface): an input on a white card has no other edge. */
     --orb-border-strong: #7E7698;
     /* Cards lift off the page with a NEUTRAL shadow (the text ink at low
-     * opacity). No purple glow under a card: glows belong to the primary
-     * button only. */
+     * opacity). No purple glow anywhere. */
     --orb-shadow-card: 0 1px 2px rgba(23, 18, 43, 0.05), 0 6px 18px rgba(23, 18, 43, 0.06);
     /* The deep violet behind the Orbiventt logo. The logo is a registered
      * mark with light lettering and is never recoloured, so wherever it sits
@@ -80,9 +91,13 @@
 
     /* ── Text ─────────────────────────────────────────────────────────────── */
     /* Both stay at or above 4.5:1 on every surface above (asserted by the
-     * test suite). Nothing dimmer than --orb-text-muted may carry text. */
+     * test suite). Nothing dimmer than --orb-text-muted may carry text, except
+     * the label of a disabled control below. */
     --orb-text: #17122B;
     --orb-text-muted: #403A57;
+    /* The app's textDisabled: the label of a DISABLED control. Still 4.5:1 on
+     * the disabled surface (--orb-surface-raised) — quieter, never unreadable. */
+    --orb-text-disabled: #615B7A;
 
     /* ── Brand ────────────────────────────────────────────────────────────── */
     /* For fills, icons, indicators and selection borders. */
@@ -93,16 +108,20 @@
     --orb-brand-tint: rgba(124, 58, 237, 0.10);
     --orb-brand-line: rgba(124, 58, 237, 0.45);
 
-    /* THE primary button. One per screen; everything else is an outline
-     * button or a link. Its label is white and it is the only element that
-     * carries a brand-coloured glow. */
+    /* THE primary button fill: the app's violet→blue CTA gradient. One
+     * primary per screen; its label is white. */
     --orb-gradient-primary: linear-gradient(100deg, #8A18EA 0%, #5A18D4 27%, #3826CE 50%, #2348D6 74%, #1E74E6 100%);
     --orb-on-primary: #FFFFFF;
-    --orb-shadow-primary: 0 8px 20px rgba(84, 60, 232, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    /* The app's AppButton surface: a thin glass rim, and a top sheen laid OVER
+     * the gradient (`background: var(--orb-primary-sheen), var(--orb-gradient-primary)`).
+     * No coloured glow under the button, as in the app. */
+    --orb-primary-rim: rgba(255, 255, 255, 0.18);
+    --orb-primary-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0) 55%);
 
     /* ── Status ───────────────────────────────────────────────────────────── */
-    /* TEXT tones: each reads at 4.5:1 or better on every surface. The bright
-     * versions of these colours are never used for copy on the light base.
+    /* TEXT tones: each reads at 4.5:1 or better on every surface. Red and
+     * amber are never used for HINT copy (the app's red policy: neutral text,
+     * coloured icon); they colour icons, dots and the scanner's grounds.
      * The *-tint is a wash behind a label; the *-surface is an opaque ground
      * for a whole status panel (the scanner's result). */
     --orb-ok: #046C4E;
@@ -114,14 +133,114 @@
     --orb-error: #C81E1E;
     --orb-error-tint: rgba(200, 30, 30, 0.08);
     --orb-error-surface: #FBE6E6;
+    /* The bright "EN VIVO" indicator (a dot, never text). */
+    --orb-live: #22C55E;
+
+    /* ── Buttons — ONE family (the app's AppButton) ─────────────────────── */
+    /* primary    gradient pill + sheen, white label (one per screen)
+     * secondary  surface-2 pill (white when it sits on the page itself), a
+     *            1px border, ink label
+     * quiet      text only, brand-text label
+     * disabled   ONE look for every variant: the raised neutral surface, the
+     *            border, the disabled ink — no gradient, no glow, no opacity.
+     * Heights: md 44 (in content), lg 52 (the main action of a screen). */
+    --orb-btn-h-sm: 36px;
+    --orb-btn-h-md: 44px;
+    --orb-btn-h-lg: 52px;
+    --orb-btn-pad-sm: 14px;
+    --orb-btn-pad-md: 18px;
+    --orb-btn-pad-lg: 24px;
+    --orb-btn-radius: 999px;
+    --orb-btn-secondary-bg: var(--orb-surface-2);
+    --orb-btn-secondary-border: var(--orb-border);
+    --orb-btn-disabled-bg: var(--orb-surface-raised);
+    --orb-btn-disabled-border: var(--orb-border);
+    --orb-btn-disabled-ink: var(--orb-text-disabled);
+
+    /* ── Round icon action (back, close of a full page, share) ──────────── */
+    /* The app's GlassIconButton: ONE look on the light page, on a white card
+     * and over a photo — a deep-violet disc, a solid mid-violet rim, a white
+     * glyph. 38px drawn, 44px to the touch. */
+    --orb-icon-btn-fill: #1D1530;
+    --orb-icon-btn-rim: #5A4A86;
+    --orb-icon-btn-ink: #FFFFFF;
+    --orb-icon-btn-size: 38px;
 
     /* ── Type ─────────────────────────────────────────────────────────────── */
+    /* THREE FAMILIES, ONE JOB EACH (apps/mobile/src/theme/typography.ts):
+     *   display  Space Grotesk — titles only.
+     *   body     Hanken Grotesk — everything people read: text, rows,
+     *            buttons, dates, times and counts (counts, dates and times
+     *            add `font-variant-numeric: tabular-nums`).
+     *   mono     JetBrains Mono — ONLY short UPPERCASE labels (status pills,
+     *            section eyebrows) and the codes people copy (ABCD-EFGH-IJKL).
+     * Weights are the ones actually loaded above: Space Grotesk 500–700,
+     * Hanken Grotesk 400–700, JetBrains Mono 700. Nothing is synthesised. */
     --orb-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --orb-font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --orb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --orb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* THE SIZE SCALE, no half points: 11 12 13 14 15 16 18 20 24 30 32 px.
+     * Running text never goes below 12; 11 is for the uppercase mono labels
+     * only. Written in rem (÷16) so a reader's larger default text scales the
+     * whole page. */
+    --orb-fs-11: 0.6875rem;
+    --orb-fs-12: 0.75rem;
+    --orb-fs-13: 0.8125rem;
+    --orb-fs-14: 0.875rem;
+    --orb-fs-15: 0.9375rem;
+    --orb-fs-16: 1rem;
+    --orb-fs-18: 1.125rem;
+    --orb-fs-20: 1.25rem;
+    --orb-fs-24: 1.5rem;
+    --orb-fs-30: 1.875rem;
+    --orb-fs-32: 2rem;
+
+    /* THE ROLES — the app's `text.*` tokens, as `font` shorthands
+     * (weight size/line-height family). Use: `font: var(--orb-type-body);`.
+     * The shorthand resets font-variant, so tabular figures go AFTER it.
+     * Titles and mono labels pair with their --orb-track-* letter-spacing. */
+    --orb-type-title-xl: 700 1.875rem/2.25rem var(--orb-font-display);   /* 30/36 screen hero */
+    --orb-type-title-l: 700 1.5rem/1.875rem var(--orb-font-display);     /* 24/30 screen title */
+    --orb-type-title-m: 700 1.25rem/1.625rem var(--orb-font-display);    /* 20/26 section title */
+    --orb-type-title-s: 700 1.125rem/1.5rem var(--orb-font-display);     /* 18/24 card, sheet title */
+    --orb-type-row-title: 600 1rem/1.375rem var(--orb-font-body);        /* 16/22 rows, names */
+    --orb-type-body: 400 0.9375rem/1.375rem var(--orb-font-body);        /* 15/22 */
+    --orb-type-body-strong: 600 0.9375rem/1.375rem var(--orb-font-body);
+    --orb-type-body-sm: 400 0.875rem/1.25rem var(--orb-font-body);       /* 14/20 */
+    --orb-type-body-sm-strong: 600 0.875rem/1.25rem var(--orb-font-body);
+    --orb-type-caption: 400 0.8125rem/1.125rem var(--orb-font-body);     /* 13/18 hints, meta lines */
+    --orb-type-caption-strong: 600 0.8125rem/1.125rem var(--orb-font-body);
+    --orb-type-micro: 500 0.75rem/1rem var(--orb-font-body);             /* 12/16 fine print */
+    --orb-type-meta: 500 0.75rem/1rem var(--orb-font-body);              /* 12 dates, times, counts (+ tabular) */
+    --orb-type-meta-lg: 500 0.8125rem/1.125rem var(--orb-font-body);     /* 13 (+ tabular) */
+    --orb-type-chip: 600 0.75rem/1rem var(--orb-font-body);              /* 12 sentence-case chips */
+    --orb-type-badge: 700 0.75rem/1rem var(--orb-font-body);             /* 12 a number in a circle (+ tabular) */
+    --orb-type-stat: 700 1.25rem/1.5rem var(--orb-font-body);            /* 20 big counts (+ tabular) */
+    --orb-type-button-sm: 700 0.8125rem/1rem var(--orb-font-body);       /* 13 */
+    --orb-type-button: 700 0.9375rem/1.25rem var(--orb-font-body);       /* 15 */
+    --orb-type-button-lg: 700 1rem/1.25rem var(--orb-font-body);         /* 16 */
+    --orb-type-eyebrow: 700 0.6875rem/1rem var(--orb-font-mono);         /* 11 UPPERCASE section label */
+    --orb-type-status: 700 0.6875rem/1rem var(--orb-font-mono);          /* 11 UPPERCASE status pill */
+    --orb-type-code: 700 1rem/1.5rem var(--orb-font-mono);               /* 16 ABCD-EFGH-IJKL */
+    /* WEB-ONLY roles, on the same scale. `reading` is long-form text (the
+     * legal documents), which the app never shows. `input` is every form
+     * field: 16px is the size under which iOS Safari zooms the page when a
+     * field is focused — the jump the owner's rule forbids ("an input must
+     * never move when I select it"). */
+    --orb-type-reading: 400 1rem/1.625rem var(--orb-font-body);          /* 16/26 */
+    --orb-type-input: 400 1rem/1.5rem var(--orb-font-body);              /* 16/24 */
+
+    --orb-track-title-xl: -0.6px;
+    --orb-track-title-l: -0.4px;
+    --orb-track-title-m: -0.3px;
+    --orb-track-title-s: -0.2px;
+    --orb-track-eyebrow: 0.8px;
+    --orb-track-status: 1px;
+    --orb-track-code: 2px;
 
     /* ── Shape and rhythm ─────────────────────────────────────────────────── */
-    --orb-radius-sm: 12px;   /* buttons, inputs, rows */
+    --orb-radius-sm: 12px;   /* inputs, inner rows */
     --orb-radius-md: 16px;   /* cards */
     --orb-radius-lg: 22px;   /* hero blocks, tickets */
     --orb-radius-pill: 999px;
@@ -134,6 +253,11 @@
     --orb-space-6: 32px;
     --orb-space-7: 48px;
     --orb-space-8: 64px;
+
+    /* THE page gutter on a phone — the one the reply flow, the static pages
+     * and the scanner all use, so stacked blocks share their left and right
+     * edges from page to page. */
+    --orb-gutter: 16px;
 
     /* ── Interaction ──────────────────────────────────────────────────────── */
     --orb-tap: 44px;         /* minimum touch target */

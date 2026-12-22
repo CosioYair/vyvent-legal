@@ -152,12 +152,19 @@ function identityLines(result) {
     return lines;
 }
 
-function timeOf(iso) {
-    try {
-        return new Date(iso).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-    } catch (_) {
-        return '';
-    }
+/**
+ * "2:00 p.m." — THE clock format of the app (apps/mobile/src/lib/formatTime.ts):
+ * 12-hour, no leading zero, a NON-BREAKING space before the period so it never
+ * wraps away from its time. Device-local, like the app; built by hand so every
+ * engine prints the same string. '' for an unusable instant.
+ */
+export function timeOf(iso) {
+    var date = new Date(iso);
+    var hours = date.getHours();
+    var minutes = date.getMinutes();
+    if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return '';
+    return (hours % 12 === 0 ? 12 : hours % 12) + ':' + (minutes < 10 ? '0' : '') + minutes
+        + ' ' + (hours < 12 ? 'a.m.' : 'p.m.');
 }
 
 /**

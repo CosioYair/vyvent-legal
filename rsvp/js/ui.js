@@ -143,18 +143,43 @@ function fmt(ms, options) {
 }
 
 var DATE_FMT = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-var TIME_FMT = { hour: '2-digit', minute: '2-digit', hour12: false };
+var NBSP = ' ';
 
-/** "sábado, 17 de abril de 2027 · 17:00 h – 22:00 h", or '' when unusable. */
+/**
+ * "5:00 p.m." — THE clock format of the app (apps/mobile/src/lib/formatTime.ts):
+ * 12-hour, no leading zero, a NON-BREAKING space before the period so it never
+ * wraps away from its time. Read in the event's zone from the wall-clock
+ * fields and built by hand, so every engine prints the same string. '' when
+ * unusable.
+ */
+export function clockTime(ms) {
+    try {
+        var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date(ms));
+        var hour = NaN;
+        var minute = '';
+        for (var i = 0; i < parts.length; i += 1) {
+            if (parts[i].type === 'hour') hour = Number(parts[i].value) % 24;
+            if (parts[i].type === 'minute') minute = parts[i].value;
+        }
+        if (!Number.isInteger(hour) || !/^\d{2}$/.test(minute)) return '';
+        return (hour % 12 === 0 ? 12 : hour % 12) + ':' + minute + NBSP + (hour < 12 ? 'a.m.' : 'p.m.');
+    } catch (_) {
+        return '';
+    }
+}
+
+/** "sábado, 17 de abril de 2027 · 5:00 p.m. – 10:00 p.m.", or '' when unusable. */
 export function formatWhen(startsAt, endsAt) {
     var start = Date.parse(startsAt || '');
     if (!Number.isFinite(start)) return '';
-    var out = fmt(start, DATE_FMT) + ' · ' + fmt(start, TIME_FMT) + ' h';
+    var out = fmt(start, DATE_FMT) + ' · ' + clockTime(start);
     var end = Date.parse(endsAt || '');
     if (Number.isFinite(end) && end > start) {
         out += fmt(end, DATE_FMT) === fmt(start, DATE_FMT)
-            ? ' – ' + fmt(end, TIME_FMT) + ' h'
-            : ' – ' + fmt(end, DATE_FMT) + ' · ' + fmt(end, TIME_FMT) + ' h';
+            ? ' – ' + clockTime(end)
+            : ' – ' + fmt(end, DATE_FMT) + ' · ' + clockTime(end);
     }
     return out;
 }
@@ -198,7 +223,7 @@ export function relativeDay(startsAt, nowMs) {
 }
 
 /**
- * The two date lines: a relative lead ("Este martes · 18:00 h") when the
+ * The two date lines: a relative lead ("Este martes · 6:00 p.m.") when the
  * event is near and not over, and the full date always. `{lead, full}`.
  */
 export function whenLines(event, nowMs) {
@@ -206,7 +231,7 @@ export function whenLines(event, nowMs) {
     var full = formatWhen(e.starts_at, e.ends_at);
     if (!full) return { lead: null, full: '' };
     var day = e.is_finished === true ? null : relativeDay(e.starts_at, nowMs);
-    var lead = day ? day + ' · ' + fmt(Date.parse(e.starts_at), TIME_FMT) + ' h' : null;
+    var lead = day ? day + ' · ' + clockTime(Date.parse(e.starts_at)) : null;
     return { lead: lead, full: full };
 }
 
@@ -975,7 +1000,8 @@ function answerLines(party, d) {
     var items = companionItems(party, d);
     var note = text(party.decline_note, LIMITS.NOTE);
     return [
-        el('p', { class: 'rsvp-muted', text: 'Tu respuesta actual', document: d }),
+        // A section label: the one mono eyebrow, as in the app.
+        el('p', { class: 'rsvp-eyebrow', text: 'Tu respuesta actual', document: d }),
         el('p', { class: 'rsvp-party__name', text: text(party.party_name, LIMITS.NAME), document: d }),
         el('p', {
             class: 'rsvp-party__status',
@@ -1075,7 +1101,13 @@ function partyCard(party, payload, accepting, handlers, o) {
     });
 }
 
-var STATE_LABEL = { active: 'Activo', qr_disabled: 'QR desactivado', suspended: 'No disponible' };
+/**
+ * The pass's status pill. Only the EXCEPTIONS are labelled (the app's rule):
+ * an active pass is the normal state and carries no pill. A checked-in pass
+ * says "Ingresó" — its time is the Hanken line under the QR, because times
+ * are never set in the mono face of a pill.
+ */
+var STATE_LABEL = { qr_disabled: 'QR desactivado', suspended: 'No disponible' };
 
 function passCard(pass, index, total, holder, o) {
     var d = o.document;
@@ -1087,9 +1119,9 @@ function passCard(pass, index, total, holder, o) {
     var qr = state === 'active' && typeof pass.payload === 'string' ? qrNode(pass.payload, o.qrcode, d) : null;
     var checkedIn = Date.parse(pass.checked_in_at || '');
     var badge = Number.isFinite(checkedIn)
-        ? 'Ingresó · ' + fmt(checkedIn, TIME_FMT) + ' h'
-        : (STATE_LABEL[state] || 'No disponible');
-    var badgeKind = Number.isFinite(checkedIn) ? 'checked' : (state === 'active' ? 'active' : 'off');
+        ? 'Ingresó'
+        : (state === 'active' ? null : (STATE_LABEL[state] || 'No disponible'));
+    var badgeKind = Number.isFinite(checkedIn) ? 'checked' : 'off';
 
     return el('article', {
         class: 'rsvp-pass',
@@ -1099,7 +1131,9 @@ function passCard(pass, index, total, holder, o) {
                 class: 'rsvp-pass__head',
                 children: [
                     el('span', { class: 'rsvp-pass__num', text: 'Pase ' + pos + ' de ' + total, document: d }),
-                    el('span', { class: 'rsvp-pass__badge rsvp-pass__badge--' + badgeKind, text: badge, document: d }),
+                    badge
+                        ? el('span', { class: 'rsvp-pass__badge rsvp-pass__badge--' + badgeKind, text: badge, document: d })
+                        : null,
                 ],
                 document: d,
             }),
@@ -1119,7 +1153,7 @@ function passCard(pass, index, total, holder, o) {
                 ? el('p', { class: 'rsvp-pass__state', text: COPY.passUnavailable, document: d })
                 : null,
             Number.isFinite(checkedIn)
-                ? el('p', { class: 'rsvp-pass__checkin', text: 'Ingreso registrado · ' + fmt(checkedIn, TIME_FMT) + ' h', document: d })
+                ? el('p', { class: 'rsvp-pass__checkin', text: 'Ingreso registrado · ' + clockTime(checkedIn), document: d })
                 : null,
         ],
         document: d,

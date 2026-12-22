@@ -2,14 +2,21 @@
  *
  * A guest opens this from a chat message, on a phone, often inside the
  * WhatsApp in-app browser. So: one column, the app's light surfaces (every
- * colour, font and radius is a site token from assets/css/tokens.css, which
- * the page links first), large tap targets (≥ 44 px), the canonical Orbiventt
- * purple→blue gradient on at most one primary control per screen (none on the
- * two-path choice), an amber link warning that is never collapsible, a pass QR
- * drawn as a plain black-on-white SVG on a ticket-like card (the QR panel
- * stays white so any scanner reads it), the event's photos as a compact
- * grid that opens a fullscreen viewer in the app's own idiom (black, centred,
- * never cropped, swipe to move), and nothing that needs a hover.
+ * colour, font, size and radius is a site token from assets/css/tokens.css,
+ * which the page links first), large tap targets (≥ 44 px), the app's button
+ * family (one gradient primary per screen at most, none on the two-path
+ * choice), an amber link warning that is never collapsible, a pass QR drawn
+ * as a plain black-on-white SVG on a ticket-like card (the QR panel stays
+ * white so any scanner reads it), the event's photos as a compact grid that
+ * opens a fullscreen viewer in the app's own idiom (black, centred, never
+ * cropped, swipe to move), and nothing that needs a hover.
+ *
+ * TYPE is the app's: Space Grotesk for titles, Hanken Grotesk for everything
+ * read (dates, times and counts with tabular figures), JetBrains Mono only for
+ * the uppercase eyebrows, the status pills and the invitation code. Sizes come
+ * from the one scale through the role tokens. Red and amber colour ICONS and
+ * grounds, never a sentence (the app's red policy).
+ *
  * No inline styles exist anywhere (CSP `style-src 'self'`): every state is a
  * class, every layout rule lives here.
  */
@@ -34,22 +41,22 @@
     --error: var(--orb-error);
     --error-bg: var(--orb-error-tint);
     --radius: var(--orb-radius-md);
-    --gutter: 1rem;
-    --font: var(--orb-font-body);
-    --font-display: var(--orb-font-display);
+    --gutter: var(--orb-gutter);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { min-width: 320px; background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%; }
+html {
+    min-width: 320px; background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%;
+    /* Never a synthetic bold: every weight used here is a real loaded one. */
+    font-synthesis: style;
+}
 
 body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font);
-    font-size: 1rem;
-    line-height: 1.55;
+    font: var(--orb-type-body);
     overflow-x: hidden;
 }
 
@@ -67,99 +74,117 @@ a { color: var(--accent-ink); }
 }
 
 /* ── Frame ──────────────────────────────────────────────────────────────── */
+/* The site's one phone gutter; every card, button and state below shares the
+ * same left and right edges. */
 .rsvp-page {
     max-width: 34rem;
     margin: 0 auto;
-    padding: calc(0.75rem + env(safe-area-inset-top)) var(--gutter) calc(1rem + env(safe-area-inset-bottom));
+    padding: calc(12px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
 }
 
-.rsvp-brand {
-    margin: 0.25rem 0 0.75rem;
-    font-family: var(--font-display); font-size: 1rem; font-weight: 600;
-    color: var(--accent-ink);
+/* THE section label — the app's one eyebrow: small UPPERCASE mono, muted. */
+.rsvp-brand, .rsvp-eyebrow, .rsvp-card .rsvp-passes__heading {
+    font: var(--orb-type-eyebrow); letter-spacing: var(--orb-track-eyebrow); text-transform: uppercase;
+    color: var(--muted);
 }
+.rsvp-brand { margin: 4px 0 12px; color: var(--accent-ink); }
+.rsvp-card .rsvp-eyebrow { margin: 0 0 4px; }
 
 .rsvp-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--orb-shadow-card);
-    padding: 1.25rem 1.1rem;
-    margin: 0 0 1rem;
+    padding: 20px 16px;
+    margin: 0 0 16px;
 }
 
-.rsvp-card h1, .rsvp-card h2, .rsvp-card h3, .rsvp-state h1, .rsvp-noscript h1 { font-family: var(--font-display); letter-spacing: -0.01em; }
-.rsvp-card h1, .rsvp-card h2, .rsvp-card h3 { margin: 0 0 0.5rem; line-height: 1.25; }
-.rsvp-card h1 { font-size: 1.55rem; font-weight: 700; }
-.rsvp-card h2 { font-size: 1.2rem; font-weight: 700; }
-.rsvp-card h3 { font-size: 1.05rem; font-weight: 700; }
-.rsvp-card p { margin: 0 0 0.75rem; }
+/* Card and sheet titles: left-aligned, the app's title roles. */
+.rsvp-card h1, .rsvp-card h2, .rsvp-card h3 { margin: 0 0 8px; color: var(--ink); }
+.rsvp-card h1 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); }
+.rsvp-card h2, .rsvp-card h3 { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); }
+.rsvp-card p { margin: 0 0 12px; }
 .rsvp-card p:last-child { margin-bottom: 0; }
-.rsvp-muted { color: var(--muted); font-size: 0.9rem; }
+.rsvp-muted { color: var(--muted); font: var(--orb-type-body-sm); }
 .rsvp-muted a { color: var(--muted); }
 
-/* ── Buttons ────────────────────────────────────────────────────────────── */
+/* ── Buttons — the app's one family (tokens.css) ────────────────────────── */
+/* The base is the SECONDARY: a neutral pill with a border and an ink label,
+ * 52 px, full width (stacked actions share both edges). */
 .rsvp-btn {
-    display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
     width: 100%;
-    min-height: 52px;
-    margin: 0 0 0.6rem;
-    padding: 0.8rem 1.1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--orb-radius-sm);
-    background: transparent;
+    min-height: var(--orb-btn-h-lg);
+    margin: 0 0 10px;
+    padding: 8px var(--orb-btn-pad-lg);
+    border: 1px solid var(--orb-btn-secondary-border);
+    border-radius: var(--orb-btn-radius);
+    background: var(--orb-btn-secondary-bg);
     color: var(--ink);
-    font-family: var(--font);
-    font-size: 1rem; font-weight: 700; line-height: 1.2;
+    font: var(--orb-type-button-lg);
     text-align: center; text-decoration: none;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: opacity 0.15s ease, filter 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 .rsvp-btn:last-child { margin-bottom: 0; }
-.rsvp-btn:active { transform: translateY(1px); }
-.rsvp-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.rsvp-btn:active { opacity: 0.85; }
 
+/* PRIMARY: the gradient pill with the app's top sheen and glass rim. */
 .rsvp-btn--primary {
-    background: var(--gradient);
+    background: var(--orb-primary-sheen), var(--gradient);
     color: var(--orb-on-primary);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: var(--orb-shadow-primary);
+    border-color: var(--orb-primary-rim);
 }
 .rsvp-btn--primary:hover { filter: brightness(1.06); }
 
-.rsvp-btn--ghost { background: transparent; }
-.rsvp-btn--ghost:hover { border-color: var(--accent); background: var(--orb-brand-tint); }
+.rsvp-btn--ghost:hover { border-color: var(--orb-brand-line); }
 
+/* QUIET: text only, brand ink, 44 px. */
 .rsvp-btn--quiet {
+    min-height: var(--orb-btn-h-md);
     border-color: transparent;
-    color: var(--muted);
-    min-height: 44px;
-    font-weight: 600;
+    background: none;
+    color: var(--accent-ink);
+    font: var(--orb-type-button);
 }
 
-/* A link-styled button: the quiet way into the app path. */
+/* A link-styled quiet button: the quiet way into the app path. */
 .rsvp-btn--link {
-    display: inline-flex; width: auto; min-height: var(--orb-tap); margin: 0; padding: 0.25rem 0;
-    border: 0; background: none; color: var(--muted);
-    font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em;
+    display: inline-flex; width: auto; min-height: var(--orb-tap); margin: 0; padding: 4px 0;
+    border: 0; background: none; color: var(--accent-ink);
+    font: var(--orb-type-button); text-decoration: none;
 }
-.rsvp-app-link { margin: -0.25rem 0 1rem; text-align: center; }
+.rsvp-app-link { margin: -4px 0 16px; text-align: center; }
+
+/* ONE disabled look for every button: neutral, opaque and still legible —
+ * never a faded gradient. A quiet button only greys its label. */
+.rsvp-btn[disabled], .rsvp-btn[aria-disabled="true"], .rsvp-stepper button[disabled] {
+    background: var(--orb-btn-disabled-bg);
+    border-color: var(--orb-btn-disabled-border);
+    color: var(--orb-btn-disabled-ink);
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+    cursor: not-allowed;
+}
+.rsvp-btn--quiet[disabled], .rsvp-btn--link[disabled] { background: none; border-color: transparent; }
 
 /* The two equal paths — never a primary among them. Both are real: the web
  * path answers here; the app path IS the one-tap handoff (an anchor armed by
  * the shared smart-open plan) and wears the app's own icon so a guest who
- * already has Orbiventt recognises it at a glance. */
-.rsvp-paths { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; }
+ * already has Orbiventt recognises it at a glance. Tall two-line rows, so
+ * they take the card's radius rather than the pill. */
+.rsvp-paths { display: grid; gap: 12px; margin: 12px 0 0; }
 .rsvp-btn--path {
-    flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.8rem;
-    min-height: 72px; margin: 0; padding: 0.85rem 1rem;
-    border: 1px solid var(--line-strong); background: var(--surface-alt);
+    flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px;
+    min-height: 72px; margin: 0; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-alt);
     text-align: left; text-decoration: none;
 }
-.rsvp-path__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.rsvp-path__text strong { font-size: 1.05rem; color: var(--ink); line-height: 1.2; }
-.rsvp-path__text span { font-size: 0.86rem; font-weight: 500; color: var(--muted); line-height: 1.3; }
-.rsvp-btn--path:hover { border-color: var(--accent); background: var(--surface-raised); }
+.rsvp-path__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rsvp-path__text strong { font: var(--orb-type-row-title); color: var(--ink); }
+.rsvp-path__text span { font: var(--orb-type-caption); color: var(--muted); }
+.rsvp-btn--path:hover { border-color: var(--orb-brand-line); background: var(--surface-raised); }
 
 .rsvp-btn--path-app {
     border-color: var(--orb-brand-line);
@@ -171,25 +196,26 @@ a { color: var(--accent-ink); }
     flex: none; width: 44px; height: 44px; border-radius: var(--orb-radius-sm);
 }
 
-/* Centred under the two paths: the way into the passes. */
-.rsvp-manage { display: grid; justify-items: center; gap: 0.5rem; margin: 0.9rem 0 0; }
-.rsvp-manage .rsvp-btn { margin: 0; max-width: 24rem; }
+/* Under the two paths: the way into the passes, as wide as they are. */
+.rsvp-manage { display: grid; justify-items: center; gap: 8px; margin: 14px 0 0; }
+.rsvp-manage .rsvp-btn { margin: 0; }
 .rsvp-manage .rsvp-ready { margin: 0; width: 100%; text-align: center; }
 
-/* The code, as the FALLBACK behind the app path. */
+/* The code, as the FALLBACK behind the app path: a quiet inset block, never
+ * a broken-line placeholder frame. */
 .rsvp-fallback {
-    margin: 1rem 0 0.25rem; padding: 0.9rem 1rem 0.75rem;
-    border: 1px dashed var(--line-strong); border-radius: var(--orb-radius-sm); background: var(--bg);
+    margin: 16px 0 4px; padding: 14px 16px 12px;
+    border-radius: var(--radius); background: var(--surface-alt);
 }
-.rsvp-fallback__lead { margin: 0 0 0.25rem !important; text-align: center; }
-.rsvp-fallback .rsvp-btn { min-height: 44px; }
-.rsvp-fallback .rsvp-code { margin: 0.35rem 0 0.6rem; }
+.rsvp-fallback__lead { margin: 0 0 4px !important; text-align: center; }
+.rsvp-fallback .rsvp-btn { min-height: var(--orb-btn-h-md); background: var(--surface); font: var(--orb-type-button); }
+.rsvp-fallback .rsvp-code { margin: 6px 0 10px; }
 
-/* The two big answers. */
-.rsvp-choice { display: grid; gap: 0.75rem; margin: 0.5rem 0 0.25rem; }
-.rsvp-choice .rsvp-btn { min-height: 64px; font-size: 1.08rem; margin: 0; }
+/* The two big answers: equal columns when side by side. */
+.rsvp-choice { display: grid; gap: 12px; margin: 8px 0 4px; }
+.rsvp-choice .rsvp-btn { margin: 0; }
 
-.rsvp-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
+.rsvp-actions { display: grid; gap: 10px; margin-top: 16px; }
 .rsvp-actions .rsvp-btn { margin: 0; }
 
 /* ── Event card ─────────────────────────────────────────────────────────── */
@@ -204,49 +230,55 @@ a { color: var(--accent-ink); }
 /* The invitation's own thumbnail is shown whole: its ratio, never cropped. */
 .rsvp-event__cover--invitation { aspect-ratio: auto; height: auto; object-fit: contain; }
 
-.rsvp-event__body { padding: 1.1rem 1.1rem 1.25rem; }
+.rsvp-event__body { padding: 18px 16px 20px; }
 
 .rsvp-event__host {
-    display: flex; align-items: center; gap: 0.6rem;
-    margin: 0 0 0.75rem;
-    color: var(--muted); font-size: 0.92rem;
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px;
+    color: var(--muted); font: var(--orb-type-body-sm);
 }
 .rsvp-event__avatar {
     width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
     background: var(--surface-alt); flex: none;
 }
 
+/* The organizer's label for this invitation: a sentence-case chip. */
 .rsvp-event__label {
     display: inline-block;
-    margin: 0 0 0.6rem;
-    padding: 0.2rem 0.7rem;
+    margin: 0 0 10px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--surface-alt);
     color: var(--accent-ink);
-    font-size: 0.82rem; font-weight: 700;
+    font: var(--orb-type-chip);
 }
 
 .rsvp-event__greeting { white-space: pre-line; }
 
-.rsvp-event__when { font-weight: 600; }
-.rsvp-event__when-lead { display: block; font-size: 1.15rem; font-weight: 800; color: var(--accent-ink); }
-.rsvp-event__when-full { display: block; font-weight: 500; color: var(--muted); font-size: 0.92rem; }
+/* Dates and times: Hanken, tabular figures. */
+.rsvp-event__when { font: var(--orb-type-body-strong); font-variant-numeric: tabular-nums; }
+.rsvp-event__when-lead { display: block; font: var(--orb-type-row-title); font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.rsvp-event__when-full { display: block; font: var(--orb-type-body-sm); font-variant-numeric: tabular-nums; color: var(--muted); }
 .rsvp-event__address { color: var(--muted); }
 
-.rsvp-event__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0; }
-.rsvp-event__links .rsvp-btn { width: auto; flex: 1 1 10rem; min-height: 46px; margin: 0; font-size: 0.92rem; }
+.rsvp-event__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.rsvp-event__links .rsvp-btn { width: auto; flex: 1 1 10rem; min-height: var(--orb-btn-h-md); margin: 0; font: var(--orb-type-button); }
 
 .rsvp-event__desc { color: var(--ink); white-space: pre-line; }
 
 /* ── The event's photos — a compact grid, the viewer behind it ───────────── */
 .rsvp-icon { width: 1.1em; height: 1.1em; flex: none; display: inline-block; vertical-align: -0.15em; }
 
-.rsvp-gallery { margin: 1.1rem 0 0; }
+.rsvp-gallery { margin: 18px 0 0; }
+/* Row headings inside the event card ("Galería · 5 fotos", "Itinerario ·
+ * 3 actividades"): they carry a COUNT, so they are Hanken (rowTitle), not a
+ * display title. */
 .rsvp-gallery__title {
-    display: flex; align-items: center; gap: 0.45rem;
-    margin: 0 0 0.6rem; font-weight: 700; font-size: 0.98rem; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px; color: var(--ink);
+    font: var(--orb-type-row-title); font-variant-numeric: tabular-nums;
 }
-.rsvp-gallery__icon { color: var(--accent-ink); width: 1.25em; height: 1.25em; }
+.rsvp-gallery__icon { color: var(--accent-ink); width: 1.1em; height: 1.1em; }
 .rsvp-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .rsvp-gallery__tile {
     position: relative; display: block; width: 100%; aspect-ratio: 1 / 1;
@@ -257,59 +289,70 @@ a { color: var(--accent-ink); }
 .rsvp-gallery__tile:active img { transform: scale(0.98); }
 .rsvp-gallery__more {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(5, 3, 10, 0.55); color: #fff; font-weight: 800; font-size: 1.35rem;
+    background: rgba(5, 3, 10, 0.55); color: #fff;
+    font: var(--orb-type-stat); font-variant-numeric: tabular-nums;
 }
 
 /* ── The itinerary — the app's timeline (rail, dot, connector), read-only ── */
-.rsvp-itin { margin: 1.1rem 0 0; }
+.rsvp-itin { margin: 18px 0 0; }
 .rsvp-itin__title {
-    display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
-    margin: 0 0 0.35rem; font-weight: 700; font-size: 0.98rem; color: var(--ink);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 6px; color: var(--ink);
+    font: var(--orb-type-row-title);
 }
-.rsvp-itin__icon { color: var(--accent-ink); width: 1.25em; height: 1.25em; }
-.rsvp-itin__count { font-weight: 500; color: var(--muted); white-space: pre; }
+.rsvp-itin__icon { color: var(--accent-ink); width: 1.1em; height: 1.1em; }
+.rsvp-itin__count { margin-left: -8px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: pre; }
+/* A day heading is a DATE, so it is Hanken with tabular figures (the app's
+ * itinerary section title), not the mono eyebrow. */
 .rsvp-itin__day {
-    margin: 0.7rem 0 0.45rem !important; font-size: 0.74rem; font-weight: 800;
-    letter-spacing: 0.06em; color: var(--muted); font-variant-numeric: tabular-nums;
+    margin: 12px 0 8px !important;
+    font: var(--orb-type-caption-strong); letter-spacing: 0.6px; font-variant-numeric: tabular-nums;
+    color: var(--muted);
 }
 .rsvp-itin__list { margin: 0; padding: 0; list-style: none; }
 .rsvp-itin__item { display: flex; gap: 0.6rem; min-width: 0; }
 .rsvp-itin__rail { flex: none; width: 3.1rem; display: flex; flex-direction: column; align-items: center; }
+/* The rail stacks the 12-hour start: "6:00" over "p.m.", as in the app. */
 .rsvp-itin__time {
-    font-weight: 800; font-size: 0.86rem; color: var(--ink);
-    font-variant-numeric: tabular-nums; white-space: nowrap; margin-bottom: 4px;
+    display: flex; flex-direction: column; align-items: center;
+    white-space: nowrap; margin-bottom: 4px;
 }
+.rsvp-itin__clock { font: var(--orb-type-meta); font-variant-numeric: tabular-nums; color: var(--ink); }
+.rsvp-itin__period { font: var(--orb-type-meta); color: var(--muted); }
 .rsvp-itin__dot {
     flex: none; width: 9px; height: 9px; border-radius: 50%;
     background: var(--line-strong); box-shadow: 0 0 0 2px var(--surface);
 }
 .rsvp-itin__line { flex: 1; width: 1px; min-height: 12px; margin-top: 3px; background: var(--line); }
 .rsvp-itin__body {
-    flex: 1; min-width: 0; margin: 0 0 0.75rem; padding: 0.7rem 0.85rem 0.75rem;
+    flex: 1; min-width: 0; margin: 0 0 0.75rem; padding: 0.75rem 0.875rem;
     border: 1px solid var(--line); border-radius: var(--orb-radius-sm); background: var(--surface-alt);
 }
 .rsvp-itin__name {
-    margin: 0 !important; font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--ink);
+    margin: 0 !important; font: var(--orb-type-body); font-weight: 500; color: var(--ink);
     overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .rsvp-itin__meta {
-    display: flex; align-items: center; gap: 0.5rem;
-    margin: 0.2rem 0 0 !important; font-size: 0.82rem; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+    margin: 4px 0 0 !important; font: var(--orb-type-meta); color: var(--muted);
 }
 .rsvp-itin__range {
     flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     font-variant-numeric: tabular-nums;
 }
 .rsvp-itin__chip {
-    flex: none; padding: 0 0.55rem; height: 22px; line-height: 22px; border-radius: 999px;
-    background: var(--surface-raised); font-weight: 600; font-size: 0.75rem; color: var(--muted);
+    flex: none; padding: 0 8px; height: 22px; border-radius: 999px;
+    background: var(--surface-raised); font: var(--orb-type-micro); line-height: 22px; color: var(--muted);
 }
 .rsvp-itin__item[data-state="ongoing"] .rsvp-itin__dot { background: var(--accent); box-shadow: 0 0 0 2px var(--orb-brand-line); }
 .rsvp-itin__item[data-state="ongoing"] .rsvp-itin__chip { background: var(--orb-brand-tint); color: var(--accent-ink); }
-.rsvp-itin__item[data-state="completed"] .rsvp-itin__body { opacity: 0.55; }
+/* A finished activity steps back by its colour, not by fading: faded text
+ * would drop under 4.5:1. */
+.rsvp-itin__item[data-state="completed"] .rsvp-itin__name { color: var(--muted); }
+.rsvp-itin__item[data-state="completed"] .rsvp-itin__body { background: var(--bg); }
 .rsvp-itin__place {
-    display: flex; align-items: flex-start; gap: 0.3rem;
-    margin: 0.3rem 0 0 !important; font-size: 0.82rem; line-height: 1.4; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 4px;
+    margin: 4px 0 0 !important; font: var(--orb-type-caption); color: var(--muted);
 }
 .rsvp-itin__place .rsvp-icon { margin-top: 0.15em; }
 .rsvp-itin__place span {
@@ -317,16 +360,16 @@ a { color: var(--accent-ink); }
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .rsvp-itin__desc {
-    margin: 0.35rem 0 0 !important; font-size: 0.88rem; line-height: 1.45; color: var(--muted);
+    margin: 6px 0 0 !important; font: var(--orb-type-caption); color: var(--muted);
     white-space: pre-line; overflow-wrap: anywhere;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .rsvp-itin__maps {
-    display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.25rem; min-height: var(--orb-tap);
-    font-weight: 600; font-size: 0.86rem; color: var(--accent-ink); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; min-height: var(--orb-tap);
+    font: var(--orb-type-caption-strong); color: var(--accent-ink); text-decoration: none;
 }
 .rsvp-itin__maps:hover { text-decoration: underline; }
-.rsvp-itin__expand { margin-top: 0.1rem; }
+.rsvp-itin__expand { margin-top: 2px; }
 
 body.rsvp-viewer-open { overflow: hidden; }
 
@@ -338,21 +381,25 @@ body.rsvp-viewer-open { overflow: hidden; }
 }
 .rsvp-viewer__header {
     position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-    display: flex; align-items: center; gap: 0.75rem;
-    padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
+    display: flex; align-items: center; gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 12px;
     background: linear-gradient(rgba(5, 3, 10, 0.6), rgba(5, 3, 10, 0));
 }
+/* The app's round icon action: deep-violet disc, solid rim, white glyph —
+ * 38 px drawn, 44 px to the touch (the ::after ring). */
 .rsvp-viewer__close, .rsvp-viewer__nav {
+    position: relative;
     display: flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; padding: 0; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(0, 0, 0, 0.45);
-    color: #fff; cursor: pointer;
+    width: var(--orb-icon-btn-size); height: var(--orb-icon-btn-size); margin: 3px; padding: 0;
+    border: 1px solid var(--orb-icon-btn-rim); border-radius: 50%;
+    background: var(--orb-icon-btn-fill); color: var(--orb-icon-btn-ink); cursor: pointer;
 }
-.rsvp-viewer__close .rsvp-icon, .rsvp-viewer__nav .rsvp-icon { width: 22px; height: 22px; }
+.rsvp-viewer__close::after, .rsvp-viewer__nav::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.rsvp-viewer__close .rsvp-icon, .rsvp-viewer__nav .rsvp-icon { width: 20px; height: 20px; }
 .rsvp-viewer__close:focus-visible, .rsvp-viewer__nav:focus-visible, .rsvp-gallery__tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .rsvp-viewer__counter {
     flex: 1; margin: 0; text-align: center;
-    font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums;
+    font: var(--orb-type-body-strong); font-variant-numeric: tabular-nums;
 }
 .rsvp-viewer__spacer { width: 44px; flex: none; }
 
@@ -368,219 +415,243 @@ body.rsvp-viewer-open { overflow: hidden; }
     scroll-snap-align: center; scroll-snap-stop: always;
 }
 .rsvp-viewer__img { width: 100%; height: 100%; max-width: 100%; object-fit: contain; background: transparent; }
-.rsvp-viewer__failed { margin: 0; padding: 1rem; color: rgba(255, 255, 255, 0.75); text-align: center; }
+.rsvp-viewer__failed { margin: 0; padding: 16px; color: rgba(255, 255, 255, 0.75); text-align: center; }
 
 .rsvp-viewer__nav {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
 }
-.rsvp-viewer__nav--prev { left: 0.75rem; }
-.rsvp-viewer__nav--next { right: 0.75rem; }
-.rsvp-viewer__nav[disabled] { opacity: 0.25; cursor: default; }
+.rsvp-viewer__nav--prev { left: var(--gutter); }
+.rsvp-viewer__nav--next { right: var(--gutter); }
+.rsvp-viewer__nav[disabled] { opacity: 0.35; cursor: default; }
 /* Touch screens swipe; the arrows are for pointers and keyboards. */
 @media (hover: none) and (pointer: coarse) { .rsvp-viewer__nav { display: none; } }
 
 .rsvp-viewer__bar {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-    display: grid; gap: 0.6rem; justify-items: center;
-    padding: 2rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+    display: grid; gap: 10px; justify-items: center;
+    padding: 32px 24px calc(20px + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, rgba(5, 3, 10, 0.55) 50%, rgba(5, 3, 10, 0.9));
     pointer-events: none;
 }
 .rsvp-viewer__dots { display: flex; gap: 6px; }
 .rsvp-viewer__dot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); transition: width 0.15s ease; }
 .rsvp-viewer__dot--active { width: 18px; background: #fff; }
-.rsvp-viewer__caption { margin: 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
+.rsvp-viewer__caption { margin: 0; font: var(--orb-type-caption); color: rgba(255, 255, 255, 0.75); }
 .rsvp-viewer__caption:empty { display: none; }
+
+/* ── Notes with a coloured icon ─────────────────────────────────────────── */
+/* Banners, errors, the passes notice and the link warning all speak in the
+ * ink colour; their state lives on the round icon before them and on their
+ * light ground. */
+.rsvp-banner, .rsvp-error, .rsvp-passes__notice {
+    display: flex; align-items: flex-start; gap: 10px;
+    border-radius: var(--orb-radius-sm);
+    color: var(--ink);
+}
+.rsvp-banner::before, .rsvp-error::before, .rsvp-passes__notice::before {
+    content: '!';
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--muted); color: #fff;
+    font: var(--orb-type-badge);
+}
 
 /* ── Status banners ─────────────────────────────────────────────────────── */
 .rsvp-banner {
-    margin: 0 0 1rem; padding: 0.85rem 1rem;
-    border-radius: 12px; font-weight: 600;
+    margin: 0 0 16px; padding: 12px 14px;
+    background: var(--surface-alt);
+    font: var(--orb-type-body-strong);
 }
-.rsvp-banner--cancelled { background: var(--error-bg); color: var(--error); }
-.rsvp-banner--finished  { background: var(--surface-alt); color: var(--muted); }
-.rsvp-banner--expired   { background: var(--warn-bg); color: var(--warn); }
+.rsvp-banner--cancelled { background: var(--orb-error-surface); }
+.rsvp-banner--cancelled::before { background: var(--error); }
+.rsvp-banner--finished  { background: var(--surface-alt); }
+.rsvp-banner--expired   { background: var(--orb-warn-surface); }
+.rsvp-banner--expired::before { background: var(--warn); }
 
 /* ── Forms ──────────────────────────────────────────────────────────────── */
-.rsvp-field { margin: 0 0 1rem; }
-.rsvp-field label { display: block; margin: 0 0 0.35rem; font-weight: 600; font-size: 0.95rem; }
+.rsvp-field { margin: 0 0 16px; }
+.rsvp-field label { display: block; margin: 0 0 6px; font: var(--orb-type-body-sm-strong); }
+/* 16 px text (iOS Safari never zooms the page on focus), a fixed border width
+ * (focus recolours it, never resizes it), the brand caret. */
 .rsvp-field input, .rsvp-field textarea {
     width: 100%;
-    min-height: 50px;
-    padding: 0.75rem 0.9rem;
+    min-height: var(--orb-btn-h-lg);
+    padding: 13px 14px;
     border: 1px solid var(--line-strong);
     border-radius: var(--orb-radius-sm);
-    background: var(--bg);
+    background: var(--surface);
     color: var(--ink);
-    font: inherit; font-size: 1.02rem;
+    font: var(--orb-type-input);
+    caret-color: var(--accent);
+    -webkit-appearance: none; appearance: none;
 }
 .rsvp-field input::placeholder, .rsvp-field textarea::placeholder { color: var(--muted); opacity: 1; }
 .rsvp-field textarea { min-height: 7rem; resize: vertical; }
 .rsvp-field input:focus, .rsvp-field textarea:focus { border-color: var(--accent); }
-.rsvp-hint { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.88rem; }
-.rsvp-counter { text-align: right; }
+.rsvp-hint { margin: 6px 0 0; color: var(--muted); font: var(--orb-type-caption); }
+.rsvp-counter { text-align: right; font-variant-numeric: tabular-nums; }
 
 .rsvp-stepper {
-    display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 0.5rem;
+    display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 8px;
 }
 .rsvp-stepper button {
-    height: 52px; border: 1px solid var(--line-strong); border-radius: var(--orb-radius-sm);
-    background: var(--surface-alt); color: var(--ink);
-    font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer;
+    height: var(--orb-btn-h-lg); padding: 0;
+    border: 1px solid var(--orb-btn-secondary-border); border-radius: var(--orb-btn-radius);
+    background: var(--orb-btn-secondary-bg); color: var(--ink);
+    font-family: var(--orb-font-body); font-size: var(--orb-fs-24); font-weight: 600; line-height: 1;
+    cursor: pointer;
 }
-.rsvp-stepper button[disabled] { opacity: 0.4; cursor: not-allowed; }
 .rsvp-stepper output {
     display: block; text-align: center;
-    font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    font: var(--orb-type-stat); font-variant-numeric: tabular-nums;
 }
 
 .rsvp-error {
-    margin: 0 0 0.9rem; padding: 0.7rem 0.9rem;
-    border-radius: var(--orb-radius-sm); background: var(--error-bg); color: var(--error);
-    font-size: 0.93rem; font-weight: 600;
+    margin: 0 0 14px; padding: 10px 12px;
+    background: var(--orb-error-surface);
+    font: var(--orb-type-body-sm-strong);
 }
+.rsvp-error::before { background: var(--error); }
 .rsvp-error:empty { display: none; }
 
+/* The code people type: the app's code role (mono, 16, spaced). */
 .rsvp-code-input input {
-    text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700;
-    font-family: var(--orb-font-mono);
+    text-transform: uppercase;
+    font: var(--orb-type-code); letter-spacing: var(--orb-track-code);
 }
 
 /* ── Current answer cards ───────────────────────────────────────────────── */
-.rsvp-party { border-left: 4px solid var(--accent); }
-.rsvp-party--declined { border-left-color: var(--line-strong); }
-.rsvp-party__name { font-weight: 700; font-size: 1.05rem; margin: 0 0 0.2rem; }
-.rsvp-party__status { margin: 0 0 0.4rem; }
-.rsvp-party ul { margin: 0 0 0.6rem; padding-left: 1.2rem; color: var(--muted); }
-.rsvp-party__note { color: var(--muted); font-style: italic; }
+.rsvp-party__name { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin: 0 0 2px; }
+.rsvp-party__status { margin: 0 0 6px; }
+.rsvp-party ul { margin: 0 0 10px; padding-left: 1.2rem; color: var(--muted); }
+.rsvp-party__note { color: var(--muted); }
 .rsvp-ready {
-    margin: 0.5rem 0 0.25rem; padding: 0.6rem 0.8rem;
-    border-radius: var(--orb-radius-sm); background: var(--ok-bg); color: var(--ok); font-weight: 700;
+    margin: 8px 0 4px; padding: 10px 12px;
+    border-radius: var(--orb-radius-sm); background: var(--ok-bg); color: var(--ok);
+    font: var(--orb-type-body-sm-strong);
 }
 
 /* ── "Lo que te toca llevar" — the organizer's checklist assignment ──────── */
 .rsvp-bring {
-    margin: 0.75rem 0 0.5rem; padding: 0.9rem 1rem 1rem;
+    margin: 12px 0 8px; padding: 14px 16px 16px;
     border: 1px solid var(--orb-brand-line); border-radius: var(--orb-radius-sm);
     background: var(--surface-alt);
 }
-.rsvp-bring__head { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.6rem; }
+.rsvp-bring__head { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
 .rsvp-bring__plate {
     flex: none; display: flex; align-items: center; justify-content: center;
     width: 40px; height: 40px; border-radius: var(--orb-radius-sm);
     background: var(--orb-brand-tint); color: var(--accent-ink);
 }
 .rsvp-bring__plate .rsvp-icon { width: 22px; height: 22px; }
-.rsvp-bring__title { margin: 0 !important; font-weight: 800; font-size: 1.02rem; color: var(--ink); }
-.rsvp-bring__hint { margin: 0 !important; font-size: 0.84rem; color: var(--muted); }
-.rsvp-bring__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+.rsvp-bring__title { margin: 0 !important; font: var(--orb-type-row-title); color: var(--ink); }
+.rsvp-bring__hint { margin: 0 !important; font: var(--orb-type-caption); color: var(--muted); }
+.rsvp-bring__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .rsvp-bring__item {
-    display: flex; align-items: center; gap: 0.6rem;
-    padding: 0.6rem 0.75rem; border-radius: var(--orb-radius-sm);
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: var(--orb-radius-sm);
     background: var(--surface); border: 1px solid var(--line);
-    font-weight: 600; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere;
+    font: var(--orb-type-body-strong); color: var(--ink); overflow-wrap: anywhere;
 }
 .rsvp-bring__check { color: var(--accent-ink); width: 1.25em; height: 1.25em; }
 
-/* ── The link warning — amber, bordered, never collapsible ──────────────── */
+/* ── The link warning — amber ground, never collapsible ─────────────────── */
 .rsvp-warning {
-    display: flex; gap: 0.8rem; align-items: flex-start;
-    margin: 0 0 1rem; padding: 1rem 1.1rem;
-    border: 1px solid var(--warn); border-radius: var(--radius);
-    background: var(--warn-bg); color: var(--ink);
+    display: flex; gap: 12px; align-items: flex-start;
+    margin: 0 0 16px; padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--orb-warn-surface); color: var(--ink);
 }
 .rsvp-warning__icon {
-    flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: var(--warn); color: var(--bg); font-weight: 700; font-size: 1.2rem; line-height: 1;
+    background: var(--warn); color: #fff;
+    font: var(--orb-type-button-lg);
 }
 .rsvp-warning__body p { margin: 0; }
-.rsvp-warning__title { font-size: 1.05rem; margin-bottom: 0.2rem !important; color: var(--warn); }
-.rsvp-warning__text { font-size: 0.95rem; line-height: 1.45; }
+.rsvp-warning__title { font: var(--orb-type-row-title); margin-bottom: 2px !important; color: var(--ink); }
+.rsvp-warning__text { font: var(--orb-type-body-sm); }
 
 /* ── What the app adds ──────────────────────────────────────────────────── */
-.rsvp-benefits { margin: 0 0 0.75rem; padding: 0; list-style: none; }
-.rsvp-benefits li { padding: 0.25rem 0 0.25rem 1.6rem; position: relative; }
+.rsvp-benefits { margin: 0 0 12px; padding: 0; list-style: none; }
+.rsvp-benefits li { padding: 4px 0 4px 26px; position: relative; }
 .rsvp-benefits li::before {
-    content: '✓'; position: absolute; left: 0.2rem; top: 0.25rem;
-    color: var(--accent-ink); font-weight: 800;
+    content: '✓'; position: absolute; left: 3px; top: 4px;
+    color: var(--accent-ink); font-weight: 700;
 }
 .rsvp-benefits-block {
-    margin: 1rem 0 0.25rem; padding: 0.9rem 1rem;
+    margin: 16px 0 4px; padding: 14px 16px;
     border-radius: var(--orb-radius-sm); background: var(--surface-alt);
 }
-.rsvp-benefits-block__lead { margin: 0 0 0.4rem; font-weight: 700; font-size: 0.95rem; }
-.rsvp-benefits-block .rsvp-benefits li { padding-top: 0.15rem; padding-bottom: 0.15rem; font-size: 0.93rem; }
+.rsvp-benefits-block__lead { margin: 0 0 6px; font: var(--orb-type-body-sm-strong); }
+.rsvp-benefits-block .rsvp-benefits li { padding-top: 2px; padding-bottom: 2px; font: var(--orb-type-body-sm); }
 
 /* ── Passes ─────────────────────────────────────────────────────────────── */
-.rsvp-passes__heading { margin-top: 1.25rem; }
-.rsvp-passes__list { display: grid; gap: 0.75rem; margin: 0 0 1rem; }
+.rsvp-card .rsvp-passes__heading { margin: 20px 0 10px; }
+.rsvp-passes__list { display: grid; gap: 12px; margin: 0 0 16px; }
 .rsvp-passes__notice {
-    margin: 0; padding: 0.75rem 0.9rem;
-    border-radius: var(--orb-radius-sm); background: var(--warn-bg); color: var(--warn); font-size: 0.92rem;
+    margin: 0; padding: 10px 12px;
+    background: var(--orb-warn-surface);
+    font: var(--orb-type-body-sm);
 }
+.rsvp-passes__notice::before { background: var(--warn); }
+/* The ticket: the app's pass card — a plain card, no strip, no perforation. */
 .rsvp-pass {
     position: relative; overflow: hidden;
-    padding: 0 0 1rem;
+    padding: 14px 0 16px;
     border: 1px solid var(--line); border-radius: var(--orb-radius-lg); background: var(--surface-alt);
 }
-.rsvp-pass::before {
-    content: ''; display: block; height: 6px;
-    background: var(--line-strong);
-}
 .rsvp-pass[data-state="active"] { border-color: var(--orb-brand-line); }
-.rsvp-pass[data-state="active"]::before { background: var(--gradient); }
 .rsvp-pass__head {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-    padding: 0.8rem 1rem 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 26px; padding: 0 16px;
 }
-.rsvp-pass__num {
-    font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent-ink);
-}
+.rsvp-pass__num { font: var(--orb-type-caption-strong); font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+/* The status pill — only for exceptions (an active pass has none): the app's
+ * StatusBadge on a light surface, UPPERCASE mono in the muted ink, the
+ * state's colour on its dot. */
 .rsvp-pass__badge {
-    padding: 0.2rem 0.6rem; border-radius: 999px;
-    font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
     background: var(--surface-raised); color: var(--muted);
+    font: var(--orb-type-status); letter-spacing: var(--orb-track-status); text-transform: uppercase;
+    white-space: nowrap;
 }
-.rsvp-pass__badge--active { background: var(--ok-bg); color: var(--ok); }
-.rsvp-pass__badge--checked { background: var(--ok); color: var(--bg); }
-.rsvp-pass__title { display: flex; flex-direction: column; gap: 0.1rem; margin: 0.35rem 0 0; padding: 0 1rem; }
-.rsvp-pass__kind { font-size: 0.82rem; color: var(--muted); }
-.rsvp-pass__who { font-size: 1.15rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.rsvp-pass__badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.rsvp-pass__badge--checked { color: var(--ok); }
+.rsvp-pass__badge--checked::before { background: var(--ok); }
+.rsvp-pass__title { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; padding: 0 16px; }
+.rsvp-pass__kind { font: var(--orb-type-caption); color: var(--muted); }
+.rsvp-pass__who { font: var(--orb-type-row-title); overflow-wrap: anywhere; }
 .rsvp-pass__qr {
     display: flex; justify-content: center;
-    margin: 0.85rem 1rem 0; padding: 0.75rem;
+    margin: 14px 16px 0; padding: 12px;
     border-radius: var(--orb-radius-sm); background: #FFFFFF;
     border: 1px solid var(--line);
 }
-/* The ticket's perforation, between the name and the QR. */
-.rsvp-pass__qr::before {
-    content: ''; position: absolute; left: 0; right: 0; margin-top: -0.85rem;
-    border-top: 2px dashed var(--line-strong);
-}
 .rsvp-qr { display: block; width: min(240px, 68vw); height: auto; }
-.rsvp-pass__state { margin: 0.75rem 1rem 0; padding: 0.6rem 0.8rem; border-radius: var(--orb-radius-sm); background: var(--surface-raised); color: var(--muted); font-size: 0.92rem; font-weight: 600; }
-.rsvp-pass__checkin { margin: 0.6rem 1rem 0; color: var(--ok); font-weight: 700; font-size: 0.92rem; text-align: center; }
+.rsvp-pass__state { margin: 12px 16px 0; padding: 10px 12px; border-radius: var(--orb-radius-sm); background: var(--surface-raised); color: var(--muted); font: var(--orb-type-body-sm-strong); }
+.rsvp-pass__checkin { margin: 10px 16px 0; color: var(--ok); font: var(--orb-type-body-sm-strong); font-variant-numeric: tabular-nums; text-align: center; }
 
 /* ── Results ────────────────────────────────────────────────────────────── */
 .rsvp-result--ok { background: var(--orb-ok-surface); border-color: rgba(4, 108, 78, 0.30); }
 .rsvp-result--ok h2 { color: var(--ok); }
 .rsvp-result--declined { background: var(--surface-alt); }
 
-.rsvp-promo .rsvp-btn--link { display: flex; width: 100%; text-align: center; }
+.rsvp-promo .rsvp-btn--link { display: flex; width: 100%; justify-content: center; }
 
 .rsvp-code {
-    margin: 0.75rem 0;
-    font-family: var(--orb-font-mono);
-    font-size: 1.35rem; font-weight: 800; letter-spacing: 0.12em; text-align: center;
+    margin: 12px 0;
+    font: var(--orb-type-code); letter-spacing: var(--orb-track-code); text-align: center;
+    color: var(--ink);
     user-select: all; -webkit-user-select: all;
 }
-.rsvp-status { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+.rsvp-status { margin: 8px 0 0; color: var(--muted); font: var(--orb-type-caption); text-align: center; }
 .rsvp-status:empty { display: none; }
 
 /* ── Loading, states, noscript, footer ──────────────────────────────────── */
-.rsvp-loading, .rsvp-state, .rsvp-noscript { padding: 4rem var(--gutter); text-align: center; }
+/* No side padding of their own: the page gutter is their edge too. */
+.rsvp-loading, .rsvp-state, .rsvp-noscript { padding: 4rem 0; text-align: center; }
 .rsvp-loading__mark {
     display: block; width: 2.25rem; height: 2.25rem; margin: 0 auto 1.25rem;
     border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent);
@@ -588,18 +659,22 @@ body.rsvp-viewer-open { overflow: hidden; }
 }
 @keyframes rsvp-spin { to { transform: rotate(360deg); } }
 .rsvp-loading__text { color: var(--muted); margin: 0; }
-.rsvp-state h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
-.rsvp-state p { color: var(--muted); margin: 0 0 1.25rem; }
+.rsvp-state h1, .rsvp-noscript h1 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); margin: 0 0 8px; }
+.rsvp-state p { color: var(--muted); margin: 0 0 20px; }
+/* A secondary that stands on the page itself is white. */
+.rsvp-state .rsvp-btn { background: var(--surface); }
 /* A 44 px tall target for a link that stands alone under a state. */
-.rsvp-state .rsvp-muted a { display: inline-block; padding: 0.75rem 0.25rem; }
+.rsvp-state .rsvp-muted a { display: inline-block; padding: 12px 4px; }
 
-.rsvp-footer { padding: 1.5rem 0 0.5rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+.rsvp-footer { padding: 24px 0 8px; text-align: center; color: var(--muted); font: var(--orb-type-caption); }
 .rsvp-footer p { margin: 0; }
 
+/* Environment marker: an uppercase label, so the mono status role. */
 .env-badge {
-    position: fixed; top: 0; right: 0; z-index: 999;
-    padding: 0.2rem 0.6rem; border-bottom-left-radius: 8px;
-    background: var(--warn); color: var(--bg); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em;
+    position: fixed; top: env(safe-area-inset-top); right: env(safe-area-inset-right); z-index: 999;
+    padding: 2px 8px; border-bottom-left-radius: 8px;
+    background: var(--warn); color: var(--bg);
+    font: var(--orb-type-status); letter-spacing: var(--orb-track-status);
     pointer-events: none;
 }
 
@@ -612,13 +687,14 @@ body.rsvp-viewer-open { overflow: hidden; }
     }
     .rsvp-loading__mark { animation: none; }
     .rsvp-btn { transition: none; }
-    .rsvp-btn:active, .rsvp-gallery__tile:active img { transform: none; }
+    .rsvp-btn:active { opacity: 1; }
+    .rsvp-gallery__tile:active img { transform: none; }
 }
 
 @media (min-width: 600px) {
     .rsvp-page { padding-top: 2rem; }
-    .rsvp-card { padding: 1.5rem 1.4rem; }
-    .rsvp-event__body { padding: 1.4rem; }
+    .rsvp-card { padding: 24px; }
+    .rsvp-event__body { padding: 24px; }
     .rsvp-choice { grid-template-columns: 1fr 1fr; }
     .rsvp-paths { grid-template-columns: 1fr 1fr; }
     .rsvp-gallery__grid { gap: 8px; }
@@ -626,8 +702,8 @@ body.rsvp-viewer-open { overflow: hidden; }
 
 /* Large text: the paths stack rather than squeeze. */
 @media (max-width: 380px) {
-    .rsvp-btn--path { padding: 0.75rem 0.8rem; gap: 0.6rem; }
+    .rsvp-btn--path { padding: 12px 14px; gap: 10px; }
     .rsvp-path__icon { width: 36px; height: 36px; }
     .rsvp-itin__rail { width: 2.8rem; }
-    .rsvp-itin__body { padding: 0.6rem 0.7rem 0.65rem; }
+    .rsvp-itin__body { padding: 0.625rem 0.75rem; }
 }

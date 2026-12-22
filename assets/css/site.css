@@ -3,8 +3,12 @@
  * One stylesheet for the landing page, the help pages (support, delete
  * account), the legal documents (privacy, terms) and the event/provider
  * preview + not-found page (404.html). Each page picks its layout with a
- * class on <body>; every colour, font, radius and space comes from
+ * class on <body>; every colour, font, size, radius and space comes from
  * tokens.css, which the page links first.
+ *
+ * TYPE: only the role tokens (`font: var(--orb-type-…)`) or a size from the
+ * scale (`--orb-fs-…`). Space Grotesk for titles, Hanken Grotesk for what is
+ * read, JetBrains Mono for the uppercase status pill and the DEV badge only.
  *
  * Mobile first: written for a 320 px phone, widened by the few `min-width`
  * queries at the end of each section.
@@ -18,24 +22,19 @@ html {
     background: var(--orb-bg);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    /* Never a synthetic bold: every weight used here is a real loaded one. */
+    font-synthesis: style;
 }
 
 body {
     background: var(--orb-bg);
     color: var(--orb-text);
-    font-family: var(--orb-font-body);
-    font-size: 1rem;
-    line-height: 1.6;
-    padding: var(--orb-space-5) var(--orb-space-4) var(--orb-space-6);
+    font: var(--orb-type-body);
+    padding: var(--orb-space-5) max(var(--orb-gutter), env(safe-area-inset-right)) calc(var(--orb-space-6) + env(safe-area-inset-bottom)) max(var(--orb-gutter), env(safe-area-inset-left));
     overflow-wrap: break-word;
 }
 
-h1, h2, h3, .card-title, .pv-name, .pv-empty-title {
-    font-family: var(--orb-font-display);
-    color: var(--orb-text);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-}
+h1, h2, h3, .card-title, .pv-name, .pv-empty-title { color: var(--orb-text); }
 
 img { max-width: 100%; height: auto; }
 
@@ -49,6 +48,11 @@ strong { font-weight: 700; color: var(--orb-text); }
 
 .hidden, [hidden] { display: none !important; }
 
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 .container { width: 100%; margin: 0 auto; }
 
 /* The logo is a registered mark with light lettering: it is never recoloured,
@@ -61,49 +65,76 @@ strong { font-weight: 700; color: var(--orb-text); }
     background: var(--orb-logo-chip);
 }
 
-footer { margin-top: var(--orb-space-7); color: var(--orb-text-muted); font-size: 0.875rem; text-align: center; }
+footer { margin-top: var(--orb-space-7); color: var(--orb-text-muted); font: var(--orb-type-caption); text-align: center; }
 footer a { color: var(--orb-text-muted); }
 footer a:hover { color: var(--orb-text); }
 
-/* ── Buttons ────────────────────────────────────────────────────────────── */
-/* `.btn` is THE primary action: one per screen. Every other action is
- * `.btn.secondary` (outline) or a plain link. */
-/* The translucent white hairline belongs to the gradient fill (a highlight on
- * its edge), not to the page: outline buttons replace it below. */
+/* ── Buttons — the app's one family (tokens.css) ────────────────────────── */
+/* `.btn` is THE primary action: one per screen, a gradient pill with a white
+ * label, 52 px. Every other action is `.btn.secondary` (a neutral pill with a
+ * border) or a plain link. The translucent white rim belongs to the gradient
+ * fill (a highlight on its edge); the secondary replaces it below. */
 .btn, .stores a {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--orb-space-2);
-    min-height: 48px;
-    padding: var(--orb-space-3) var(--orb-space-5);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--orb-radius-sm);
-    background: var(--orb-gradient-primary);
+    min-height: var(--orb-btn-h-lg);
+    padding: var(--orb-space-2) var(--orb-btn-pad-lg);
+    border: 1px solid var(--orb-primary-rim);
+    border-radius: var(--orb-btn-radius);
+    background: var(--orb-primary-sheen), var(--orb-gradient-primary);
     color: var(--orb-on-primary);
-    box-shadow: var(--orb-shadow-primary);
-    font-family: var(--orb-font-body);
-    font-size: 1rem; font-weight: 700; line-height: 1.2;
+    font: var(--orb-type-button-lg);
     text-align: center; text-decoration: none;
     cursor: pointer;
-    transition: filter 0.2s ease, transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: filter 0.2s ease, opacity 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
-.btn:hover, .stores a:hover { filter: brightness(1.08); }
-.btn:active, .stores a:active { transform: translateY(1px); }
+.btn:hover, .stores a:hover { filter: brightness(1.06); }
+.btn:active, .stores a:active { opacity: 0.85; }
 
 /* On the event preview, "Confirmar asistencia" is the primary action whenever
- * it is shown; "Abrir en Orbiventt" then steps down to an outline button so
- * the screen never carries two primaries. */
+ * it is shown; "Abrir en Orbiventt" then steps down to the secondary so the
+ * screen never carries two primaries. */
 .btn.secondary,
 #rsvpCta:not(.hidden) ~ #openApp {
-    background: transparent;
-    border-color: var(--orb-border-strong);
+    background: var(--orb-btn-secondary-bg);
+    border-color: var(--orb-btn-secondary-border);
     color: var(--orb-text);
-    box-shadow: none;
 }
 .btn.secondary:hover,
 #rsvpCta:not(.hidden) ~ #openApp:hover {
     filter: none;
-    border-color: var(--orb-brand);
-    background: var(--orb-brand-tint);
+    border-color: var(--orb-brand-line);
 }
+/* A secondary that stands on the page itself (not on a card) is white, so it
+ * reads as a control against the lavender page. */
+.page-preview .btn.secondary,
+.page-preview #rsvpCta:not(.hidden) ~ #openApp { background: var(--orb-surface); }
+
+/* ONE disabled look for every button: neutral, opaque and still legible. */
+.btn[disabled], .btn[aria-disabled="true"] {
+    background: var(--orb-btn-disabled-bg);
+    border-color: var(--orb-btn-disabled-border);
+    color: var(--orb-btn-disabled-ink);
+    box-shadow: none;
+    filter: none;
+    cursor: not-allowed;
+}
+
+/* ── Round icon action — the app's header button (back) ─────────────────── */
+/* A 38 px deep-violet disc with a solid rim and a white glyph; the invisible
+ * ::after ring makes the touch target 44 px. The visible word is read to
+ * screen readers from a .sr-only span. */
+.back {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    width: var(--orb-icon-btn-size); height: var(--orb-icon-btn-size);
+    margin: 3px 0 var(--orb-space-5);
+    border: 1px solid var(--orb-icon-btn-rim); border-radius: 50%;
+    background: var(--orb-icon-btn-fill); color: var(--orb-icon-btn-ink);
+    text-decoration: none;
+}
+.back::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.back svg { width: 20px; height: 20px; }
+.back:active { opacity: 0.85; }
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 .card {
@@ -114,97 +145,102 @@ footer a:hover { color: var(--orb-text); }
     padding: var(--orb-space-5) var(--orb-space-4);
     margin-bottom: var(--orb-space-4);
 }
-.card-title { font-size: 1.125rem; font-weight: 600; margin-bottom: var(--orb-space-2); }
-.card-sub { color: var(--orb-text-muted); font-size: 0.9375rem; }
+.card-title { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin-bottom: var(--orb-space-2); }
+.card-sub { color: var(--orb-text-muted); font: var(--orb-type-body); }
 
 /* ── Landing (index.html) ───────────────────────────────────────────────── */
-.page-landing { min-height: 100vh; display: flex; }
+.page-landing { min-height: 100vh; min-height: 100dvh; display: flex; }
 .page-landing .container { max-width: 560px; margin: auto; text-align: center; }
 .page-landing .logo { width: 300px; margin-bottom: var(--orb-space-4); }
-.page-landing h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: var(--orb-space-3); }
-.tagline { color: var(--orb-text-muted); font-size: 1.0625rem; margin-bottom: var(--orb-space-4); }
-.availability { font-size: 0.9375rem; font-weight: 600; margin-bottom: var(--orb-space-4); }
+.page-landing h1 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); margin-bottom: var(--orb-space-3); }
+.tagline { color: var(--orb-text-muted); font: var(--orb-type-body); margin-bottom: var(--orb-space-4); }
+.availability { font: var(--orb-type-body-strong); margin-bottom: var(--orb-space-4); }
 
 /* The two store links are ONE action (get the app) offered per platform, so
- * they share the primary treatment and stack on a phone. */
+ * they share the primary treatment, fill the width and stack on a phone. */
 .stores { display: grid; gap: var(--orb-space-3); margin-bottom: var(--orb-space-5); }
+.stores a { display: flex; width: 100%; }
 .stores a svg { width: 22px; height: 22px; flex-shrink: 0; }
 
-.features { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--orb-space-2); margin-bottom: var(--orb-space-7); }
+/* What the app does: a grid of equal columns that fills the width (rows of
+ * different lengths read as untidy), each item left-aligned with its icon. */
+.features {
+    list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--orb-space-2);
+    margin-bottom: var(--orb-space-7);
+    text-align: left;
+}
 .features li {
-    display: inline-flex; align-items: center; gap: var(--orb-space-2);
-    padding: var(--orb-space-1) var(--orb-space-3);
-    border: 1px solid var(--orb-border); border-radius: var(--orb-radius-pill);
+    display: flex; align-items: center; gap: var(--orb-space-2);
+    min-height: var(--orb-tap);
+    padding: var(--orb-space-2) var(--orb-space-3);
+    border: 1px solid var(--orb-border); border-radius: var(--orb-radius-sm);
     background: var(--orb-surface);
-    color: var(--orb-text-muted); font-size: 0.875rem;
+    color: var(--orb-text-muted); font: var(--orb-type-caption);
 }
 .features li svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--orb-brand-text); }
 
 .links { display: grid; gap: var(--orb-space-3); text-align: left; }
 .links a {
     display: block;
-    padding: var(--orb-space-4) var(--orb-space-5);
+    padding: var(--orb-space-4) var(--orb-space-4);
     background: var(--orb-surface);
     border: 1px solid var(--orb-border);
     border-radius: var(--orb-radius-md);
     color: var(--orb-text);
-    font-family: var(--orb-font-display);
-    font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
+    font: var(--orb-type-row-title);
     text-decoration: none;
     box-shadow: var(--orb-shadow-card);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.links a:hover { border-color: var(--orb-brand); background: var(--orb-surface-2); }
+.links a:hover { border-color: var(--orb-brand-line); background: var(--orb-surface-2); }
 .links a span {
     display: block; margin-top: var(--orb-space-1);
     color: var(--orb-text-muted);
-    font-family: var(--orb-font-body);
-    font-size: 0.875rem; font-weight: 400; line-height: 1.5;
+    font: var(--orb-type-body-sm);
 }
 
 @media (min-width: 480px) {
     .stores { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr 1fr 1fr; }
 }
 @media (min-width: 720px) {
-    .page-landing h1 { font-size: 1.875rem; }
+    .page-landing h1 { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); }
 }
 
 /* ── Help pages (support.html, delete-account.html) ─────────────────────── */
 .page-help .container { max-width: 640px; }
-.page-help h1, .page-doc h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: var(--orb-space-2); }
-.subtitle { color: var(--orb-text-muted); font-size: 1.0625rem; margin-bottom: var(--orb-space-6); }
+.page-help h1, .page-doc h1 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); margin-bottom: var(--orb-space-2); }
+.subtitle { color: var(--orb-text-muted); font: var(--orb-type-body); margin-bottom: var(--orb-space-6); }
 
-.back {
-    display: inline-flex; align-items: center; gap: var(--orb-space-2);
-    min-height: var(--orb-tap);
-    margin-bottom: var(--orb-space-4);
-    font-weight: 600; text-decoration: none;
-}
-.back:hover { text-decoration: underline; }
-
-.page-help .card { padding: var(--orb-space-5); }
-.page-help .card h2 { font-size: 1.1875rem; font-weight: 600; margin-bottom: var(--orb-space-3); }
+.page-help .card { padding: var(--orb-space-5) var(--orb-space-4); }
+.page-help .card h2 { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin-bottom: var(--orb-space-3); }
 .page-help .card p, .page-help .card li { color: var(--orb-text-muted); }
+.page-help .card p + p, .page-help .card ul + p { margin-top: var(--orb-space-3); }
 .page-help .card ul { padding-left: 1.25rem; margin-top: var(--orb-space-2); }
 .page-help .card li { margin-bottom: var(--orb-space-2); }
 .page-help .card li::marker { color: var(--orb-brand-text); }
-.page-help .card .btn { margin-top: var(--orb-space-4); }
+/* A card's action is as wide as the card's text column (one left and right
+ * edge for everything stacked in the card). */
+.page-help .card .btn { display: flex; width: 100%; margin-top: var(--orb-space-4); }
 .page-help .card ul a { display: inline-block; padding: 10px 0; }
 
 .email-link { font-weight: 600; }
-.response-time { font-size: 0.875rem; margin-top: var(--orb-space-4); }
+.email-line { font: var(--orb-type-row-title); }
+.response-time { font: var(--orb-type-body-sm); margin-top: var(--orb-space-4); }
 
-/* Questions: each summary is a full-width, 48 px tall tap target. */
+/* Questions: each summary is a full-width, 48 px tall tap target. Rows inside
+ * one card keep a hairline between them; sections never get a line. */
 details { border-top: 1px solid var(--orb-divider); }
 details:first-of-type { border-top: none; }
 summary {
     display: flex; justify-content: space-between; align-items: center; gap: var(--orb-space-4);
     min-height: 48px; padding: var(--orb-space-3) 0;
     cursor: pointer; list-style: none;
-    color: var(--orb-text); font-weight: 600;
+    color: var(--orb-text); font: var(--orb-type-row-title);
 }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; color: var(--orb-brand-text); font-size: 1.375rem; font-weight: 600; line-height: 1; flex-shrink: 0; }
+summary::after { content: '+'; color: var(--orb-brand-text); font-size: var(--orb-fs-20); font-weight: 600; line-height: 1; flex-shrink: 0; }
 details[open] summary::after { content: '\2212'; }
 details > p, details > ul { padding-bottom: var(--orb-space-4); }
 
@@ -216,62 +252,80 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     width: 1.75rem; height: 1.75rem; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     background: var(--orb-brand-tint); border: 1px solid var(--orb-brand-line);
-    color: var(--orb-text); font-family: var(--orb-font-display); font-weight: 600; font-size: 0.875rem;
+    color: var(--orb-text); font: var(--orb-type-badge); font-variant-numeric: tabular-nums;
 }
-.divider { border: none; border-top: 1px solid var(--orb-divider); margin: var(--orb-space-4) 0; }
-.page-help .card p.highlight { color: var(--orb-error); font-weight: 600; }
+/* Space, not a rule: the app never draws a line between blocks. */
+.divider { border: none; margin: var(--orb-space-3) 0 0; }
+/* A warning is neutral text led by a coloured icon (the app's red policy):
+ * the red is the icon's, never the sentence's. */
+.page-help .card p.highlight {
+    display: flex; align-items: flex-start; gap: var(--orb-space-2);
+    color: var(--orb-text); font-weight: 600;
+}
+.page-help .card p.highlight::before {
+    content: '!';
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--orb-error); color: #fff;
+    font: var(--orb-type-badge);
+}
 
 /* ── Legal documents (privacy-policy.html, terms-of-service.html) ───────── */
-/* Long reading: a measure of about 70 characters, generous leading, and a
- * clear three-step heading scale. */
-.page-doc { font-size: 1.0625rem; line-height: 1.7; }
+/* Long reading: a measure of about 70 characters, the web-only `reading`
+ * role (16/26), and a clear three-step heading scale. Sections are separated
+ * by space only — no rules between them. */
+.page-doc { font: var(--orb-type-reading); }
 .page-doc .container { max-width: 44rem; }
 
+/* The three destinations are one segmented control: equal columns that fill
+ * the width; the current page is marked by a clearly visible brand edge. */
 .nav {
-    display: flex; flex-wrap: wrap; gap: var(--orb-space-2);
-    margin-bottom: var(--orb-space-6); padding-bottom: var(--orb-space-4);
-    border-bottom: 1px solid var(--orb-border);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--orb-space-2);
+    margin-bottom: var(--orb-space-6);
 }
 .nav a {
-    display: inline-flex; align-items: center;
-    min-height: var(--orb-tap); padding: 0 var(--orb-space-4);
-    border: 1px solid var(--orb-border); border-radius: var(--orb-radius-pill);
-    color: var(--orb-text-muted); font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+    display: flex; align-items: center; justify-content: center;
+    min-height: var(--orb-btn-h-md); padding: 0 var(--orb-space-2);
+    border: 1px solid var(--orb-btn-secondary-border); border-radius: var(--orb-btn-radius);
+    background: var(--orb-surface);
+    color: var(--orb-text); font: var(--orb-type-button); text-decoration: none;
 }
-.nav a:hover { color: var(--orb-text); border-color: var(--orb-brand); }
-.nav a[aria-current="page"] { color: var(--orb-text); background: var(--orb-surface-2); border-color: var(--orb-brand-line); }
+.nav a:hover { border-color: var(--orb-brand-line); }
+.nav a[aria-current="page"] {
+    color: var(--orb-brand-text); background: var(--orb-brand-tint);
+    border-color: var(--orb-brand); box-shadow: inset 0 0 0 1px var(--orb-brand);
+}
 
-.page-doc h1 { font-size: 2rem; }
-.effective-date { color: var(--orb-text-muted); font-size: 0.9375rem; margin-bottom: var(--orb-space-6); }
+.effective-date { color: var(--orb-text-muted); font: var(--orb-type-body-sm); margin-bottom: var(--orb-space-6); }
 .page-doc h2 {
-    font-size: 1.375rem; font-weight: 700;
+    font: var(--orb-type-title-m); letter-spacing: var(--orb-track-title-m);
     margin-top: var(--orb-space-7); margin-bottom: var(--orb-space-3);
-    padding-top: var(--orb-space-5); border-top: 1px solid var(--orb-border);
 }
-.page-doc h3 { font-size: 1.125rem; font-weight: 600; margin-top: var(--orb-space-5); margin-bottom: var(--orb-space-2); }
+.page-doc h3 { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin-top: var(--orb-space-5); margin-bottom: var(--orb-space-2); }
 .page-doc p { margin-bottom: var(--orb-space-4); }
 .page-doc ul, .page-doc ol { padding-left: 1.5rem; margin-bottom: var(--orb-space-4); }
 .page-doc li { margin-bottom: var(--orb-space-2); }
 .page-doc li::marker { color: var(--orb-brand-text); }
 .page-doc li > ul, .page-doc li > ol { margin-top: var(--orb-space-2); margin-bottom: 0; }
 
-.page-doc table { width: 100%; border-collapse: collapse; margin: var(--orb-space-4) 0 var(--orb-space-5); font-size: 0.9375rem; line-height: 1.5; }
+.page-doc table { width: 100%; border-collapse: collapse; margin: var(--orb-space-4) 0 var(--orb-space-5); font: var(--orb-type-body-sm); }
 .page-doc th, .page-doc td { text-align: left; vertical-align: top; padding: var(--orb-space-3); border: 1px solid var(--orb-border); }
-.page-doc th { background: var(--orb-surface-2); font-family: var(--orb-font-display); font-weight: 600; }
+.page-doc th { background: var(--orb-surface-2); font: var(--orb-type-body-sm-strong); }
 .page-doc td { background: var(--orb-surface); }
 
-.page-doc footer { padding-top: var(--orb-space-5); border-top: 1px solid var(--orb-border); }
+.page-doc footer { padding-top: var(--orb-space-5); }
 
 @media (min-width: 720px) {
-    .page-doc h1 { font-size: 2.5rem; }
-    .page-doc h2 { font-size: 1.5rem; }
-    .page-help h1 { font-size: 2rem; }
+    .page-doc h1, .page-help h1 { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); }
+    .page-doc h2 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); }
 }
 
 /* ── Event / provider preview and not-found (404.html) ──────────────────── */
-.page-preview { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.page-preview { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; }
 .page-preview .container { max-width: 460px; text-align: center; }
 .page-preview .tagline { margin-bottom: var(--orb-space-6); }
+/* Cards keep their titles left-aligned, like the app's cards and sheets. */
+.page-preview .card { text-align: left; }
 .page-preview .btn { display: flex; width: 100%; margin-bottom: var(--orb-space-3); }
 .page-preview footer { margin-top: var(--orb-space-6); }
 .page-preview footer a { display: inline-block; padding: var(--orb-space-3) var(--orb-space-1); }
@@ -295,7 +349,7 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     border: 1px solid var(--orb-border); border-top: none;
     border-radius: 0 0 var(--orb-radius-md) var(--orb-radius-md);
     box-shadow: var(--orb-shadow-card);
-    padding: 0 var(--orb-space-5) var(--orb-space-5);
+    padding: 0 var(--orb-space-4) var(--orb-space-5);
     margin-bottom: var(--orb-space-4);
 }
 .pv-avatar {
@@ -303,9 +357,11 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     border-radius: 50%; border: 4px solid var(--orb-surface);
     background: var(--orb-surface-2); object-fit: cover;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--orb-font-display); font-size: 1.75rem; font-weight: 700; color: var(--orb-text);
+    /* Initials are a glyph, not a title: the display face at 32. */
+    font-family: var(--orb-font-display); font-size: var(--orb-fs-32); font-weight: 700; line-height: 1;
+    color: var(--orb-text);
 }
-.pv-name { font-size: 1.5rem; font-weight: 700; margin-top: var(--orb-space-3); }
+.pv-name { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); margin-top: var(--orb-space-3); }
 .pv-chips { display: flex; flex-wrap: wrap; gap: var(--orb-space-2); margin-top: var(--orb-space-3); }
 .pv-chips:empty { display: none; }
 .pv-chip {
@@ -314,59 +370,68 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
     /* A provider category brings its own colour as an inline style. On the
      * light card that colour stays on the chip's outline only: the label is
      * always the readable muted ink, never a bright accent as small text. */
-    color: var(--orb-text-muted) !important; font-size: 0.8125rem; font-weight: 600;
+    color: var(--orb-text-muted) !important; font: var(--orb-type-chip);
 }
-.pv-city { color: var(--orb-text-muted); font-size: 0.9375rem; margin-top: var(--orb-space-3); }
-.pv-bio { font-size: 0.9375rem; margin-top: var(--orb-space-3); white-space: pre-wrap; }
+.pv-city { color: var(--orb-text-muted); font: var(--orb-type-body); margin-top: var(--orb-space-3); }
+.pv-bio { font: var(--orb-type-body); margin-top: var(--orb-space-3); white-space: pre-wrap; }
 .pv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--orb-space-2); margin-top: var(--orb-space-4); }
 .pv-grid:empty { display: none; }
 .pv-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--orb-radius-sm); background: var(--orb-surface-2); }
 .pv-empty {
     margin-top: var(--orb-space-4); padding: var(--orb-space-5) var(--orb-space-4); text-align: center;
-    background: var(--orb-surface-2); border: 1px solid var(--orb-border); border-radius: var(--orb-radius-sm);
+    background: var(--orb-surface-2); border-radius: var(--orb-radius-sm);
 }
-.pv-empty-title { font-size: 1.0625rem; font-weight: 600; margin-bottom: var(--orb-space-2); }
-.pv-empty-body { font-size: 0.9375rem; color: var(--orb-text-muted); line-height: 1.5; }
+.pv-empty-title { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin-bottom: var(--orb-space-2); }
+.pv-empty-body { font: var(--orb-type-body-sm); color: var(--orb-text-muted); }
 .pv-empty-body + .pv-empty-body { margin-top: var(--orb-space-2); }
 
 #evTitle { margin-top: var(--orb-space-4); }
-.ev-when { color: var(--orb-text-muted); font-size: 0.9375rem; margin-top: var(--orb-space-2); }
+/* Dates and times are Hanken, with tabular figures. */
+.ev-when { color: var(--orb-text-muted); font: var(--orb-type-body); font-variant-numeric: tabular-nums; margin-top: var(--orb-space-2); }
 .ev-organizer { display: flex; align-items: center; gap: var(--orb-space-2); margin-top: var(--orb-space-4); }
 .ev-organizer img, .ev-org-fallback {
     width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none;
     background: var(--orb-surface-raised);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 0.875rem; color: var(--orb-text);
+    font: var(--orb-type-caption-strong); color: var(--orb-text);
 }
-.ev-org-name { font-size: 0.9375rem; font-weight: 600; }
+.ev-org-name { font: var(--orb-type-body-strong); }
+/* The status pill — the app's StatusBadge on a light card: a neutral pill,
+ * an UPPERCASE mono label in the muted ink, the state's colour on its dot.
+ * Only the exceptions are labelled (EN VIVO, FINALIZADO, CANCELADO): an
+ * upcoming event is the normal state and carries no pill (404.html keeps it
+ * hidden). */
 .ev-status {
     display: inline-flex; align-items: center; gap: 6px;
-    margin-top: var(--orb-space-4); padding: var(--orb-space-1) var(--orb-space-3);
-    border-radius: var(--orb-radius-pill); font-size: 0.8125rem; font-weight: 700;
+    margin-top: var(--orb-space-4); padding: 5px 10px;
+    border: 1px solid var(--orb-border); border-radius: var(--orb-radius-pill);
+    background: var(--orb-surface-raised); color: var(--orb-text-muted);
+    font: var(--orb-type-status); letter-spacing: var(--orb-track-status); text-transform: uppercase;
 }
 .ev-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.ev-status.upcoming  { background: var(--orb-brand-tint); color: var(--orb-brand-text); }
-.ev-status.live      { background: var(--orb-ok-tint); color: var(--orb-ok); }
-.ev-status.finished  { background: var(--orb-surface-2); color: var(--orb-text-muted); }
-.ev-status.cancelled { background: var(--orb-error-tint); color: var(--orb-error); }
+.ev-status.live              { color: var(--orb-ok); }
+.ev-status.live::before      { background: var(--orb-live); }
+.ev-status.finished::before  { display: none; }
+.ev-status.cancelled::before { background: var(--orb-error); }
 .ev-map { width: 100%; height: 160px; margin-top: var(--orb-space-4); border: 1px solid var(--orb-border); border-radius: var(--orb-radius-sm); overflow: hidden; }
 /* Locked preview: pointer-events:none makes the map a static coarse-location
  * preview — no drag/zoom, so the view can never drift off the intended area.
  * Page scroll passes through, so a touch user is never trapped on the map. */
 .ev-map iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
-.ev-map-cap { color: var(--orb-text-muted); font-size: 0.8125rem; margin-top: var(--orb-space-2); text-align: center; }
+.ev-map-cap { color: var(--orb-text-muted); font: var(--orb-type-caption); margin-top: var(--orb-space-2); text-align: center; }
 
 /* Private-event conversion card and the DEV handoff notice: left-aligned with
  * a brand edge so they read as a prompt, not as an error. */
 .private-note { text-align: left; border-color: var(--orb-brand-line); background: var(--orb-surface-2); }
 
 /* Environment marker. Shared markup + styles in both deployments; only env.js
- * decides whether it is ever revealed, so production can never show it. */
+ * decides whether it is ever revealed, so production can never show it. An
+ * uppercase label, so it is the mono status role. */
 .env-badge {
-    position: fixed; top: 0; right: 0; z-index: 999;
+    position: fixed; top: env(safe-area-inset-top); right: env(safe-area-inset-right); z-index: 999;
     padding: 2px var(--orb-space-2); border-bottom-left-radius: 8px;
     background: var(--orb-warn); color: var(--orb-bg);
-    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em;
+    font: var(--orb-type-status); letter-spacing: var(--orb-track-status);
     pointer-events: none;
 }
 
@@ -378,5 +443,5 @@ details > p, details > ul { padding-bottom: var(--orb-space-4); }
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
     }
-    .btn:active, .stores a:active { transform: none; }
+    .btn:active, .stores a:active { opacity: 1; }
 }

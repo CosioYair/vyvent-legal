@@ -32,7 +32,7 @@ import { describeCameraError, startCamera, stopCamera } from './camera.js?v=2026
 import { createDecoder, createScanGate, isPassShape } from './decode.js?v=20261220a';
 import {
     describeCounter, describeResult, describeHistoryRow, historyEmptyText,
-    shouldStopCamera, isTerminalStatus,
+    shouldStopCamera, isTerminalStatus, timeOf,
 } from './ui.js?v=20261220a';
 import { createStaleGuard, debounce, normalizeQuery } from './history.js?v=20261220a';
 
@@ -130,12 +130,6 @@ function fatal(title, detail, retryable) {
     el('fatalRetryBtn').hidden = !retryable;
     showPanel('fatal');
     stopScanning();
-}
-
-function timeOf(iso) {
-    try {
-        return new Date(iso).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-    } catch (_) { return ''; }
 }
 
 function updateCounter(result) {

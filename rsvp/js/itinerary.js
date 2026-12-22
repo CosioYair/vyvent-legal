@@ -8,7 +8,7 @@
  * invitation, and this module only draws it.
  *
  * THE APP'S TIMELINE, TRANSLATED. The mobile itinerary screen renders a time
- * rail (HH:MM, a dot, a connector to the next activity) beside a card with
+ * rail (the 12-hour start, a dot, a connector to the next activity) beside a card with
  * the title, the "start – end" range, a temporal chip (Próxima / En curso /
  * Finalizada), the place with a pin, the description, and "Abrir en Maps"
  * when the place can be opened. Activities are grouped under one heading per
@@ -149,11 +149,38 @@ function fmt(ms, options) {
     }
 }
 
-/** `18:00` — 24-hour, like the app's `formatActivityTime`. '' when unusable. */
+/**
+ * The two halves of the app's 12-hour clock (`clockParts`): `{clock: '6:00',
+ * period: 'p.m.'}`, read in the page's event zone. The narrow rail stacks
+ * them, as the app's itinerary rail does. null when unusable.
+ */
+export function clockParts(ms) {
+    if (!Number.isFinite(ms)) return null;
+    try {
+        // h23, not hour12:false — some engines print midnight as '24' with the latter.
+        var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date(ms));
+        var hour = NaN;
+        var minute = '';
+        for (var i = 0; i < parts.length; i += 1) {
+            if (parts[i].type === 'hour') hour = Number(parts[i].value) % 24;
+            if (parts[i].type === 'minute') minute = parts[i].value;
+        }
+        if (!Number.isInteger(hour) || !/^\d{2}$/.test(minute)) return null;
+        return { clock: (hour % 12 === 0 ? 12 : hour % 12) + ':' + minute, period: hour < 12 ? 'a.m.' : 'p.m.' };
+    } catch (_) {
+        return null;
+    }
+}
+
+/**
+ * `6:00 p.m.` — the app's `formatActivityTime` (its one clock format: 12-hour,
+ * no leading zero, a non-breaking space before the period). '' when unusable.
+ */
 export function formatTime(ms) {
-    if (!Number.isFinite(ms)) return '';
-    // h23, not hour12:false — some engines print midnight as '24:00' with the latter.
-    return fmt(ms, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var p = clockParts(ms);
+    return p ? p.clock + ' ' + p.period : '';
 }
 
 /** `YYYY-MM-DD` of an instant in the page's event zone (the app's `localDayKey`). */
@@ -247,6 +274,7 @@ function itemNode(item, index, isLast, nowMs, o) {
     var d = o.document;
     var status = activityStatus(item, nowMs);
     var place = placeOf(item, o);
+    var start = clockParts(item.startMs);
 
     return el('li', {
         class: 'rsvp-itin__item',
@@ -255,10 +283,14 @@ function itemNode(item, index, isLast, nowMs, o) {
             el('div', {
                 class: 'rsvp-itin__rail',
                 children: [
+                    // The rail is narrow: "6:00" over "p.m.", as in the app.
                     el('time', {
                         class: 'rsvp-itin__time',
                         attrs: { datetime: new Date(item.startMs).toISOString() },
-                        text: formatTime(item.startMs),
+                        children: start ? [
+                            el('span', { class: 'rsvp-itin__clock', text: start.clock, document: d }),
+                            el('span', { class: 'rsvp-itin__period', text: start.period, document: d }),
+                        ] : [],
                         document: d,
                     }),
                     el('span', { class: 'rsvp-itin__dot', attrs: { 'aria-hidden': 'true' }, document: d }),

@@ -592,11 +592,26 @@ export function formatNumericDate(ms, locale, timeZone) {
     }
 }
 
-/** "17:00 h" — never throws. */
+/**
+ * "5:00 p.m." — THE clock format of the app (12-hour, no leading zero, a
+ * NON-BREAKING space before the period so it never wraps away from its time),
+ * the same string the organizer saw in the app's invitation editor. Built from
+ * the zone's wall-clock fields rather than the engine's 12-hour output, whose
+ * separator and period spelling vary between engines. Never throws; '' when
+ * unformattable.
+ */
 export function formatTime(ms, locale, timeZone) {
-    const f = formatter(locale, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone });
+    const f = formatter(locale, { hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZone });
     try {
-        return f ? f.format(new Date(ms)) : '';
+        if (!f) return '';
+        let hour = NaN;
+        let minute = '';
+        for (const part of f.formatToParts(new Date(ms))) {
+            if (part.type === 'hour') hour = Number(part.value) % 24;
+            if (part.type === 'minute') minute = part.value;
+        }
+        if (!Number.isInteger(hour) || !/^\d{2}$/.test(minute)) return '';
+        return (hour % 12 === 0 ? 12 : hour % 12) + ':' + minute + ' ' + (hour < 12 ? 'a.m.' : 'p.m.');
     } catch (_) {
         return '';
     }

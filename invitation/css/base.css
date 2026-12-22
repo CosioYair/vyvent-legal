@@ -63,7 +63,11 @@
     --inv-line: var(--orb-border);
     --inv-font-display: var(--orb-font-display);
     --inv-font-body: var(--orb-font-body);
+    /* The site's one phone gutter, so the state lines up with every other
+     * Orbiventt page. No template is on screen in this state. */
+    --inv-gutter: var(--orb-gutter);
     color-scheme: light;
+    font-synthesis: style;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -244,16 +248,20 @@ a { color: var(--inv-accent-ink); }
 
 @keyframes inv-spin { to { transform: rotate(360deg); } }
 
-.inv-loading__text { color: var(--inv-muted); margin: 0; }
+/* Orbiventt is talking here, not the design, so the sentence is the site's
+ * body role (Hanken). The ground and the spinner stay neutral on purpose. */
+.inv-loading__text { color: var(--inv-muted); margin: 0; font: var(--orb-type-body); }
 
+/* The state is Orbiventt talking (there is no invitation on screen), so its
+ * words are the app's roles even where :has() is missing: titleL for the
+ * title, body for the sentence. */
 .inv-state__title {
-    font-family: var(--inv-font-display);
-    font-weight: 400;
-    font-size: 1.5rem;
+    font: var(--orb-type-title-l);
+    letter-spacing: var(--orb-track-title-l);
     margin: 0 0 0.75rem;
 }
 
-.inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; }
+.inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; font: var(--orb-type-body); }
 .inv-state__actions { margin: 0; }
 
 /* The state's Orbiventt dress: the logo, a title in the display face and the
@@ -268,19 +276,23 @@ a { color: var(--inv-accent-ink); }
 }
 :root:has(#invitation-state:not([hidden])) .inv-state { padding-top: 3rem; padding-bottom: 2rem; }
 :root:has(#invitation-state:not([hidden])) .inv-state__mark { display: none; }
-:root:has(#invitation-state:not([hidden])) .inv-state__title { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+/* The app's primary button: a full-width 52 px gradient pill with the sheen
+ * and the glass rim, white label — the same as every primary on the site. */
 :root:has(#invitation-state:not([hidden])) .inv-state .inv-btn {
-    min-width: min(100%, 16rem);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--orb-radius-sm);
-    background: var(--orb-gradient-primary);
+    display: flex;
+    width: 100%;
+    min-height: var(--orb-btn-h-lg);
+    padding: var(--orb-space-2) var(--orb-btn-pad-lg);
+    border: 1px solid var(--orb-primary-rim);
+    border-radius: var(--orb-btn-radius);
+    background: var(--orb-primary-sheen), var(--orb-gradient-primary);
     color: var(--orb-on-primary);
-    box-shadow: var(--orb-shadow-primary);
-    font-size: 1rem;
-    font-weight: 700;
+    box-shadow: none;
+    font: var(--orb-type-button-lg);
     letter-spacing: 0;
 }
-:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:hover { filter: brightness(1.08); }
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:hover { filter: brightness(1.06); transform: none; }
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:active { opacity: 0.85; }
 :root:has(#invitation-state:not([hidden])) :focus-visible { outline-color: var(--orb-focus); }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
@@ -305,18 +317,18 @@ a { color: var(--inv-accent-ink); }
 /* ── Environment marker ─────────────────────────────────────────────────── */
 /* Shared markup and styles in both deployments; only env.js can reveal it, so
  * production is structurally unable to show it. Same contract as 404.html. */
+/* It is Orbiventt's label, not the design's: the site's uppercase mono
+ * status role, whatever template is on screen. */
 .env-badge {
     position: fixed;
-    top: 0; right: 0;
+    top: env(safe-area-inset-top); right: env(safe-area-inset-right);
     z-index: 999;
-    padding: 0.2rem 0.6rem;
+    padding: 2px 8px;
     border-bottom-left-radius: 8px;
     background: var(--orb-warn);
     color: var(--orb-bg);
-    font-family: var(--inv-font-body);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font: var(--orb-type-status);
+    letter-spacing: var(--orb-track-status);
     pointer-events: none;
 }
 

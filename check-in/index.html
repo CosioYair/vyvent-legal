@@ -87,8 +87,10 @@
                 <button type="button" class="scanner__close" id="historyFromScanBtn">Ingresos</button>
                 <!-- Cerrar = STOP THE CAMERA. It never forgets the
                      authorization: the capability survives in sessionStorage
-                     and Reanudar scanner continues without the original URL. -->
-                <button type="button" class="scanner__close" id="closeBtn">Cerrar scanner</button>
+                     and Reanudar scanner continues without the original URL.
+                     It closes this full screen, so it is the app's round icon
+                     action; its words stay for screen readers. -->
+                <button type="button" class="icon-btn" id="closeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Cerrar scanner</span></button>
             </div>
         </div>
 

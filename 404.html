@@ -685,12 +685,16 @@
             setCoverBackground(el('evCover'), publicUrl('event-photos', ev.cover_path));
 
             // Derived status badge (deterministic, frontend-only — cancelled
-            // overrides everything, then time-based state vs. now).
-            var STATUS_LABELS = { upcoming: 'Próximo', live: 'En vivo', finished: 'Finalizado', cancelled: 'Cancelado' };
+            // overrides everything, then time-based state vs. now). Only the
+            // EXCEPTIONS are labelled, as in the app: an upcoming event is the
+            // normal state, so its pill simply stays hidden.
+            var STATUS_LABELS = { live: 'En vivo', finished: 'Finalizado', cancelled: 'Cancelado' };
             var status = getEventStatus(new Date(), ev.starts_at, ev.ends_at, ev.is_cancelled);
             var badge = el('evStatus');
-            badge.className = 'ev-status ' + status;            // drops 'hidden'
-            badge.textContent = STATUS_LABELS[status] || STATUS_LABELS.upcoming;
+            if (STATUS_LABELS[status]) {
+                badge.className = 'ev-status ' + status;        // drops 'hidden'
+                badge.textContent = STATUS_LABELS[status];
+            }
 
             el('evTitle').textContent = ev.title || 'Evento';
 
@@ -856,17 +860,29 @@
             return 'finished';
         }
 
+        // THE clock format of the app (apps/mobile/src/lib/formatTime.ts):
+        // 12-hour, "2:00 p.m.", no leading zero, a NON-BREAKING space before
+        // the period so it never wraps away from its time. Built by hand so
+        // every engine prints the same string. Device-local, like the date.
+        function clockTime(d) {
+            var h = d.getHours();
+            var m = d.getMinutes();
+            if (isNaN(h) || isNaN(m)) return '';
+            return (h % 12 === 0 ? 12 : h % 12) + ':' + (m < 10 ? '0' : '') + m
+                + ' ' + (h < 12 ? 'a.m.' : 'p.m.');
+        }
+
         function formatWhen(startsAt, endsAt) {
             if (!startsAt) return '';
             try {
                 var s = new Date(startsAt);
                 var dateStr = s.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
-                var timeStr = s.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                var timeStr = clockTime(s);
                 var out = '📅 ' + dateStr + ' · ' + timeStr;
                 if (endsAt) {
                     var e = new Date(endsAt);
                     if (e.toDateString() === s.toDateString()) {
-                        out += '–' + e.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                        out += ' – ' + clockTime(e);
                     }
                 }
                 return out;

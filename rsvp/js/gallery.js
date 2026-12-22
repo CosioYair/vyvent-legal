@@ -83,11 +83,22 @@ export function galleryTitle(count) {
     return GALLERY_COPY.heading + ' · ' + (count === 1 ? GALLERY_COPY.one : GALLERY_COPY.many(count));
 }
 
+/** "13 oct, 6:00 p.m." — the day, then the app's 12-hour clock (a
+ *  non-breaking space before the period), in the event's zone. */
 function fmtDate(ms) {
     try {
-        return new Intl.DateTimeFormat(LOCALE, {
-            timeZone: TIME_ZONE, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
-        }).format(new Date(ms));
+        var day = new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, day: 'numeric', month: 'short' }).format(new Date(ms));
+        var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date(ms));
+        var hour = NaN;
+        var minute = '';
+        for (var i = 0; i < parts.length; i += 1) {
+            if (parts[i].type === 'hour') hour = Number(parts[i].value) % 24;
+            if (parts[i].type === 'minute') minute = parts[i].value;
+        }
+        if (!day || !Number.isInteger(hour) || !/^\d{2}$/.test(minute)) return '';
+        return day + ', ' + (hour % 12 === 0 ? 12 : hour % 12) + ':' + minute + ' ' + (hour < 12 ? 'a.m.' : 'p.m.');
     } catch (_) {
         return '';
     }

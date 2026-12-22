@@ -2,9 +2,13 @@
  *
  * An OPERATIONAL TOOL, not a landing page. Someone is holding a phone one-handed
  * in a dark venue or in direct sun with a queue in front of them, so: a huge
- * camera area, results that read from arm's length, unambiguous green/amber/red,
- * and a Continue button big enough to hit without looking. Minimal Orbiventt
- * identity is enough — nobody at a door needs marketing.
+ * camera area, results that read from arm's length, unambiguous green/amber/red
+ * grounds and icons, and a Continue button big enough to hit without looking.
+ * Minimal Orbiventt identity is enough — nobody at a door needs marketing.
+ *
+ * The chrome speaks the app's system (assets/css/tokens.css): the type roles
+ * and the one size scale, the button family, the round icon action, the one
+ * phone gutter. The camera itself is not styled here.
  */
 
 :root {
@@ -28,47 +32,77 @@ html, body {
     height: 100%;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--orb-font-body);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
 }
-
-h1, h2, .result__title { font-family: var(--orb-font-display); letter-spacing: -0.01em; }
+/* Never a synthetic bold: every weight used here is a real loaded one. */
+html { font-synthesis: style; }
 
 /* Keyboard focus: always visible, never removed. */
 :focus-visible { outline: 2px solid var(--orb-focus); outline-offset: 3px; }
 
-body { display: flex; flex-direction: column; overflow: hidden; }
+body { display: flex; flex-direction: column; overflow: hidden; font: var(--orb-type-body); }
 [hidden] { display: none !important; }
 
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* The section label: the app's one eyebrow (UPPERCASE mono). */
 .brand {
-    font-family: var(--orb-font-display); font-size: 1rem; font-weight: 600;
+    font: var(--orb-type-eyebrow); letter-spacing: var(--orb-track-eyebrow); text-transform: uppercase;
     color: var(--orb-brand-text);
 }
 
 /* ── Bootstrap / fatal panels ─────────────────────────────────────────────── */
+/* The site's one phone gutter, and the safe areas (the page is edge to edge). */
 .panel {
     flex: 1; display: flex; flex-direction: column; justify-content: center;
-    gap: 0.85rem; padding: 2rem 1.5rem; text-align: center;
+    gap: 14px;
+    padding: calc(32px + env(safe-area-inset-top)) max(var(--orb-gutter), env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--orb-gutter), env(safe-area-inset-left));
+    text-align: center;
 }
-.panel h1 { font-size: 1.45rem; line-height: 1.25; }
-.panel .sub { color: var(--muted); font-size: 1rem; }
-.panel .meta { color: var(--muted); font-size: 0.9rem; }
+.panel h1 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); }
+.panel .sub { color: var(--muted); font: var(--orb-type-body); }
+.panel .meta { color: var(--muted); font: var(--orb-type-body-sm); font-variant-numeric: tabular-nums; }
 
+/* ── Buttons — the app's one family ───────────────────────────────────────── */
+/* `.btn` is THE action of the screen: the 52 px gradient pill. Every other
+ * action is `.btn--ghost` (the secondary: a white pill with a border, since it
+ * stands on the page). Stacked buttons share one width. */
 .btn {
-    display: block; width: 100%; max-width: 420px; margin: 0.4rem auto 0;
-    padding: 1.05rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--orb-radius-sm);
-    background: var(--orb-gradient-primary); color: var(--orb-on-primary);
-    box-shadow: var(--orb-shadow-primary);
-    font-family: var(--orb-font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 420px; min-height: var(--orb-btn-h-lg);
+    margin: 6px auto 0;
+    padding: 8px var(--orb-btn-pad-lg);
+    border: 1px solid var(--orb-primary-rim); border-radius: var(--orb-btn-radius);
+    background: var(--orb-primary-sheen), var(--orb-gradient-primary);
+    color: var(--orb-on-primary);
+    font: var(--orb-type-button-lg);
+    cursor: pointer;
 }
-/* Every action that is not THE action of the screen is an outline button. */
-.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--orb-border-strong); box-shadow: none; }
+.btn:active { opacity: 0.85; }
+.btn--ghost {
+    background: var(--orb-surface);
+    border-color: var(--orb-btn-secondary-border);
+    color: var(--text);
+}
+/* ONE disabled look for every button: neutral, opaque and still legible. */
+.btn[disabled], .btn[aria-disabled="true"] {
+    background: var(--orb-btn-disabled-bg);
+    border-color: var(--orb-btn-disabled-border);
+    color: var(--orb-btn-disabled-ink);
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+    cursor: not-allowed;
+}
 
 .counter {
-    display: inline-block; margin: 0 auto; padding: 0.3rem 0.85rem;
+    display: inline-block; margin: 0 auto; padding: 5px 14px;
     background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px;
-    color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums;
+    color: var(--muted); font: var(--orb-type-meta-lg); font-variant-numeric: tabular-nums;
 }
 
 /* ── Scanner ──────────────────────────────────────────────────────────────── */
@@ -81,18 +115,40 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 
 .scanner__bar {
     position: relative; z-index: 2; display: flex; align-items: center;
-    justify-content: space-between; gap: 0.75rem;
+    justify-content: space-between; gap: 12px;
     /* A dark scrim over the live camera: what sits on it stays white. */
-    padding: 0.35rem 0.6rem 0.35rem 1rem; background: rgba(10, 4, 16, 0.78); color: #fff;
+    /* The close disc carries a 3 px margin, so its edge lands on the gutter. */
+    padding: calc(6px + env(safe-area-inset-top)) max(calc(var(--orb-gutter) - 3px), env(safe-area-inset-right)) 6px max(var(--orb-gutter), env(safe-area-inset-left));
+    background: rgba(10, 4, 16, 0.78); color: #fff;
 }
-.scanner__bar .name { font-size: 0.95rem; font-weight: 600; }
-/* Used on the camera bar (white, from the bar) and on the light Ingresos
- * panel (the page ink): the colour always comes from where it sits. */
+.scanner__bar .name {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: var(--orb-type-body-strong);
+}
+/* A QUIET text button (the app's quiet variant). On the camera bar it is
+ * white (from the bar); on the light Ingresos panel it is the brand ink. */
 .scanner__close {
     background: none; border: none; color: inherit;
     min-height: var(--orb-tap); min-width: var(--orb-tap);
-    font-family: var(--orb-font-body); font-size: 0.9375rem; font-weight: 600; padding: 0.4rem 0.6rem; cursor: pointer;
+    font: var(--orb-type-button); padding: 6px 10px; cursor: pointer;
 }
+/* Its label ends on the list's right edge (the padding stays as touch area). */
+.history-head .scanner__close { color: var(--orb-brand-text); margin-right: -10px; }
+
+/* THE round icon action — the app's header button: deep-violet disc, solid
+ * rim, white glyph; 38 px drawn, 44 px to the touch (the ::after ring). Used
+ * for "Cerrar scanner", the close of this full page. */
+.icon-btn {
+    position: relative; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    width: var(--orb-icon-btn-size); height: var(--orb-icon-btn-size); margin: 3px;
+    padding: 0; border: 1px solid var(--orb-icon-btn-rim); border-radius: 50%;
+    background: var(--orb-icon-btn-fill); color: var(--orb-icon-btn-ink);
+    cursor: pointer;
+}
+.icon-btn::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:active { opacity: 0.85; }
 
 /* Reticle — a target, not decoration: it tells the operator where to aim. */
 .reticle {
@@ -106,33 +162,49 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 .result {
     position: absolute; inset: 0; z-index: 5;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 0.6rem; padding: 2rem 1.5rem; text-align: center;
+    gap: 10px;
+    padding: 32px max(var(--orb-gutter), env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--orb-gutter), env(safe-area-inset-left));
+    text-align: center;
 }
 /* Opaque light grounds, one per outcome, so the answer reads from arm's
- * length by its colour as well as by its words. */
+ * length by its colour as well as by its words. The colour rides on the
+ * ground, the top edge and the round icon; the words stay in the ink (the
+ * app's red policy: no red or amber sentences). */
 .result--ok      { background: var(--orb-ok-surface); border-top: 6px solid var(--ok); }
 .result--warn    { background: var(--orb-warn-surface); border-top: 6px solid var(--warn); }
 .result--error   { background: var(--orb-error-surface); border-top: 6px solid var(--error); }
 .result--offline { background: var(--surface-alt); border-top: 6px solid var(--muted); }
 
-.result__title { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1.15; }
-.result--ok    .result__title { color: var(--ok); }
-.result--warn  .result__title { color: var(--warn); }
-.result--error .result__title { color: var(--error); }
+/* Decorative: the title says the outcome, so where the alt-text syntax is
+ * supported the glyph is silent to screen readers (the first `content` is
+ * the fallback for engines without it). */
+.result::before {
+    content: '!'; content: '!' / '';
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; margin-bottom: 4px; border-radius: 50%;
+    background: var(--muted); color: #fff;
+    font-family: var(--orb-font-body); font-size: var(--orb-fs-32); font-weight: 700; line-height: 1;
+}
+.result--ok::before    { content: '\2713'; content: '\2713' / ''; background: var(--ok); }
+.result--warn::before  { background: var(--warn); }
+.result--error::before { content: '\2715'; content: '\2715' / ''; background: var(--error); }
 
-.result__line   { font-size: 1.15rem; font-weight: 600; }
-.result__detail { color: var(--muted); font-size: 1rem; }
-.result .btn    { margin-top: 1.25rem; }
+.result__title { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); color: var(--text); }
+
+.result__line   { font: var(--orb-type-row-title); }
+.result__detail { color: var(--muted); font: var(--orb-type-body); font-variant-numeric: tabular-nums; }
+.result .btn    { margin-top: 20px; }
 
 .error-box {
-    max-width: 420px; margin: 0 auto; padding: 1rem 1.1rem;
+    max-width: 420px; margin: 0 auto; padding: 16px;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--orb-radius-md);
+    text-align: left;
 }
-.error-box h2 { font-size: 1.05rem; margin-bottom: 0.35rem; }
-.error-box p  { color: var(--muted); font-size: 0.92rem; }
+.error-box h2 { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); margin-bottom: 6px; }
+.error-box p  { color: var(--muted); font: var(--orb-type-body-sm); }
 
 @media (min-width: 720px) {
-    .panel h1 { font-size: 1.75rem; }
+    .panel h1 { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); }
     .reticle { width: 300px; }
 }
 
@@ -143,29 +215,39 @@ body { display: flex; flex-direction: column; overflow: hidden; }
     display: flex; align-items: center; justify-content: space-between;
     width: 100%; max-width: 480px; margin: 0 auto;
 }
-.scanner__bar-actions { display: flex; gap: 0.5rem; align-items: center; }
-
-.history-search {
-    width: 100%; max-width: 480px; margin: 0.25rem auto 0;
-    min-height: 48px; padding: 0.85rem 1rem; border-radius: var(--orb-radius-sm);
-    border: 1px solid var(--orb-border-strong); background: var(--surface);
-    color: var(--text); font-family: var(--orb-font-body); font-size: 1rem;
+/* "Ingresos" is this screen's title here, not a label. */
+.history-head .brand {
+    font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); text-transform: none;
+    color: var(--text);
 }
+.scanner__bar-actions { display: flex; gap: 8px; align-items: center; }
+
+/* 16 px text (iOS Safari never zooms on focus), a fixed border width (focus
+ * recolours it, never resizes it), the brand caret. */
+.history-search {
+    width: 100%; max-width: 480px; margin: 4px auto 0;
+    min-height: var(--orb-btn-h-lg); padding: 13px 16px; border-radius: var(--orb-radius-sm);
+    border: 1px solid var(--orb-border-strong); background: var(--surface);
+    color: var(--text); font: var(--orb-type-input);
+    caret-color: var(--primary);
+    -webkit-appearance: none; appearance: none;
+}
+.history-search:focus { border-color: var(--primary); }
 .history-search::placeholder { color: var(--muted); opacity: 1; }
 
 .history-list {
-    width: 100%; max-width: 480px; margin: 0.25rem auto 0;
-    display: flex; flex-direction: column; gap: 0.5rem; text-align: left;
+    width: 100%; max-width: 480px; margin: 4px auto 0;
+    display: flex; flex-direction: column; gap: 8px; text-align: left;
 }
 .history-row {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--orb-radius-sm); padding: 0.7rem 0.9rem;
+    border-radius: var(--orb-radius-sm); padding: 12px 14px;
 }
 /* Struck through and muted — no opacity, so the text keeps its contrast. */
 .history-row--reverted .history-row__title { color: var(--muted); }
 .history-row--reverted .history-row__title { text-decoration: line-through; }
-.history-row__title { font-size: 1rem; font-weight: 700; }
-.history-row__line { color: var(--muted); font-size: 0.875rem; margin-top: 1px; }
+.history-row__title { font: var(--orb-type-row-title); }
+.history-row__line { color: var(--muted); font: var(--orb-type-body-sm); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

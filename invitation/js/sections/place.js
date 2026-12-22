@@ -17,7 +17,8 @@ export function renderPlace(id, heading, data, ctx) {
 
     const dateText = formatLongDate(data.startsAt.ms, ctx.locale, ctx.timeZone);
     const timeText = formatTime(data.startsAt.ms, ctx.locale, ctx.timeZone);
-    const when = [dateText, timeText ? timeText + ' h' : ''].filter(Boolean).join(' · ');
+    // "sábado, 17 de abril de 2027 · 5:00 p.m." — the app's 12-hour clock.
+    const when = [dateText, timeText].filter(Boolean).join(' · ');
 
     return section(id, heading, ctx, [
         when
