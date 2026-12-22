@@ -107,9 +107,11 @@ describe('the retired looks stay retired', () => {
     });
 
     test('the primary gradient is the app\'s violet→blue, declared exactly once', () => {
-        // The app's PRIMARY_GRADIENT (brandGradient), corner to corner.
+        // The app's PRIMARY_GRADIENT (brandGradient): corner to corner of a
+        // wide pill is about 99°, so 100deg (never `to bottom right`, which
+        // runs almost vertically on a wide box).
         assert.equal(token('gradient-primary'),
-            'linear-gradient(to bottom right, #8A18EA 0%, #3826CE 50%, #1E74E6 100%)');
+            'linear-gradient(100deg, #8A18EA 0%, #3826CE 50%, #1E74E6 100%)');
         for (const rel of SITE_CSS.slice(1)) {
             assert.equal(/#8A18EA/i.test(read(rel)), false, `${rel} re-declares the gradient`);
         }
