@@ -23,10 +23,10 @@
  * listener (never an inline `onerror`, which the page's CSP forbids), leaving
  * the band collapsed rather than a broken-icon hole mid-invitation.
  */
-import { el } from '../dom.js?v=20261220a';
-import { resolveImage } from '../security.js?v=20261220a';
-import { framedArt } from '../framing.js?v=20261220a';
-import { INTERLUDE_SLOTS } from '../config.js?v=20261220a';
+import { el } from '../dom.js?v=20261221a';
+import { resolveImage } from '../security.js?v=20261221a';
+import { framedArt } from '../framing.js?v=20261221a';
+import { INTERLUDE_SLOTS } from '../config.js?v=20261221a';
 
 /** Fallback intrinsic size, used only if a template declares no placement. */
 const BAND_W = 1600;
