@@ -107,8 +107,9 @@ describe('the retired looks stay retired', () => {
     });
 
     test('the primary gradient is the app\'s violet→blue, declared exactly once', () => {
+        // The app's PRIMARY_GRADIENT (brandGradient), corner to corner.
         assert.equal(token('gradient-primary'),
-            'linear-gradient(100deg, #8A18EA 0%, #5A18D4 27%, #3826CE 50%, #2348D6 74%, #1E74E6 100%)');
+            'linear-gradient(to bottom right, #8A18EA 0%, #3826CE 50%, #1E74E6 100%)');
         for (const rel of SITE_CSS.slice(1)) {
             assert.equal(/#8A18EA/i.test(read(rel)), false, `${rel} re-declares the gradient`);
         }
@@ -252,15 +253,17 @@ describe('contrast', () => {
     });
 
     test('white button text holds 4.5:1 on the primary gradient except its last blue stop (documented)', () => {
-        // The gradient is the app's and is not altered here. Its four darker
-        // stops clear 4.5:1 with white; the final stop (#1E74E6) sits just
-        // under it, at the far right edge, where a centred label does not
-        // reach. This test pins those facts so a future palette change that
+        // The gradient is the app's and is not altered here. The final stop
+        // (#1E74E6) sits just under 4.5:1, at the far corner, where a centred
+        // label does not reach. This test pins those facts so a future palette change that
         // makes the button genuinely hard to read fails loudly.
+        // Three stops since 2026-12-21 (the app's PRIMARY_GRADIENT): the two
+        // darker ones clear 4.5:1 with white; the last blue sits in the far
+        // corner, where a centred label does not reach.
         const stops = token('gradient-primary').match(/#[0-9A-Fa-f]{6}/g);
-        assert.equal(stops.length, 5);
-        for (const stop of stops.slice(0, 4)) assert.ok(contrast('#FFFFFF', stop) >= 4.5, stop);
-        assert.ok(contrast('#FFFFFF', stops[4]) >= 4.3, stops[4]);
+        assert.equal(stops.length, 3);
+        for (const stop of stops.slice(0, 2)) assert.ok(contrast('#FFFFFF', stop) >= 4.5, stop);
+        assert.ok(contrast('#FFFFFF', stops[2]) >= 4.3, stops[2]);
     });
 });
 
@@ -425,7 +428,12 @@ describe('one button family, one disabled look', () => {
         assert.equal(token('btn-h-lg'), '52px');
         assert.equal(token('btn-radius'), '999px');
         assert.equal(token('btn-disabled-bg'), 'var(--orb-surface-raised)');
-        assert.equal(token('btn-disabled-border'), 'var(--orb-border)');
+        // Flat, like the app's BUTTON_DISABLED: the border is the fill itself.
+        assert.equal(token('btn-disabled-border'), 'var(--orb-btn-disabled-bg)');
+        // The live secondary is WHITE with a border (the app's BUTTON_SECONDARY),
+        // so it never reads like the disabled surface.
+        assert.equal(token('btn-secondary-bg'), 'var(--orb-surface)');
+        assert.equal(token('btn-secondary-border'), 'var(--orb-border)');
         assert.equal(token('btn-disabled-ink'), 'var(--orb-text-disabled)');
         assert.equal(token('text-disabled').toUpperCase(), '#615B7A');
         for (const surface of ['bg', 'surface', 'surface-2', 'surface-raised']) {

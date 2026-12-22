@@ -104,10 +104,6 @@ footer a:hover { color: var(--orb-text); }
     filter: none;
     border-color: var(--orb-brand-line);
 }
-/* A secondary that stands on the page itself (not on a card) is white, so it
- * reads as a control against the lavender page. */
-.page-preview .btn.secondary,
-.page-preview #rsvpCta:not(.hidden) ~ #openApp { background: var(--orb-surface); }
 
 /* ONE disabled look for every button: neutral, opaque and still legible. */
 .btn[disabled], .btn[aria-disabled="true"] {

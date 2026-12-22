@@ -108,9 +108,11 @@
     --orb-brand-tint: rgba(124, 58, 237, 0.10);
     --orb-brand-line: rgba(124, 58, 237, 0.45);
 
-    /* THE primary button fill: the app's violet→blue CTA gradient. One
-     * primary per screen; its label is white. */
-    --orb-gradient-primary: linear-gradient(100deg, #8A18EA 0%, #5A18D4 27%, #3826CE 50%, #2348D6 74%, #1E74E6 100%);
+    /* THE primary button fill: the app's PRIMARY_GRADIENT (violet → indigo →
+     * electric blue, corner to corner, like the app's start {0,0} → end {1,1}).
+     * One primary per screen; its label is white. (2026-12-21: one primary
+     * look in the app and the web.) */
+    --orb-gradient-primary: linear-gradient(to bottom right, #8A18EA 0%, #3826CE 50%, #1E74E6 100%);
     --orb-on-primary: #FFFFFF;
     /* The app's AppButton surface: a thin glass rim, and a top sheen laid OVER
      * the gradient (`background: var(--orb-primary-sheen), var(--orb-gradient-primary)`).
@@ -138,11 +140,12 @@
 
     /* ── Buttons — ONE family (the app's AppButton) ─────────────────────── */
     /* primary    gradient pill + sheen, white label (one per screen)
-     * secondary  surface-2 pill (white when it sits on the page itself), a
-     *            1px border, ink label
+     * secondary  WHITE pill, a 1px border, ink label (the app's
+     *            BUTTON_SECONDARY: it stands out; the disabled one sinks)
      * quiet      text only, brand-text label
-     * disabled   ONE look for every variant: the raised neutral surface, the
-     *            border, the disabled ink — no gradient, no glow, no opacity.
+     * disabled   ONE look for every variant (the app's BUTTON_DISABLED): the
+     *            raised neutral surface with no visible border, the disabled
+     *            ink — flat: no gradient, no glow, no opacity.
      * Heights: md 44 (in content), lg 52 (the main action of a screen). */
     --orb-btn-h-sm: 36px;
     --orb-btn-h-md: 44px;
@@ -151,10 +154,10 @@
     --orb-btn-pad-md: 18px;
     --orb-btn-pad-lg: 24px;
     --orb-btn-radius: 999px;
-    --orb-btn-secondary-bg: var(--orb-surface-2);
+    --orb-btn-secondary-bg: var(--orb-surface);
     --orb-btn-secondary-border: var(--orb-border);
     --orb-btn-disabled-bg: var(--orb-surface-raised);
-    --orb-btn-disabled-border: var(--orb-border);
+    --orb-btn-disabled-border: var(--orb-btn-disabled-bg);
     --orb-btn-disabled-ink: var(--orb-text-disabled);
 
     /* ── Round icon action (back, close of a full page, share) ──────────── */
