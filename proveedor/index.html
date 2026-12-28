@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <!-- CONTENT SECURITY POLICY — the reply page's (rsvp/index.html), with ONE
+         addition: `img-src` also names `blob:`, because the photo a provider
+         picks is decoded and previewed on their own phone before it is sent.
+         One host only, this deployment's Supabase project: `connect-src` for
+         the three provider RPCs and the photo upload, `img-src` for the event
+         cover, the organizer's avatar and the provider photos. No CDN, no
+         analytics, no inline script or style, no <form>.
+         The project ref is the token `devToProd()` rewrites on promotion. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://mfaymuisnpfdolqogktx.supabase.co; font-src 'self'; connect-src https://mfaymuisnpfdolqogktx.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <!-- The invitation code travels in this page's FRAGMENT. `no-referrer`
+         guarantees it cannot leak through a Referer header on any navigation
+         this page starts (the map link, the store link, a provider's page). -->
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <!-- ENV-SPECIFIC: deployment base path. Rewritten to "/" on promotion. -->
+    <base href="/vyvent-legal/">
+    <!-- PERMANENT, both environments. A reply page for one provider's
+         invitation has no business in a search index. -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- GENERIC METADATA. The document is static and shared by every
+         invitation, so the title and the preview describe the PRODUCT, never
+         the event and never the code. main.js never rewrites the title. -->
+    <title>Invitación de proveedor · Orbiventt</title>
+    <meta name="description" content="Abre tu invitación para ver el evento y confirmar tu participación. No necesitas una cuenta.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Orbiventt">
+    <meta property="og:title" content="Te invitaron como proveedor a un evento en Orbiventt">
+    <meta property="og:description" content="Abre tu invitación para ver el evento y confirmar tu participación. No necesitas una cuenta.">
+    <meta property="og:image" content="https://cosioyair.github.io/vyvent-legal/invitation/assets/og-invitation.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Te invitaron como proveedor a un evento en Orbiventt">
+    <meta name="twitter:description" content="Abre tu invitación para ver el evento y confirmar tu participación. No necesitas una cuenta.">
+
+    <!-- SHARED. The Orbiventt design tokens: one file for the whole site. -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261221a">
+    <!-- The reply page's sheet IS this page's base (cards, buttons, fields,
+         itinerary), so the two can never look different; the second sheet
+         adds only what a provider needs. -->
+    <link rel="stylesheet" href="rsvp/css/rsvp.css?v=20261221a">
+    <link rel="stylesheet" href="proveedor/css/proveedor.css?v=20261221a">
+
+    <!-- ENV-SPECIFIC. The single environment boundary for the whole site. -->
+    <script src="env.js?v=20261221a"></script>
+    <!-- SHARED app distribution: the store listings and which one this device needs. -->
+    <script src="app-store-links.js?v=20261221a"></script>
+</head>
+<body>
+    <div class="env-badge" id="envBadge" hidden>DEV</div>
+
+    <main class="rsvp-page">
+        <!-- First paint. Replaced by the page or by a controlled state. -->
+        <div class="rsvp-loading" id="prov-loading" role="status">
+            <span class="rsvp-loading__mark" aria-hidden="true"></span>
+            <p class="rsvp-loading__text">Buscando tu invitación…</p>
+        </div>
+
+        <!-- Everything else is rendered here by ui.js through the
+             allowlisted element builder. No markup is ever built from text. -->
+        <div id="prov-root" hidden></div>
+
+        <noscript>
+            <div class="rsvp-noscript">
+                <p class="rsvp-brand">Orbiventt</p>
+                <h1>Invitación de proveedor</h1>
+                <p>Esta página necesita JavaScript para mostrar tu invitación y enviar tu respuesta.</p>
+            </div>
+        </noscript>
+
+        <footer class="rsvp-footer">
+            <p>Orbiventt</p>
+        </footer>
+    </main>
+
+    <script type="module" src="proveedor/js/main.js?v=20261221a"></script>
+</body>
+</html>

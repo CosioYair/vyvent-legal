@@ -39,7 +39,7 @@ const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const EXEMPT = new Set(['dev-open-app-check.html']);
 const PAGES = readdirSync(ROOT)
     .filter((name) => name.endsWith('.html') && !EXEMPT.has(name))
-    .concat(['invitation/index.html', 'rsvp/index.html', 'check-in/index.html'])
+    .concat(['invitation/index.html', 'rsvp/index.html', 'proveedor/index.html', 'check-in/index.html'])
     .sort();
 
 /* The stylesheets that make up the site's own interface. */
@@ -47,6 +47,7 @@ const SITE_CSS = [
     'assets/css/tokens.css',
     'assets/css/site.css',
     'rsvp/css/rsvp.css',
+    'proveedor/css/proveedor.css',
     'check-in/css/scanner.css',
     'invitation/css/base.css',
 ];
@@ -64,7 +65,7 @@ describe('every page uses the shared tokens', () => {
             'terms-of-service.html', 'delete-account.html']) {
             assert.ok(PAGES.includes(page), `${page} is missing from the scan`);
         }
-        assert.equal(PAGES.length >= 9, true);
+        assert.equal(PAGES.length >= 10, true);
     });
 
     for (const page of PAGES) {
@@ -99,7 +100,7 @@ describe('the retired looks stay retired', () => {
     test('page stylesheets declare no palette of their own', () => {
         // Colours come from tokens.css. The only literals allowed elsewhere
         // are pure black/white (the photo viewer, the camera, the QR panel).
-        for (const rel of ['assets/css/site.css', 'rsvp/css/rsvp.css', 'check-in/css/scanner.css']) {
+        for (const rel of ['assets/css/site.css', 'rsvp/css/rsvp.css', 'proveedor/css/proveedor.css', 'check-in/css/scanner.css']) {
             const hexes = (stripComments(read(rel)).match(/#[0-9a-fA-F]{3,8}\b/g) || [])
                 .filter((h) => !/^#(000|000000|fff|ffffff)$/i.test(h));
             assert.deepEqual(hexes, [], `${rel} hard-codes ${hexes.join(', ')}`);
@@ -308,6 +309,7 @@ const MONO_ROLES = ['eyebrow', 'status', 'code'];
 const OWNED = {
     'assets/css/site.css': () => true,
     'rsvp/css/rsvp.css': () => true,
+    'proveedor/css/proveedor.css': () => true,
     'check-in/css/scanner.css': () => true,
     'invitation/css/base.css': (sel) => /inv-state|inv-loading|env-badge|:root:has/.test(sel),
 };
@@ -321,6 +323,7 @@ const MONO_ALLOWED = {
         '.rsvp-brand, .rsvp-eyebrow, .rsvp-card .rsvp-passes__heading',
         '.rsvp-code-input input', '.rsvp-pass__badge', '.rsvp-code', '.env-badge',
     ],
+    'proveedor/css/proveedor.css': [],
     'check-in/css/scanner.css': ['.brand'],
     'invitation/css/base.css': ['.env-badge'],
 };

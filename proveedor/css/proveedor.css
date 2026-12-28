@@ -1,0 +1,112 @@
+/* INVITACIÓN DE PROVEEDOR — what this page adds to the reply page's look.
+ *
+ * rsvp/css/rsvp.css is loaded first and gives the cards, the button family,
+ * the fields, the banners and the itinerary. Here: the vertical rhythm, the
+ * service chips, the provider card and the photo row.
+ *
+ * SPACING BELONGS TO THE CONTAINER. `.prov-app` and `.prov-stack` separate
+ * their children with `gap` and zero the children's own margins, so a node
+ * that is absent or hidden never leaves two others touching.
+ *
+ * Every colour, size and radius is a token; no inline style exists (CSP).
+ */
+
+:root { color-scheme: light; font-synthesis: style; }
+
+.prov-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.prov-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.prov-app > *, .prov-app .prov-stack > * { margin: 0; }
+/* A field is a group too: label, control, hint and error share one gap. */
+.prov-app .rsvp-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.prov-app .rsvp-field > * { margin: 0; }
+/* Opening a screen scrolls to it: leave air above the card. */
+.prov-answer { scroll-margin-top: 16px; }
+
+/* Names, addresses and titles people typed: long words break, never overflow. */
+.prov-wrap, .prov-card__name, .prov-card__service { overflow-wrap: anywhere; }
+
+/* ── The event ──────────────────────────────────────────────────────────── */
+.prov-role {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px;
+    padding: 12px 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+    font: var(--orb-type-body-sm); color: var(--muted);
+}
+.prov-role strong { font: var(--orb-type-body-strong); color: var(--ink); overflow-wrap: anywhere; }
+.prov-message { padding: 12px 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt); }
+.rsvp-card .prov-message p { margin: 0; }
+.prov-message__lead { font: var(--orb-type-body-sm); color: var(--muted); }
+.prov-message__text { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ── The provider card ──────────────────────────────────────────────────── */
+.prov-card {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    padding: 14px; border: 1px solid var(--line); border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.prov-card__head { display: flex; align-items: center; gap: 12px; }
+.prov-card__who { flex: 1; min-width: 0; }
+.rsvp-card .prov-card p { margin: 0; }
+.prov-card__name { font: var(--orb-type-row-title); }
+.prov-card__service { font: var(--orb-type-body-sm); color: var(--muted); }
+.prov-card__contact { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font: var(--orb-type-body-sm); }
+.prov-card__contact li { display: flex; align-items: flex-start; gap: 10px; }
+.prov-card__contact .rsvp-icon { width: 20px; height: 20px; color: var(--accent-ink); }
+.prov-card__contact span, .prov-card__contact a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.prov-avatar {
+    position: relative; flex: none; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--surface-raised); object-fit: cover;
+}
+.prov-avatar__ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prov-avatar__text { position: relative; font: var(--orb-type-stat); }
+.prov-avatar--dark, .prov-avatar--neutral { color: var(--ink); }
+.prov-avatar--light { color: var(--orb-on-primary); }
+
+/* ── The form ───────────────────────────────────────────────────────────── */
+.prov-form { gap: 20px; }
+.prov-field-title { font: var(--orb-type-body-sm-strong); }
+
+/* The services: two EQUAL columns across the card, every chip as tall as its
+ * row; an odd last one takes the whole row, so both edges stay straight. */
+.prov-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rsvp-field .prov-chip { position: relative; display: block; margin: 0; cursor: pointer; }
+.prov-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* The radio covers its chip, invisible: focusing it never scrolls the page. */
+.rsvp-field .prov-chip input {
+    position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer;
+}
+.prov-chip__face {
+    display: flex; align-items: center; gap: 10px;
+    height: 100%; min-height: var(--orb-btn-h-lg); padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: var(--orb-radius-sm); background: var(--surface);
+    font: var(--orb-type-body-sm-strong); color: var(--ink);
+}
+.prov-chip__face .rsvp-icon { width: 22px; height: 22px; color: var(--accent-ink); }
+.prov-chip__label { min-width: 0; overflow-wrap: break-word; }
+/* The second line of the border is a shadow: choosing never moves anything. */
+.prov-chip input:checked + .prov-chip__face {
+    border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--orb-brand-tint); color: var(--accent-ink);
+}
+.prov-chip input:focus-visible + .prov-chip__face { outline: 2px solid var(--orb-focus); outline-offset: 2px; }
+
+.prov-photo { display: flex; align-items: center; gap: 16px; }
+.prov-photo .prov-avatar { width: 88px; height: 88px; }
+.prov-photo__actions { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.prov-photo__actions .rsvp-btn { margin: 0; min-height: var(--orb-btn-h-md); font: var(--orb-type-button); }
+
+.prov-notice { padding: 12px 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt); font: var(--orb-type-body-sm); }
+
+.prov-prefix { position: relative; }
+.prov-prefix span {
+    position: absolute; left: 14px; top: 0; bottom: 0; display: flex; align-items: center;
+    font: var(--orb-type-input); color: var(--muted); pointer-events: none;
+}
+.rsvp-field .prov-prefix input { padding-left: 36px; }
+
+/* ── After answering ────────────────────────────────────────────────────── */
+.prov-done { background: var(--orb-ok-surface); }
+.prov-done .prov-card { background: var(--surface); }
+.prov-stores { display: grid; gap: 10px; }
+.prov-stores .rsvp-btn { margin: 0; }
+.prov-stores--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }

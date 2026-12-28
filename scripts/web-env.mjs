@@ -73,6 +73,9 @@ export const SHARED_DIRS = [
   // same reason as the scanner: fragment-first code capture, sessionStorage
   // only, and a closed two-RPC allowlist must exist exactly once.
   'rsvp',
+  // The provider's reply page ("Enlace de proveedor"). It imports the reply
+  // page's modules and stylesheet, so the two must always travel together.
+  'proveedor',
 ];
 
 /**
