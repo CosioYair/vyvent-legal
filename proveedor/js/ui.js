@@ -11,14 +11,14 @@
  * The visual system is the reply page's (rsvp/css/rsvp.css: cards, buttons,
  * fields, banners, itinerary); proveedor.css adds only what is new here.
  */
-import { el, svgEl, setText, clear, paragraphs } from '../../rsvp/js/dom.js?v=20261229a';
-import { text, whenLines, mapUrl } from '../../rsvp/js/ui.js?v=20261229a';
-import { itineraryList, itineraryNode } from '../../rsvp/js/itinerary.js?v=20261229a';
+import { el, svgEl, setText, clear, paragraphs } from '../../rsvp/js/dom.js?v=20261229b';
+import { text, whenLines, mapUrl } from '../../rsvp/js/ui.js?v=20261229b';
+import { itineraryList, itineraryNode } from '../../rsvp/js/itinerary.js?v=20261229b';
 import {
     LIMITS, OTHER, linkCopy, checkCard, categoryList, categoryById, serviceLabel, initials, initialsGround, safeLink,
-} from './card.js?v=20261229a';
-import { serviceIcon } from './icons.js?v=20261229a';
-import { displayClaimCode, claimDeepLink, claimQrNode } from './claim.js?v=20261229a';
+} from './card.js?v=20261229b';
+import { serviceIcon } from './icons.js?v=20261229b';
+import { displayClaimCode, claimDeepLink, claimQrNode } from './claim.js?v=20261229b';
 
 export var COPY = {
     offline: 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.',
@@ -1006,6 +1006,20 @@ function claimNotice(claim, d) {
         : null;
 }
 
+/** The code as a reader should say it: one character at a time. */
+export function spokenClaimCode(code) {
+    return displayClaimCode(code).replace(/-/g, '').split('').join(' ');
+}
+
+/**
+ * What is on screen, as one key: when it changes between two drawings the
+ * person moved to another panel, and focus has to follow them there.
+ */
+export function panelKey(model) {
+    var m = model || {};
+    return [m.phase || '', m.view || '', m.result || ''].join('|');
+}
+
 /** The code, large and grouped, with its copy button. */
 function claimCodeBox(code, handlers, d) {
     var status = el('p', { class: 'prov-code__status', attrs: { 'aria-live': 'polite' }, document: d });
@@ -1018,10 +1032,18 @@ function claimCodeBox(code, handlers, d) {
             setText(status, done === true ? COPY.claimCopied : COPY.claimCopyFailed);
         });
     });
+    // A reader hears "Tu codigo para la app" and then the code letter by
+    // letter, not as one made-up word.
     return el('div', {
         class: 'prov-code',
+        attrs: { role: 'group', 'aria-label': COPY.claimCodeTitle },
         children: [
-            el('p', { class: 'prov-code__value', text: displayClaimCode(code), document: d }),
+            el('p', {
+                class: 'prov-code__value',
+                attrs: { 'aria-label': spokenClaimCode(code) },
+                text: displayClaimCode(code),
+                document: d,
+            }),
             copy,
             status,
         ],

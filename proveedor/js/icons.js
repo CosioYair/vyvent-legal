@@ -2,7 +2,7 @@
  * (`musical-notes`, `bed`…); each name maps to a line drawing kept here, so no
  * icon font is ever downloaded. Every path is a constant of this file: an
  * unknown name gets the neutral briefcase, never server text. */
-import { lineIcon } from '../../rsvp/js/gallery.js?v=20261229a';
+import { lineIcon } from '../../rsvp/js/gallery.js?v=20261229b';
 
 var BRIEFCASE = 'M4 8h16v12H4zM9 8V5h6v3M4 13h16';
 

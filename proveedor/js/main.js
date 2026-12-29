@@ -8,13 +8,13 @@
  *   ui.js       the model → the page
  *   app.js      what each tap does
  */
-import { createApp } from './app.js?v=20261229a';
-import { renderApp } from './ui.js?v=20261229a';
-import { resolveLink, requestTicket, uploadPhoto, respond, createClaimCode, imageUrlResolver } from './backend.js?v=20261229a';
-import { preparePhoto } from './photo.js?v=20261229a';
-import { backendConfig } from '../../rsvp/js/backend.js?v=20261229a';
-import { clear } from '../../rsvp/js/dom.js?v=20261229a';
-import { itineraryList, syncItineraryStatus } from '../../rsvp/js/itinerary.js?v=20261229a';
+import { createApp } from './app.js?v=20261229b';
+import { renderApp, panelKey } from './ui.js?v=20261229b';
+import { resolveLink, requestTicket, uploadPhoto, respond, createClaimCode, imageUrlResolver } from './backend.js?v=20261229b';
+import { preparePhoto } from './photo.js?v=20261229b';
+import { backendConfig } from '../../rsvp/js/backend.js?v=20261229b';
+import { clear } from '../../rsvp/js/dom.js?v=20261229b';
+import { itineraryList, syncItineraryStatus } from '../../rsvp/js/itinerary.js?v=20261229b';
 
 var ENV = window.__ORB_ENV__ || {};
 var LINKS = window.__ORB_APP_LINKS__ || null;
@@ -46,6 +46,8 @@ function stores() {
 var drawnPhase = null;
 /** The claim step last drawn: when it changes, focus follows it. */
 var drawnClaim = null;
+/** The panel last drawn (phase, view, result): when it changes, focus follows it. */
+var drawnPanel = null;
 
 function draw(model, handlers, scroll) {
     var page = renderApp(model, handlers, { document: document, imageUrl: imageUrl, stores: stores(), qrcode: QRCODE, now: Date.now() });
@@ -58,10 +60,19 @@ function draw(model, handlers, scroll) {
     var answer = scroll ? root.querySelector('.prov-answer') : null;
     if (answer) answer.scrollIntoView({ block: 'start', behavior: 'smooth' });
     // The tapped button was redrawn: keep the keyboard and the reader on the block.
+    var panel = panelKey(model);
     if (model.claim && model.claim !== drawnClaim) {
         var claim = root.querySelector('.prov-claim');
         if (claim) claim.focus();
+    } else if (drawnPanel !== null && panel !== drawnPanel) {
+        // Another panel replaced the one the person was on (the form, the
+        // result...): the keyboard and the reader start from its top, not
+        // from a button that no longer exists.
+        var target = root.querySelector('.prov-answer') || page;
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
     }
+    drawnPanel = panel;
     drawnClaim = model.claim;
 }
 

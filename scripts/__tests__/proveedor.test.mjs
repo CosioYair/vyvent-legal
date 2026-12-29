@@ -835,6 +835,12 @@ describe('the claim code: "Llevar mis eventos a la app"', () => {
         assert.deepEqual(p.sent(C), [{ p_card_key: KEY }]);
         assert.equal(state(p), 'claim-code');
         assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['K7M2-QX9P']);
+        // A reader hears the title and then the code one character at a time.
+        const box = p.all('.prov-code')[0];
+        assert.equal(box.getAttribute('role'), 'group');
+        assert.equal(box.getAttribute('aria-label'), 'Tu código para la app');
+        assert.equal(p.all('.prov-code__value')[0].getAttribute('aria-label'), 'K 7 M 2 Q X 9 P');
+        assert.equal(ui.spokenClaimCode('nope'), '');
 
         const opener = p.all('a').filter((a) => (a.getAttribute('href') || '').startsWith('vyvent:'));
         assert.equal(opener.length, 1);
@@ -1546,6 +1552,19 @@ describe('page', () => {
         assert.ok(motion.length > 0 && !/animation|transition/.test(CSS.slice(0, CSS.length - motion.length)), 'an animation lives outside the reduced-motion gate');
         assert.equal(/position:\s*(fixed|sticky)/.test(CSS), false, 'nothing is glued to an edge of the screen');
         assert.equal(/https?:|url\(/.test(CSS), false, 'no external request');
+    });
+
+    test('focus follows the person to another panel: the key changes with phase, view or result only', () => {
+        const base = { phase: 'ready', view: 'idle', result: null, claim: null };
+        assert.equal(ui.panelKey(base), ui.panelKey({ ...base, claim: { code: 'K7M2QX9P' }, payload: {} }));
+        for (const change of [{ view: 'form' }, { view: 'decline' }, { result: 'accepted' }, { phase: 'claimed' }]) {
+            assert.notEqual(ui.panelKey(base), ui.panelKey({ ...base, ...change }), JSON.stringify(change));
+        }
+        assert.equal(ui.panelKey(null), '||');
+        const main = stripComments(readFileSync(join(PAGE, 'js', 'main.js'), 'utf8'));
+        assert.match(main, /drawnPanel !== null && panel !== drawnPanel/);
+        assert.match(main, /target\.focus\(\{ preventScroll: true \}\)/);
+        assert.match(CSS, /\.prov-answer:focus:not\(:focus-visible\), \.prov-app:focus:not\(:focus-visible\) \{ outline: none; \}/);
     });
 
     test('the claim panel: spacing from its containers, the code never cut, focus and motion by the rules', () => {

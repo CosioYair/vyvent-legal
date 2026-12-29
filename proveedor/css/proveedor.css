@@ -196,6 +196,7 @@
     border: 1px solid var(--orb-brand-line); border-radius: var(--orb-radius-sm); background: var(--surface);
 }
 .prov-claim:focus:not(:focus-visible) { outline: none; }
+.prov-answer:focus:not(:focus-visible), .prov-app:focus:not(:focus-visible) { outline: none; }
 .prov-claim__head { gap: 4px; }
 .rsvp-card .prov-claim h3 { margin: 0; font: var(--orb-type-row-title); letter-spacing: 0; }
 .prov-claim .rsvp-btn { margin: 0; }
