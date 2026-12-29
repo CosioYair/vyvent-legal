@@ -27,7 +27,6 @@ export var COPY = {
     codeOffline: 'No pudimos verificar el código. Revisa tu conexión e inténtalo de nuevo.',
     photoUnreadable: 'No pudimos abrir esa imagen. Prueba con otra foto.',
     photoFailed: 'No pudimos guardar tu foto. Inténtalo de nuevo o continúa sin ella; podrás agregarla después.',
-    photoClaim: 'Si quieres mostrar una foto, vuelve a elegirla aquí.',
     contactNotice: 'Las personas del evento podrán ver estos datos para contactarte.',
     warningTitle: 'Este enlace es tu llave',
     warningText: 'Con este enlace puedes cambiar tu respuesta y tus datos. No lo compartas.',
@@ -181,7 +180,7 @@ function eventCard(payload, o) {
                     class: 'rsvp-event__host',
                     children: [
                         avatar ? el('img', { class: 'rsvp-event__avatar', attrs: { src: avatar, alt: '' }, document: d }) : null,
-                        el('span', { class: 'prov-wrap', text: 'Te invita ' + organizer, document: d }),
+                        el('span', { class: 'prov-wrap', text: (isListed(payload) ? 'Organiza ' : 'Te invita ') + organizer, document: d }),
                     ],
                     document: d,
                 }) : null,
@@ -300,6 +299,16 @@ function cardNode(provider, payload, o) {
 
 /* ── the question ─────────────────────────────────────────────────────────── */
 
+/** Registered by the organizer: already shown on the event, before any answer. */
+export function isListed(payload) {
+    return !!payload.invitation && payload.invitation.source === 'listed';
+}
+
+function hasContact(provider) {
+    var contact = provider && provider.contact && typeof provider.contact === 'object' ? provider.contact : {};
+    return !!(text(contact.whatsapp, 15) || text(contact.instagram, 30) || safeLink(contact.link));
+}
+
 /** This browser's own card: the link's when it owns it, else the remembered one. */
 export function ownCard(payload) {
     return (payload.card_is_yours === true && payload.card) || payload.remembered_card || null;
@@ -330,6 +339,97 @@ function promptCard(payload, handlers, o) {
         cardNode(mine, payload, o),
         error, confirm, edit, decline, notMe,
     ], d, null, { 'data-view': 'remembered' });
+}
+
+/**
+ * The question for a provider the organizer registered. While it is pending
+ * they are on the event; after a decline they are not, and this asks again.
+ * A browser that remembers its owner's card asks about THAT card, apart.
+ */
+function listedNodes(payload, handlers, o) {
+    var d = o.document;
+    var invitation = payload.invitation;
+    var again = invitation.response_status === 'declined';
+    var organizer = organizerName(payload) || 'El organizador';
+    var role = text(invitation.role_label, 80);
+    var title = text(payload.event && payload.event.title, 200);
+    var mine = ownCard(payload);
+    var shown = payload.card && payload.card_is_yours !== true ? payload.card : null;
+    var decline = again
+        ? button('Cancelar', 'quiet', handlers.onCancel, d)
+        : button('No participo en este evento', 'ghost', handlers.onDecline, d);
+
+    var intro = [
+        el('h2', { text: again ? '¿Quieres volver a aparecer?' : 'Ya formas parte de este evento', document: d }),
+        el('p', {
+            class: 'prov-wrap',
+            text: again ? 'Confirma que participas y tus datos volverán a mostrarse en el evento.'
+                : organizer + ' te registró como proveedor' + (role ? ' de ' + role : '') + ' en su evento' + (title ? ' “' + title + '”' : '') + '.',
+            document: d,
+        }),
+    ];
+    if (shown) {
+        intro.push(
+            el('p', { class: 'rsvp-muted', text: again ? 'Así aparecías:' : 'Así te ven las personas del evento:', document: d }),
+            cardNode(shown, payload, o)
+        );
+    }
+    if (!mine) {
+        return [card(intro.concat([
+            again ? null : el('p', { class: 'rsvp-muted', text: 'Al confirmar puedes corregir tus datos. No necesitas una cuenta.', document: d }),
+            button('Sí, soy yo', 'primary', handlers.onClaim, d),
+            decline,
+        ]), d, null, { 'data-view': again ? 'listed-again' : 'listed' })];
+    }
+    var error = errorLine(d);
+    var confirm = button('Sí, confirmar', 'primary', null, d);
+    var edit = button('Editar mis datos', 'ghost', handlers.onEdit, d);
+    var notMe = button('No soy yo', 'quiet', shown ? handlers.onClaim : handlers.onNotMe, d);
+    confirm.addEventListener('click', function () {
+        void send([confirm, edit, notMe, decline], error, handlers.onQuickConfirm);
+    });
+    return [
+        card(intro, d, null, { 'data-view': again ? 'listed-again' : 'listed' }),
+        card([
+            el('h2', { class: 'prov-wrap', text: '¿Eres ' + text(mine.display_name, LIMITS.NAME) + '?', document: d }),
+            el('p', { class: 'rsvp-muted', text: 'Puedes confirmar con los datos que ya guardaste en este navegador. Son los que se verán en el evento.', document: d }),
+            cardNode(mine, payload, o),
+            error, confirm, edit,
+        ].concat(again ? [notMe, decline] : [decline, notMe]), d),
+    ];
+}
+
+/** What confirming is good for. Only what already works today. */
+function benefitsCard(payload, d) {
+    var row = function (icon, title, detail) {
+        return el('li', {
+            children: [
+                serviceIcon(icon, d),
+                el('div', {
+                    children: [
+                        el('p', { class: 'prov-benefits__title', text: title, document: d }),
+                        el('p', { class: 'rsvp-muted', text: detail, document: d }),
+                    ],
+                    document: d,
+                }),
+            ],
+            document: d,
+        });
+    };
+    return card([
+        el('h2', { text: 'Lo que ganas al confirmar', document: d }),
+        el('ul', {
+            class: 'prov-benefits',
+            children: [
+                hasContact(payload.card)
+                    ? row('chat', 'Te contactan directo', 'Las personas del evento ven tus datos de contacto. Al confirmar, revisas que estén bien.')
+                    : row('chat', 'Te contactan directo', 'Agrega tu WhatsApp o tu Instagram para que las personas del evento puedan escribirte.'),
+                row('clipboard', 'Tus datos quedan listos', 'Se guardan en este navegador para que tu próxima invitación sea más rápida.'),
+                row('briefcase', 'Suma a tu perfil', 'Con este enlace podrás llevar este evento a tu perfil cuando crees tu cuenta en la app.'),
+            ],
+            document: d,
+        }),
+    ], d);
 }
 
 /* ── the card form ────────────────────────────────────────────────────────── */
@@ -391,8 +491,9 @@ function cardForm(model, handlers, o) {
     var categoryId = categoryById(categories, start.categoryId) ? start.categoryId : null;
     var accepted = payload.invitation && payload.invitation.response_status === 'accepted';
 
-    // The photo: 'keep' what is stored, 'set' a new one, 'remove' it.
-    var storedUrl = form.mode === 'mine' && form.card ? o.imageUrl('provider-cards', form.card.avatar_path) : null;
+    // The photo: 'keep' what is stored, 'set' a new one, 'remove' it. A claimed
+    // card keeps its photo too: the server carries it over to the new card.
+    var storedUrl = form.card ? o.imageUrl('provider-cards', form.card.avatar_path) : null;
     var photo = { action: 'keep' };
     var photoUrl = function () { return photo.action === 'set' ? photo.url : (photo.action === 'keep' ? storedUrl : null); };
 
@@ -532,6 +633,9 @@ function cardForm(model, handlers, o) {
     return card([
         stack([
             el('h2', { text: accepted ? 'Edita tus datos' : 'Tus datos de proveedor', document: d }),
+            form.mode === 'claim' && !accepted
+                ? el('p', { class: 'prov-wrap', text: 'Revisa los datos que puso ' + (organizerName(payload) || 'el organizador') + ' y corrige lo que haga falta.', document: d })
+                : null,
             el('p', { class: 'rsvp-muted', text: 'Así te van a reconocer en el evento. Los guardamos para tu próxima invitación en este navegador.', document: d }),
         ], d),
         fields.name.node,
@@ -555,7 +659,6 @@ function cardForm(model, handlers, o) {
                     children: [avatar, el('div', { class: 'prov-photo__actions', children: [pick, remove], document: d }), file],
                     document: d,
                 }),
-                form.mode === 'claim' && form.hadPhoto ? el('p', { class: 'rsvp-hint', text: COPY.photoClaim, document: d }) : null,
                 photoError,
             ],
             document: d,
@@ -575,14 +678,20 @@ function declineForm(model, handlers, d) {
     var note = el('textarea', { attrs: { id: 'prov-note', maxlength: LIMITS.NOTE, rows: '4', placeholder: 'Opcional' }, document: d });
     note.value = text(invitation.decline_note, LIMITS.NOTE);
     var error = errorLine(d);
-    var submit = button('Enviar respuesta', 'primary', null, d);
+    var listed = isListed(model.payload);
+    var submit = button(listed ? 'Quitarme del evento' : 'Enviar respuesta', 'primary', null, d);
     var cancel = button('Cancelar', 'quiet', handlers.onCancel, d);
     submit.addEventListener('click', function () {
         var message = valueOf(note).trim().slice(0, LIMITS.NOTE);
         void send([submit, cancel], error, function () { return handlers.onSubmitDecline(message || null); });
     });
     return card([
-        el('h2', { text: invitation.response_status === 'accepted' ? 'Ya no puedo participar' : 'No puedo participar', document: d }),
+        el('h2', {
+            text: invitation.response_status === 'accepted' ? 'Ya no puedo participar'
+                : (listed ? 'No participo en este evento' : 'No puedo participar'),
+            document: d,
+        }),
+        listed ? el('p', { text: 'Tu nombre y tus datos dejarán de mostrarse en el evento.', document: d }) : null,
         el('div', {
             class: 'rsvp-field',
             children: [
@@ -618,7 +727,8 @@ function acceptedCard(model, handlers, o, accepting) {
         el('h2', {
             class: 'prov-wrap',
             text: model.result === 'accepted' ? '¡Listo! ' + organizer + ' ya sabe que participas'
-                : (model.result === 'updated' ? 'Tus datos quedaron guardados' : 'Tu respuesta: participas'),
+                : (model.result === 'updated' ? 'Tus datos quedaron guardados'
+                    : (isListed(payload) ? 'Confirmaste tu participación' : 'Tu respuesta: participas')),
             document: d,
         }),
         el('p', { class: 'rsvp-muted', text: 'Así apareces en el evento:', document: d }),
@@ -632,11 +742,13 @@ function declinedCard(model, handlers, d, accepting) {
     var organizer = organizerName(model.payload) || 'El organizador';
     var note = text(model.payload.invitation.decline_note, LIMITS.NOTE);
     var fresh = model.result === 'declined';
+    var listed = isListed(model.payload);
     return card([
-        el('h2', { text: fresh ? 'Gracias por avisar' : 'Tu respuesta: no participas', document: d }),
-        fresh ? el('p', { class: 'prov-wrap', text: organizer + ' ya sabe que no participas.', document: d }) : null,
+        el('h2', { text: listed ? 'Ya no apareces en este evento' : (fresh ? 'Gracias por avisar' : 'Tu respuesta: no participas'), document: d }),
+        fresh ? el('p', { class: 'prov-wrap', text: (listed ? 'Gracias por avisar. ' : '') + organizer + ' ya sabe que no participas.', document: d }) : null,
+        listed && accepting ? el('p', { class: 'rsvp-muted', text: 'Si fue un error, puedes confirmar y volverás a aparecer.', document: d }) : null,
         note ? el('p', { class: 'rsvp-muted prov-wrap', text: '“' + note + '”', document: d }) : null,
-        accepting ? button('Cambiar mi respuesta', 'ghost', handlers.onChange, d) : null,
+        accepting ? button(listed ? 'Sí participo' : 'Cambiar mi respuesta', 'ghost', handlers.onChange, d) : null,
     ], d, null, { 'data-view': 'declined', role: fresh ? 'status' : null });
 }
 
@@ -684,7 +796,7 @@ function answerNodes(model, handlers, o) {
 
     if (view === 'form' && model.form) return [cardForm(model, handlers, o), warningNode(d)];
     if (view === 'decline') return [declineForm(model, handlers, d), warningNode(d)];
-    if (view === 'choose') return [promptCard(payload, handlers, o), warningNode(d)];
+    if (view === 'choose') return (isListed(payload) ? listedNodes(payload, handlers, o) : [promptCard(payload, handlers, o)]).concat(warningNode(d));
     if (status === 'accepted' && payload.card) {
         return [
             acceptedCard(model, handlers, o, accepting),
@@ -703,7 +815,7 @@ function answerNodes(model, handlers, o) {
  * @param {object} model    {phase, payload, view, form, result, entryError, retryable}
  *   phase:  'loading' | 'unavailable' | 'enter-code' | 'ready'
  *   view:   'idle' | 'choose' | 'form' | 'decline'
- *   form:   null | {mode: 'new' | 'mine' | 'claim', card, hadPhoto}
+ *   form:   null | {mode: 'new' | 'mine' | 'claim', card}
  *   result: null | 'accepted' | 'updated' | 'declined'
  * @param {object} handlers from app.js
  * @param {object} opts     {document, imageUrl, stores, now}
@@ -718,7 +830,16 @@ export function renderApp(model, handlers, opts) {
     var d = o.document;
     var children;
     if (model.phase === 'ready' && model.payload && model.payload.status === 'ok') {
-        children = [
+        var invitation = model.payload.invitation || {};
+        var greeting = isListed(model.payload) && model.view === 'idle'
+            && invitation.response_status === 'pending' && invitation.accepting_responses === true;
+        // Somebody already on the event reads that first, then the event.
+        children = greeting ? [
+            el('div', { class: 'prov-app prov-answer', children: listedNodes(model.payload, handlers, o), document: d }),
+            eventCard(model.payload, o),
+            benefitsCard(model.payload, d),
+            warningNode(d),
+        ] : [
             eventCard(model.payload, o),
             bannerNode(model.payload, d),
             el('div', { class: 'prov-app prov-answer', children: answerNodes(model, handlers, o), document: d }),

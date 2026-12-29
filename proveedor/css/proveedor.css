@@ -52,6 +52,14 @@
 .prov-card__contact .rsvp-icon { width: 20px; height: 20px; color: var(--accent-ink); }
 .prov-card__contact span, .prov-card__contact a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
+/* What confirming is good for: icon and text, one row each. */
+.prov-benefits { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.prov-benefits li { display: flex; align-items: flex-start; gap: 12px; }
+.prov-benefits li > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.prov-benefits .rsvp-icon { flex: none; width: 24px; height: 24px; color: var(--accent-ink); }
+.rsvp-card .prov-benefits p { margin: 0; }
+.prov-benefits__title { font: var(--orb-type-body-strong); }
+
 .prov-avatar {
     position: relative; flex: none; overflow: hidden;
     display: flex; align-items: center; justify-content: center;

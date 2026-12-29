@@ -685,9 +685,11 @@ describe('an answered link', () => {
         assert.deepEqual(p.buttons(), ['Soy yo, actualizar mis datos', 'Ya no puedo participar']);
         await p.tap('Soy yo, actualizar mis datos');
         assert.equal(p.id('prov-name').value, 'DJ Memo Luna');
-        assert.ok(p.text.includes(ui.COPY.photoClaim), 'the lost photo is not explained');
+        assert.ok(p.all('.prov-avatar').some((i) => (i.getAttribute('src') || '').endsWith(OLD_PATH)), 'the current photo is not shown');
+        assert.equal(/vuelve a elegirla/.test(p.text), false);
         await p.tap('Guardar mis datos');
         assert.equal(p.sent(W)[0].p_card_key, null);
+        assert.equal(p.sent(W)[0].p_avatar_path, null, 'null lets the server carry the photo over');
         assert.equal(JSON.parse(p.win.localStorage.store[session.CARD_KEY]).key, NEW_KEY);
     });
 
@@ -736,6 +738,136 @@ describe('an answered link', () => {
 });
 
 /* ── remote text, icons, colours ───────────────────────────────────────────── */
+
+describe('a provider the organizer registered (listed)', () => {
+    const HERS = { ...CARD, id: 'c9', display_name: 'Banquetes Lupita', category_id: 'catering' };
+    const listed = (over = {}) => payload({ card: HERS, ...over, invitation: { source: 'listed', role_category_id: 'catering', role_label: 'Catering', ...(over.invitation || {}) } });
+    const gone = (over = {}) => listed({ ...over, invitation: { response_status: 'declined', ...(over.invitation || {}) } });
+    const joined = (over = {}) => listed({ card_is_yours: true, ...over, invitation: { response_status: 'accepted' } });
+    const declinedOk = { status: 'ok', changed: true, response_status: 'declined' };
+
+    test('pending: says they are already in, first; shows their card, the event, two actions and the reasons', async () => {
+        const p = await open({ [R]: listed() });
+        assert.ok(p.text.startsWith('Ya formas parte de este evento'));
+        assert.ok(p.text.includes('Ana Ruiz te registró como proveedor de Catering en su evento “Boda de Ana”.'));
+        for (const s of ['Banquetes Lupita', 'WhatsApp 523312345678', 'Instagram @djmemo', 'Organiza Ana Ruiz', 'Llega a las 6 para montar', 'Lo que ganas al confirmar', ui.COPY.warningTitle]) assert.ok(p.text.includes(s), s);
+        assert.equal(/Te invit|Confirmar participación/.test(p.text), false);
+        assert.deepEqual(p.buttons(), ['Sí, soy yo', 'No participo en este evento']);
+        assert.equal(p.all('.rsvp-btn--primary').length, 1);
+    });
+
+    test('without a contact the reasons ask for one instead of claiming it is shown', async () => {
+        const bare = await open({ [R]: listed({ card: { ...HERS, contact: {} } }) });
+        assert.match(bare.text, /Agrega tu WhatsApp o tu Instagram/);
+        assert.equal(/ven tus datos de contacto/.test(bare.text), false);
+    });
+
+    test('"Sí, soy yo": the organizer\'s data and photo to correct; no key; the returned key is kept', async () => {
+        const p = await open({ [R]: [listed(), joined()], [W]: { ...RESPONDED, card_key: NEW_KEY } });
+        await p.tap('Sí, soy yo');
+        assert.match(p.text, /Revisa los datos que puso Ana Ruiz/);
+        assert.equal(p.id('prov-name').value, 'Banquetes Lupita');
+        assert.equal(p.id('prov-whatsapp').value, '523312345678');
+        assert.ok(p.id('prov-cat-catering').checked);
+        assert.ok(p.all('.prov-avatar')[0].getAttribute('src').endsWith(OLD_PATH));
+        p.id('prov-name').value = 'Banquetes Lupita MX';
+        await p.tap('Confirmar participación');
+        const [body] = p.sent(W);
+        assert.deepEqual([body.p_status, body.p_card_key, body.p_avatar_path, body.p_display_name], ['accepted', null, null, 'Banquetes Lupita MX']);
+        assert.equal(JSON.parse(p.win.localStorage.store[session.CARD_KEY]).key, NEW_KEY);
+        assert.match(p.text, /¡Listo! Ana Ruiz ya sabe que participas/);
+    });
+
+    test('its photo: "Quitar" sends empty, a new one sends its path', async () => {
+        const gonePhoto = await open({ [R]: listed(), [W]: RESPONDED });
+        await gonePhoto.tap('Sí, soy yo');
+        await gonePhoto.tap('Quitar');
+        await gonePhoto.tap('Confirmar participación');
+        assert.equal(gonePhoto.sent(W)[0].p_avatar_path, '');
+
+        const fresh = await open({ [R]: listed(), [T]: { status: 'ok', path: PATH }, upload: {}, [W]: RESPONDED }, { photo: { blob: { size: 9 }, url: 'blob:x' } });
+        await fresh.tap('Sí, soy yo');
+        await fresh.pick();
+        await fresh.tap('Confirmar participación');
+        assert.equal(fresh.sent(W)[0].p_avatar_path, PATH);
+    });
+
+    test('a browser with its own card offers it in one tap, with its key; "No soy yo" goes to the organizer\'s data', async () => {
+        const start = () => open({ [R]: [listed({ remembered_card: CARD }), joined()], [W]: RESPONDED }, { win: fakeWindow({ key: KEY }) });
+        const p = await start();
+        assert.match(p.text, /¿Eres DJ Memo Luna\?/);
+        assert.deepEqual(p.buttons(), ['Sí, confirmar', 'Editar mis datos', 'No participo en este evento', 'No soy yo']);
+        assert.equal(p.all('.rsvp-btn--primary').length, 1);
+        await p.tap('Sí, confirmar');
+        assert.deepEqual([p.sent(W)[0].p_card_key, p.sent(W)[0].p_display_name], [KEY, 'DJ Memo Luna']);
+
+        const other = await start();
+        await other.tap('No soy yo');
+        assert.equal(other.id('prov-name').value, 'Banquetes Lupita');
+        await other.tap('Confirmar participación');
+        assert.equal(other.sent(W)[0].p_card_key, null);
+    });
+
+    test('"No participo" is confirmed before it is sent, and "Cancelar" sends nothing', async () => {
+        const p = await open({ [R]: [listed(), gone()], [W]: declinedOk });
+        await p.tap('No participo en este evento');
+        assert.match(p.text, /dejarán de mostrarse en el evento/);
+        assert.equal(p.sent(W).length, 0);
+        await p.tap('Cancelar');
+        assert.equal(p.sent(W).length, 0);
+        assert.equal(p.view(), 'listed');
+        await p.tap('No participo en este evento');
+        await p.tap('Quitarme del evento');
+        assert.deepEqual([p.sent(W)[0].p_status, p.sent(W)[0].p_note], ['declined', null]);
+        assert.match(p.text, /Ya no apareces en este evento/);
+        assert.match(p.text, /Ana Ruiz ya sabe que no participas\./);
+    });
+
+    test('declined: a mistake can be undone', async () => {
+        const p = await open({ [R]: [gone(), joined()], [W]: { ...RESPONDED, card_key: NEW_KEY } });
+        assert.match(p.text, /Ya no apareces en este evento/);
+        assert.equal(/Ya formas parte|ya sabe/.test(p.text), false);
+        assert.deepEqual(p.buttons(), ['Sí participo']);
+        await p.tap('Sí participo');
+        assert.deepEqual(p.buttons(), ['Sí, soy yo', 'Cancelar']);
+        await p.tap('Sí, soy yo');
+        await p.tap('Confirmar participación');
+        assert.equal(p.sent(W)[0].p_status, 'accepted');
+    });
+
+    test('declined by the browser that owns the card: its card once, answered with the key', async () => {
+        const p = await open({ [R]: [gone({ card: CARD, card_is_yours: true }), joined()], [W]: RESPONDED }, { win: fakeWindow({ key: KEY }) });
+        await p.tap('Sí participo');
+        assert.equal(p.all('.prov-card').length, 1);
+        await p.tap('Sí, confirmar');
+        assert.equal(p.sent(W)[0].p_card_key, KEY);
+    });
+
+    test('accepted: later visits say it was confirmed', async () => {
+        const p = await open({ [R]: joined() }, { win: fakeWindow({ key: KEY }) });
+        assert.match(p.text, /Confirmaste tu participación/);
+        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
+    });
+
+    test('cancelled or finished: the banner, nothing to answer', async () => {
+        for (const [event, said] of [[{ is_cancelled: true }, /fue cancelado/], [{ is_finished: true }, /ya terminó/]]) {
+            const p = await open({ [R]: listed({ event, invitation: { accepting_responses: false } }) });
+            assert.match(p.text, said);
+            assert.deepEqual(p.buttons(), []);
+        }
+    });
+});
+
+describe('a new card on a link that already shows somebody', () => {
+    test('"No soy yo" never inherits the other person\'s photo', async () => {
+        const over = { card: CARD, card_is_yours: true, invitation: { response_status: 'declined' } };
+        const p = await open({ [R]: payload(over), [W]: { ...RESPONDED, card_key: NEW_KEY } }, { win: fakeWindow({ key: KEY }) });
+        await p.tap('Cambiar mi respuesta');
+        await p.tap('No soy yo');
+        await p.tap('Confirmar participación');
+        assert.deepEqual([p.sent(W)[0].p_card_key, p.sent(W)[0].p_avatar_path], [null, '']);
+    });
+});
 
 describe('what the server and other people wrote', () => {
     const hostile = '<img src=x onerror=alert(1)>';

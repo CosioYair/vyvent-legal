@@ -7,7 +7,8 @@
  * provider is confirming or editing the card this browser owns. "No soy yo"
  * and "Soy yo, actualizar mis datos" on somebody else's browser answer
  * WITHOUT it: the server then creates a new card, and its key replaces the
- * stored one.
+ * stored one. A provider the organizer registered ("Sí, soy yo") is the same
+ * case: nobody holds that card's key.
  */
 import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20261221a';
 import { normalizeCode } from '../../rsvp/js/session.js?v=20261221a';
@@ -174,11 +175,8 @@ export function createApp(deps) {
         onAccept: function () { show('form', { mode: 'new', card: null }); },
         onNotMe: function () { show('form', { mode: 'new', card: null }); },
         onEdit: function () { show('form', { mode: 'mine', card: ownCard(model.payload) }); },
-        /** The link's card belongs to another browser: same data, but a NEW card. */
-        onClaim: function () {
-            var card = model.payload.card;
-            show('form', { mode: 'claim', card: card, hadPhoto: !!card.avatar_path });
-        },
+        /** The link's card is the organizer's or another browser's: same data, but a NEW card. */
+        onClaim: function () { show('form', { mode: 'claim', card: model.payload.card }); },
         onPhoto: function (file) { return deps.preparePhoto(file); },
 
         /** "Sí, confirmar": this browser's card, exactly as it is stored. */
@@ -194,7 +192,11 @@ export function createApp(deps) {
         onSubmitCard: function (card) {
             return exclusively(async function () {
                 var photo = card.photo || { action: 'keep' };
-                var avatarPath = photo.action === 'remove' ? '' : null;
+                var mode = model.form && model.form.mode;
+                // A new card inherits the photo of the one it replaces. Someone
+                // who said "no soy yo" must not end up with that person's face.
+                var stranger = mode === 'new' && !!(model.payload.card && model.payload.card.avatar_path);
+                var avatarPath = photo.action === 'remove' || stranger ? '' : null;
                 if (photo.action === 'set') {
                     var sent = await sendPhoto(photo);
                     if (sent.refused) return sent.refused;
@@ -203,7 +205,7 @@ export function createApp(deps) {
                 var res = await answer({
                     status: 'accepted', name: card.name, categoryId: card.categoryId,
                     customLabel: card.customLabel, contact: card.contact, avatarPath: avatarPath,
-                }, model.form && model.form.mode === 'mine' ? cardKey : null, acceptedResult());
+                }, mode === 'mine' ? cardKey : null, acceptedResult());
                 // A refused answer may have been about the uploaded photo: send it again next time.
                 if (!res.ok) photo.path = null;
                 return res;
