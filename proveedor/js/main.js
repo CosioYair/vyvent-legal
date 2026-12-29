@@ -7,13 +7,13 @@
  *   ui.js       the model → the page
  *   app.js      what each tap does
  */
-import { createApp } from './app.js?v=20261221a';
-import { renderApp } from './ui.js?v=20261221a';
-import { resolveLink, requestTicket, uploadPhoto, respond, imageUrlResolver } from './backend.js?v=20261221a';
-import { preparePhoto } from './photo.js?v=20261221a';
-import { backendConfig } from '../../rsvp/js/backend.js?v=20261221a';
-import { clear } from '../../rsvp/js/dom.js?v=20261221a';
-import { itineraryList, syncItineraryStatus } from '../../rsvp/js/itinerary.js?v=20261221a';
+import { createApp } from './app.js?v=20261228a';
+import { renderApp } from './ui.js?v=20261228a';
+import { resolveLink, requestTicket, uploadPhoto, respond, imageUrlResolver } from './backend.js?v=20261228a';
+import { preparePhoto } from './photo.js?v=20261228a';
+import { backendConfig } from '../../rsvp/js/backend.js?v=20261228a';
+import { clear } from '../../rsvp/js/dom.js?v=20261228a';
+import { itineraryList, syncItineraryStatus } from '../../rsvp/js/itinerary.js?v=20261228a';
 
 var ENV = window.__ORB_ENV__ || {};
 var LINKS = window.__ORB_APP_LINKS__ || null;

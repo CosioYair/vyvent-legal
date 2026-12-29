@@ -10,10 +10,10 @@
  * stored one. A provider the organizer registered ("Sí, soy yo") is the same
  * case: nobody holds that card's key.
  */
-import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20261221a';
-import { normalizeCode } from '../../rsvp/js/session.js?v=20261221a';
-import { COPY, ownCard } from './ui.js?v=20261221a';
-import { answerFromCard } from './card.js?v=20261221a';
+import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20261228a';
+import { normalizeCode } from '../../rsvp/js/session.js?v=20261228a';
+import { COPY, ownCard } from './ui.js?v=20261228a';
+import { answerFromCard } from './card.js?v=20261228a';
 
 /** An uploaded photo is reused on a retry while its ticket (10 min) lives. */
 var UPLOAD_REUSE_MS = 8 * 60000;
