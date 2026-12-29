@@ -323,7 +323,7 @@ const MONO_ALLOWED = {
         '.rsvp-brand, .rsvp-eyebrow, .rsvp-card .rsvp-passes__heading',
         '.rsvp-code-input input', '.rsvp-pass__badge', '.rsvp-code', '.env-badge',
     ],
-    'proveedor/css/proveedor.css': [],
+    'proveedor/css/proveedor.css': ['.prov-code__value'],
     'check-in/css/scanner.css': ['.brand'],
     'invitation/css/base.css': ['.env-badge'],
 };

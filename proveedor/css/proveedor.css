@@ -188,12 +188,72 @@
 .prov-stores .rsvp-btn { margin: 0; }
 .prov-stores--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* ── Taking the events to the app ───────────────────────────────────────── */
+/* One panel inside the benefits card: first a single action, then the code it
+ * brought. Its border is the brand's line, so it reads as the next step. */
+.prov-claim {
+    gap: 14px; padding: 16px;
+    border: 1px solid var(--orb-brand-line); border-radius: var(--orb-radius-sm); background: var(--surface);
+}
+.prov-claim:focus:not(:focus-visible) { outline: none; }
+.prov-claim__head { gap: 4px; }
+.rsvp-card .prov-claim h3 { margin: 0; font: var(--orb-type-row-title); letter-spacing: 0; }
+.prov-claim .rsvp-btn { margin: 0; }
+
+/* The code: large, grouped, selectable in one tap, never cut. */
+.prov-code {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+    padding: 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.rsvp-card .prov-code p { margin: 0; text-align: center; }
+.prov-code__value {
+    font: var(--orb-type-code); font-size: var(--orb-fs-24); line-height: 2rem; letter-spacing: var(--orb-track-code);
+    color: var(--ink); overflow-wrap: anywhere;
+    user-select: all; -webkit-user-select: all;
+}
+.prov-code .rsvp-btn { min-height: var(--orb-btn-h-md); font: var(--orb-type-button); }
+.prov-code__status { font: var(--orb-type-caption); color: var(--muted); }
+.prov-code__status:empty { display: none; }
+
+/* Three steps: a number in a circle, the line beside it, all on one grid. */
+.prov-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.prov-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 10px 12px; }
+.prov-step__n {
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--orb-brand-tint); color: var(--accent-ink);
+    font: var(--orb-type-badge); font-variant-numeric: tabular-nums;
+}
+.rsvp-card .prov-step__text { margin: 0; min-height: 28px; display: flex; align-items: center; font: var(--orb-type-body-sm); overflow-wrap: break-word; }
+.prov-step .prov-stores { grid-column: 1 / -1; }
+.prov-step .rsvp-btn { min-height: var(--orb-btn-h-md); font: var(--orb-type-button); }
+
+/* The same deep link as a QR, on a computer: the app is on the phone. */
+.prov-claim__qr {
+    display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px;
+    padding: 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.prov-qr { display: block; width: min(176px, 60vw); height: auto; border-radius: var(--orb-radius-sm); }
+.rsvp-card .prov-claim__qr p { margin: 0; text-align: center; }
+
+/* A line of notice inside the panel stands on the quiet ground. */
+.prov-promo > .prov-notice { color: var(--ink); }
+
+/* ── The event already lives in a profile ───────────────────────────────── */
+.prov-claimed { justify-items: center; gap: 16px; padding-top: 28px; padding-bottom: 24px; text-align: center; }
+.prov-claimed__text { gap: 6px; }
+.rsvp-card .prov-claimed h1 { margin: 0; overflow-wrap: break-word; }
+.prov-claimed .prov-stores { width: 100%; }
+
 /* ── Small screens ──────────────────────────────────────────────────────── */
 /* Under 360 px two columns would squeeze every line: one column, each card
  * with its icon beside the text, all of them the same width. */
 @media (max-width: 359px) {
     .prov-perks { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
     .prov-perk { grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; }
+    /* The panel gives its action the room for one line. */
+    .prov-claim { padding: 14px 12px; }
+    .prov-claim .rsvp-btn { padding-left: var(--orb-btn-pad-sm); padding-right: var(--orb-btn-pad-sm); }
 }
 
 /* ── Motion: light, and only for people who have not asked for less ─────── */
@@ -202,4 +262,7 @@
     @keyframes prov-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
     .prov-enter > * { animation: prov-rise 0.24s ease-out both; }
     .prov-enter .prov-done .prov-badge { animation: prov-pop 0.3s 0.12s ease-out both; }
+    .prov-enter .prov-claimed .prov-badge { animation: prov-pop 0.3s 0.12s ease-out both; }
+    /* The code arrives softly, in place. */
+    .prov-claim[data-state="claim-code"] > * { animation: prov-rise 0.24s ease-out both; }
 }

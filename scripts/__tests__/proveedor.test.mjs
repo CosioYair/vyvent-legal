@@ -8,8 +8,10 @@
  * recorded fetch, so what is asserted is what would travel. Most of it pins a
  * boundary: the link code lives in sessionStorage only; the card key lives in
  * localStorage only, is written only when the server returns one, and is sent
- * only for the card this browser owns; the server surface is three RPCs and
+ * only for the card this browser owns; the server surface is four RPCs and
  * one upload; remote text is always TEXT (the DOM stub's innerHTML throws).
+ * The claim code ("Llevar mis eventos a la app") is asked for with the key in a
+ * POST body; only the code reaches the screen and the app's deep link.
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,6 +39,15 @@ const cards = await load('card.js');
 const icons = await load('icons.js');
 const photos = await load('photo.js');
 const ui = await load('ui.js');
+const claims = await load('claim.js');
+/* The vendored QR encoder the reply page ships (a UMD build), and the site's
+ * own QR READER (the scanner's), so a drawn code can be read back here. */
+const jsQR = (() => {
+    const module = { exports: {} };
+    new Function('exports', 'module', 'define', readFileSync(join(ROOT, 'check-in', 'js', 'vendor', 'jsqr.js'), 'utf8'))(module.exports, module, undefined);
+    return typeof module.exports === 'function' ? module.exports : module.exports.default;
+})();
+const qrcode = new Function('exports', 'module', 'define', readFileSync(join(ROOT, 'rsvp', 'vendor', 'qrcode-generator.js'), 'utf8') + '\nreturn qrcode;')();
 const { createApp } = await load('app.js');
 
 /* ── fixtures ──────────────────────────────────────────────────────────────── */
@@ -102,8 +113,9 @@ function storage(initial = {}) {
     };
 }
 
-function fakeWindow({ hash = '#c=ABCD-EFGH-JKLM', key = null } = {}) {
+function fakeWindow({ hash = '#c=ABCD-EFGH-JKLM', key = null, clipboard = undefined } = {}) {
     return {
+        ...(clipboard === undefined ? {} : { navigator: { clipboard } }),
         location: { hash, search: '', pathname: '/vyvent-legal/proveedor/' },
         sessionStorage: storage(),
         localStorage: storage(key ? { [session.CARD_KEY]: JSON.stringify({ key }) } : {}),
@@ -119,7 +131,7 @@ const settle = async () => { for (let i = 0; i < 40; i += 1) await new Promise((
  * The page against a scripted server. `server` maps an RPC name (or 'upload')
  * to a reply, or to a list consumed in order whose last entry repeats.
  */
-async function open(server, { win = fakeWindow(), photo = null } = {}) {
+async function open(server, { win = fakeWindow(), photo = null, stores = null, qr = null } = {}) {
     const calls = [];
     const script = Object.fromEntries(Object.entries(server).map(([k, v]) => [k, Array.isArray(v) ? [...v] : [v]]));
     const fetchStub = async (url, init) => {
@@ -141,6 +153,7 @@ async function open(server, { win = fakeWindow(), photo = null } = {}) {
             requestTicket: (c) => backend.requestTicket(c, opts),
             uploadPhoto: (p, b) => backend.uploadPhoto(p, b, opts),
             respond: (c, k, a) => backend.respond(c, k, a, opts),
+            createClaimCode: (k) => backend.createClaimCode(k, opts),
         },
         preparePhoto: async () => photo,
         now: () => NOW,
@@ -148,7 +161,8 @@ async function open(server, { win = fakeWindow(), photo = null } = {}) {
             page.draws += 1;
             page.node = ui.renderApp(model, handlers, {
                 document, now: NOW, imageUrl: backend.imageUrlResolver(SUPA),
-                stores: [{ label: 'Descargar Orbiventt', url: 'https://play.google.com/x' }],
+                stores: stores || [{ label: 'Descargar Orbiventt', url: 'https://play.google.com/x' }],
+                qrcode: qr,
             });
         },
     });
@@ -191,6 +205,9 @@ const RESPONDED = { status: 'ok', changed: true, response_status: 'accepted', ca
 const R = 'provider_link_resolve';
 const W = 'provider_link_respond';
 const T = 'provider_link_upload_ticket';
+const C = 'provider_claim_code_create';
+/** The one action a confirmed provider gets when this browser holds the card's key. */
+const TAKE = 'Llevar mis eventos a la app';
 
 /* ── the two secrets ───────────────────────────────────────────────────────── */
 
@@ -285,15 +302,16 @@ describe('the card key', () => {
 /* ── server surface ────────────────────────────────────────────────────────── */
 
 describe('backend', () => {
-    test('exactly three RPCs, nothing else', async () => {
+    test('exactly four RPCs, nothing else', async () => {
         const urls = [];
         const opts = { env: ENV, fetch: async (u) => { urls.push(u); return ok({ status: 'ok' }); } };
-        for (const name of [R, T, W]) assert.ok(await backend.callRpc(name, {}, opts));
+        for (const name of [R, T, W, C]) assert.ok(await backend.callRpc(name, {}, opts));
         for (const name of ['guest_resolve_invitation', 'guest_respond', 'create_event_provider_link', 'get_event_web_providers',
-            'withdraw_event_provider_link', 'toString', '__proto__']) {
+            'withdraw_event_provider_link', 'provider_claim_preview', 'provider_claim_confirm', 'provider_claim_request',
+            'provider_link_account_accept', 'toString', '__proto__']) {
             assert.equal(await backend.callRpc(name, {}, opts), null, name);
         }
-        assert.deepEqual(urls, [R, T, W].map((n) => `${SUPA}/rest/v1/rpc/${n}`));
+        assert.deepEqual(urls, [R, T, W, C].map((n) => `${SUPA}/rest/v1/rpc/${n}`));
     });
 
     test('one upload URL: a ticket-shaped path in provider-cards, as image/jpeg with the anon key', async () => {
@@ -673,7 +691,7 @@ describe('an answered link', () => {
         const link = p.all('a').find((a) => a.textContent === 'djmemo.mx/set');
         assert.equal(link.getAttribute('href'), 'https://djmemo.mx/set');
         assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
-        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
+        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar', TAKE]);
         assert.ok(p.text.includes('Crea tu perfil de proveedor en Orbiventt'));
         assert.equal(p.all('a').find((a) => a.textContent === 'Descargar Orbiventt').getAttribute('href'), 'https://play.google.com/x');
         assert.equal(/automátic/i.test(p.text), false);
@@ -727,13 +745,313 @@ describe('an answered link', () => {
         await p.tap('Confirmar participación');
         await p.tap('Confirmar participación');
         assert.match(p.text, /¡Listo! Ana Ruiz ya sabe que participas/);
-        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
+        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar', TAKE]);
     });
 
     test('coming back to the tab picks up a withdrawn link', async () => {
         const p = await open({ [R]: [payload(), { status: 'not_found' }] });
         await p.app.refresh();
         assert.match(p.text, /Esta invitación no está disponible\./);
+    });
+});
+
+/* ── taking the events to an Orbiventt profile ─────────────────────────────── */
+
+describe('the claim code: "Llevar mis eventos a la app"', () => {
+    const CLAIM = 'K7M2QX9P';
+    const OTHER_CLAIM = 'AB12CD34';
+    const issued = (code = CLAIM) => ({ status: 'ok', code, expires_at: '2026-12-29T18:15:00Z' });
+    const mine = (server, o = {}) => open({ [R]: accepted(), ...server }, { win: fakeWindow({ key: KEY }), ...o });
+    const block = (p) => p.all('.prov-claim')[0];
+    const state = (p) => block(p) && block(p).getAttribute('data-state');
+    // The DOM stub matches simple selectors only, so "inside the block" is asked of the block.
+    const notices = (p) => block(p).querySelectorAll('.prov-notice').map((n) => n.textContent);
+    const storeLinks = (p) => p.all('a').filter((a) => a.getAttribute('href') === 'https://play.google.com/x');
+
+    test('the code is 8 characters, shown XXXX-XXXX, and the deep link is exactly vyvent://provider-claim?c=CODE', () => {
+        assert.equal(claims.validClaimCode(CLAIM), CLAIM);
+        assert.equal(claims.displayClaimCode(CLAIM), 'K7M2-QX9P');
+        assert.equal(claims.claimDeepLink(CLAIM), 'vyvent://provider-claim?c=K7M2QX9P');
+        for (const bad of ['', 'K7M2QX9', 'K7M2QX9PA', 'k7m2qx9p', 'K7M2-QX9P', 'K7M2 X9P', 'K7M2QX9&', KEY, null, undefined, 12345678, {}]) {
+            assert.equal(claims.validClaimCode(bad), null, String(bad));
+            assert.equal(claims.displayClaimCode(bad), '', String(bad));
+            assert.equal(claims.claimDeepLink(bad), null, String(bad));
+            assert.equal(claims.claimQrNode(bad, qrcode, createDocument()), null, String(bad));
+        }
+    });
+
+    test('shown only in the confirmed state of the browser that holds the card key', async () => {
+        const p = await mine({});
+        assert.equal(state(p), 'claim-idle');
+        assert.deepEqual(p.all('.rsvp-btn--primary').map((b) => b.textContent), [TAKE], 'one primary on the screen');
+        assert.ok(block(p).parentNode.getAttribute('class').includes('prov-promo'), 'inside the benefits card');
+        assert.equal(storeLinks(p).length, 1, 'the store link stays');
+        assert.equal(p.sent(C).length, 0, 'nothing is asked for before the tap');
+
+        // Without a key: another device, private mode on a later visit.
+        const other = await open({ [R]: accepted({ card_is_yours: false }) });
+        assert.equal(other.view(), 'accepted-other');
+        assert.equal(other.button(TAKE), undefined);
+        assert.equal(other.all('.prov-claim').length, 0);
+        assert.ok(other.text.includes(ui.COPY.claimAskOrganizer));
+        assert.equal(storeLinks(other).length, 1);
+        // A key that is not this link's card: the same.
+        const stranger = await open({ [R]: accepted({ card_is_yours: false }) }, { win: fakeWindow({ key: KEY }) });
+        assert.equal(stranger.button(TAKE), undefined);
+
+        // Not confirmed: unanswered, remembered, declined, listed and pending, the forms.
+        const HERS = { ...CARD, id: 'c2', display_name: 'Sonido Luna' };
+        for (const reply of [
+            payload(), payload({ remembered_card: CARD }), payload({ invitation: { response_status: 'declined' } }),
+            payload({ card: HERS, invitation: { source: 'listed' } }),
+        ]) {
+            const q = await open({ [R]: reply }, { win: fakeWindow({ key: KEY }) });
+            assert.equal(q.button(TAKE), undefined, q.view());
+            assert.equal(q.all('.prov-claim').length, 0);
+            assert.equal(q.text.includes(ui.COPY.claimAskOrganizer), false);
+        }
+        await p.tap('Editar mis datos');
+        assert.equal(p.button(TAKE), undefined, 'not while editing');
+        // A cancelled event is nothing to take anywhere.
+        const cancelled = await mine({ [R]: accepted({ event: { is_cancelled: true }, invitation: { accepting_responses: false } }) });
+        assert.equal(cancelled.all('.prov-claim').length, 0);
+    });
+
+    test('a key the browser could not store still works for this visit (it lives in memory)', async () => {
+        const win = fakeWindow();
+        win.localStorage.setItem = () => { throw new Error('private mode'); };
+        const p = await open({ [R]: [payload(), accepted()], [W]: { ...RESPONDED, card_key: NEW_KEY }, [C]: issued() }, { win });
+        await p.tap('Confirmar participación');
+        await p.tap('Confirmar participación');
+        assert.equal(/quedan guardados en este navegador/.test(p.text), false);
+        await p.tap(TAKE);
+        assert.deepEqual(p.sent(C), [{ p_card_key: NEW_KEY }]);
+        assert.equal(state(p), 'claim-code');
+    });
+
+    test('ok: the code, copy, "Abrir Orbiventt", three steps with the store, the validity, another code', async () => {
+        const p = await mine({ [C]: issued() });
+        await p.tap(TAKE);
+        assert.deepEqual(p.sent(C), [{ p_card_key: KEY }]);
+        assert.equal(state(p), 'claim-code');
+        assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['K7M2-QX9P']);
+
+        const opener = p.all('a').filter((a) => (a.getAttribute('href') || '').startsWith('vyvent:'));
+        assert.equal(opener.length, 1);
+        assert.equal(opener[0].getAttribute('href'), 'vyvent://provider-claim?c=K7M2QX9P');
+        assert.equal(opener[0].textContent, 'Abrir Orbiventt');
+        assert.equal(opener[0].getAttribute('target'), null, 'a custom scheme opens in place');
+        assert.deepEqual(p.all('.rsvp-btn--primary').map((b) => b.textContent), ['Abrir Orbiventt'], 'one primary on the screen');
+
+        assert.deepEqual(p.all('.prov-step').map((n) => n.querySelector('p').textContent), [
+            'Descarga Orbiventt y crea tu cuenta', 'Crea tu perfil de proveedor',
+            'Toca «Abrir Orbiventt» o escribe este código en Perfil → Sumar eventos',
+        ]);
+        assert.deepEqual(p.all('.prov-step__n').map((n) => n.textContent), ['1', '2', '3']);
+        assert.equal(storeLinks(p).length, 1, 'the store link is not repeated');
+        assert.ok(p.all('.prov-step')[0].querySelectorAll('a').includes(storeLinks(p)[0]), 'it lives in step 1');
+
+        assert.ok(p.text.includes('Este código sirve durante 15 minutos y una sola vez. Puedes generar otro cuando quieras.'));
+        assert.equal(/2026-12-29|18:15|expires|\d{4}-\d{2}-\d{2}T/.test(p.text), false, 'a raw timestamp is on screen');
+        assert.deepEqual(p.buttons().slice(-2), ['Copiar código', 'Generar otro código']);
+        assert.deepEqual(notices(p), []);
+        assert.equal(p.all('.prov-qr').length, 0, 'no QR without the encoder (a phone)');
+    });
+
+    test('each refusal is one calm line, the store link stays, and the action can be tried again', async () => {
+        for (const [reply, said] of [
+            [{ status: 'nothing_to_claim' }, ui.COPY.claimNothing],
+            [{ status: 'not_found' }, ui.COPY.claimNotFound],
+            [{ status: 'rate_limited' }, ui.COPY.claimRateLimited],
+            [new Error('offline'), ui.COPY.claimOffline],
+            [{ ok: false, status: 500, json: async () => ({}) }, ui.COPY.claimOffline],
+            [refusedWith('algo del servidor'), ui.COPY.claimOffline],
+            [{ status: 'ok', code: 'not a code', expires_at: 'x' }, ui.COPY.claimOffline],
+            [{ status: 'ok' }, ui.COPY.claimOffline],
+        ]) {
+            const p = await mine({ [C]: [reply, issued()] });
+            await p.tap(TAKE);
+            assert.equal(state(p), 'claim-idle', said);
+            assert.deepEqual(notices(p), [said]);
+            assert.equal(block(p).querySelector('.prov-notice').getAttribute('role'), 'status');
+            assert.deepEqual(p.errors(), [], 'not an error banner');
+            assert.equal(p.all('.prov-code__value').length, 0);
+            assert.equal(p.all('a').some((a) => (a.getAttribute('href') || '').startsWith('vyvent:')), false);
+            assert.equal(storeLinks(p).length, 1);
+            assert.equal(p.view(), 'accepted', 'the confirmed answer is still there');
+            await p.tap(TAKE);
+            assert.equal(state(p), 'claim-code');
+            assert.deepEqual(notices(p), []);
+        }
+        const four = [ui.COPY.claimNothing, ui.COPY.claimNotFound, ui.COPY.claimRateLimited, ui.COPY.claimOffline];
+        assert.equal(new Set(four).size, 4, 'each outcome has its own words');
+    });
+
+    test('double tap: one request, and the button says it is working', async () => {
+        let release;
+        const gate = new Promise((r) => { release = r; });
+        const slow = { json: async () => { await gate; return issued(); }, ok: true, status: 200 };
+        const p = await mine({ [C]: slow });
+        const first = p.button(TAKE);
+        first.dispatch('click');
+        first.dispatch('click');
+        assert.equal(first.disabled, true);
+        await settle();
+        assert.equal(state(p), 'claim-busy');
+        const busy = block(p).querySelector('button');
+        assert.equal(busy.textContent, 'Generando tu código…');
+        assert.equal(busy.disabled, true);
+        busy.dispatch('click');
+        void p.app.handlers.onAppCode();
+        await p.app.refresh();
+        assert.equal(state(p), 'claim-busy', 'a refresh does not unlock it');
+        await settle();
+        assert.equal(p.sent(C).length, 1);
+        release();
+        await settle();
+        assert.equal(state(p), 'claim-code');
+        assert.equal(p.sent(C).length, 1);
+    });
+
+    test('"Generar otro código" replaces the code; if it fails, the one on screen stays', async () => {
+        const p = await mine({ [C]: [issued(), issued(OTHER_CLAIM), { status: 'rate_limited' }] });
+        await p.tap(TAKE);
+        await p.tap('Generar otro código');
+        assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['AB12-CD34']);
+        assert.equal(p.all('a').find((a) => a.textContent === 'Abrir Orbiventt').getAttribute('href'), 'vyvent://provider-claim?c=AB12CD34');
+        await p.tap('Generar otro código');
+        assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['AB12-CD34']);
+        assert.deepEqual(notices(p), [ui.COPY.claimRateLimited]);
+        assert.equal(p.sent(C).length, 3);
+        // Coming back to the tab keeps the code where it was.
+        await p.app.refresh();
+        assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['AB12-CD34']);
+    });
+
+    test('copy: the code alone goes to the clipboard; a browser without one says so calmly', async () => {
+        const written = [];
+        const withClipboard = await mine({ [C]: issued() }, { win: fakeWindow({ key: KEY, clipboard: { writeText: async (t) => { written.push(t); } } }) });
+        await withClipboard.tap(TAKE);
+        await withClipboard.tap('Copiar código');
+        assert.deepEqual(written, [CLAIM]);
+        assert.deepEqual(withClipboard.all('.prov-code__status').map((n) => n.textContent), ['Código copiado.']);
+        assert.equal(withClipboard.all('.prov-code__status')[0].getAttribute('aria-live'), 'polite');
+
+        for (const clipboard of [undefined, null, {}, { writeText: async () => { throw new Error('denied'); } }, { writeText: () => { throw new Error('insecure'); } }]) {
+            const p = await mine({ [C]: issued() }, { win: fakeWindow({ key: KEY, clipboard }) });
+            await p.tap(TAKE);
+            await p.tap('Copiar código');
+            assert.deepEqual(p.all('.prov-code__status').map((n) => n.textContent), [ui.COPY.claimCopyFailed]);
+            assert.deepEqual(p.errors(), []);
+            assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['K7M2-QX9P'], 'the code stays readable');
+            assert.equal(p.button('Copiar código').disabled, false);
+        }
+    });
+
+    test('the card key appears in no URL, no attribute and no text the page builds', async () => {
+        const p = await mine({ [C]: [issued(), issued(OTHER_CLAIM)] }, { qr: qrcode });
+        await p.tap(TAKE);
+        await p.tap('Generar otro código');
+        await p.tap('Copiar código');
+        for (const call of p.calls) assert.equal(call.url.includes(KEY), false, call.url);
+        assert.equal(p.calls.find((c) => c.name === C).url, `${SUPA}/rest/v1/rpc/${C}`);
+        assert.equal(p.html.includes(KEY), false, 'the key was drawn');
+        for (const node of p.page.node.querySelectorAll('*')) {
+            for (const [name, value] of node.attributes) assert.equal(String(value).includes(KEY), false, name);
+        }
+        assert.deepEqual(p.win.history.calls.filter((c) => JSON.stringify(c).includes(KEY)), []);
+        assert.deepEqual(Object.values(p.win.sessionStorage.store).filter((v) => String(v).includes(KEY)), []);
+        // The only things that carry the code out: the deep link and the screen.
+        const hrefs = p.page.node.querySelectorAll('a').map((a) => a.getAttribute('href'));
+        assert.deepEqual(hrefs.filter((h) => h.includes(OTHER_CLAIM)), ['vyvent://provider-claim?c=AB12CD34']);
+        for (const f of jsFiles()) {
+            const src = stripComments(read('js', f));
+            assert.equal(/console\.|location\.(href|assign|replace)|window\.open/.test(src), false, f);
+        }
+        // claim.js never sees the key: it has no way to put it in a link.
+        assert.equal(/cardKey|card_key|localStorage/.test(read('js', 'claim.js')), false);
+    });
+
+    test('on a computer the same deep link is also a QR, drawn with the reply page\'s encoder and readable', async () => {
+        const two = [{ label: 'App Store', url: 'https://apps.apple.com/x' }, { label: 'Google Play', url: 'https://play.google.com/x' }];
+        const p = await mine({ [C]: issued() }, { qr: qrcode, stores: two });
+        assert.equal(p.all('.prov-qr').length, 0);
+        await p.tap(TAKE);
+        const qr = p.all('.prov-qr');
+        assert.equal(qr.length, 1);
+        assert.equal(qr[0].getAttribute('role'), 'img');
+        assert.ok(qr[0].getAttribute('aria-label'));
+        const path = qr[0].querySelector('path').getAttribute('d');
+        assert.match(path, /^(M\d+ \d+h\d+v1h-\d+z)+$/);
+        assert.deepEqual(p.all('.prov-step')[0].querySelectorAll('a').map((a) => a.textContent), ['App Store', 'Google Play']);
+
+        // Read it back with the site's own scanner library.
+        const total = Number(qr[0].getAttribute('viewBox').split(' ')[2]);
+        const scale = 6;
+        const side = total * scale;
+        const pixels = new Uint8ClampedArray(side * side * 4).fill(255);
+        for (const m of path.matchAll(/M(\d+) (\d+)h(\d+)/g)) {
+            const [x, y, len] = [Number(m[1]), Number(m[2]), Number(m[3])];
+            for (let py = y * scale; py < (y + 1) * scale; py += 1) {
+                for (let px = x * scale; px < (x + len) * scale; px += 1) {
+                    const i = (py * side + px) * 4;
+                    pixels[i] = 0; pixels[i + 1] = 0; pixels[i + 2] = 0;
+                }
+            }
+        }
+        const read = jsQR(pixels, side, side);
+        assert.ok(read, 'the QR could not be read');
+        assert.equal(read.data, 'vyvent://provider-claim?c=K7M2QX9P');
+        assert.equal(read.data.includes(KEY), false);
+
+        const main = stripComments(readFileSync(join(PAGE, 'js', 'main.js'), 'utf8'));
+        assert.match(main, /typeof window\.qrcode === 'function' && !onMobile\(\) \? window\.qrcode : null/);
+        assert.match(main, /qrcode: QRCODE/);
+    });
+});
+
+describe('a link whose event already lives in an Orbiventt profile (claimed)', () => {
+    const TITLE = 'Este evento ya está en un perfil de Orbiventt';
+
+    test('opening it: a friendly final state with the store link, not an error and not "not found"', async () => {
+        const p = await open({ [R]: { status: 'claimed' } }, { win: fakeWindow({ key: KEY }) });
+        assert.equal(p.page.node.getAttribute('data-state'), 'claimed');
+        assert.equal(p.view(), 'claimed');
+        assert.deepEqual(p.all('h1').map((h) => h.textContent), [TITLE]);
+        assert.ok(p.text.includes('Ábrelo en la app para verlo.'));
+        assert.equal(p.all('a').find((a) => a.textContent === 'Descargar Orbiventt').getAttribute('href'), 'https://play.google.com/x');
+        assert.equal(/no está disponible|No encontramos|Reintentar/.test(p.text), false);
+        assert.deepEqual(p.buttons(), []);
+        assert.deepEqual(p.errors(), []);
+        for (const sel of ['.rsvp-state', '.rsvp-banner', '.rsvp-warning', '.prov-claim', '.prov-promo']) assert.equal(p.all(sel).length, 0, sel);
+        assert.equal(p.all('.prov-badge').length, 1);
+        assert.equal(p.html.includes(KEY), false);
+        // The link stays in this tab: a reload shows the same screen.
+        assert.equal(p.win.sessionStorage.store[session.CODE_KEY], CODE);
+    });
+
+    test('typing its code leads to the same screen', async () => {
+        const p = await open({ [R]: { status: 'claimed' } }, { win: fakeWindow({ hash: '' }) });
+        p.id('prov-code').value = 'abcd-efgh-jklm';
+        await p.tap('Continuar');
+        assert.equal(p.view(), 'claimed');
+        assert.deepEqual(p.all('h1').map((h) => h.textContent), [TITLE]);
+    });
+
+    test('coming back from the app after taking the event: the confirmed screen becomes the final one', async () => {
+        const p = await open({ [R]: [accepted(), { status: 'claimed' }], [C]: { status: 'ok', code: 'K7M2QX9P', expires_at: 'x' } }, { win: fakeWindow({ key: KEY }) });
+        await p.tap(TAKE);
+        assert.equal(p.all('.prov-code__value').length, 1);
+        await p.app.refresh();
+        assert.equal(p.view(), 'claimed');
+        for (const sel of ['.prov-code__value', '.prov-claim']) assert.equal(p.all(sel).length, 0, sel);
+        assert.equal(p.app.model.claim, null);
+    });
+
+    test('an older server never says it: every other answer keeps its screen', async () => {
+        assert.match((await open({ [R]: { status: 'not_found' } })).text, /Esta invitación no está disponible\./);
+        assert.match((await open({ [R]: { status: 'rate_limited' } })).text, /Esta invitación no está disponible\./);
+        assert.equal((await open({ [R]: accepted() }, { win: fakeWindow({ key: KEY }) })).view(), 'accepted');
     });
 });
 
@@ -937,7 +1255,7 @@ describe('a provider the organizer registered (listed)', () => {
     test('accepted: later visits say it was confirmed', async () => {
         const p = await open({ [R]: joined() }, { win: fakeWindow({ key: KEY }) });
         assert.match(p.text, /Confirmaste tu participación/);
-        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
+        assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar', TAKE]);
     });
 
     test('cancelled or finished, on a server without can_decline: the banner, nothing to answer', async () => {
@@ -1013,7 +1331,8 @@ describe('can_decline: "No participo" stays open after the event closed', () => 
 
         const done = await open({ [R]: closed(event, { card: CARD, card_is_yours: true, invitation: { response_status: 'accepted' } }) }, { win: fakeWindow({ key: KEY }) });
         assert.match(done.text, /Tu respuesta: participas/);
-        assert.deepEqual(done.buttons(), [label]);
+        // An event that ended is still an experience to take to the profile; a cancelled one is not.
+        assert.deepEqual(done.buttons(), event.is_cancelled ? [label] : [label, TAKE]);
 
         const no = await open({ [R]: closed(event, { invitation: { response_status: 'declined' } }) });
         assert.deepEqual(no.buttons(), []);
@@ -1028,7 +1347,9 @@ describe('can_decline: "No participo" stays open after the event closed', () => 
             ]) {
                 assert.equal('can_decline' in reply.invitation, false);
                 const p = await open({ [R]: reply }, { win: fakeWindow({ key: KEY }) });
-                assert.deepEqual(p.buttons(), []);
+                // Nothing to answer; a confirmed, finished event can still go to the profile.
+                const confirmed = reply.invitation.response_status === 'accepted' && !event.is_cancelled;
+                assert.deepEqual(p.buttons(), confirmed ? [TAKE] : []);
                 assert.equal(p.all('.rsvp-warning').length, 0);
             }
         }
@@ -1044,7 +1365,7 @@ describe('can_decline: "No participo" stays open after the event closed', () => 
         const listedNo = await open({ [R]: payload({ card: HERS, invitation: { source: 'listed', can_decline: false } }) });
         assert.deepEqual(listedNo.buttons(), ['Sí, soy yo']);
         const acceptedNo = await open({ [R]: accepted({ invitation: { can_decline: false } }) }, { win: fakeWindow({ key: KEY }) });
-        assert.deepEqual(acceptedNo.buttons(), ['Editar mis datos']);
+        assert.deepEqual(acceptedNo.buttons(), ['Editar mis datos', TAKE]);
         const neither = await open({ [R]: payload({ event: { is_finished: true }, invitation: { accepting_responses: false, can_decline: false } }) });
         assert.deepEqual(neither.buttons(), []);
     });
@@ -1144,7 +1465,7 @@ describe('page', () => {
     test('is promoted with the site, and every edge carries WEB_BUILD', () => {
         assert.ok(SHARED_DIRS.includes('proveedor') && SHARED_DIRS.includes('rsvp'));
         const refs = [...visible.matchAll(/(?:script src|script type="module" src|stylesheet" href)="([^"?]+)(?:\?v=([^"]*))?"/g)];
-        assert.deepEqual(refs.map((m) => m[1]), ['assets/css/tokens.css', 'rsvp/css/rsvp.css', 'proveedor/css/proveedor.css', 'env.js', 'app-store-links.js', 'proveedor/js/main.js']);
+        assert.deepEqual(refs.map((m) => m[1]), ['assets/css/tokens.css', 'rsvp/css/rsvp.css', 'proveedor/css/proveedor.css', 'env.js', 'app-store-links.js', 'rsvp/vendor/qrcode-generator.js', 'proveedor/js/main.js']);
         for (const m of refs) assert.equal(m[2], WEB_BUILD, m[1]);
         let edges = 0;
         for (const f of jsFiles()) {
@@ -1172,6 +1493,18 @@ describe('page', () => {
         assert.ok(motion.length > 0 && !/animation|transition/.test(CSS.slice(0, CSS.length - motion.length)), 'an animation lives outside the reduced-motion gate');
         assert.equal(/position:\s*(fixed|sticky)/.test(CSS), false, 'nothing is glued to an edge of the screen');
         assert.equal(/https?:|url\(/.test(CSS), false, 'no external request');
+    });
+
+    test('the claim panel: spacing from its containers, the code never cut, focus and motion by the rules', () => {
+        assert.match(CSS, /\.prov-claim \{[^}]*gap: 14px;[^}]*border: 1px solid var\(--orb-brand-line\)/);
+        assert.match(CSS, /\.prov-claim \.rsvp-btn \{ margin: 0; \}/);
+        for (const group of ['prov-code', 'prov-steps', 'prov-step', 'prov-claim__qr']) {
+            assert.match(CSS, new RegExp(`\\.${group} \\{[^}]*display: grid;[^}]*gap: \\d+px`), group);
+        }
+        assert.match(CSS, /\.prov-code__value \{[^}]*overflow-wrap: anywhere;[^}]*user-select: all;/);
+        assert.match(CSS, /\.prov-claim:focus:not\(:focus-visible\) \{ outline: none; \}/);
+        assert.equal(/\.prov-claim[^{]*:focus-visible\s*\{[^}]*outline:\s*(none|0)/.test(CSS), false, 'the keyboard focus ring is removed');
+        assert.equal(/var\(--(orb-)?(error|warn)[^)]*\)/.test(CSS.slice(CSS.indexOf('.prov-claim {'))), false, 'red or amber in the claim panel');
     });
 
     test('groups own the space between their items, and no button label can be cut', () => {

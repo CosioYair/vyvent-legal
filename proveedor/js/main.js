@@ -1,15 +1,16 @@
 /* INVITACIÓN DE PROVEEDOR — wiring only.
  *
  *   session.js  the link code (this tab) and the card key (this browser)
- *   backend.js  three RPCs and one upload, closed allowlist
+ *   backend.js  four RPCs and one upload, closed allowlist
  *   photo.js    the picked photo → a small square JPEG
  *   card.js     the card's rules
+ *   claim.js    the claim code: its shape, the app's deep link, its QR
  *   ui.js       the model → the page
  *   app.js      what each tap does
  */
 import { createApp } from './app.js?v=20261228a';
 import { renderApp } from './ui.js?v=20261228a';
-import { resolveLink, requestTicket, uploadPhoto, respond, imageUrlResolver } from './backend.js?v=20261228a';
+import { resolveLink, requestTicket, uploadPhoto, respond, createClaimCode, imageUrlResolver } from './backend.js?v=20261228a';
 import { preparePhoto } from './photo.js?v=20261228a';
 import { backendConfig } from '../../rsvp/js/backend.js?v=20261228a';
 import { clear } from '../../rsvp/js/dom.js?v=20261228a';
@@ -21,11 +22,20 @@ var root = document.getElementById('prov-root');
 var config = backendConfig();
 var imageUrl = config ? imageUrlResolver(config.url) : null;
 
+/** A phone or a tablet: the app can live on this same device. */
+function onMobile() {
+    return !!LINKS && LINKS.isMobilePlatform(LINKS.detectPlatform(navigator.userAgent || '', 'ontouchend' in document));
+}
+
+/* The vendored QR encoder (classic script, `window.qrcode`). Only a computer
+ * draws the claim code as a QR: the app is on another device there. */
+var QRCODE = typeof window.qrcode === 'function' && !onMobile() ? window.qrcode : null;
+
 /** This phone's store; both of them on a computer. */
 function stores() {
     if (!LINKS) return [];
     var platform = LINKS.detectPlatform(navigator.userAgent || '', 'ontouchend' in document);
-    if (LINKS.isMobilePlatform(platform)) return [{ label: 'Descargar Orbiventt', url: LINKS.storeUrlFor(platform) }];
+    if (onMobile()) return [{ label: 'Descargar Orbiventt', url: LINKS.storeUrlFor(platform) }];
     return [
         { label: 'App Store', url: LINKS.STORE.APP_STORE_URL },
         { label: 'Google Play', url: LINKS.STORE.PLAY_STORE_URL },
@@ -34,9 +44,11 @@ function stores() {
 
 /** The phase last drawn: a screen arrives softly, a refresh in place does not. */
 var drawnPhase = null;
+/** The claim step last drawn: when it changes, focus follows it. */
+var drawnClaim = null;
 
 function draw(model, handlers, scroll) {
-    var page = renderApp(model, handlers, { document: document, imageUrl: imageUrl, stores: stores(), now: Date.now() });
+    var page = renderApp(model, handlers, { document: document, imageUrl: imageUrl, stores: stores(), qrcode: QRCODE, now: Date.now() });
     if (scroll || model.phase !== drawnPhase) page.classList.add('prov-enter');
     drawnPhase = model.phase;
     clear(root);
@@ -45,11 +57,17 @@ function draw(model, handlers, scroll) {
     root.removeAttribute('hidden');
     var answer = scroll ? root.querySelector('.prov-answer') : null;
     if (answer) answer.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    // The tapped button was redrawn: keep the keyboard and the reader on the block.
+    if (model.claim && model.claim !== drawnClaim) {
+        var claim = root.querySelector('.prov-claim');
+        if (claim) claim.focus();
+    }
+    drawnClaim = model.claim;
 }
 
 var app = createApp({
     win: window,
-    api: { resolveLink: resolveLink, requestTicket: requestTicket, uploadPhoto: uploadPhoto, respond: respond },
+    api: { resolveLink: resolveLink, requestTicket: requestTicket, uploadPhoto: uploadPhoto, respond: respond, createClaimCode: createClaimCode },
     preparePhoto: function (file) { return preparePhoto(file, document); },
     draw: draw,
 });

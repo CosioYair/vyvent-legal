@@ -18,6 +18,7 @@ import {
     LIMITS, OTHER, linkCopy, checkCard, categoryList, categoryById, serviceLabel, initials, initialsGround, safeLink,
 } from './card.js?v=20261228a';
 import { serviceIcon } from './icons.js?v=20261228a';
+import { displayClaimCode, claimDeepLink, claimQrNode } from './claim.js?v=20261228a';
 
 export var COPY = {
     offline: 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.',
@@ -34,14 +35,40 @@ export var COPY = {
     promoText: 'Con una cuenta en la app, tu negocio tiene su propio espacio.',
     savedTitle: 'Tus datos quedan guardados en este navegador',
     savedText: 'Cuando abras otro enlace de Orbiventt en este mismo navegador, te reconoceremos y podrás confirmar con un toque.',
+    claimTitle: 'Lleva tus eventos a tu perfil',
+    claimText: 'Genera un código y úsalo en la app: los eventos que confirmaste desde este navegador se suman a tu perfil de proveedor.',
+    claimAction: 'Llevar mis eventos a la app',
+    claimBusy: 'Generando tu código…',
+    claimCodeTitle: 'Tu código para la app',
+    claimCopy: 'Copiar código',
+    claimCopied: 'Código copiado.',
+    claimCopyFailed: 'No pudimos copiarlo. Escríbelo en la app tal como aparece.',
+    claimOpen: 'Abrir Orbiventt',
+    claimQr: '¿La app está en tu teléfono? Escanea este código con la cámara.',
+    claimValidity: 'Este código sirve durante 15 minutos y una sola vez. Puedes generar otro cuando quieras.',
+    claimAgain: 'Generar otro código',
+    claimNothing: 'Por ahora no hay eventos por llevar a tu perfil. Si ya los sumaste, ábrelos en la app.',
+    claimNotFound: 'No encontramos tus datos guardados en este navegador. Desde la app puedes pedirle al organizador que vincule este evento.',
+    claimRateLimited: 'Pediste varios códigos seguidos. Espera unos minutos e inténtalo de nuevo.',
+    claimOffline: 'No pudimos generar tu código. Revisa tu conexión e inténtalo de nuevo.',
+    claimAskOrganizer: 'Para llevar este evento a tu perfil, usa este mismo enlace en la app: ahí puedes pedirle al organizador que lo vincule.',
+    claimedTitle: 'Este evento ya está en un perfil de Orbiventt',
+    claimedText: 'Ábrelo en la app para verlo.',
 };
+
+/** The way from a claim code to the profile, in the app's own words. */
+export var CLAIM_STEPS = [
+    'Descarga Orbiventt y crea tu cuenta',
+    'Crea tu perfil de proveedor',
+    'Toca «Abrir Orbiventt» o escribe este código en Perfil → Sumar eventos',
+];
 
 /**
  * What an account in the app gives a provider TODAY. Each line names something
  * the app already does (apps/mobile/src/features/providers): the provider
  * profile, the portfolio, invitations from organizers, and "Participaciones".
- * Nothing here speaks about this link or this event: moving them to an account
- * does not exist yet.
+ * Nothing here speaks about this link or this event: taking them to an account
+ * is the claim block's job (`claimBlock`), for the browser that holds the key.
  */
 export var APP_BENEFITS = [
     { icon: 'person', title: 'Tu perfil', detail: 'Con tu foto, tu servicio y una descripción de lo que haces.' },
@@ -959,13 +986,134 @@ function warningNode(d) {
     });
 }
 
-/**
- * What an account in the app adds, and the way to the store. Informative only:
- * nothing here says this event or this link moves to an account.
- */
-function promoCard(o) {
+/** The store links: one on a phone, two EQUAL ones on a computer. */
+function storesNode(o) {
     var d = o.document;
     var stores = Array.isArray(o.stores) ? o.stores : [];
+    return stores.length ? el('div', {
+        class: 'prov-stores' + (stores.length > 1 ? ' prov-stores--two' : ''),
+        children: stores.map(function (s) { return externalLink(s.url, s.label, d, 'rsvp-btn rsvp-btn--ghost'); }),
+        document: d,
+    }) : null;
+}
+
+/** A calm line about a claim code that did not arrive. Never an error wall. */
+function claimNotice(claim, d) {
+    return claim && claim.notice
+        ? el('p', { class: 'prov-notice prov-wrap', attrs: { role: 'status' }, text: claim.notice, document: d })
+        : null;
+}
+
+/** The code, large and grouped, with its copy button. */
+function claimCodeBox(code, handlers, d) {
+    var status = el('p', { class: 'prov-code__status', attrs: { 'aria-live': 'polite' }, document: d });
+    var copy = button(COPY.claimCopy, 'ghost', null, d);
+    copy.addEventListener('click', function () {
+        if (copy.disabled) return;
+        copy.disabled = true;
+        Promise.resolve().then(handlers.onCopyCode).catch(function () { return false; }).then(function (done) {
+            copy.disabled = false;
+            setText(status, done === true ? COPY.claimCopied : COPY.claimCopyFailed);
+        });
+    });
+    return el('div', {
+        class: 'prov-code',
+        children: [
+            el('p', { class: 'prov-code__value', text: displayClaimCode(code), document: d }),
+            copy,
+            status,
+        ],
+        document: d,
+    });
+}
+
+function claimSteps(o) {
+    var d = o.document;
+    return el('ol', {
+        class: 'prov-steps',
+        attrs: { role: 'list' },
+        children: CLAIM_STEPS.map(function (label, index) {
+            return el('li', {
+                class: 'prov-step',
+                children: [
+                    el('span', { class: 'prov-step__n', attrs: { 'aria-hidden': 'true' }, text: String(index + 1), document: d }),
+                    el('p', { class: 'prov-step__text', text: label, document: d }),
+                    // Under the line, across the whole step: a store label is never squeezed.
+                    index === 0 ? storesNode(o) : null,
+                ],
+                document: d,
+            });
+        }),
+        document: d,
+    });
+}
+
+/**
+ * "Take my events to my Orbiventt profile", for the browser that holds the
+ * card's key. First one action; then the code it brought: large, copyable,
+ * inside the app's deep link, and as a QR on a computer. The link may open
+ * nothing (an in-app browser, a computer), so the code always stays readable.
+ */
+function claimBlock(model, handlers, o) {
+    var d = o.document;
+    var claim = model.claim || {};
+    var busy = claim.busy === true;
+    var link = claimDeepLink(claim.code);
+    var ask = function (label, variant) {
+        var node = button(busy ? COPY.claimBusy : label, variant, null, d);
+        node.disabled = busy;
+        node.addEventListener('click', function () {
+            // Locked on the first tap; the app redraws this block right after.
+            if (node.disabled) return;
+            node.disabled = true;
+            setText(node, COPY.claimBusy);
+            void handlers.onAppCode();
+        });
+        return node;
+    };
+    var block = function (state, children) {
+        return stack(children, d, 'prov-claim', { tabindex: '-1', 'data-state': state });
+    };
+
+    if (!link) {
+        return block(busy ? 'claim-busy' : 'claim-idle', [
+            stack([
+                el('h3', { text: COPY.claimTitle, document: d }),
+                el('p', { class: 'rsvp-muted', text: COPY.claimText, document: d }),
+            ], d, 'prov-claim__head'),
+            claimNotice(claim, d),
+            ask(COPY.claimAction, 'primary'),
+        ]);
+    }
+    var qr = claimQrNode(claim.code, o.qrcode, d);
+    return block('claim-code', [
+        el('h3', { text: COPY.claimCodeTitle, document: d }),
+        claimCodeBox(claim.code, handlers, d),
+        el('a', { class: 'rsvp-btn rsvp-btn--primary', attrs: { href: link }, text: COPY.claimOpen, document: d }),
+        claimSteps(o),
+        qr ? el('div', {
+            class: 'prov-claim__qr',
+            children: [qr, el('p', { class: 'rsvp-muted', text: COPY.claimQr, document: d })],
+            document: d,
+        }) : null,
+        claimNotice(claim, d),
+        el('p', { class: 'rsvp-muted', text: COPY.claimValidity, document: d }),
+        ask(COPY.claimAgain, 'quiet'),
+    ]);
+}
+
+/**
+ * What an account in the app adds, and the way to the store.
+ *
+ * @param {?object} extra  {claim: the claim block, for the browser that holds
+ *   the card's key} | {note: one line for a browser that does not}. Without
+ *   it the card is informative only: nothing says this event moves anywhere.
+ */
+function promoCard(o, extra) {
+    var d = o.document;
+    var more = extra || {};
+    // Once a code is on screen the store links live in its first step.
+    var coded = !!more.claim && more.claim.getAttribute('data-state') === 'claim-code';
     return card([
         stack([
             el('p', { class: 'rsvp-eyebrow', text: 'En la app', document: d }),
@@ -993,12 +1141,23 @@ function promoCard(o) {
             }),
             document: d,
         }),
-        stores.length ? el('div', {
-            class: 'prov-stores' + (stores.length > 1 ? ' prov-stores--two' : ''),
-            children: stores.map(function (s) { return externalLink(s.url, s.label, d, 'rsvp-btn rsvp-btn--ghost'); }),
-            document: d,
-        }) : null,
+        more.claim || null,
+        more.note ? el('p', { class: 'prov-notice', text: more.note, document: d }) : null,
+        coded ? null : storesNode(o),
     ], d, 'prov-promo');
+}
+
+/** The link's event already lives in an Orbiventt profile. Not an error. */
+function claimedNode(o) {
+    var d = o.document;
+    return card([
+        doneBadge(d),
+        stack([
+            el('h1', { text: COPY.claimedTitle, document: d }),
+            el('p', { class: 'rsvp-muted', text: COPY.claimedText, document: d }),
+        ], d, 'prov-claimed__text'),
+        storesNode(o),
+    ], d, 'prov-claimed', { 'data-view': 'claimed', role: 'status' });
 }
 
 function answerNodes(model, handlers, o) {
@@ -1020,7 +1179,9 @@ function answerNodes(model, handlers, o) {
             acceptedCard(model, handlers, o, accepting, declinable),
             answerable ? warningNode(d) : null,
             // A cancelled event is nothing to show in a portfolio.
-            payload.card_is_yours === true && !(payload.event && payload.event.is_cancelled) ? promoCard(o) : null,
+            payload.event && payload.event.is_cancelled ? null : promoCard(o, payload.card_is_yours === true && model.canClaim === true
+                ? { claim: claimBlock(model, handlers, o) }
+                : { note: COPY.claimAskOrganizer }),
         ];
     }
     if (status === 'declined') return [declinedCard(model, handlers, d, accepting), accepting ? warningNode(d) : null];
@@ -1031,20 +1192,23 @@ function answerNodes(model, handlers, o) {
 /* ── entry point ──────────────────────────────────────────────────────────── */
 
 /**
- * @param {object} model    {phase, payload, view, form, result, entryError, retryable, remembers}
+ * @param {object} model    {phase, payload, view, form, result, entryError, retryable, remembers, canClaim, claim}
  *   remembers: this browser really stored the card key (false in private mode)
- *   phase:  'loading' | 'unavailable' | 'enter-code' | 'ready'
+ *   canClaim:  this browser holds a card key (it can ask for a claim code)
+ *   claim:  null | {code, busy, notice} — the claim code and what is known of it
+ *   phase:  'loading' | 'unavailable' | 'enter-code' | 'ready' | 'claimed'
  *   view:   'idle' | 'choose' | 'form' | 'decline'
  *   form:   null | {mode: 'new' | 'mine' | 'claim', card}
  *   result: null | 'accepted' | 'updated' | 'declined'
  * @param {object} handlers from app.js
- * @param {object} opts     {document, imageUrl, stores, now}
+ * @param {object} opts     {document, imageUrl, stores, qrcode, now}
  */
 export function renderApp(model, handlers, opts) {
     var o = {
         document: opts.document,
         now: opts.now,
         stores: opts.stores,
+        qrcode: opts.qrcode,
         imageUrl: typeof opts.imageUrl === 'function' ? opts.imageUrl : function () { return null; },
     };
     var d = o.document;
@@ -1066,6 +1230,8 @@ export function renderApp(model, handlers, opts) {
             eventCard(model.payload, o),
             el('div', { class: 'prov-app prov-answer', children: answerNodes(model, handlers, o), document: d }),
         ];
+    } else if (model.phase === 'claimed') {
+        children = [claimedNode(o)];
     } else if (model.phase === 'enter-code') {
         children = [codeEntryNode(model, handlers, d)];
     } else if (model.phase === 'loading') {

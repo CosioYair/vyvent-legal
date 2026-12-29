@@ -1,11 +1,15 @@
 /* THE ONLY PLACE THIS PAGE TALKS TO A SERVER.
  *
- * Three RPCs and one upload, a closed allowlist — the reply page's shape:
+ * Four RPCs and one upload, a closed allowlist — the reply page's shape:
  *
  *   provider_link_resolve(code, key)      the event, the invitation, the card
  *   provider_link_upload_ticket(code)     permission for ONE photo upload
  *   provider_link_respond(...)            accept / edit / decline
+ *   provider_claim_code_create(key)       a short code that takes this card's
+ *                                         events to an Orbiventt profile
  *   POST storage/provider-cards/{path}    the photo, at a ticket's exact path
+ *
+ * The card key only ever travels in a POST body, never in a URL.
  *
  * `env.js` carries a PUBLISHABLE anon JWT that authorizes nothing by itself:
  * the link code (and, for editing a card, the card key) is verified inside the
@@ -21,6 +25,7 @@ var RPCS = {
     provider_link_resolve: true,
     provider_link_upload_ticket: true,
     provider_link_respond: true,
+    provider_claim_code_create: true,
 };
 
 export var PHOTO_BUCKET = 'provider-cards';
@@ -107,6 +112,15 @@ export function respond(code, cardKey, answer, opts) {
         p_avatar_path: accepted && typeof a.avatarPath === 'string' ? a.avatarPath : null,
         p_note: !accepted && a.note ? a.note : null,
     }, opts);
+}
+
+/**
+ * A claim code for the card this browser owns: `{status:'ok', code, expires_at}`,
+ * `nothing_to_claim`, `not_found` or `rate_limited`. Without a key nothing is sent.
+ */
+export function createClaimCode(cardKey, opts) {
+    if (!cardKey) return Promise.resolve(null);
+    return callRpc('provider_claim_code_create', { p_card_key: cardKey }, opts);
 }
 
 /** Upload the prepared JPEG at a ticket's path. @returns {Promise<boolean>} */

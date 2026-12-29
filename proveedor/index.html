@@ -6,7 +6,7 @@
          addition: `img-src` also names `blob:`, because the photo a provider
          picks is decoded and previewed on their own phone before it is sent.
          One host only, this deployment's Supabase project: `connect-src` for
-         the three provider RPCs and the photo upload, `img-src` for the event
+         the four provider RPCs and the photo upload, `img-src` for the event
          cover, the organizer's avatar and the provider photos. No CDN, no
          analytics, no inline script or style, no <form>.
          The project ref is the token `devToProd()` rewrites on promotion. -->
@@ -56,6 +56,10 @@
     <script src="env.js?v=20261228a"></script>
     <!-- SHARED app distribution: the store listings and which one this device needs. -->
     <script src="app-store-links.js?v=20261228a"></script>
+    <!-- SHARED with the reply page: the vendored QR encoder (a UMD build that
+         assigns `window.qrcode`, so a classic script). It draws the claim
+         code's deep link on a computer. MIT; rsvp/vendor/qrcode-generator-LICENSE.txt. -->
+    <script src="rsvp/vendor/qrcode-generator.js?v=20261228a"></script>
 </head>
 <body>
     <div class="env-badge" id="envBadge" hidden>DEV</div>

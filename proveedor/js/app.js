@@ -9,18 +9,23 @@
  * WITHOUT it: the server then creates a new card, and its key replaces the
  * stored one. A provider the organizer registered ("Sí, soy yo") is the same
  * case: nobody holds that card's key.
+ *
+ * TAKING THE EVENTS TO THE APP. The same key asks the server for a short claim
+ * code (`onAppCode`). The key goes in that request's body and nowhere else;
+ * what the page shows and puts in the app's deep link is the code.
  */
 import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20261228a';
 import { normalizeCode } from '../../rsvp/js/session.js?v=20261228a';
 import { COPY, ownCard } from './ui.js?v=20261228a';
 import { answerFromCard } from './card.js?v=20261228a';
+import { validClaimCode } from './claim.js?v=20261228a';
 
 /** An uploaded photo is reused on a retry while its ticket (10 min) lives. */
 var UPLOAD_REUSE_MS = 8 * 60000;
 
 /**
  * @param {object} deps {win, api, preparePhoto(file), draw(model, handlers, scroll), now()}
- *   api: {resolveLink, requestTicket, uploadPhoto, respond} (backend.js)
+ *   api: {resolveLink, requestTicket, uploadPhoto, respond, createClaimCode} (backend.js)
  */
 export function createApp(deps) {
     var win = deps.win;
@@ -30,17 +35,20 @@ export function createApp(deps) {
     var model = {
         phase: 'loading', code: null, payload: null,
         view: 'idle', form: null, result: null, entryError: null, retryable: false,
-        remembers: false,
+        remembers: false, canClaim: false, claim: null,
     };
     /** This browser's card key; in memory too, for browsers that block storage. */
     var cardKey = readCardKey(win);
     /** An answer is travelling: nothing may redraw the screen under it. */
     var sending = false;
+    /** A claim code is being asked for: a second tap asks for nothing. */
+    var claiming = false;
     var loadTicket = 0;
 
     /** The page may say "saved in this browser" only when storage really holds the key. */
     function draw(scroll) {
         model.remembers = !!cardKey && readCardKey(win) === cardKey;
+        model.canClaim = !!cardKey;
         deps.draw(model, handlers, scroll === true);
     }
 
@@ -56,6 +64,19 @@ export function createApp(deps) {
         model.code = null;
         model.phase = 'unavailable';
         model.retryable = false;
+        draw();
+    }
+
+    /** The link's event already lives in an Orbiventt profile: a final, friendly screen. */
+    function taken(code) {
+        model.code = code;
+        model.payload = null;
+        model.phase = 'claimed';
+        model.view = 'idle';
+        model.form = null;
+        model.result = null;
+        model.claim = null;
+        model.entryError = null;
         draw();
     }
 
@@ -78,6 +99,8 @@ export function createApp(deps) {
             model.entryError = null;
             rememberCode(win, code);
             draw();
+        } else if (status === 'claimed') {
+            taken(code);
         } else if (fromEntry) {
             model.phase = 'enter-code';
             model.entryError = status === 'not_found' ? COPY.codeNotFound
@@ -101,6 +124,7 @@ export function createApp(deps) {
         var res = await api.resolveLink(model.code, cardKey);
         if (!quiet() || ticket !== loadTicket) return;
         if (res && res.status === 'ok') { model.payload = res; draw(); }
+        else if (res && res.status === 'claimed') taken(model.code);
         else if (res && res.status === 'not_found') dead();
     }
 
@@ -119,6 +143,8 @@ export function createApp(deps) {
         if (created) {
             cardKey = created;
             storeCardKey(win, created);
+            // A code belongs to the card that asked for it.
+            model.claim = null;
         }
         // The screen shows the server's state, not a local guess; if that
         // second read fails, the answer itself already said enough.
@@ -165,6 +191,10 @@ export function createApp(deps) {
         return { refused: { ok: false, photoFailed: true, message: COPY.photoFailed } };
     }
 
+    var CLAIM_NOTICE = {
+        nothing_to_claim: COPY.claimNothing, not_found: COPY.claimNotFound, rate_limited: COPY.claimRateLimited,
+    };
+
     var handlers = {
         onCode: function (raw) {
             var code = normalizeCode(raw);
@@ -183,6 +213,41 @@ export function createApp(deps) {
         /** The link's card is the organizer's or another browser's: same data, but a NEW card. */
         onClaim: function () { show('form', { mode: 'claim', card: model.payload.card }); },
         onPhoto: function (file) { return deps.preparePhoto(file); },
+
+        /**
+         * "Llevar mis eventos a la app" and "Generar otro código". A code that
+         * is already on screen stays there while a new one is asked for, and
+         * when the new one does not arrive.
+         */
+        onAppCode: async function () {
+            if (claiming || !cardKey) return;
+            claiming = true;
+            var key = cardKey;
+            var shown = model.claim && model.claim.code ? model.claim.code : null;
+            model.claim = { code: shown, busy: true, notice: null };
+            draw();
+            var res = null;
+            try { res = await api.createClaimCode(key); } catch (_) { res = null; }
+            claiming = false;
+            if (key !== cardKey) return;
+            var code = res && res.status === 'ok' ? validClaimCode(res.code) : null;
+            model.claim = code
+                ? { code: code, busy: false, notice: null }
+                : { code: shown, busy: false, notice: (res && CLAIM_NOTICE[res.status]) || COPY.claimOffline };
+            if (model.phase === 'ready') draw();
+        },
+
+        /** Copy the code on screen. False when this browser has no clipboard to give. */
+        onCopyCode: function () {
+            var code = model.claim && model.claim.code;
+            var clipboard = win.navigator && win.navigator.clipboard;
+            if (!code || !clipboard || typeof clipboard.writeText !== 'function') return Promise.resolve(false);
+            try {
+                return Promise.resolve(clipboard.writeText(code)).then(function () { return true; }, function () { return false; });
+            } catch (_) {
+                return Promise.resolve(false);
+            }
+        },
 
         /** "Sí, confirmar": this browser's card, exactly as it is stored. */
         onQuickConfirm: function () {
