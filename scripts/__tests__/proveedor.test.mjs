@@ -674,7 +674,7 @@ describe('an answered link', () => {
         assert.equal(link.getAttribute('href'), 'https://djmemo.mx/set');
         assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
         assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
-        assert.ok(p.text.includes('Crea tu perfil de proveedor en Orbiventt y lleva este evento a tu portafolio'));
+        assert.ok(p.text.includes('Crea tu perfil de proveedor en Orbiventt'));
         assert.equal(p.all('a').find((a) => a.textContent === 'Descargar Orbiventt').getAttribute('href'), 'https://play.google.com/x');
         assert.equal(/automátic/i.test(p.text), false);
     });

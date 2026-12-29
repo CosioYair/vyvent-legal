@@ -30,7 +30,7 @@ export var COPY = {
     contactNotice: 'Las personas del evento podrán ver estos datos para contactarte.',
     warningTitle: 'Este enlace es tu llave',
     warningText: 'Con este enlace puedes cambiar tu respuesta y tus datos. No lo compartas.',
-    promoTitle: 'Crea tu perfil de proveedor en Orbiventt y lleva este evento a tu portafolio',
+    promoTitle: 'Crea tu perfil de proveedor en Orbiventt',
     promoText: 'En tu perfil muestras tu trabajo, y los organizadores pueden encontrarte e invitarte a más eventos.',
 };
 
@@ -425,7 +425,7 @@ function benefitsCard(payload, d) {
                     ? row('chat', 'Te contactan directo', 'Las personas del evento ven tus datos de contacto. Al confirmar, revisas que estén bien.')
                     : row('chat', 'Te contactan directo', 'Agrega tu WhatsApp o tu Instagram para que las personas del evento puedan escribirte.'),
                 row('clipboard', 'Tus datos quedan listos', 'Se guardan en este navegador para que tu próxima invitación sea más rápida.'),
-                row('briefcase', 'Suma a tu perfil', 'Con este enlace podrás llevar este evento a tu perfil cuando crees tu cuenta en la app.'),
+                row('briefcase', 'Guarda este enlace', 'Pronto podrás llevar este evento a tu perfil de proveedor en la app con este mismo enlace.'),
             ],
             document: d,
         }),
