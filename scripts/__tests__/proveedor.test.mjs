@@ -941,7 +941,7 @@ describe('page', () => {
         assert.match(HTML, /<meta name="robots" content="noindex, nofollow">/);
         assert.match(HTML, /<meta name="referrer" content="no-referrer">/);
         assert.match(HTML, /<title>Invitación de proveedor · Orbiventt<\/title>/);
-        assert.match(HTML, /og:title" content="Te invitaron como proveedor a un evento en Orbiventt"/);
+        assert.match(HTML, /og:title" content="Tu participación como proveedor en un evento de Orbiventt"/);
         assert.match(HTML, /<base href="\/vyvent-legal\/">/);
         assert.equal(/<script(?![^>]*src=)|<style|style="|<form/.test(visible), false);
         for (const m of visible.matchAll(/https?:\/\/[^"'\s<>;]+/g)) {
