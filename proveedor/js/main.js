@@ -32,9 +32,15 @@ function stores() {
     ];
 }
 
+/** The phase last drawn: a screen arrives softly, a refresh in place does not. */
+var drawnPhase = null;
+
 function draw(model, handlers, scroll) {
+    var page = renderApp(model, handlers, { document: document, imageUrl: imageUrl, stores: stores(), now: Date.now() });
+    if (scroll || model.phase !== drawnPhase) page.classList.add('prov-enter');
+    drawnPhase = model.phase;
     clear(root);
-    root.appendChild(renderApp(model, handlers, { document: document, imageUrl: imageUrl, stores: stores(), now: Date.now() }));
+    root.appendChild(page);
     document.getElementById('prov-loading').setAttribute('hidden', '');
     root.removeAttribute('hidden');
     var answer = scroll ? root.querySelector('.prov-answer') : null;

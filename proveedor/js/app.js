@@ -30,6 +30,7 @@ export function createApp(deps) {
     var model = {
         phase: 'loading', code: null, payload: null,
         view: 'idle', form: null, result: null, entryError: null, retryable: false,
+        remembers: false,
     };
     /** This browser's card key; in memory too, for browsers that block storage. */
     var cardKey = readCardKey(win);
@@ -37,7 +38,11 @@ export function createApp(deps) {
     var sending = false;
     var loadTicket = 0;
 
-    function draw(scroll) { deps.draw(model, handlers, scroll === true); }
+    /** The page may say "saved in this browser" only when storage really holds the key. */
+    function draw(scroll) {
+        model.remembers = !!cardKey && readCardKey(win) === cardKey;
+        deps.draw(model, handlers, scroll === true);
+    }
 
     function show(view, form) {
         model.view = view;

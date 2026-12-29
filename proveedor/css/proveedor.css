@@ -52,13 +52,38 @@
 .prov-card__contact .rsvp-icon { width: 20px; height: 20px; color: var(--accent-ink); }
 .prov-card__contact span, .prov-card__contact a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
-/* What confirming is good for: icon and text, one row each. */
-.prov-benefits { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.prov-benefits li { display: flex; align-items: flex-start; gap: 12px; }
-.prov-benefits li > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.prov-benefits .rsvp-icon { flex: none; width: 24px; height: 24px; color: var(--accent-ink); }
-.rsvp-card .prov-benefits p { margin: 0; }
-.prov-benefits__title { font: var(--orb-type-body-strong); }
+/* ── The hero of a provider the organizer registered ────────────────────── */
+/* The event's own card: cover, who added them, the event's facts, how the
+ * event shows them, and the question. Its stack breathes a little more. */
+/* From 600 px up the reply sheet pads every card, the event's too; here the
+ * cover always reaches the card's edges and the body keeps its own padding. */
+.prov-app .rsvp-event { padding: 0; }
+.prov-hero .rsvp-event__body { gap: 14px; }
+.rsvp-card .prov-hero__eyebrow { margin: 0; color: var(--accent-ink); }
+.prov-hero h1 { overflow-wrap: anywhere; }
+.prov-facts {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+    padding: 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.rsvp-card .prov-facts p { margin: 0; }
+.prov-facts__title { font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); }
+.prov-facts__row { display: flex; align-items: flex-start; gap: 10px; font: var(--orb-type-body-sm); font-variant-numeric: tabular-nums; }
+.prov-facts__row .rsvp-icon { width: 20px; height: 20px; color: var(--accent-ink); }
+.prov-facts__row > span { flex: 1; min-width: 0; }
+.prov-facts__row strong { display: block; font: var(--orb-type-body-sm-strong); font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.prov-facts__row time { display: block; }
+
+/* A small heading over a preview ("Así te ven los invitados"). */
+.prov-label { font: var(--orb-type-body-sm-strong); color: var(--ink); }
+
+/* Two EQUAL reassurances under the question. */
+.prov-assure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.prov-assure li {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 36px; padding: 6px 8px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+    font: var(--orb-type-caption-strong); color: var(--ink); text-align: center;
+}
+.prov-assure .rsvp-icon { width: 16px; height: 16px; color: var(--ok); }
 
 .prov-avatar {
     position: relative; flex: none; overflow: hidden;
@@ -115,6 +140,66 @@
 /* ── After answering ────────────────────────────────────────────────────── */
 .prov-done { background: var(--orb-ok-surface); }
 .prov-done .prov-card { background: var(--surface); }
+/* The round check that opens a confirmed answer. */
+.prov-badge {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ok); color: var(--orb-on-primary);
+}
+.prov-badge .rsvp-icon { width: 24px; height: 24px; }
+
+/* "Saved in this browser": an icon and two lines, on a quiet ground. */
+.prov-saved {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.prov-done .prov-saved { background: var(--surface); }
+.prov-saved .rsvp-icon { width: 22px; height: 22px; margin-top: 1px; color: var(--accent-ink); }
+.prov-saved > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.rsvp-card .prov-saved p { margin: 0; }
+.prov-saved__title { font: var(--orb-type-body-sm-strong); }
+.prov-saved__text { font: var(--orb-type-body-sm); color: var(--muted); }
+
+/* ── What the app adds ──────────────────────────────────────────────────── */
+/* Four EQUAL cards, two columns: every row is as tall as the tallest card, so
+ * the grid keeps four straight edges whatever each line wraps to. */
+.prov-promo { gap: 16px; }
+.prov-promo__head { gap: 6px; }
+.prov-perks {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px;
+    margin: 0; padding: 0; list-style: none;
+}
+.prov-perk {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px;
+    padding: 14px; border-radius: var(--orb-radius-sm); background: var(--surface-alt);
+}
+.prov-perk__icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--orb-radius-sm);
+    background: var(--surface); color: var(--accent-ink);
+}
+.prov-perk__icon .rsvp-icon { width: 22px; height: 22px; }
+.prov-perk__text { display: grid; gap: 2px; min-width: 0; }
+.rsvp-card .prov-perk p { margin: 0; overflow-wrap: break-word; }
+.prov-perk__title { font: var(--orb-type-body-sm-strong); }
+.prov-perk__detail { font: var(--orb-type-caption); color: var(--muted); }
+
 .prov-stores { display: grid; gap: 10px; }
 .prov-stores .rsvp-btn { margin: 0; }
 .prov-stores--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ── Small screens ──────────────────────────────────────────────────────── */
+/* Under 360 px two columns would squeeze every line: one column, each card
+ * with its icon beside the text, all of them the same width. */
+@media (max-width: 359px) {
+    .prov-perks { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+    .prov-perk { grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; }
+}
+
+/* ── Motion: light, and only for people who have not asked for less ─────── */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes prov-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes prov-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+    .prov-enter > * { animation: prov-rise 0.24s ease-out both; }
+    .prov-enter .prov-done .prov-badge { animation: prov-pop 0.3s 0.12s ease-out both; }
+}

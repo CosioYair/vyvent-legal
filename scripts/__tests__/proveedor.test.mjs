@@ -746,20 +746,77 @@ describe('a provider the organizer registered (listed)', () => {
     const joined = (over = {}) => listed({ card_is_yours: true, ...over, invitation: { response_status: 'accepted' } });
     const declinedOk = { status: 'ok', changed: true, response_status: 'declined' };
 
-    test('pending: says they are already in, first; shows their card, the event, two actions and the reasons', async () => {
+    test('pending: a hero says they are in an Orbiventt event, who added them, which event, when, where and how they appear', async () => {
         const p = await open({ [R]: listed() });
-        assert.ok(p.text.startsWith('Ya formas parte de este evento'));
-        assert.ok(p.text.includes('Ana Ruiz te registró como proveedor de Catering en su evento “Boda de Ana”.'));
-        for (const s of ['Banquetes Lupita', 'WhatsApp 523312345678', 'Instagram @djmemo', 'Organiza Ana Ruiz', 'Llega a las 6 para montar', 'Lo que ganas al confirmar', ui.COPY.warningTitle]) assert.ok(p.text.includes(s), s);
+        const hero = p.all('.prov-hero')[0];
+        assert.equal(p.all('.prov-hero').length, 1);
+        assert.equal(p.page.node.firstChild.firstChild, hero, 'the hero is the first thing on the page');
+        assert.ok(hero.textContent.startsWith('Evento en Orbiventt' + 'Ya formas parte de este evento'));
+        assert.equal(p.all('h1').length, 1);
+        assert.equal(p.all('h1')[0].textContent, 'Ya formas parte de este evento');
+        assert.equal(hero.querySelector('.rsvp-event__cover').getAttribute('src'), PUBLIC + 'event-photos/u1/cover.jpg');
+        assert.equal(hero.querySelector('.rsvp-event__avatar').getAttribute('src'), PUBLIC + 'avatars/u1/avatar.jpg');
+        for (const s of ['Ana Ruiz te registró como proveedor de Catering.', 'Boda de Ana', 'sábado, 17 de abril de 2027 · 5:00',
+            'Calle Hidalgo 12, Colima', 'Así te ven los invitados', 'Banquetes Lupita', 'WhatsApp 523312345678', 'Instagram @djmemo',
+            'Sin instalar nada', 'Sin crear cuenta']) assert.ok(hero.textContent.includes(s), s);
+        assert.equal(hero.querySelectorAll('.prov-card').length, 1);
+        // The rest of the event follows, once: nothing of the hero is repeated.
+        assert.equal(p.all('.rsvp-event').length, 1);
+        assert.equal(p.text.split('Boda de Ana').length, 2);
+        for (const s of ['Detalles del evento', 'Llega a las 6 para montar', 'Abrir en Maps', ui.COPY.warningTitle]) assert.ok(p.text.includes(s), s);
         assert.equal(/Te invit|Confirmar participación/.test(p.text), false);
         assert.deepEqual(p.buttons(), ['Sí, soy yo', 'No participo en este evento']);
+        assert.deepEqual(hero.querySelectorAll('button').map((b) => b.textContent), ['Sí, soy yo', 'No participo en este evento']);
         assert.equal(p.all('.rsvp-btn--primary').length, 1);
     });
 
-    test('without a contact the reasons ask for one instead of claiming it is shown', async () => {
+    test('pending: an event with nothing else written draws no details card, and a missing organizer name still reads', async () => {
+        const p = await open({ [R]: listed({ event: { latitude: null, longitude: null, address: null, organizer: { display_name: null, avatar_path: null } }, invitation: { message: null } }) });
+        assert.equal(p.all('.prov-details').length, 0);
+        assert.ok(p.text.includes('El organizador te registró como proveedor de Catering.'));
+        assert.equal(p.all('.rsvp-event__avatar').length, 0);
+    });
+
+    test('without a contact the hero asks for one instead of claiming it is shown', async () => {
         const bare = await open({ [R]: listed({ card: { ...HERS, contact: {} } }) });
-        assert.match(bare.text, /Agrega tu WhatsApp o tu Instagram/);
-        assert.equal(/ven tus datos de contacto/.test(bare.text), false);
+        assert.match(bare.text, /agrega tu WhatsApp o tu Instagram/);
+        assert.equal(/revisa que tus datos estén bien/.test(bare.text), false);
+        const full = await open({ [R]: listed() });
+        assert.match(full.text, /revisa que tus datos estén bien/);
+    });
+
+    test('what the app adds: four verified benefits in equal cards, ending in the store link, promising nothing about this event', async () => {
+        const p = await open({ [R]: listed() });
+        const promo = p.all('.prov-promo');
+        assert.equal(promo.length, 1);
+        assert.ok(promo[0].textContent.includes(ui.COPY.promoTitle));
+        const perks = promo[0].querySelectorAll('.prov-perk');
+        assert.ok(perks.length >= 3 && perks.length <= 4, `${perks.length} benefits`);
+        assert.equal(perks.length, ui.APP_BENEFITS.length);
+        assert.deepEqual(ui.APP_BENEFITS.map((b) => b.title), ['Tu perfil', 'Tu portafolio', 'Invitaciones', 'Tus eventos']);
+        perks.forEach((perk, i) => {
+            assert.equal(perk.querySelectorAll('svg').length, 1, 'one icon each');
+            assert.deepEqual(perk.querySelectorAll('p').map((n) => n.textContent), [ui.APP_BENEFITS[i].title, ui.APP_BENEFITS[i].detail]);
+            assert.ok(ui.APP_BENEFITS[i].detail.length <= 70, 'one line of text, not a paragraph');
+            assert.ok(icons.ICONS[ui.APP_BENEFITS[i].icon], ui.APP_BENEFITS[i].icon);
+        });
+        const store = promo[0].querySelectorAll('a');
+        assert.deepEqual(store.map((a) => [a.textContent, a.getAttribute('href')]), [['Descargar Orbiventt', 'https://play.google.com/x']]);
+        assert.equal(promo[0].childNodes[promo[0].childNodes.length - 1].getAttribute('class'), 'prov-stores', 'the section ends in the store link');
+        assert.equal(promo[0].querySelectorAll('button').length, 0, 'no claim button yet');
+        // Nothing may promise what does not exist: this event or link moving to an account.
+        assert.equal(/Pronto|próximamente|este (evento|enlace)|automátic|reclam/i.test(promo[0].textContent), false);
+        assert.match(CSS, /\.prov-perks \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*grid-auto-rows: 1fr;/);
+    });
+
+    test('"Pronto podrás llevar este evento a tu perfil…" is gone from every screen and from the source', async () => {
+        const src = jsFiles().map((f) => read('js', f)).join('\n') + HTML;
+        assert.equal(/Pronto podrás/i.test(src), false);
+        assert.equal(/Lo que ganas al confirmar/.test(src), false);
+        for (const reply of [listed(), listed({ remembered_card: CARD }), joined(), gone(), payload(), accepted()]) {
+            const p = await open({ [R]: reply }, { win: fakeWindow({ key: KEY }) });
+            assert.equal(/Pronto podrás|llevar este evento a tu perfil/i.test(p.text), false);
+        }
     });
 
     test('"Sí, soy yo": the organizer\'s data and photo to correct; no key; the returned key is kept', async () => {
@@ -776,6 +833,40 @@ describe('a provider the organizer registered (listed)', () => {
         assert.deepEqual([body.p_status, body.p_card_key, body.p_avatar_path, body.p_display_name], ['accepted', null, null, 'Banquetes Lupita MX']);
         assert.equal(JSON.parse(p.win.localStorage.store[session.CARD_KEY]).key, NEW_KEY);
         assert.match(p.text, /¡Listo! Ana Ruiz ya sabe que participas/);
+        // The confirmed state: a check, how they appear, where the data stays, and the app.
+        assert.equal(p.all('.prov-done')[0].querySelectorAll('.prov-badge').length, 1);
+        assert.equal(p.all('.prov-done')[0].getAttribute('role'), 'status');
+        assert.ok(p.text.includes('Tus datos quedan guardados en este navegador'));
+        assert.ok(p.all('.prov-saved')[0].textContent.includes('otro enlace de Orbiventt en este mismo navegador'));
+        assert.equal(p.all('.prov-promo').length, 1);
+        assert.equal(p.all('.prov-hero').length, 0);
+    });
+
+    test('"saved in this browser" is said only when the browser really kept the key', async () => {
+        // Storage that throws (private mode, some in-app browsers): the answer still works, the note is not claimed.
+        const win = fakeWindow();
+        win.localStorage = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() {} };
+        const blocked = await open({ [R]: [listed(), joined()], [W]: { ...RESPONDED, card_key: NEW_KEY } }, { win });
+        await blocked.tap('Sí, soy yo');
+        await blocked.tap('Confirmar participación');
+        assert.match(blocked.text, /¡Listo! Ana Ruiz ya sabe que participas/);
+        assert.equal(blocked.all('.prov-saved').length, 0);
+        assert.equal(/guardados en este navegador/.test(blocked.text), false);
+        assert.equal(blocked.sent(R).pop().p_card_key, NEW_KEY, 'the key is still held in memory');
+
+        // Somebody else's browser looking at a confirmed link: nothing of theirs is saved here.
+        const other = await open({ [R]: joined({ card_is_yours: false }) });
+        assert.equal(other.all('.prov-saved').length, 0);
+
+        // The invited flow shares the confirmed card and the note.
+        const invited = await open({ [R]: [payload(), accepted()], [W]: { ...RESPONDED, card_key: NEW_KEY } });
+        await invited.tap('Confirmar participación');
+        invited.id('prov-name').value = 'DJ Memo Luna';
+        invited.category('dj');
+        await invited.tap('Confirmar participación');
+        assert.ok(invited.text.includes(ui.COPY.savedTitle));
+        const back = await open({ [R]: accepted() }, { win: fakeWindow({ key: KEY }) });
+        assert.ok(back.text.includes(ui.COPY.savedTitle));
     });
 
     test('its photo: "Quitar" sends empty, a new one sends its path', async () => {
@@ -849,12 +940,113 @@ describe('a provider the organizer registered (listed)', () => {
         assert.deepEqual(p.buttons(), ['Editar mis datos', 'Ya no puedo participar']);
     });
 
-    test('cancelled or finished: the banner, nothing to answer', async () => {
+    test('cancelled or finished, on a server without can_decline: the banner, nothing to answer', async () => {
         for (const [event, said] of [[{ is_cancelled: true }, /fue cancelado/], [{ is_finished: true }, /ya terminó/]]) {
             const p = await open({ [R]: listed({ event, invitation: { accepting_responses: false } }) });
             assert.match(p.text, said);
             assert.deepEqual(p.buttons(), []);
         }
+    });
+});
+
+/* ── "No participo" has its own gate ───────────────────────────────────────── */
+
+describe('can_decline: "No participo" stays open after the event closed', () => {
+    const HERS = { ...CARD, id: 'c9', display_name: 'Banquetes Lupita', category_id: 'catering' };
+    const FINISHED = [{ is_finished: true }, 'Este evento ya terminó.', 'No participé en este evento', /Si no participaste/];
+    const CANCELLED = [{ is_cancelled: true, is_finished: true }, 'Este evento fue cancelado.', 'No participo en este evento', /Si no ibas a participar/];
+    const closed = (event, over = {}) => payload({ ...over, event, invitation: { accepting_responses: false, can_decline: true, ...(over.invitation || {}) } });
+    const listedClosed = (event, over = {}) => closed(event, { card: HERS, ...over, invitation: { source: 'listed', role_label: 'Catering', ...(over.invitation || {}) } });
+    const declinedOk = { status: 'ok', changed: true, response_status: 'declined' };
+
+    test('the rule: can_decline decides when it is sent; without it, declining closes with accepting', () => {
+        assert.equal(ui.canDecline({ accepting_responses: false, can_decline: true }), true);
+        assert.equal(ui.canDecline({ accepting_responses: true, can_decline: false }), false);
+        assert.equal(ui.canDecline({ accepting_responses: true }), true);
+        assert.equal(ui.canDecline({ accepting_responses: false }), false);
+        assert.equal(ui.canDecline({ accepting_responses: false, can_decline: 'yes' }), false, 'only a real boolean counts');
+        assert.equal(ui.canDecline(null), false);
+    });
+
+    test('a registered provider on an ended or cancelled event: what happened, said first, and only the decline', async () => {
+        for (const [event, said, label, hint] of [FINISHED, CANCELLED]) {
+            const p = await open({ [R]: [listedClosed(event), listedClosed(event, { invitation: { response_status: 'declined' } })], [W]: declinedOk });
+            assert.equal(p.all('.rsvp-banner')[0].textContent, said);
+            assert.equal(p.page.node.firstChild, p.all('.rsvp-banner')[0], 'the banner opens the page');
+            assert.equal(p.view(), 'closed');
+            assert.match(p.text, /Ya no se puede confirmar/);
+            assert.match(p.text, hint);
+            assert.ok(p.text.includes('Ana Ruiz te registró como proveedor de Catering.'));
+            assert.ok(p.text.includes('Banquetes Lupita'));
+            assert.deepEqual(p.buttons(), [label]);
+            assert.equal(p.all('.rsvp-btn--primary').length, 0, 'nothing to accept');
+            assert.equal(/Sí, soy yo|Confirmar participación|Sí, confirmar/.test(p.text), false);
+            assert.equal(p.all('.prov-hero').length, 0);
+
+            await p.tap(label);
+            assert.equal(p.view(), 'decline');
+            assert.match(p.text, /dejarán de mostrarse en el evento/);
+            assert.match(p.text, /esta respuesta no se podrá cambiar después/);
+            assert.equal(p.sent(W).length, 0);
+            await p.tap('Cancelar');
+            assert.equal(p.view(), 'closed');
+            await p.tap(label);
+            await p.tap('Quitarme del evento');
+            assert.deepEqual([p.sent(W)[0].p_status, p.sent(W)[0].p_card_key], ['declined', null]);
+            assert.match(p.text, /Ya no apareces en este evento/);
+            assert.deepEqual(p.buttons(), [], 'a closed event cannot be re-joined');
+        }
+    });
+
+    test('an invited provider (no listing) can say it too, and one who had accepted can still step out', async () => {
+        const [event, , label] = FINISHED;
+        const invited = await open({ [R]: [closed(event), closed(event, { invitation: { response_status: 'declined' } })], [W]: declinedOk });
+        assert.ok(invited.text.includes('Ana Ruiz te invitó como proveedor de DJ.'));
+        assert.deepEqual(invited.buttons(), [label]);
+        await invited.tap(label);
+        await invited.tap('Enviar respuesta');
+        assert.equal(invited.sent(W)[0].p_status, 'declined');
+        assert.match(invited.text, /Ana Ruiz ya sabe que no participaste\./);
+
+        const remembered = await open({ [R]: closed(event, { remembered_card: CARD }) }, { win: fakeWindow({ key: KEY }) });
+        assert.deepEqual(remembered.buttons(), [label], 'a remembered card offers no one-tap confirm on a closed event');
+
+        const done = await open({ [R]: closed(event, { card: CARD, card_is_yours: true, invitation: { response_status: 'accepted' } }) }, { win: fakeWindow({ key: KEY }) });
+        assert.match(done.text, /Tu respuesta: participas/);
+        assert.deepEqual(done.buttons(), [label]);
+
+        const no = await open({ [R]: closed(event, { invitation: { response_status: 'declined' } }) });
+        assert.deepEqual(no.buttons(), []);
+    });
+
+    test('absent (older server): today\'s behaviour — closed events offer nothing, open ones offer both', async () => {
+        for (const event of [FINISHED[0], CANCELLED[0]]) {
+            for (const reply of [
+                payload({ event, invitation: { accepting_responses: false } }),
+                payload({ event, card: HERS, invitation: { accepting_responses: false, source: 'listed' } }),
+                accepted({ event, invitation: { accepting_responses: false } }),
+            ]) {
+                assert.equal('can_decline' in reply.invitation, false);
+                const p = await open({ [R]: reply }, { win: fakeWindow({ key: KEY }) });
+                assert.deepEqual(p.buttons(), []);
+                assert.equal(p.all('.rsvp-warning').length, 0);
+            }
+        }
+        assert.deepEqual((await open({ [R]: payload() })).buttons(), ['Confirmar participación', 'No puedo']);
+        assert.deepEqual((await open({ [R]: payload({ card: HERS, invitation: { source: 'listed' } }) })).buttons(), ['Sí, soy yo', 'No participo en este evento']);
+    });
+
+    test('accepting still depends on accepting_responses alone, and can_decline false hides every decline', async () => {
+        const open1 = await open({ [R]: payload({ invitation: { can_decline: true } }) });
+        assert.deepEqual(open1.buttons(), ['Confirmar participación', 'No puedo']);
+        const noDecline = await open({ [R]: payload({ invitation: { can_decline: false } }) });
+        assert.deepEqual(noDecline.buttons(), ['Confirmar participación']);
+        const listedNo = await open({ [R]: payload({ card: HERS, invitation: { source: 'listed', can_decline: false } }) });
+        assert.deepEqual(listedNo.buttons(), ['Sí, soy yo']);
+        const acceptedNo = await open({ [R]: accepted({ invitation: { can_decline: false } }) }, { win: fakeWindow({ key: KEY }) });
+        assert.deepEqual(acceptedNo.buttons(), ['Editar mis datos']);
+        const neither = await open({ [R]: payload({ event: { is_finished: true }, invitation: { accepting_responses: false, can_decline: false } }) });
+        assert.deepEqual(neither.buttons(), []);
     });
 });
 
@@ -971,6 +1163,15 @@ describe('page', () => {
         assert.match(CSS, /\.prov-chips \{[^}]*display: grid;[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*gap: 8px/);
         assert.match(CSS, /\.prov-chip:last-child:nth-child\(odd\) \{ grid-column: 1 \/ -1; \}/);
         assert.match(CSS, /\.prov-stores--two \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
+    });
+
+    test('the new blocks keep the rules: equal columns, tokens only, motion only for those who allow it', () => {
+        assert.match(CSS, /\.prov-assure \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+        assert.match(CSS, /@media \(max-width: 359px\) \{\s*\.prov-perks \{ grid-template-columns: minmax\(0, 1fr\);/);
+        const motion = CSS.slice(CSS.indexOf('@media (prefers-reduced-motion: no-preference)'));
+        assert.ok(motion.length > 0 && !/animation|transition/.test(CSS.slice(0, CSS.length - motion.length)), 'an animation lives outside the reduced-motion gate');
+        assert.equal(/position:\s*(fixed|sticky)/.test(CSS), false, 'nothing is glued to an edge of the screen');
+        assert.equal(/https?:|url\(/.test(CSS), false, 'no external request');
     });
 
     test('groups own the space between their items, and no button label can be cut', () => {

@@ -31,8 +31,24 @@ export var COPY = {
     warningTitle: 'Este enlace es tu llave',
     warningText: 'Con este enlace puedes cambiar tu respuesta y tus datos. No lo compartas.',
     promoTitle: 'Crea tu perfil de proveedor en Orbiventt',
-    promoText: 'En tu perfil muestras tu trabajo, y los organizadores pueden encontrarte e invitarte a más eventos.',
+    promoText: 'Con una cuenta en la app, tu negocio tiene su propio espacio.',
+    savedTitle: 'Tus datos quedan guardados en este navegador',
+    savedText: 'Cuando abras otro enlace de Orbiventt en este mismo navegador, te reconoceremos y podrás confirmar con un toque.',
 };
+
+/**
+ * What an account in the app gives a provider TODAY. Each line names something
+ * the app already does (apps/mobile/src/features/providers): the provider
+ * profile, the portfolio, invitations from organizers, and "Participaciones".
+ * Nothing here speaks about this link or this event: moving them to an account
+ * does not exist yet.
+ */
+export var APP_BENEFITS = [
+    { icon: 'person', title: 'Tu perfil', detail: 'Con tu foto, tu servicio y una descripción de lo que haces.' },
+    { icon: 'images', title: 'Tu portafolio', detail: 'Muestra fotos de tu trabajo en cada evento.' },
+    { icon: 'mail', title: 'Invitaciones', detail: 'Los organizadores te encuentran y te invitan a sus eventos.' },
+    { icon: 'calendar', title: 'Tus eventos', detail: 'Los eventos que aceptes en la app se reúnen en tu perfil.' },
+];
 
 /* ── small builders ───────────────────────────────────────────────────────── */
 
@@ -57,6 +73,23 @@ function stack(children, d, className, attrs) {
 
 function card(children, d, className, attrs) {
     return el('section', { class: 'rsvp-card prov-stack' + (className ? ' ' + className : ''), attrs: attrs, children: children, document: d });
+}
+
+/** Two equal reassurances under a question: answering here costs nothing. */
+function assureNode(d) {
+    var item = function (label) {
+        return el('li', { children: [serviceIcon('check', d), el('span', { text: label, document: d })], document: d });
+    };
+    return el('ul', { class: 'prov-assure', children: [item('Sin instalar nada'), item('Sin crear cuenta')], document: d });
+}
+
+/** An icon and a line of text, top-aligned. */
+function factRow(icon, children, d) {
+    return el('p', {
+        class: 'prov-facts__row',
+        children: [serviceIcon(icon, d), el('span', { class: 'prov-wrap', children: children, document: d })],
+        document: d,
+    });
 }
 
 function valueOf(input) {
@@ -151,6 +184,29 @@ function codeEntryNode(model, handlers, d) {
         error,
         button('Continuar', 'primary', submit, d),
     ], d);
+}
+
+/* ── what can still be answered ───────────────────────────────────────────── */
+
+/**
+ * "No participo" has its own gate. The server says so with `can_decline`
+ * (true even after the event ended or was cancelled); a server that does not
+ * send it yet keeps the old rule: declining closes with accepting.
+ */
+export function canDecline(invitation) {
+    var i = invitation || {};
+    return typeof i.can_decline === 'boolean' ? i.can_decline : i.accepting_responses === true;
+}
+
+/** The event is over (and was not cancelled): the answer speaks in the past. */
+function isOver(payload) {
+    var event = payload.event || {};
+    return event.is_finished === true && event.is_cancelled !== true;
+}
+
+/** The decline of an event that no longer takes confirmations. */
+function closedDeclineLabel(payload) {
+    return isOver(payload) ? 'No participé en este evento' : 'No participo en este evento';
 }
 
 /* ── the event ────────────────────────────────────────────────────────────── */
@@ -317,11 +373,12 @@ export function ownCard(payload) {
 function promptCard(payload, handlers, o) {
     var d = o.document;
     var mine = ownCard(payload);
-    var decline = button('No puedo', 'ghost', handlers.onDecline, d);
+    var decline = canDecline(payload.invitation) ? button('No puedo', 'ghost', handlers.onDecline, d) : null;
     if (!mine) {
         return card([
             el('h2', { text: 'Te invitaron como proveedor', document: d }),
-            el('p', { class: 'rsvp-muted', text: 'Confirma si vas a participar. No necesitas una cuenta.', document: d }),
+            el('p', { class: 'rsvp-muted', text: 'Confirma si vas a participar. Te toma un minuto.', document: d }),
+            assureNode(d),
             button('Confirmar participación', 'primary', handlers.onAccept, d),
             decline,
         ], d, null, { 'data-view': 'prompt' });
@@ -331,7 +388,7 @@ function promptCard(payload, handlers, o) {
     var edit = button('Editar mis datos', 'ghost', handlers.onEdit, d);
     var notMe = button('No soy yo', 'quiet', handlers.onNotMe, d);
     confirm.addEventListener('click', function () {
-        void send([confirm, edit, decline, notMe], error, handlers.onQuickConfirm);
+        void send([confirm, edit, decline, notMe].filter(Boolean), error, handlers.onQuickConfirm);
     });
     return card([
         el('h2', { class: 'prov-wrap', text: '¿Eres ' + text(mine.display_name, LIMITS.NAME) + '?', document: d }),
@@ -342,11 +399,85 @@ function promptCard(payload, handlers, o) {
 }
 
 /**
+ * The first thing a provider the organizer registered reads: they are part of
+ * an event in Orbiventt, who put them there, which event, when and where, and
+ * how the event shows them. The event's cover is this card's cover.
+ */
+function heroIntro(payload, o) {
+    var d = o.document;
+    var event = payload.event || {};
+    var invitation = payload.invitation;
+    var organizer = organizerName(payload) || 'El organizador';
+    var avatar = o.imageUrl('avatars', event.organizer && event.organizer.avatar_path);
+    var role = text(invitation.role_label, 80);
+    var when = whenLines(event, o.now);
+    var address = text(event.address, 300);
+    var shown = payload.card && payload.card_is_yours !== true ? payload.card : null;
+    return [
+        el('p', { class: 'rsvp-eyebrow prov-hero__eyebrow', text: 'Evento en Orbiventt', document: d }),
+        el('h1', { text: 'Ya formas parte de este evento', document: d }),
+        el('p', {
+            class: 'rsvp-event__host',
+            children: [
+                avatar ? el('img', { class: 'rsvp-event__avatar', attrs: { src: avatar, alt: '' }, document: d }) : null,
+                el('span', { class: 'prov-wrap', text: organizer + ' te registró como proveedor' + (role ? ' de ' + role : '') + '.', document: d }),
+            ],
+            document: d,
+        }),
+        el('div', {
+            class: 'prov-facts',
+            children: [
+                el('p', { class: 'prov-facts__title prov-wrap', text: text(event.title, 200) || 'Evento', document: d }),
+                when.full ? factRow('calendar', [
+                    when.lead ? el('strong', { text: when.lead, document: d }) : null,
+                    el('time', { attrs: { datetime: String(event.starts_at || '') }, text: when.full, document: d }),
+                ], d) : null,
+                address ? factRow('pin', [el('span', { text: address, document: d })], d) : null,
+            ],
+            document: d,
+        }),
+        shown ? el('p', { class: 'prov-label', text: 'Así te ven los invitados', document: d }) : null,
+        shown ? cardNode(shown, payload, o) : null,
+    ];
+}
+
+/** The rest of the event, under the hero: only what somebody wrote. */
+function detailsCard(payload, o) {
+    var d = o.document;
+    var event = payload.event || {};
+    var address = text(event.address, 300);
+    var map = mapUrl(event);
+    var message = text(payload.invitation.message, LIMITS.NOTE);
+    var description = paragraphs(text(event.description, 4000), 'rsvp-event__desc', d);
+    var itinerary = itineraryNode(itineraryList(payload), {
+        document: d, now: o.now, eventStartsAt: event.starts_at, eventAddress: address, eventMapUrl: map, mapUrl: mapUrl,
+    });
+    if (!message && !description.length && !itinerary && !map) return null;
+    return card([
+        el('h2', { text: 'Detalles del evento', document: d }),
+        message ? el('div', {
+            class: 'prov-message',
+            children: [
+                el('p', { class: 'prov-message__lead', text: 'Mensaje para ti', document: d }),
+                el('p', { class: 'prov-message__text', text: message, document: d }),
+            ],
+            document: d,
+        }) : null,
+    ].concat(description, [
+        itinerary,
+        map ? externalLink(map, 'Abrir en Maps', d, 'rsvp-btn rsvp-btn--ghost') : null,
+    ]), d, 'prov-details');
+}
+
+/**
  * The question for a provider the organizer registered. While it is pending
  * they are on the event; after a decline they are not, and this asks again.
  * A browser that remembers its owner's card asks about THAT card, apart.
+ *
+ * `hero` is the first visit (pending, nothing opened yet): the same question,
+ * on the event's own card.
  */
-function listedNodes(payload, handlers, o) {
+function listedNodes(payload, handlers, o, hero) {
     var d = o.document;
     var invitation = payload.invitation;
     var again = invitation.response_status === 'declined';
@@ -355,81 +486,78 @@ function listedNodes(payload, handlers, o) {
     var title = text(payload.event && payload.event.title, 200);
     var mine = ownCard(payload);
     var shown = payload.card && payload.card_is_yours !== true ? payload.card : null;
+    var view = { 'data-view': again ? 'listed-again' : 'listed' };
     var decline = again
         ? button('Cancelar', 'quiet', handlers.onCancel, d)
-        : button('No participo en este evento', 'ghost', handlers.onDecline, d);
+        : (canDecline(invitation) ? button('No participo en este evento', 'ghost', handlers.onDecline, d) : null);
 
-    var intro = [
-        el('h2', { text: again ? '¿Quieres volver a aparecer?' : 'Ya formas parte de este evento', document: d }),
-        el('p', {
-            class: 'prov-wrap',
-            text: again ? 'Confirma que participas y tus datos volverán a mostrarse en el evento.'
-                : organizer + ' te registró como proveedor' + (role ? ' de ' + role : '') + ' en su evento' + (title ? ' “' + title + '”' : '') + '.',
-            document: d,
-        }),
-    ];
-    if (shown) {
-        intro.push(
-            el('p', { class: 'rsvp-muted', text: again ? 'Así aparecías:' : 'Así te ven las personas del evento:', document: d }),
-            cardNode(shown, payload, o)
-        );
+    var intro;
+    if (hero) {
+        intro = heroIntro(payload, o);
+    } else {
+        intro = [
+            el('h2', { text: again ? '¿Quieres volver a aparecer?' : 'Ya formas parte de este evento', document: d }),
+            el('p', {
+                class: 'prov-wrap',
+                text: again ? 'Confirma que participas y tus datos volverán a mostrarse en el evento.'
+                    : organizer + ' te registró como proveedor' + (role ? ' de ' + role : '') + ' en su evento' + (title ? ' “' + title + '”' : '') + '.',
+                document: d,
+            }),
+        ];
+        if (shown) {
+            intro.push(
+                el('p', { class: 'rsvp-muted', text: again ? 'Así aparecías:' : 'Así te ven los invitados:', document: d }),
+                cardNode(shown, payload, o)
+            );
+        }
     }
+    /** The hero is the event's card: its cover on top, the question under it. */
+    var first = function (children) {
+        if (!hero) return card(children, d, null, view);
+        var cover = o.imageUrl('event-photos', payload.event && payload.event.cover_path);
+        return el('article', {
+            class: 'rsvp-card rsvp-event prov-hero',
+            attrs: view,
+            children: [
+                cover ? el('img', { class: 'rsvp-event__cover', attrs: { src: cover, alt: '', decoding: 'async' }, document: d }) : null,
+                stack(children, d, 'rsvp-event__body'),
+            ],
+            document: d,
+        });
+    };
+
     if (!mine) {
-        return [card(intro.concat([
-            again ? null : el('p', { class: 'rsvp-muted', text: 'Al confirmar puedes corregir tus datos. No necesitas una cuenta.', document: d }),
+        var lead = again ? null : el('p', {
+            class: 'rsvp-muted',
+            text: hasContact(shown)
+                ? 'Confirma que eres tú y revisa que tus datos estén bien. Te toma un minuto.'
+                : 'Confirma que eres tú y agrega tu WhatsApp o tu Instagram para que puedan escribirte.',
+            document: d,
+        });
+        return [first(intro.concat([
+            lead,
+            again ? null : assureNode(d),
             button('Sí, soy yo', 'primary', handlers.onClaim, d),
             decline,
-        ]), d, null, { 'data-view': again ? 'listed-again' : 'listed' })];
+        ]))];
     }
     var error = errorLine(d);
     var confirm = button('Sí, confirmar', 'primary', null, d);
     var edit = button('Editar mis datos', 'ghost', handlers.onEdit, d);
     var notMe = button('No soy yo', 'quiet', shown ? handlers.onClaim : handlers.onNotMe, d);
     confirm.addEventListener('click', function () {
-        void send([confirm, edit, notMe, decline], error, handlers.onQuickConfirm);
+        void send([confirm, edit, notMe, decline].filter(Boolean), error, handlers.onQuickConfirm);
     });
     return [
-        card(intro, d, null, { 'data-view': again ? 'listed-again' : 'listed' }),
+        first(intro),
         card([
             el('h2', { class: 'prov-wrap', text: '¿Eres ' + text(mine.display_name, LIMITS.NAME) + '?', document: d }),
             el('p', { class: 'rsvp-muted', text: 'Puedes confirmar con los datos que ya guardaste en este navegador. Son los que se verán en el evento.', document: d }),
             cardNode(mine, payload, o),
+            again ? null : assureNode(d),
             error, confirm, edit,
         ].concat(again ? [notMe, decline] : [decline, notMe]), d),
     ];
-}
-
-/** What confirming is good for. Only what already works today. */
-function benefitsCard(payload, d) {
-    var row = function (icon, title, detail) {
-        return el('li', {
-            children: [
-                serviceIcon(icon, d),
-                el('div', {
-                    children: [
-                        el('p', { class: 'prov-benefits__title', text: title, document: d }),
-                        el('p', { class: 'rsvp-muted', text: detail, document: d }),
-                    ],
-                    document: d,
-                }),
-            ],
-            document: d,
-        });
-    };
-    return card([
-        el('h2', { text: 'Lo que ganas al confirmar', document: d }),
-        el('ul', {
-            class: 'prov-benefits',
-            children: [
-                hasContact(payload.card)
-                    ? row('chat', 'Te contactan directo', 'Las personas del evento ven tus datos de contacto. Al confirmar, revisas que estén bien.')
-                    : row('chat', 'Te contactan directo', 'Agrega tu WhatsApp o tu Instagram para que las personas del evento puedan escribirte.'),
-                row('clipboard', 'Tus datos quedan listos', 'Se guardan en este navegador para que tu próxima invitación sea más rápida.'),
-                row('briefcase', 'Guarda este enlace', 'Pronto podrás llevar este evento a tu perfil de proveedor en la app con este mismo enlace.'),
-            ],
-            document: d,
-        }),
-    ], d);
 }
 
 /* ── the card form ────────────────────────────────────────────────────────── */
@@ -679,6 +807,8 @@ function declineForm(model, handlers, d) {
     note.value = text(invitation.decline_note, LIMITS.NOTE);
     var error = errorLine(d);
     var listed = isListed(model.payload);
+    // After the event closed nobody can confirm any more: this answer is final.
+    var closed = invitation.accepting_responses !== true;
     var submit = button(listed ? 'Quitarme del evento' : 'Enviar respuesta', 'primary', null, d);
     var cancel = button('Cancelar', 'quiet', handlers.onCancel, d);
     submit.addEventListener('click', function () {
@@ -687,11 +817,17 @@ function declineForm(model, handlers, d) {
     });
     return card([
         el('h2', {
-            text: invitation.response_status === 'accepted' ? 'Ya no puedo participar'
-                : (listed ? 'No participo en este evento' : 'No puedo participar'),
+            text: closed ? closedDeclineLabel(model.payload)
+                : (invitation.response_status === 'accepted' ? 'Ya no puedo participar'
+                    : (listed ? 'No participo en este evento' : 'No puedo participar')),
             document: d,
         }),
         listed ? el('p', { text: 'Tu nombre y tus datos dejarán de mostrarse en el evento.', document: d }) : null,
+        closed ? el('p', {
+            class: 'rsvp-muted',
+            text: (isOver(model.payload) ? 'El evento ya terminó' : 'El evento fue cancelado') + ', así que esta respuesta no se podrá cambiar después.',
+            document: d,
+        }) : null,
         el('div', {
             class: 'rsvp-field',
             children: [
@@ -706,14 +842,63 @@ function declineForm(model, handlers, d) {
 
 /* ── the answer ───────────────────────────────────────────────────────────── */
 
-function acceptedCard(model, handlers, o, accepting) {
+/** The round check that opens a confirmed answer. */
+function doneBadge(d) {
+    return el('span', { class: 'prov-badge', attrs: { 'aria-hidden': 'true' }, children: [serviceIcon('check', d)], document: d });
+}
+
+/** Said only when it is true: this browser really kept the card's key. */
+function savedNote(d) {
+    return el('div', {
+        class: 'prov-saved',
+        children: [
+            serviceIcon('phone', d),
+            el('div', {
+                children: [
+                    el('p', { class: 'prov-saved__title', text: COPY.savedTitle, document: d }),
+                    el('p', { class: 'prov-saved__text', text: COPY.savedText, document: d }),
+                ],
+                document: d,
+            }),
+        ],
+        document: d,
+    });
+}
+
+/**
+ * An event that ended or was cancelled, never answered: it says why nothing
+ * can be confirmed, and still lets them say they did not take part.
+ */
+function closedCard(payload, handlers, o) {
+    var d = o.document;
+    var organizer = organizerName(payload) || 'El organizador';
+    var role = text(payload.invitation.role_label, 80);
+    var listed = isListed(payload);
+    var didNot = isOver(payload) ? 'Si no participaste' : 'Si no ibas a participar';
+    return card([
+        el('h2', { text: 'Ya no se puede confirmar', document: d }),
+        el('p', {
+            class: 'prov-wrap',
+            text: organizer + (listed ? ' te registró' : ' te invitó') + ' como proveedor' + (role ? ' de ' + role : '') + '. '
+                + didNot + (listed ? ', avísalo aquí y tu nombre dejará de mostrarse en el evento.' : ', puedes avisarle aquí.'),
+            document: d,
+        }),
+        listed && payload.card ? el('p', { class: 'prov-label', text: 'Así apareces en el evento', document: d }) : null,
+        listed && payload.card ? cardNode(payload.card, payload, o) : null,
+        button(closedDeclineLabel(payload), 'ghost', handlers.onDecline, d),
+    ], d, null, { 'data-view': 'closed' });
+}
+
+function acceptedCard(model, handlers, o, accepting, declinable) {
     var d = o.document;
     var payload = model.payload;
     var organizer = organizerName(payload) || 'El organizador';
     var fresh = model.result === 'accepted' || model.result === 'updated';
     var yours = payload.card_is_yours === true;
     var provider = payload.card || {};
-    var leave = accepting ? button('Ya no puedo participar', 'ghost', handlers.onDecline, d) : null;
+    var leave = declinable
+        ? button(accepting ? 'Ya no puedo participar' : closedDeclineLabel(payload), 'ghost', handlers.onDecline, d)
+        : null;
 
     if (!yours) {
         return card([
@@ -724,6 +909,7 @@ function acceptedCard(model, handlers, o, accepting) {
         ], d, null, { 'data-view': 'accepted-other' });
     }
     return card([
+        doneBadge(d),
         el('h2', {
             class: 'prov-wrap',
             text: model.result === 'accepted' ? '¡Listo! ' + organizer + ' ya sabe que participas'
@@ -731,8 +917,9 @@ function acceptedCard(model, handlers, o, accepting) {
                     : (isListed(payload) ? 'Confirmaste tu participación' : 'Tu respuesta: participas')),
             document: d,
         }),
-        el('p', { class: 'rsvp-muted', text: 'Así apareces en el evento:', document: d }),
+        el('p', { class: 'prov-label', text: 'Así apareces en el evento', document: d }),
         cardNode(provider, payload, o),
+        model.remembers === true ? savedNote(d) : null,
         accepting ? button('Editar mis datos', 'ghost', handlers.onEdit, d) : null,
         leave,
     ], d, fresh ? 'prov-done' : null, { 'data-view': 'accepted', role: fresh ? 'status' : null });
@@ -740,12 +927,13 @@ function acceptedCard(model, handlers, o, accepting) {
 
 function declinedCard(model, handlers, d, accepting) {
     var organizer = organizerName(model.payload) || 'El organizador';
+    var knows = isOver(model.payload) ? ' ya sabe que no participaste.' : ' ya sabe que no participas.';
     var note = text(model.payload.invitation.decline_note, LIMITS.NOTE);
     var fresh = model.result === 'declined';
     var listed = isListed(model.payload);
     return card([
         el('h2', { text: listed ? 'Ya no apareces en este evento' : (fresh ? 'Gracias por avisar' : 'Tu respuesta: no participas'), document: d }),
-        fresh ? el('p', { class: 'prov-wrap', text: (listed ? 'Gracias por avisar. ' : '') + organizer + ' ya sabe que no participas.', document: d }) : null,
+        fresh ? el('p', { class: 'prov-wrap', text: (listed ? 'Gracias por avisar. ' : '') + organizer + knows, document: d }) : null,
         listed && accepting ? el('p', { class: 'rsvp-muted', text: 'Si fue un error, puedes confirmar y volverás a aparecer.', document: d }) : null,
         note ? el('p', { class: 'rsvp-muted prov-wrap', text: '“' + note + '”', document: d }) : null,
         accepting ? button(listed ? 'Sí participo' : 'Cambiar mi respuesta', 'ghost', handlers.onChange, d) : null,
@@ -771,13 +959,40 @@ function warningNode(d) {
     });
 }
 
-/** Informative only: nothing here says the event moves by itself. */
+/**
+ * What an account in the app adds, and the way to the store. Informative only:
+ * nothing here says this event or this link moves to an account.
+ */
 function promoCard(o) {
     var d = o.document;
     var stores = Array.isArray(o.stores) ? o.stores : [];
     return card([
-        el('h2', { text: COPY.promoTitle, document: d }),
-        el('p', { class: 'rsvp-muted', text: COPY.promoText, document: d }),
+        stack([
+            el('p', { class: 'rsvp-eyebrow', text: 'En la app', document: d }),
+            el('h2', { text: COPY.promoTitle, document: d }),
+            el('p', { class: 'rsvp-muted', text: COPY.promoText, document: d }),
+        ], d, 'prov-promo__head'),
+        el('ul', {
+            class: 'prov-perks',
+            children: APP_BENEFITS.map(function (b) {
+                return el('li', {
+                    class: 'prov-perk',
+                    children: [
+                        el('span', { class: 'prov-perk__icon', attrs: { 'aria-hidden': 'true' }, children: [serviceIcon(b.icon, d)], document: d }),
+                        el('div', {
+                            class: 'prov-perk__text',
+                            children: [
+                                el('p', { class: 'prov-perk__title', text: b.title, document: d }),
+                                el('p', { class: 'prov-perk__detail', text: b.detail, document: d }),
+                            ],
+                            document: d,
+                        }),
+                    ],
+                    document: d,
+                });
+            }),
+            document: d,
+        }),
         stores.length ? el('div', {
             class: 'prov-stores' + (stores.length > 1 ? ' prov-stores--two' : ''),
             children: stores.map(function (s) { return externalLink(s.url, s.label, d, 'rsvp-btn rsvp-btn--ghost'); }),
@@ -791,28 +1006,33 @@ function answerNodes(model, handlers, o) {
     var payload = model.payload;
     var invitation = payload.invitation || {};
     var accepting = invitation.accepting_responses === true;
+    var declinable = canDecline(invitation);
     var status = invitation.response_status;
-    var view = accepting ? model.view : 'idle';
+    // A closed event opens one screen only: the decline, while it is allowed.
+    var view = accepting ? model.view : (model.view === 'decline' ? 'decline' : 'idle');
+    var answerable = accepting || declinable;
 
     if (view === 'form' && model.form) return [cardForm(model, handlers, o), warningNode(d)];
-    if (view === 'decline') return [declineForm(model, handlers, d), warningNode(d)];
+    if (view === 'decline' && declinable) return [declineForm(model, handlers, d), warningNode(d)];
     if (view === 'choose') return (isListed(payload) ? listedNodes(payload, handlers, o) : [promptCard(payload, handlers, o)]).concat(warningNode(d));
     if (status === 'accepted' && payload.card) {
         return [
-            acceptedCard(model, handlers, o, accepting),
-            accepting ? warningNode(d) : null,
+            acceptedCard(model, handlers, o, accepting, declinable),
+            answerable ? warningNode(d) : null,
             // A cancelled event is nothing to show in a portfolio.
             payload.card_is_yours === true && !(payload.event && payload.event.is_cancelled) ? promoCard(o) : null,
         ];
     }
     if (status === 'declined') return [declinedCard(model, handlers, d, accepting), accepting ? warningNode(d) : null];
-    return accepting ? [promptCard(payload, handlers, o), warningNode(d)] : [];
+    if (accepting) return [promptCard(payload, handlers, o), warningNode(d)];
+    return declinable ? [closedCard(payload, handlers, o), warningNode(d)] : [];
 }
 
 /* ── entry point ──────────────────────────────────────────────────────────── */
 
 /**
- * @param {object} model    {phase, payload, view, form, result, entryError, retryable}
+ * @param {object} model    {phase, payload, view, form, result, entryError, retryable, remembers}
+ *   remembers: this browser really stored the card key (false in private mode)
  *   phase:  'loading' | 'unavailable' | 'enter-code' | 'ready'
  *   view:   'idle' | 'choose' | 'form' | 'decline'
  *   form:   null | {mode: 'new' | 'mine' | 'claim', card}
@@ -833,15 +1053,17 @@ export function renderApp(model, handlers, opts) {
         var invitation = model.payload.invitation || {};
         var greeting = isListed(model.payload) && model.view === 'idle'
             && invitation.response_status === 'pending' && invitation.accepting_responses === true;
-        // Somebody already on the event reads that first, then the event.
+        // Somebody already on the event reads that first, on the event's own
+        // card; then what the organizer wrote, and what the app would add.
+        // A closed event says so before anything else.
         children = greeting ? [
-            el('div', { class: 'prov-app prov-answer', children: listedNodes(model.payload, handlers, o), document: d }),
-            eventCard(model.payload, o),
-            benefitsCard(model.payload, d),
+            el('div', { class: 'prov-app prov-answer', children: listedNodes(model.payload, handlers, o, true), document: d }),
+            detailsCard(model.payload, o),
+            promoCard(o),
             warningNode(d),
         ] : [
-            eventCard(model.payload, o),
             bannerNode(model.payload, d),
+            eventCard(model.payload, o),
             el('div', { class: 'prov-app prov-answer', children: answerNodes(model, handlers, o), document: d }),
         ];
     } else if (model.phase === 'enter-code') {

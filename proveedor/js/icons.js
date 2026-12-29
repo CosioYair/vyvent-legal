@@ -24,6 +24,14 @@ export var ICONS = {
     chat: 'M4 20l1.5-4A8 8 0 1 1 8.5 19z',
     at: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5',
     link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+    // The page's own: the event's facts, a confirmed answer, what the app adds.
+    calendar: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+    pin: 'M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    check: 'M5 12.5l4.5 4.5L19 7.5',
+    phone: 'M7 3h10v18H7zM11 18h2',
+    person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
+    images: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6',
+    mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
 };
 
 export function serviceIcon(name, d, className) {
