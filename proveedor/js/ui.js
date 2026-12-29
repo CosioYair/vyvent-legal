@@ -1038,12 +1038,8 @@ function claimCodeBox(code, handlers, d) {
         class: 'prov-code',
         attrs: { role: 'group', 'aria-label': COPY.claimCodeTitle },
         children: [
-            el('p', {
-                class: 'prov-code__value',
-                attrs: { 'aria-label': spokenClaimCode(code) },
-                text: displayClaimCode(code),
-                document: d,
-            }),
+            el('p', { class: 'prov-code__value', attrs: { 'aria-hidden': 'true' }, text: displayClaimCode(code), document: d }),
+            el('span', { class: 'rsvp-sr-only prov-code__spoken', text: spokenClaimCode(code), document: d }),
             copy,
             status,
         ],

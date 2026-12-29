@@ -61,9 +61,9 @@ function draw(model, handlers, scroll) {
     if (answer) answer.scrollIntoView({ block: 'start', behavior: 'smooth' });
     // The tapped button was redrawn: keep the keyboard and the reader on the block.
     var panel = panelKey(model);
-    if (model.claim && model.claim !== drawnClaim) {
-        var claim = root.querySelector('.prov-claim');
-        if (claim) claim.focus();
+    var claim = model.claim && model.claim !== drawnClaim ? root.querySelector('.prov-claim') : null;
+    if (claim) {
+        claim.focus();
     } else if (drawnPanel !== null && panel !== drawnPanel) {
         // Another panel replaced the one the person was on (the form, the
         // result...): the keyboard and the reader start from its top, not

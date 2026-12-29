@@ -839,7 +839,8 @@ describe('the claim code: "Llevar mis eventos a la app"', () => {
         const box = p.all('.prov-code')[0];
         assert.equal(box.getAttribute('role'), 'group');
         assert.equal(box.getAttribute('aria-label'), 'Tu código para la app');
-        assert.equal(p.all('.prov-code__value')[0].getAttribute('aria-label'), 'K 7 M 2 Q X 9 P');
+        assert.equal(p.all('.prov-code__value')[0].getAttribute('aria-hidden'), 'true');
+        assert.deepEqual(box.querySelectorAll('.prov-code__spoken').map((n) => n.textContent), ['K 7 M 2 Q X 9 P']);
         assert.equal(ui.spokenClaimCode('nope'), '');
 
         const opener = p.all('a').filter((a) => (a.getAttribute('href') || '').startsWith('vyvent:'));
@@ -1563,6 +1564,7 @@ describe('page', () => {
         assert.equal(ui.panelKey(null), '||');
         const main = stripComments(readFileSync(join(PAGE, 'js', 'main.js'), 'utf8'));
         assert.match(main, /drawnPanel !== null && panel !== drawnPanel/);
+        assert.match(main, /if \(claim\) \{\s*claim\.focus\(\);\s*\} else if \(drawnPanel/, 'a claim that is not on screen must not swallow the panel focus');
         assert.match(main, /target\.focus\(\{ preventScroll: true \}\)/);
         assert.match(CSS, /\.prov-answer:focus:not\(:focus-visible\), \.prov-app:focus:not\(:focus-visible\) \{ outline: none; \}/);
     });
