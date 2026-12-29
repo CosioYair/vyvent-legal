@@ -22,6 +22,8 @@ import { validClaimCode } from './claim.js?v=20261228a';
 
 /** An uploaded photo is reused on a retry while its ticket (10 min) lives. */
 var UPLOAD_REUSE_MS = 8 * 60000;
+/** A claim code lives 15 minutes on the server; the page retires it a little earlier. */
+var CLAIM_LIFE_MS = 14 * 60000;
 
 /**
  * @param {object} deps {win, api, preparePhoto(file), draw(model, handlers, scroll), now()}
@@ -80,6 +82,29 @@ export function createApp(deps) {
         draw();
     }
 
+    /** Nothing is being typed or sent: the screen may be redrawn in place. */
+    function calm() { return model.phase === 'ready' && !sending && model.view === 'idle'; }
+
+    /**
+     * A code past its time leaves the screen: the app would refuse it, and the
+     * page says so instead of offering a dead button.
+     */
+    function expireClaim() {
+        var claim = model.claim;
+        if (!claim || !claim.code || claim.busy || !(now() >= claim.until)) return false;
+        model.claim = { code: null, busy: false, notice: COPY.claimExpired, until: 0 };
+        if (calm()) draw();
+        return true;
+    }
+
+    /** A refused answer may mean the event moved to a profile meanwhile: ask before calling it dead. */
+    async function gone() {
+        var code = model.code;
+        var res = null;
+        try { res = await api.resolveLink(code, cardKey); } catch (_) { res = null; }
+        if (res && res.status === 'claimed') taken(code); else dead();
+    }
+
     async function load(code, fromEntry) {
         loadTicket += 1;
         var ticket = loadTicket;
@@ -118,6 +143,7 @@ export function createApp(deps) {
 
     /** Re-read the invitation when the tab comes back, unless something is being typed or sent. */
     async function refresh() {
+        expireClaim();
         var quiet = function () { return model.phase === 'ready' && !sending && (model.view === 'idle' || model.view === 'choose'); };
         if (!quiet()) return;
         var ticket = loadTicket;
@@ -129,8 +155,8 @@ export function createApp(deps) {
     }
 
     /** Turn a server answer that is not `ok` into what the form shows. */
-    function refused(res) {
-        if (res && res.status === 'not_found') { dead(); return { ok: true }; }
+    async function refused(res) {
+        if (res && res.status === 'not_found') { await gone(); return { ok: true }; }
         if (res && res.status === 'error') return { ok: false, message: res.message };
         return { ok: false, message: res && res.status === 'rate_limited' ? COPY.rateLimited : COPY.offline };
     }
@@ -182,7 +208,7 @@ export function createApp(deps) {
     async function sendPhoto(photo) {
         if (photo.path && now() - photo.uploadedAt < UPLOAD_REUSE_MS) return { path: photo.path };
         var ticket = await api.requestTicket(model.code);
-        if (ticket && (ticket.status === 'not_found' || ticket.status === 'error')) return { refused: refused(ticket) };
+        if (ticket && (ticket.status === 'not_found' || ticket.status === 'error')) return { refused: await refused(ticket) };
         if (ticket && ticket.status === 'ok' && await api.uploadPhoto(ticket.path, photo.blob)) {
             photo.path = ticket.path;
             photo.uploadedAt = now();
@@ -223,18 +249,21 @@ export function createApp(deps) {
             if (claiming || !cardKey) return;
             claiming = true;
             var key = cardKey;
+            expireClaim();
             var shown = model.claim && model.claim.code ? model.claim.code : null;
-            model.claim = { code: shown, busy: true, notice: null };
-            draw();
+            var until = shown ? model.claim.until : 0;
+            model.claim = { code: shown, busy: true, notice: null, until: until };
+            if (calm()) draw();
             var res = null;
             try { res = await api.createClaimCode(key); } catch (_) { res = null; }
             claiming = false;
             if (key !== cardKey) return;
             var code = res && res.status === 'ok' ? validClaimCode(res.code) : null;
             model.claim = code
-                ? { code: code, busy: false, notice: null }
-                : { code: shown, busy: false, notice: (res && CLAIM_NOTICE[res.status]) || COPY.claimOffline };
-            if (model.phase === 'ready') draw();
+                ? { code: code, busy: false, notice: null, until: now() + CLAIM_LIFE_MS }
+                : { code: shown, busy: false, notice: (res && CLAIM_NOTICE[res.status]) || COPY.claimOffline, until: until };
+            // Never under a form or a travelling answer: the next draw shows it.
+            if (calm()) draw();
         },
 
         /** Copy the code on screen. False when this browser has no clipboard to give. */
@@ -298,5 +327,5 @@ export function createApp(deps) {
         return Promise.resolve();
     }
 
-    return { start: start, refresh: refresh, model: model, handlers: handlers };
+    return { start: start, refresh: refresh, expireClaim: expireClaim, model: model, handlers: handlers };
 }

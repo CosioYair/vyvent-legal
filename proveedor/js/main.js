@@ -86,5 +86,7 @@ window.addEventListener('hashchange', function () {
 setInterval(function () {
     if (app.model.phase === 'ready') syncItineraryStatus(root, itineraryList(app.model.payload), Date.now());
 }, 30000);
+/* A claim code leaves the screen when its time is up. */
+setInterval(function () { app.expireClaim(); }, 15000);
 
 void app.start();

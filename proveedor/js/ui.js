@@ -47,6 +47,8 @@ export var COPY = {
     claimQr: '¿La app está en tu teléfono? Escanea este código con la cámara.',
     claimValidity: 'Este código sirve durante 15 minutos y una sola vez. Puedes generar otro cuando quieras.',
     claimAgain: 'Generar otro código',
+    claimExpired: 'Ese código ya venció. Genera otro para continuar.',
+    claimExpired: 'Ese código ya venció. Genera otro para continuar.',
     claimNothing: 'Por ahora no hay eventos por llevar a tu perfil. Si ya los sumaste, ábrelos en la app.',
     claimNotFound: 'No encontramos tus datos guardados en este navegador. Desde la app puedes pedirle al organizador que vincule este evento.',
     claimRateLimited: 'Pediste varios códigos seguidos. Espera unos minutos e inténtalo de nuevo.',

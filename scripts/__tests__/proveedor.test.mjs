@@ -145,7 +145,7 @@ async function open(server, { win = fakeWindow(), photo = null, stores = null, q
     };
     const opts = { env: ENV, fetch: fetchStub };
     const document = createDocument();
-    const page = { node: null, draws: 0 };
+    const page = { node: null, draws: 0, ahead: 0 };
     const app = createApp({
         win,
         api: {
@@ -156,7 +156,7 @@ async function open(server, { win = fakeWindow(), photo = null, stores = null, q
             createClaimCode: (k) => backend.createClaimCode(k, opts),
         },
         preparePhoto: async () => photo,
-        now: () => NOW,
+        now: () => NOW + page.ahead,
         draw: (model, handlers) => {
             page.draws += 1;
             page.node = ui.renderApp(model, handlers, {
@@ -926,6 +926,59 @@ describe('the claim code: "Llevar mis eventos a la app"', () => {
         // Coming back to the tab keeps the code where it was.
         await p.app.refresh();
         assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['AB12-CD34']);
+    });
+
+    test('a code past its 15 minutes leaves the screen and says so; a new one can be asked for', async () => {
+        const p = await mine({ [C]: [issued(), issued(OTHER_CLAIM)] });
+        await p.tap(TAKE);
+        p.page.ahead = 13 * 60000;
+        assert.equal(p.app.expireClaim(), false, 'still alive at 13 minutes');
+        assert.equal(state(p), 'claim-code');
+        p.page.ahead = 14 * 60000;
+        assert.equal(p.app.expireClaim(), true);
+        assert.equal(state(p), 'claim-idle');
+        assert.deepEqual(notices(p), [ui.COPY.claimExpired]);
+        assert.equal(p.all('.prov-code__value').length, 0);
+        assert.equal(p.all('a').filter((a) => (a.getAttribute('href') || '').startsWith('vyvent:')).length, 0, 'no dead deep link');
+        assert.equal(p.app.expireClaim(), false, 'it expires once');
+        await p.tap(TAKE);
+        assert.deepEqual(p.all('.prov-code__value').map((n) => n.textContent), ['AB12-CD34']);
+        assert.deepEqual(notices(p), []);
+    });
+
+    test('coming back to the tab after the code expired shows it as expired', async () => {
+        const p = await mine({ [C]: issued() });
+        await p.tap(TAKE);
+        p.page.ahead = 20 * 60000;
+        await p.app.refresh();
+        assert.equal(state(p), 'claim-idle');
+        assert.deepEqual(notices(p), [ui.COPY.claimExpired]);
+    });
+
+    test('a code that arrives while a form is open does not redraw the form', async () => {
+        let release;
+        const gate = new Promise((r) => { release = r; });
+        const slow = { json: async () => { await gate; return issued(); }, ok: true, status: 200 };
+        const p = await mine({ [C]: slow });
+        p.button(TAKE).dispatch('click');
+        await settle();
+        await p.tap('Editar mis datos');
+        const draws = p.page.draws;
+        const form = p.page.node;
+        release();
+        await settle();
+        assert.equal(p.page.draws, draws, 'nothing was drawn under the form');
+        assert.equal(p.page.node, form);
+        assert.equal(p.app.model.claim.code, CLAIM, 'the code is kept for the next draw');
+        await p.tap('Cancelar');
+        assert.equal(state(p), 'claim-code');
+    });
+
+    test('answering a link that was taken to a profile meanwhile ends on the final screen, not on "no disponible"', async () => {
+        const p = await mine({ [R]: [accepted(), { status: 'claimed' }], [W]: { status: 'not_found' } });
+        await p.tap('Editar mis datos');
+        await p.tap('Guardar mis datos');
+        assert.equal(p.view(), 'claimed');
     });
 
     test('copy: the code alone goes to the clipboard; a browser without one says so calmly', async () => {
