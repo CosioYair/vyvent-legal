@@ -1,0 +1,145 @@
+/* TEMPLATE — wedding_hacienda, version 1 · "Hacienda".
+ *
+ * Papel picado, painted tile and bougainvillea around poster lettering, on
+ * limewash. Two sections are solid colour, so the page reads as a fiesta.
+ *
+ * SCOPE: every rule sits under `.tpl-wedding-hacienda`. CONTRAST: on #FFF7E8, ink 14.3, muted
+ * 6.7, magenta 6.4, terracotta 5.4; cream on the magenta block 6.4, on the
+ * green block 7.4. Marigold decorates and never carries text on cream.
+ * TEXT OVER PHOTOGRAPHS: none; the photograph sits in the hacienda's arch.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Abril Fatface'; font-display: swap; src: url('fonts/AbrilFatface-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'Abril Fatface'; font-display: swap; src: url('fonts/AbrilFatface-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; font-display: swap; src: url('fonts/AlegreyaSans-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; font-display: swap; src: url('fonts/AlegreyaSans-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url('fonts/AlegreyaSans-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url('fonts/AlegreyaSans-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+
+:root.tpl-wedding-hacienda {
+    --inv-bg: #FFF7E8;
+    --inv-surface: #FBE9CB;
+    --inv-ink: #3A2016;
+    --inv-muted: #6E4C3B;
+    --inv-accent: #E9A23B;
+    --inv-accent-ink: #A8195B;
+    --inv-line: rgba(58, 32, 22, 0.2);
+    --tpl-clay: #A9421F;
+    --tpl-green: #24573D;
+    --inv-font-display: 'Abril Fatface', 'Bodoni 72', Georgia, serif;
+    --inv-font-body: 'Alegreya Sans', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-wedding-hacienda .inv-invitation, .tpl-wedding-hacienda.inv-invitation { font-size: 1.18rem; line-height: 1.5; }
+/* ── Structure (scripts and skill share this skeleton; look comes after) ── */
+:root.tpl-wedding-hacienda, :root.tpl-wedding-hacienda body { background: var(--inv-bg); color: var(--inv-ink); }
+.tpl-wedding-hacienda ::selection { background: var(--inv-accent-ink); color: var(--inv-bg); }
+
+.tpl-wedding-hacienda .inv-hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.tpl-wedding-hacienda .inv-hero__names { margin: 0; font-family: var(--inv-font-display); font-weight: 400; overflow-wrap: break-word; }
+.tpl-wedding-hacienda .inv-hero__names:focus { outline: none; }
+.tpl-wedding-hacienda .inv-hero__name { display: block; }
+.tpl-wedding-hacienda .inv-hero__amp { display: block; }
+.tpl-wedding-hacienda .inv-hero p { margin: 0; }
+.tpl-wedding-hacienda .inv-hero__date::first-letter, .tpl-wedding-hacienda .inv-place__when::first-letter { text-transform: uppercase; }
+
+.tpl-wedding-hacienda .inv-countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tpl-wedding-hacienda .inv-countdown__value { display: block; font-family: var(--inv-font-display); font-variant-numeric: tabular-nums lining-nums; }
+.tpl-wedding-hacienda .inv-countdown__label { display: block; font-size: clamp(0.68rem, 3vw, 0.82rem); font-weight: 700; }
+
+.tpl-wedding-hacienda .inv-place__address { color: var(--inv-muted); overflow-wrap: anywhere; }
+.tpl-wedding-hacienda .inv-place__note { color: var(--inv-muted); }
+.tpl-wedding-hacienda .inv-section p.inv-place__actions { margin-top: 1.5rem; }
+
+.tpl-wedding-hacienda .inv-dress__guidelines { display: grid; gap: 0.7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: left; }
+.tpl-wedding-hacienda .inv-dress__guideline { position: relative; padding-left: 1.7rem; }
+.tpl-wedding-hacienda .inv-dress__guideline::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.7rem; height: 0.7rem; }
+
+.tpl-wedding-hacienda .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tpl-wedding-hacienda .inv-gallery__item { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--inv-surface); }
+.tpl-wedding-hacienda .inv-gallery__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.tpl-wedding-hacienda .inv-interlude { position: relative; width: 100%; max-width: 100%; min-width: 0; margin-inline: 0; margin-block: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--inv-surface); }
+.tpl-wedding-hacienda .inv-interlude__img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.tpl-wedding-hacienda .inv-interlude.is-failed { display: none; }
+
+.tpl-wedding-hacienda .inv-gifts { display: grid; justify-items: center; gap: 0.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.tpl-wedding-hacienda .inv-gifts__item { width: 100%; max-width: 22rem; }
+.tpl-wedding-hacienda .inv-gifts .inv-btn { width: 100%; }
+.tpl-wedding-hacienda .inv-gifts__note { color: var(--inv-muted); }
+
+.tpl-wedding-hacienda .inv-passes__code-value { display: inline-block; max-width: 100%; padding: 0.55rem 0.9rem; background: var(--inv-bg); color: var(--inv-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(0.9rem, 4.3vw, 1.05rem); letter-spacing: 0.12em; overflow-wrap: anywhere; }
+.tpl-wedding-hacienda .inv-passes__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; }
+.tpl-wedding-hacienda .inv-passes__status { min-height: 1.2em; color: var(--inv-muted); }
+.tpl-wedding-hacienda .inv-passes__note { color: var(--inv-muted); font-size: 0.95em; }
+.tpl-wedding-hacienda .inv-passes__allocation { font-weight: 700; }
+.tpl-wedding-hacienda .inv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+
+.tpl-wedding-hacienda .inv-btn { font-family: var(--inv-font-body); }
+.tpl-wedding-hacienda .inv-btn--solid { background: var(--inv-accent-ink); color: var(--inv-bg); }
+.tpl-wedding-hacienda .inv-closing__signature { overflow-wrap: break-word; }
+
+/* ── Hero: papel picado over the hacienda's arch ────────────────────────── */
+.tpl-wedding-hacienda .inv-hero { display: grid; align-content: space-between; justify-items: center; padding: 0 0 2.6rem; background: linear-gradient(#FCE6BE, #F8C878 30%, var(--inv-bg) 68%); }
+.tpl-wedding-hacienda .inv-hero::before, .tpl-wedding-hacienda .inv-hero::after { content: ""; position: absolute; z-index: 3; top: 0; left: -4%; right: -4%; height: 4.9rem; background: url('papel-picado.svg') 50% 0 / auto 100% repeat-x; transform-origin: 50% 0; }
+.tpl-wedding-hacienda .inv-hero::after { top: auto; bottom: 0; left: 0; right: 0; height: 1.7rem; background: url('azulejo.svg') 50% 0 / 1.7rem; }
+.tpl-wedding-hacienda .inv-hero__media { position: relative; z-index: 1; width: min(72%, 21rem, 41svh); margin-top: 6.2rem; aspect-ratio: 4 / 5; }
+.tpl-wedding-hacienda .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: 999px 999px 0 0; }
+/* Same part of the photograph as the plain one above (45% down). */
+.tpl-wedding-hacienda .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -19%; bottom: auto; clip-path: inset(13.36% 0 16.33% round 50% 50% 0 0 / 40% 40% 0 0); border-radius: 0; }
+.tpl-wedding-hacienda .inv-hero__veil { position: absolute; inset: -0.85rem -0.85rem 0; border: 0.5rem solid #FFF7E8; border-bottom: 0; border-radius: 999px 999px 0 0; box-shadow: 0 0 0 0.45rem var(--tpl-clay); clip-path: inset(-0.6rem -0.6rem 0); }
+.tpl-wedding-hacienda .inv-hero__media::before, .tpl-wedding-hacienda .inv-hero__media::after { content: ""; position: absolute; z-index: 2; width: 74%; aspect-ratio: 1; background: url('bugambilia.svg') 0 0 / contain no-repeat; }
+.tpl-wedding-hacienda .inv-hero__media::before { left: -27%; bottom: -5%; width: 62%; transform: scaleY(-1); }
+.tpl-wedding-hacienda .inv-hero__media::after { right: -25%; top: -5%; width: 58%; transform: scaleX(-1); }
+.tpl-wedding-hacienda .inv-hero__content { position: relative; z-index: 3; width: 100%; padding: 2.1rem 1.25rem 1.6rem; text-align: center; }
+.tpl-wedding-hacienda .inv-hero__eyebrow { font-size: 1.25rem; font-weight: 700; color: var(--tpl-green); }
+.tpl-wedding-hacienda .inv-hero__names { font-size: clamp(2.7rem, 14.5vw, 5rem); line-height: 0.95; color: var(--inv-accent-ink); }
+.tpl-wedding-hacienda .inv-hero__amp { margin: 0.12em 0 0.3em; font-size: 0.5em; line-height: 1; color: var(--tpl-clay); }
+.tpl-wedding-hacienda .inv-hero__flourish { display: none; }
+.tpl-wedding-hacienda .inv-hero .inv-hero__date { margin-top: 0.9rem; font-size: 1.25rem; font-weight: 700; }
+.tpl-wedding-hacienda .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-wedding-hacienda .inv-heading { font-size: clamp(2.1rem, 9.5vw, 3rem); line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--tpl-clay); text-wrap: balance; }
+/* Three painted tiles: magenta, marigold, green. On a colour block the two
+ * that would vanish into the ground turn to limewash. */
+.tpl-wedding-hacienda .inv-rule { width: 4.6rem; height: 1rem; margin: 0.8rem auto 1.4rem; opacity: 1; background: linear-gradient(var(--tpl-chip-a, #C21F6B), var(--tpl-chip-a, #C21F6B)) 0 50% / 0.7rem 0.7rem no-repeat, linear-gradient(#E9A23B, #E9A23B) 50% 50% / 0.7rem 0.7rem no-repeat, linear-gradient(var(--tpl-chip-b, #2F6B4C), var(--tpl-chip-b, #2F6B4C)) 100% 50% / 0.7rem 0.7rem no-repeat; }
+.tpl-wedding-hacienda .inv-message__body { font-size: 1.3rem; text-wrap: pretty; }
+.tpl-wedding-hacienda .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+.tpl-wedding-hacienda .inv-countdown-section, .tpl-wedding-hacienda .inv-dress { --tpl-chip-a: #FFF7E8; --tpl-chip-b: #FFF7E8; }
+.tpl-wedding-hacienda .inv-countdown-section { background: #A8195B; color: #FFF7E8; }
+.tpl-wedding-hacienda .inv-countdown-section .inv-heading { color: #FFF7E8; }
+.tpl-wedding-hacienda .inv-countdown__unit { padding: 0.9rem 0.1rem 0.8rem; background: #FFF7E8; border-radius: 0.5rem 0.5rem 0 0; -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0 0.29rem, #000 0.3rem) 50% 100% / 0.95rem 100%; mask: radial-gradient(circle at 50% 100%, transparent 0 0.29rem, #000 0.3rem) 50% 100% / 0.95rem 100%; }
+.tpl-wedding-hacienda .inv-countdown__value { font-size: clamp(1.9rem, 9.5vw, 2.9rem); line-height: 1.05; color: var(--inv-accent-ink); }
+.tpl-wedding-hacienda .inv-countdown__label { padding-bottom: 0.35rem; color: var(--inv-ink); font-size: clamp(0.78rem, 3.4vw, 0.95rem); }
+.tpl-wedding-hacienda .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.2rem; }
+.tpl-wedding-hacienda .inv-place__when { font-weight: 700; color: var(--tpl-green); }
+.tpl-wedding-hacienda .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.5rem, 6.6vw, 1.95rem); line-height: 1.15; text-wrap: balance; }
+.tpl-wedding-hacienda .inv-section--reception { background: var(--inv-surface); }
+.tpl-wedding-hacienda .inv-dress { --inv-accent-ink: #FFF7E8; background: var(--tpl-green); color: #FFF7E8; }
+.tpl-wedding-hacienda .inv-dress .inv-heading { color: #FFF7E8; }
+.tpl-wedding-hacienda .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.5rem; color: #FBD27F; }
+.tpl-wedding-hacienda .inv-dress__guideline::before { background: #FBD27F; transform: rotate(45deg) scale(0.75); }
+.tpl-wedding-hacienda .inv-interlude::before, .tpl-wedding-hacienda .inv-interlude::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 1.5rem; background: url('azulejo.svg') 50% 0 / 1.5rem; }
+.tpl-wedding-hacienda .inv-interlude::before { top: 0; }
+.tpl-wedding-hacienda .inv-interlude::after { bottom: 0; }
+/* Arched windows, like the arcade. */
+.tpl-wedding-hacienda .inv-gallery__item { border-radius: 999px 999px 0.4rem 0.4rem; }
+.tpl-wedding-hacienda .inv-gallery__item:nth-child(4n + 2), .tpl-wedding-hacienda .inv-gallery__item:nth-child(4n + 3) { border-radius: 0.4rem 0.4rem 999px 999px; }
+.tpl-wedding-hacienda .inv-passes { background: var(--inv-surface); }
+.tpl-wedding-hacienda .inv-passes .inv-section__inner { padding: 3rem 1.2rem 1.8rem; background: url('azulejo.svg') 50% 0 / 1.5rem 1.5rem repeat-x, var(--inv-bg); border-radius: 0 0 1rem 1rem; }
+.tpl-wedding-hacienda .inv-passes__code-value { border: 2px dashed var(--inv-accent-ink); border-radius: 0.5rem; }
+.tpl-wedding-hacienda .inv-btn { border-width: 2px; border-radius: 0.6rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.tpl-wedding-hacienda .inv-closing { position: relative; overflow: hidden; padding: 9rem var(--inv-gutter) 4rem; background: linear-gradient(var(--inv-bg), #FAD593); }
+.tpl-wedding-hacienda .inv-closing__flourish { position: absolute; top: 2.5rem; left: -4%; right: -4%; height: 4.9rem; background: url('papel-picado.svg') 50% 0 / auto 100% repeat-x; }
+.tpl-wedding-hacienda .inv-closing__signature { margin-top: 1.4rem; font-family: var(--inv-font-display); font-size: clamp(1.9rem, 8.5vw, 2.6rem); line-height: 1.05; color: var(--inv-accent-ink); }
+
+/* ── Motion: the banner drops and settles, the arch opens ───────────────── */
+.tpl-wedding-hacienda.inv-motion .inv-hero::before { transform: translateY(-110%); }
+.tpl-wedding-hacienda.inv-started .inv-hero::before { animation: hac-banner 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) forwards; }
+@keyframes hac-banner { 0% { transform: translateY(-110%); } 45% { transform: translateY(0) rotate(-1.6deg); } 65% { transform: rotate(1.1deg); } 82% { transform: rotate(-0.5deg); } 100% { transform: none; } }
+.tpl-wedding-hacienda.inv-motion .inv-hero__media { clip-path: inset(100% -40% -20% -40%); }
+.tpl-wedding-hacienda.inv-started .inv-hero__media { clip-path: inset(-20% -40% -20% -40%); transition: clip-path 1.2s 0.25s cubic-bezier(0.3, 0.6, 0.2, 1); }
+.tpl-wedding-hacienda.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.tpl-wedding-hacienda.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.85s; }
+.tpl-wedding-hacienda.inv-started .inv-hero__content > .inv-hero__date, .tpl-wedding-hacienda.inv-started .inv-hero__content > .inv-hero__place { transition-delay: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-wedding-hacienda * { animation: none !important; transition: none !important; } }

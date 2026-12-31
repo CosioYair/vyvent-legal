@@ -1,0 +1,146 @@
+/* TEMPLATE — wedding_cover, version 1 · "Portada".
+ *
+ * The photograph is the page. Each name is set as wide as the column
+ * (js/motion.js fits it; the clamp below is the size without the script), and
+ * the rest of the page keeps the poster's voice: big condensed capitals, left
+ * aligned, on white and butter.
+ *
+ * SCOPE: every rule sits under `.tpl-wedding-cover`. CONTRAST: ink on white 17.9, on butter
+ * 14.4; muted on white 7.2, on butter 5.8.
+ * TEXT OVER PHOTOGRAPHS: only in the hero, always on a scrim that belongs to
+ * the text itself. Worst case, a pure white photograph: names and
+ * eyebrow 3.8 : 1 (large text, needs 3), date and place 11 : 1.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'League Gothic'; font-display: swap; src: url('fonts/LeagueGothic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'League Gothic'; font-display: swap; src: url('fonts/LeagueGothic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-display: swap; src: url('fonts/InstrumentSerif-Italic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-display: swap; src: url('fonts/InstrumentSerif-Italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+
+:root.tpl-wedding-cover {
+    --inv-bg: #FFFFFF;
+    --inv-surface: #F7E8AE;
+    --inv-ink: #1A1712;
+    --inv-muted: #58513F;
+    --inv-accent: #1A1712;
+    --inv-accent-ink: #1A1712;
+    --inv-line: rgba(26, 23, 18, 0.2);
+    --tpl-butter: #F9E9A9;
+    --tpl-serif: 'Instrument Serif', Georgia, serif;
+    --inv-font-display: 'League Gothic', 'Oswald', Impact, sans-serif;
+    --inv-font-body: var(--orb-font-body);
+    --inv-section-y: 4.5rem;
+}
+.tpl-wedding-cover .inv-invitation, .tpl-wedding-cover.inv-invitation { font-size: 1.06rem; line-height: 1.6; }
+/* ── Structure (scripts and skill share this skeleton; look comes after) ── */
+:root.tpl-wedding-cover, :root.tpl-wedding-cover body { background: var(--inv-bg); color: var(--inv-ink); }
+.tpl-wedding-cover ::selection { background: var(--inv-accent-ink); color: var(--inv-bg); }
+
+.tpl-wedding-cover .inv-hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.tpl-wedding-cover .inv-hero__names { margin: 0; font-family: var(--inv-font-display); font-weight: 400; overflow-wrap: break-word; }
+.tpl-wedding-cover .inv-hero__names:focus { outline: none; }
+.tpl-wedding-cover .inv-hero__name { display: block; }
+.tpl-wedding-cover .inv-hero__amp { display: block; }
+.tpl-wedding-cover .inv-hero p { margin: 0; }
+.tpl-wedding-cover .inv-hero__date::first-letter, .tpl-wedding-cover .inv-place__when::first-letter { text-transform: uppercase; }
+
+.tpl-wedding-cover .inv-countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tpl-wedding-cover .inv-countdown__value { display: block; font-family: var(--inv-font-display); font-variant-numeric: tabular-nums lining-nums; }
+.tpl-wedding-cover .inv-countdown__label { display: block; font-size: clamp(0.68rem, 3vw, 0.82rem); font-weight: 700; }
+
+.tpl-wedding-cover .inv-place__address { color: var(--inv-muted); overflow-wrap: anywhere; }
+.tpl-wedding-cover .inv-place__note { color: var(--inv-muted); }
+.tpl-wedding-cover .inv-section p.inv-place__actions { margin-top: 1.5rem; }
+
+.tpl-wedding-cover .inv-dress__guidelines { display: grid; gap: 0.7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: left; }
+.tpl-wedding-cover .inv-dress__guideline { position: relative; padding-left: 1.7rem; }
+.tpl-wedding-cover .inv-dress__guideline::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.7rem; height: 0.7rem; }
+
+.tpl-wedding-cover .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tpl-wedding-cover .inv-gallery__item { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--inv-surface); }
+.tpl-wedding-cover .inv-gallery__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.tpl-wedding-cover .inv-interlude { position: relative; width: 100%; max-width: 100%; min-width: 0; margin-inline: 0; margin-block: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--inv-surface); }
+.tpl-wedding-cover .inv-interlude__img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.tpl-wedding-cover .inv-interlude.is-failed { display: none; }
+
+.tpl-wedding-cover .inv-gifts { display: grid; justify-items: center; gap: 0.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.tpl-wedding-cover .inv-gifts__item { width: 100%; max-width: 22rem; }
+.tpl-wedding-cover .inv-gifts .inv-btn { width: 100%; }
+.tpl-wedding-cover .inv-gifts__note { color: var(--inv-muted); }
+
+.tpl-wedding-cover .inv-passes__code-value { display: inline-block; max-width: 100%; padding: 0.55rem 0.9rem; background: var(--inv-bg); color: var(--inv-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(0.9rem, 4.3vw, 1.05rem); letter-spacing: 0.12em; overflow-wrap: anywhere; }
+.tpl-wedding-cover .inv-passes__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; }
+.tpl-wedding-cover .inv-passes__status { min-height: 1.2em; color: var(--inv-muted); }
+.tpl-wedding-cover .inv-passes__note { color: var(--inv-muted); font-size: 0.95em; }
+.tpl-wedding-cover .inv-passes__allocation { font-weight: 700; }
+.tpl-wedding-cover .inv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+
+.tpl-wedding-cover .inv-btn { font-family: var(--inv-font-body); }
+.tpl-wedding-cover .inv-btn--solid { background: var(--inv-accent-ink); color: var(--inv-bg); }
+.tpl-wedding-cover .inv-closing__signature { overflow-wrap: break-word; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.tpl-wedding-cover .inv-hero { display: flex; flex-direction: column; justify-content: flex-end; background: #1A1712; color: #fff; }
+.tpl-wedding-cover .inv-hero__media { position: absolute; inset: 0; container-type: size; overflow: hidden; }
+/* The slot keeps the photograph's own 9:16 and covers the screen, so a framed
+ * photograph is never stretched to the phone's proportions. */
+.tpl-wedding-cover .inv-hero__art { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); max-width: none; object-fit: cover; translate: -50% -50%; }
+.tpl-wedding-cover .inv-hero__veil { position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(26, 23, 18, 0.72), transparent); }
+.tpl-wedding-cover .inv-hero__content { position: relative; z-index: 1; padding: 7rem 1.1rem 1.6rem; background: linear-gradient(transparent, rgba(26, 23, 18, 0.6) 7rem, rgba(26, 23, 18, 0.86) 82%); }
+.tpl-wedding-cover .inv-hero__eyebrow { font-family: var(--tpl-serif); font-size: 1.9rem; font-style: italic; line-height: 1.1; color: var(--tpl-butter); }
+.tpl-wedding-cover .inv-hero__names { margin: 0.3rem 0 0; text-transform: uppercase; color: var(--tpl-butter); }
+.tpl-wedding-cover .inv-hero__name { font-size: clamp(4.5rem, 24vw, 10rem); line-height: 0.86; }
+.tpl-wedding-cover .inv-hero__amp { margin: 0.1rem 0 0.35rem; font-family: var(--tpl-serif); font-size: 2.4rem; font-style: italic; line-height: 0.9; color: #fff; }
+.tpl-wedding-cover .inv-hero__flourish { display: none; }
+.tpl-wedding-cover .inv-hero .inv-hero__date { margin-top: 1.1rem; padding-top: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.55); font-weight: 700; font-size: 1.05rem; }
+.tpl-wedding-cover .inv-hero__place { font-size: 1rem; }
+
+/* With no photograph the drawn sunset stays warm: a wine scrim, not a grey one. */
+.tpl-wedding-cover .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__content { background: linear-gradient(transparent, rgba(96, 28, 24, 0.75) 7rem, rgba(80, 22, 20, 0.92) 82%); }
+.tpl-wedding-cover .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__veil { background: linear-gradient(rgba(96, 28, 24, 0.7), transparent); }
+
+/* ── Sections: poster type, one left edge ───────────────────────────────── */
+.tpl-wedding-cover .inv-section__inner { text-align: left; }
+.tpl-wedding-cover .inv-heading { font-size: clamp(3.6rem, 18vw, 6.5rem); line-height: 0.88; letter-spacing: 0; text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; }
+.tpl-wedding-cover .inv-rule { display: none; }
+.tpl-wedding-cover .inv-heading + .inv-rule + * { margin-top: 1.5rem; }
+.tpl-wedding-cover .inv-message__body { font-size: 1.18rem; text-wrap: pretty; }
+.tpl-wedding-cover .inv-message__body:first-of-type:has(+ .inv-message__body) { font-family: var(--tpl-serif); font-size: 1.85rem; font-style: italic; line-height: 1.2; }
+.tpl-wedding-cover .inv-message__hosts { margin-top: 1.8rem; color: var(--inv-muted); }
+.tpl-wedding-cover .inv-countdown-section, .tpl-wedding-cover .inv-gifts-section { background: var(--inv-surface); }
+.tpl-wedding-cover .inv-countdown { gap: 0.6rem; }
+.tpl-wedding-cover .inv-countdown__value { font-size: clamp(3.3rem, 17.5vw, 7.5rem); line-height: 0.86; }
+.tpl-wedding-cover .inv-countdown__label { margin-top: 0.35rem; font-size: clamp(0.78rem, 3.4vw, 0.95rem); }
+.tpl-wedding-cover .inv-countdown__done { font-family: var(--inv-font-display); font-size: 4rem; line-height: 0.9; text-transform: uppercase; }
+.tpl-wedding-cover .inv-place__when { font-family: var(--tpl-serif); font-size: 1.6rem; font-style: italic; line-height: 1.2; }
+.tpl-wedding-cover .inv-place__venue { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.tpl-wedding-cover .inv-section--reception { border-top: 1px solid var(--inv-line); }
+.tpl-wedding-cover .inv-dress__title { font-family: var(--tpl-serif); font-size: 1.85rem; font-style: italic; line-height: 1.2; }
+.tpl-wedding-cover .inv-dress__guideline::before { top: 0.78em; width: 1rem; height: 2px; background: var(--inv-ink); }
+/* First and last photographs run the full width, the rest go in pairs. */
+.tpl-wedding-cover .inv-gallery { gap: 0.5rem; }
+.tpl-wedding-cover .inv-gallery__item:first-child, .tpl-wedding-cover .inv-gallery__item:nth-child(2n):last-child { grid-column: 1 / -1; }
+.tpl-wedding-cover .inv-gifts__item, .tpl-wedding-cover .inv-gifts { justify-items: start; }
+.tpl-wedding-cover .inv-gifts .inv-btn { justify-content: space-between; }
+.tpl-wedding-cover .inv-passes .inv-section__inner { padding: 1.6rem 1.2rem; border: 2px solid var(--inv-ink); }
+.tpl-wedding-cover .inv-passes__code-value { background: var(--tpl-butter); }
+.tpl-wedding-cover .inv-passes__actions, .tpl-wedding-cover .inv-actions { justify-content: flex-start; }
+.tpl-wedding-cover .inv-btn { border-width: 2px; border-radius: 0; font-weight: 700; letter-spacing: 0; }
+.tpl-wedding-cover .inv-btn--ghost:hover { background: var(--tpl-butter); }
+.tpl-wedding-cover .inv-closing { padding-bottom: 5rem; background: var(--inv-surface); }
+.tpl-wedding-cover .inv-closing__body { font-size: 1.18rem; }
+.tpl-wedding-cover .inv-closing__signature { margin-top: 1.4rem; font-family: var(--tpl-serif); font-size: clamp(2.1rem, 9.5vw, 3rem); font-style: italic; line-height: 1.05; }
+.tpl-wedding-cover .inv-closing__flourish { display: none; }
+
+/* ── Motion: the picture settles, the names rise into place ─────────────── */
+.tpl-wedding-cover { --inv-reveal-from: translateY(34px); }
+.tpl-wedding-cover.inv-motion .inv-hero__art { scale: 1.14; }
+.tpl-wedding-cover.inv-started .inv-hero__art { scale: 1; transition: scale 2.6s cubic-bezier(0.15, 0.6, 0.2, 1); }
+.tpl-wedding-cover.inv-motion .inv-hero__name { clip-path: inset(0 0 100% 0); translate: 0 45%; }
+.tpl-wedding-cover.inv-started .inv-hero__name { clip-path: inset(-10% 0 -10% 0); translate: 0 0; transition: clip-path 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-wedding-cover.inv-started .inv-hero__name:last-child { transition-delay: 0.55s; }
+.tpl-wedding-cover.inv-motion .inv-hero__content > p, .tpl-wedding-cover.inv-motion .inv-hero__amp { opacity: 0; }
+.tpl-wedding-cover.inv-started .inv-hero__content > p, .tpl-wedding-cover.inv-started .inv-hero__amp { opacity: 1; transition: opacity 0.8s 1s ease; }
+
+@media (min-width: 40em) { .tpl-wedding-cover .inv-hero__content { padding: 9rem 2.25rem 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .tpl-wedding-cover * { animation: none !important; transition: none !important; } }

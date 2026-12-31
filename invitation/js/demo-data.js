@@ -730,6 +730,375 @@ DEMOS.wedding_celestial_v1 = {
     actions: { calendar: true, share: true, map: true },
 };
 
+/* Sobre lacrado, Hacienda and Portada. Fictional couples; the photographs are
+ * free-licence stock (assets/demo/wedding-photos/LICENSE.txt). */
+DEMOS.wedding_envelope_v1 = {
+    contractVersion: 1,
+    categoryKey: 'wedding',
+    templateKey: 'wedding_envelope',
+    templateVersion: 1,
+    locale: 'es-MX',
+    timeZone: 'America/Mexico_City',
+    sections: {
+        hero: {
+            eyebrow: 'Tenemos el honor de invitarte',
+            partnerA: 'Mariana',
+            partnerB: 'Santiago',
+            date: '2027-10-09T17:30:00-06:00',
+            location: 'Tepoztlán, Morelos',
+            image: { source: 'demo', path: 'wedding-photos/lake-hero.jpg' },
+            imageAlt: 'Una pareja de novios abrazada junto a un lago dorado'
+        },
+        message: {
+            heading: 'Con todo nuestro cariño',
+            body: 'Hay cartas que se guardan para siempre, y esperamos que esta sea una de ellas.\n\nDespués de siete años de escribir juntos nuestra historia, queremos que estés presente el día en que empieza su mejor capítulo.',
+            hosts: 'En compañía de nuestros padres: Teresa Aguilar y Ernesto Villaseñor · Lucía Ibarra y Manuel Cárdenas'
+        },
+        countdown: {
+            enabled: true,
+            completedLabel: '¡Hoy nos casamos!'
+        },
+        ceremony: {
+            startsAt: '2027-10-09T17:30:00-06:00',
+            venueName: 'Ex Convento de la Natividad',
+            address: 'Avenida Revolución 1910 s/n, Centro, Tepoztlán, Morelos.',
+            note: 'Te esperamos quince minutos antes.'
+        },
+        reception: {
+            enabled: true,
+            startsAt: '2027-10-09T19:30:00-06:00',
+            venueName: 'Jardín Los Amates',
+            address: 'Camino a Amatlán kilómetro 3, Tepoztlán, Morelos.',
+            note: 'Cena, brindis y baile hasta la madrugada.'
+        },
+        dressCode: {
+            enabled: true,
+            title: 'Formal',
+            description: 'Traje oscuro y vestido largo o de cóctel.',
+            guidelines: [
+                'El blanco lo reservamos para la novia.',
+                'La recepción es en jardín: piensa en un tacón ancho.',
+                'Por la noche refresca, trae un abrigo ligero.'
+            ]
+        },
+        gallery: {
+            enabled: true,
+            items: [
+                {
+                    image: { source: 'demo', path: 'wedding-photos/bouquet-brick.jpg' },
+                    alt: 'Ramo de rosas y eucalipto'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/hands-bouquet.jpg' },
+                    alt: 'Manos de los novios sobre el ramo'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/golden-bouquet.jpg' },
+                    alt: 'La pareja al atardecer con el ramo'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/rings-roses.jpg' },
+                    alt: 'Anillos sobre rosas'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/lake.jpg' },
+                    alt: 'Los novios junto al lago'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/bouquet-peach.jpg' },
+                    alt: 'Ramo de rosas color durazno'
+                }
+            ]
+        },
+        gifts: {
+            enabled: true,
+            intro: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, aquí te dejamos algunas opciones.',
+            links: [
+                {
+                    label: 'Mesa de regalos · Liverpool',
+                    url: 'https://mesaderegalos.liverpool.com.mx/'
+                },
+                {
+                    label: 'Mesa de regalos · Amazon',
+                    url: 'https://www.amazon.com.mx/wedding/'
+                }
+            ]
+        },
+        closing: {
+            enabled: true,
+            heading: 'Gracias',
+            body: 'Por ser parte de nuestra historia y por acompañarnos a escribir lo que sigue.',
+            signature: 'Mariana & Santiago'
+        }
+    },
+    interludeImages: {
+        afterMessage: {
+            image: { source: 'demo', path: 'wedding-photos/hands-bouquet-wide.jpg' },
+            alt: 'Manos de los novios sobre el ramo'
+        },
+        afterCeremony: {
+            image: { source: 'demo', path: 'wedding-photos/rings-roses-wide.jpg' },
+            alt: 'Anillos sobre rosas'
+        },
+        afterDressCode: {
+            image: { source: 'demo', path: 'wedding-photos/aisle-wide.jpg' },
+            alt: 'Pasillo de la ceremonia con flores'
+        },
+        beforeClosing: {
+            image: { source: 'demo', path: 'wedding-photos/golden-bouquet-wide.jpg' },
+            alt: 'La pareja al atardecer con el ramo'
+        }
+    },
+    actions: {
+        calendar: true,
+        share: true,
+        map: true
+    }
+};
+
+DEMOS.wedding_hacienda_v1 = {
+    contractVersion: 1,
+    categoryKey: 'wedding',
+    templateKey: 'wedding_hacienda',
+    templateVersion: 1,
+    locale: 'es-MX',
+    timeZone: 'America/Mexico_City',
+    sections: {
+        hero: {
+            eyebrow: '¡Nos casamos!',
+            partnerA: 'Ximena',
+            partnerB: 'Emiliano',
+            date: '2027-11-20T16:00:00-06:00',
+            location: 'Tequila, Jalisco',
+            image: { source: 'demo', path: 'wedding-photos/petals-hero.jpg' },
+            imageAlt: 'Los novios se besan bajo una lluvia de pétalos'
+        },
+        message: {
+            heading: 'Échate a la fiesta',
+            body: 'Prometimos que el día que nos casáramos habría mariachi, tequila y toda la gente que queremos.\n\nYa hay fecha, ya hay hacienda y solo faltas tú.',
+            hosts: 'Con la bendición de nuestras familias: Rosario Partida y Gabriel Orozco · Alicia Montes y Fernando Rubio'
+        },
+        countdown: {
+            enabled: true,
+            completedLabel: '¡Hoy es la fiesta!'
+        },
+        ceremony: {
+            startsAt: '2027-11-20T16:00:00-06:00',
+            venueName: 'Capilla de la Hacienda El Mirador',
+            address: 'Carretera Internacional kilómetro 58, Tequila, Jalisco.',
+            note: 'Habrá sombreros y abanicos para el sol.'
+        },
+        reception: {
+            enabled: true,
+            startsAt: '2027-11-20T18:00:00-06:00',
+            venueName: 'Patio de los Arcos',
+            address: 'Dentro de la misma hacienda, a un costado de la capilla.',
+            note: 'Callejoneada con mariachi de la capilla al patio.'
+        },
+        dressCode: {
+            enabled: true,
+            title: 'Guayabera o vestido de color',
+            description: 'Colores vivos, telas frescas y muchas ganas de bailar.',
+            guidelines: [
+                'Ven de color: el blanco es de la novia.',
+                'El patio es de piedra, mejor sin tacón delgado.',
+                'Refresca al caer la noche.'
+            ]
+        },
+        gallery: {
+            enabled: true,
+            items: [
+                {
+                    image: { source: 'demo', path: 'wedding-photos/petals.jpg' },
+                    alt: 'Los novios bajo una lluvia de pétalos'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/hands-coral.jpg' },
+                    alt: 'Manos con anillos junto a flores coral'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/aisle.jpg' },
+                    alt: 'Pasillo de la ceremonia con flores'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/long-table.jpg' },
+                    alt: 'Mesa larga con flores'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/palm.jpg' },
+                    alt: 'Los novios frente a una palmera'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/two-chairs.jpg' },
+                    alt: 'Dos sillas adornadas con flores'
+                }
+            ]
+        },
+        gifts: {
+            enabled: true,
+            intro: 'Con que vengas y bailes nos basta. Si quieres tener un detalle, aquí te dejamos dónde.',
+            links: [
+                {
+                    label: 'Mesa de regalos · Liverpool',
+                    url: 'https://mesaderegalos.liverpool.com.mx/'
+                },
+                {
+                    label: 'Mesa de regalos · Amazon',
+                    url: 'https://www.amazon.com.mx/wedding/'
+                }
+            ]
+        },
+        closing: {
+            enabled: true,
+            heading: 'Allá nos vemos',
+            body: 'Gracias por celebrar con nosotros. Prepara la voz, que se va a cantar.',
+            signature: 'Ximena & Emiliano'
+        }
+    },
+    interludeImages: {
+        afterMessage: {
+            image: { source: 'demo', path: 'wedding-photos/hands-coral-wide.jpg' },
+            alt: 'Manos con anillos junto a flores coral'
+        },
+        afterCeremony: {
+            image: { source: 'demo', path: 'wedding-photos/long-table-wide.jpg' },
+            alt: 'Mesa larga con flores'
+        },
+        beforeClosing: {
+            image: { source: 'demo', path: 'wedding-photos/balloons-wide.jpg' },
+            alt: 'Invitados sueltan globos rojos'
+        }
+    },
+    actions: {
+        calendar: true,
+        share: true,
+        map: true
+    }
+};
+
+DEMOS.wedding_cover_v1 = {
+    contractVersion: 1,
+    categoryKey: 'wedding',
+    templateKey: 'wedding_cover',
+    templateVersion: 1,
+    locale: 'es-MX',
+    timeZone: 'America/Tijuana',
+    sections: {
+        hero: {
+            eyebrow: 'Nos casamos',
+            partnerA: 'Renata',
+            partnerB: 'Leonardo',
+            date: '2027-06-05T18:00:00-07:00',
+            location: 'Ensenada, Baja California',
+            image: { source: 'demo', path: 'wedding-photos/veil-shore-hero.jpg' },
+            imageAlt: 'Los novios frente al mar, ella con un velo largo'
+        },
+        message: {
+            heading: 'Una fecha, un mar y tú',
+            body: 'Nos conocimos en una playa vacía y nos vamos a casar en la misma, esta vez llena de gente.\n\nQueremos verte ahí.',
+            hosts: 'Junto a nuestros padres: Marcela Duarte y Iván Salas · Patricia León y Óscar Meza'
+        },
+        countdown: {
+            enabled: true,
+            completedLabel: 'Es hoy'
+        },
+        ceremony: {
+            startsAt: '2027-06-05T18:00:00-07:00',
+            venueName: 'Playa El Sauzal',
+            address: 'Carretera Tijuana–Ensenada kilómetro 102, El Sauzal, Baja California.',
+            note: 'La ceremonia empieza con el atardecer.'
+        },
+        reception: {
+            enabled: true,
+            startsAt: '2027-06-05T19:30:00-07:00',
+            venueName: 'Bodega Miramar',
+            address: 'Calle Segunda 118, Zona Centro, Ensenada, Baja California.',
+            note: 'Cena larga, vino del Valle y baile.'
+        },
+        dressCode: {
+            enabled: true,
+            title: 'Cóctel de playa',
+            description: 'Elegante, ligero y sin corbata.',
+            guidelines: [
+                'La ceremonia es sobre arena.',
+                'Trae algo para el viento.'
+            ]
+        },
+        gallery: {
+            enabled: true,
+            items: [
+                {
+                    image: { source: 'demo', path: 'wedding-photos/black-sand.jpg' },
+                    alt: 'Los novios caminan por una playa de arena negra'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/hands-shadow.jpg' },
+                    alt: 'Los novios tomados de la mano'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/veil-wind.jpg' },
+                    alt: 'El velo al viento en la playa'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/hills.jpg' },
+                    alt: 'La pareja camina entre colinas'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/sunset.jpg' },
+                    alt: 'Silueta de la pareja al atardecer'
+                },
+                {
+                    image: { source: 'demo', path: 'wedding-photos/veil-shore.jpg' },
+                    alt: 'Los novios frente al mar'
+                }
+            ]
+        },
+        gifts: {
+            enabled: true,
+            intro: 'Nada nos hace falta, solo tú. Pero si insistes:',
+            links: [
+                {
+                    label: 'Mesa de regalos · Liverpool',
+                    url: 'https://mesaderegalos.liverpool.com.mx/'
+                },
+                {
+                    label: 'Mesa de regalos · Amazon',
+                    url: 'https://www.amazon.com.mx/wedding/'
+                }
+            ]
+        },
+        closing: {
+            enabled: true,
+            heading: 'Nos vemos en la orilla',
+            body: 'Gracias por venir hasta acá. Va a valer la pena.',
+            signature: 'Renata y Leonardo'
+        }
+    },
+    interludeImages: {
+        afterMessage: {
+            image: { source: 'demo', path: 'wedding-photos/hills-wide.jpg' },
+            alt: 'La pareja camina entre colinas'
+        },
+        afterCeremony: {
+            image: { source: 'demo', path: 'wedding-photos/sunset-wide.jpg' },
+            alt: 'Silueta de la pareja al atardecer'
+        },
+        afterDressCode: {
+            image: { source: 'demo', path: 'wedding-photos/hands-shadow-wide.jpg' },
+            alt: 'Los novios tomados de la mano'
+        },
+        beforeClosing: {
+            image: { source: 'demo', path: 'wedding-photos/black-sand-wide.jpg' },
+            alt: 'Los novios en una playa de arena negra'
+        }
+    },
+    actions: {
+        calendar: true,
+        share: true,
+        map: true
+    }
+};
+
 /**
  * Look up a demonstration configuration.
  * @returns {?object} a DEEP COPY, so a renderer can never mutate the bundled

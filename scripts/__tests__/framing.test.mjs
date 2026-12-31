@@ -220,9 +220,9 @@ describe('F4 · every design, one engine', () => {
         .filter((t) => t.categoryKey === 'wedding')
         .map((t) => t.id);
 
-    test('the registry still lists exactly five wedding designs', () => {
-        assert.equal(allTemplates.length, 5);
-        assert.equal(listTemplates().length, 6);
+    test('the registry still lists exactly eight wedding designs', () => {
+        assert.equal(allTemplates.length, 8);
+        assert.equal(listTemplates().length, 9);
     });
 
     for (const id of allTemplates) {

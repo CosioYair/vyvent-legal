@@ -25,6 +25,9 @@ import weddingClassicGoldV1 from '../templates/wedding-classic-gold/template.js?
 import weddingBotanicalV1 from '../templates/wedding-botanical/template.js?v=20261229b';
 import weddingEditorialV1 from '../templates/wedding-editorial/template.js?v=20261229b';
 import weddingCelestialV1 from '../templates/wedding-celestial/template.js?v=20261229b';
+import weddingEnvelopeV1 from '../templates/wedding-envelope/template.js?v=20261229b';
+import weddingHaciendaV1 from '../templates/wedding-hacienda/template.js?v=20261229b';
+import weddingCoverV1 from '../templates/wedding-cover/template.js?v=20261229b';
 import customDesignV1 from '../templates/custom-design/template.js?v=20261229b';
 import { CONTRACT_VERSION } from './config.js?v=20261229b';
 
@@ -60,7 +63,7 @@ function assertIdentity(t) {
 const TEMPLATES = Object.create(null);
 for (const template of [
     weddingRomanticV1, weddingClassicGoldV1, weddingBotanicalV1, weddingEditorialV1,
-    weddingCelestialV1, customDesignV1,
+    weddingCelestialV1, weddingEnvelopeV1, weddingHaciendaV1, weddingCoverV1, customDesignV1,
 ]) {
     TEMPLATES[assertIdentity(template).id] = Object.freeze(template);
 }

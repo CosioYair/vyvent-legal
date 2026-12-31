@@ -76,6 +76,33 @@
       "assetDir": "wedding-celestial"
     },
     {
+      "id": "wedding_envelope_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_envelope",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Sobre lacrado",
+      "assetDir": "wedding-envelope"
+    },
+    {
+      "id": "wedding_hacienda_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_hacienda",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Hacienda",
+      "assetDir": "wedding-hacienda"
+    },
+    {
+      "id": "wedding_cover_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_cover",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Portada",
+      "assetDir": "wedding-cover"
+    },
+    {
       "id": "custom_design_v1",
       "categoryKey": "custom",
       "templateKey": "custom_design",

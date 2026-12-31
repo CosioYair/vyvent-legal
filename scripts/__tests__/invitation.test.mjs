@@ -2966,7 +2966,7 @@ describe('the second wedding template', () => {
 
     test('the registry holds exactly the designs that can be drawn', () => {
         const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
         // The invariant the registry rests on: every WEDDING design ships a
         // demo; the custom category alone has none, by decision — see the
@@ -3273,9 +3273,9 @@ describe('the third wedding template', () => {
 
     test('the registry now holds exactly the drawable designs', () => {
         const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
         assert.deepEqual(listDemoIds().sort(), weddingDemos);
         assert.deepEqual(
@@ -3574,9 +3574,9 @@ describe('the fourth wedding template', () => {
 
     test('the registry now holds exactly the drawable designs', () => {
         const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
         assert.deepEqual(listDemoIds().sort(), weddingDemos);
         assert.deepEqual(
@@ -3929,7 +3929,7 @@ describe('the fifth wedding template', () => {
 
     test('the registry holds the five wedding designs plus the custom one', () => {
         const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_editorial_v1', 'wedding_romantic_v1'];
+            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
         assert.deepEqual(listTemplates().map((t) => t.id).sort(),
             ['custom_design_v1', ...weddingDemos]);
         assert.deepEqual(listDemoIds().sort(), weddingDemos);
@@ -3937,7 +3937,7 @@ describe('the fifth wedding template', () => {
             listTemplates().filter((t) => t.categoryKey === 'wedding').map((t) => t.id).sort(),
             listDemoIds().sort(),
         );
-        assert.equal(listTemplates().length, 6);
+        assert.equal(listTemplates().length, 9);
     });
 
     test('its identity is valid and unknown variants fail closed', () => {
@@ -4018,13 +4018,13 @@ describe('the fifth wedding template', () => {
         assert.ok(safeAssetPath(cel.assets['hero-default']));
     });
 
-    test('an organizer photograph renders identically in all five designs', () => {
+    test('an organizer photograph renders identically in every wedding design', () => {
         const shot = {
             source: 'storage', bucket: 'invitation-media', path: 'evt-1/aa.jpg',
             crop: { x: 0, y: 0.12, w: 1, h: 0.55 },
         };
         const ratios = [];
-        // The five WEDDING designs — the set that shares the category geometry.
+        // The WEDDING designs — the set that shares the category geometry.
         for (const id of listDemoIds()) {
             const raw = demoConfig(id);
             raw.interludeImages.afterMessage.image = { ...shot };
@@ -4037,7 +4037,7 @@ describe('the fifth wedding template', () => {
             assert.ok(config.interludeImages.afterMessage.alt.length > 0);
             ratios.push(resolveTemplate(id).imagePlacements.interlude.aspectRatio);
         }
-        assert.equal(ratios.length, 5);
+        assert.equal(ratios.length, 8);
         assert.deepEqual([...new Set(ratios)], [16 / 9]);
     });
 
@@ -4308,7 +4308,7 @@ describe('the shared template contract', () => {
      * each other in CI, so each pins the digest of its own copy: if the two
      * ever disagree, one of them is stale and this is where it shows. */
     const CONTRACT_SHA256 =
-        '7440fff3db84067221d13cf103c9b30139584c86e96d9725c2689eacb3ab15d6';
+        '4dda583fa9de41fcd3002ddb4afbb19130d0129f6ce374bd191f68f83b0216d0';
 
     test('is the copy both repositories agreed on', () => {
         const normalized = CONTRACT_RAW.replace(/\r\n/g, '\n');
@@ -4316,10 +4316,11 @@ describe('the shared template contract', () => {
             CONTRACT_SHA256);
     });
 
-    test('lists exactly the six designs, in order', () => {
+    test('lists exactly the nine designs, in order', () => {
         assert.deepEqual(contract.templates.map((t) => t.id), [
             'wedding_romantic_v1', 'wedding_classic_gold_v1', 'wedding_botanical_v1',
-            'wedding_editorial_v1', 'wedding_celestial_v1', 'custom_design_v1',
+            'wedding_editorial_v1', 'wedding_celestial_v1', 'wedding_envelope_v1',
+            'wedding_hacienda_v1', 'wedding_cover_v1', 'custom_design_v1',
         ]);
         assert.deepEqual(contract.categories, Object.keys(CATEGORIES));
         assert.equal(contract.contractVersion, CONTRACT_VERSION);
@@ -4430,6 +4431,9 @@ describe('the shared template contract', () => {
                 ['wedding', 'wedding_botanical', 1],
                 ['wedding', 'wedding_editorial', 1],
                 ['wedding', 'wedding_celestial', 1],
+                ['wedding', 'wedding_envelope', 1],
+                ['wedding', 'wedding_hacienda', 1],
+                ['wedding', 'wedding_cover', 1],
                 ['custom', 'custom_design', 1],
             ],
         );
@@ -4444,7 +4448,7 @@ describe('every design resets the lists its markup emits', () => {
      * the next template cannot repeat it. */
     const LISTS = ['inv-countdown', 'inv-dress__guidelines', 'inv-gallery', 'inv-gifts'];
     const DESIGNS = ['wedding-romantic', 'wedding-classic-gold', 'wedding-botanical',
-        'wedding-editorial', 'wedding-celestial'];
+        'wedding-editorial', 'wedding-celestial', 'wedding-envelope', 'wedding-hacienda', 'wedding-cover'];
 
     const cssOf = (dir) => readFileSync(join(INVITATION, 'templates', dir, 'template.css'), 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '');

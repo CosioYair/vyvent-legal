@@ -334,6 +334,25 @@ a { color: var(--inv-accent-ink); }
 
 [hidden] { display: none !important; }
 
+/* ── Motion (js/motion.js, opt-in per template) ─────────────────────────── */
+/* `.inv-motion` is added by the script that also adds `.is-in`; without it
+ * nothing below applies and the page is simply complete. Each piece appears
+ * once. A template may restyle the entrance through the two properties. */
+.inv-motion .inv-reveal {
+    opacity: 0;
+    transform: var(--inv-reveal-from, translateY(22px));
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--inv-i, 0) * 90ms);
+}
+.inv-motion .inv-reveal.is-in { opacity: 1; transform: none; }
+.inv-sealed, .inv-sealed body { overflow: hidden; }
+/* motion.js also drops `.inv-motion` on beforeprint; this covers the overlay. */
+@media print {
+    .inv-motion .inv-reveal { opacity: 1; transform: none; }
+    .inv-envelope { display: none !important; }
+    .inv-sealed, .inv-sealed body { overflow: visible; }
+}
+
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
 /* Every animation on this page is decorative — the countdown reads its value
  * from text, not from movement — so honoring the preference costs nothing. */

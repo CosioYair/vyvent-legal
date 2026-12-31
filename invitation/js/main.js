@@ -24,6 +24,7 @@ import { normalizeConfig } from './config.js?v=20261229b';
 import { renderInvitation } from './renderer.js?v=20261229b';
 import { moduleBases, templateResourceUrl } from './paths.js?v=20261229b';
 import { setText, clear } from './dom.js?v=20261229b';
+import { mountMotion, readyFonts } from './motion.js?v=20261229b';
 import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20261229b';
 
 /* Both roots are derived from this module's own URL, so the same bytes work
@@ -145,8 +146,9 @@ async function loadDemoConfig(demoId) {
  * quietly reaching for the network.
  */
 async function paint(template, config, route, storageUrl, handoff, passSummary) {
-    await loadTemplateStylesheet(templateResourceUrl(BASES.templates, template.stylesheet));
+    const styled = await loadTemplateStylesheet(templateResourceUrl(BASES.templates, template.stylesheet));
     document.documentElement.classList.add(template.themeClass);
+    await readyFonts(template, document, window);
 
     const result = renderInvitation({
         template,
@@ -184,6 +186,11 @@ async function paint(template, config, route, storageUrl, handoff, passSummary) 
     root.appendChild(result.node);
     root.removeAttribute('hidden');
     hideLoading();
+    mountMotion({
+        article: result.node, template, config, document, window,
+        isDemo: route.mode === MODE.DEMO,
+        styled,
+    });
     return true;
 }
 
