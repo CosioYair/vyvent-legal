@@ -31,51 +31,6 @@
   "categories": ["wedding", "custom"],
   "templates": [
     {
-      "id": "wedding_romantic_v1",
-      "categoryKey": "wedding",
-      "templateKey": "wedding_romantic",
-      "templateVersion": 1,
-      "contractVersion": 1,
-      "label": "Romántica",
-      "assetDir": "wedding-romantic"
-    },
-    {
-      "id": "wedding_classic_gold_v1",
-      "categoryKey": "wedding",
-      "templateKey": "wedding_classic_gold",
-      "templateVersion": 1,
-      "contractVersion": 1,
-      "label": "Clásica elegante",
-      "assetDir": "wedding-classic-gold"
-    },
-    {
-      "id": "wedding_botanical_v1",
-      "categoryKey": "wedding",
-      "templateKey": "wedding_botanical",
-      "templateVersion": 1,
-      "contractVersion": 1,
-      "label": "Botánica",
-      "assetDir": "wedding-botanical"
-    },
-    {
-      "id": "wedding_editorial_v1",
-      "categoryKey": "wedding",
-      "templateKey": "wedding_editorial",
-      "templateVersion": 1,
-      "contractVersion": 1,
-      "label": "Editorial moderna",
-      "assetDir": "wedding-editorial"
-    },
-    {
-      "id": "wedding_celestial_v1",
-      "categoryKey": "wedding",
-      "templateKey": "wedding_celestial",
-      "templateVersion": 1,
-      "contractVersion": 1,
-      "label": "Noche estelar",
-      "assetDir": "wedding-celestial"
-    },
-    {
       "id": "wedding_envelope_v1",
       "categoryKey": "wedding",
       "templateKey": "wedding_envelope",
@@ -101,6 +56,51 @@
       "contractVersion": 1,
       "label": "Portada",
       "assetDir": "wedding-cover"
+    },
+    {
+      "id": "wedding_celestial_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_celestial",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Noche estelar",
+      "assetDir": "wedding-celestial"
+    },
+    {
+      "id": "wedding_botanical_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_botanical",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Botánica",
+      "assetDir": "wedding-botanical"
+    },
+    {
+      "id": "wedding_editorial_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_editorial",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Editorial moderna",
+      "assetDir": "wedding-editorial"
+    },
+    {
+      "id": "wedding_classic_gold_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_classic_gold",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Clásica elegante",
+      "assetDir": "wedding-classic-gold"
+    },
+    {
+      "id": "wedding_romantic_v1",
+      "categoryKey": "wedding",
+      "templateKey": "wedding_romantic",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Romántica",
+      "assetDir": "wedding-romantic"
     },
     {
       "id": "custom_design_v1",

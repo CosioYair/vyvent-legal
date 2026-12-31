@@ -4308,7 +4308,7 @@ describe('the shared template contract', () => {
      * each other in CI, so each pins the digest of its own copy: if the two
      * ever disagree, one of them is stale and this is where it shows. */
     const CONTRACT_SHA256 =
-        '4dda583fa9de41fcd3002ddb4afbb19130d0129f6ce374bd191f68f83b0216d0';
+        '382c934ca8699bcc4b61b6abdbecc69c0ea60462c6e13a2aa9e369e838ed2e24';
 
     test('is the copy both repositories agreed on', () => {
         const normalized = CONTRACT_RAW.replace(/\r\n/g, '\n');
@@ -4318,9 +4318,9 @@ describe('the shared template contract', () => {
 
     test('lists exactly the nine designs, in order', () => {
         assert.deepEqual(contract.templates.map((t) => t.id), [
-            'wedding_romantic_v1', 'wedding_classic_gold_v1', 'wedding_botanical_v1',
-            'wedding_editorial_v1', 'wedding_celestial_v1', 'wedding_envelope_v1',
-            'wedding_hacienda_v1', 'wedding_cover_v1', 'custom_design_v1',
+            'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_cover_v1',
+            'wedding_celestial_v1', 'wedding_botanical_v1', 'wedding_editorial_v1',
+            'wedding_classic_gold_v1', 'wedding_romantic_v1', 'custom_design_v1',
         ]);
         assert.deepEqual(contract.categories, Object.keys(CATEGORIES));
         assert.equal(contract.contractVersion, CONTRACT_VERSION);
@@ -4426,14 +4426,14 @@ describe('the shared template contract', () => {
         assert.deepEqual(
             contract.templates.map((t) => [t.categoryKey, t.templateKey, t.templateVersion]),
             [
-                ['wedding', 'wedding_romantic', 1],
-                ['wedding', 'wedding_classic_gold', 1],
-                ['wedding', 'wedding_botanical', 1],
-                ['wedding', 'wedding_editorial', 1],
-                ['wedding', 'wedding_celestial', 1],
                 ['wedding', 'wedding_envelope', 1],
                 ['wedding', 'wedding_hacienda', 1],
                 ['wedding', 'wedding_cover', 1],
+                ['wedding', 'wedding_celestial', 1],
+                ['wedding', 'wedding_botanical', 1],
+                ['wedding', 'wedding_editorial', 1],
+                ['wedding', 'wedding_classic_gold', 1],
+                ['wedding', 'wedding_romantic', 1],
                 ['custom', 'custom_design', 1],
             ],
         );

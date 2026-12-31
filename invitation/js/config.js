@@ -33,8 +33,8 @@ import {
     safeExternalUrl,
     safeAssetPath,
     resolveMapUrl,
-} from './security.js?v=20261229b';
-import { framingWindow } from './framing.js?v=20261229b';
+} from './security.js?v=20261231b';
+import { framingWindow } from './framing.js?v=20261231b';
 
 /** The contract version this renderer understands. */
 export const CONTRACT_VERSION = 1;
