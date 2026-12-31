@@ -39,7 +39,7 @@ const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const EXEMPT = new Set(['dev-open-app-check.html']);
 const PAGES = readdirSync(ROOT)
     .filter((name) => name.endsWith('.html') && !EXEMPT.has(name))
-    .concat(['invitation/index.html', 'rsvp/index.html', 'proveedor/index.html', 'check-in/index.html'])
+    .concat(['invitation/index.html', 'rsvp/index.html', 'proveedor/index.html', 'check-in/index.html', 'plantillas/index.html'])
     .sort();
 
 /* The stylesheets that make up the site's own interface. */
@@ -50,6 +50,7 @@ const SITE_CSS = [
     'proveedor/css/proveedor.css',
     'check-in/css/scanner.css',
     'invitation/css/base.css',
+    'plantillas/plantillas.css',
 ];
 
 const TOKENS = stripComments(read('assets/css/tokens.css'));
@@ -100,7 +101,7 @@ describe('the retired looks stay retired', () => {
     test('page stylesheets declare no palette of their own', () => {
         // Colours come from tokens.css. The only literals allowed elsewhere
         // are pure black/white (the photo viewer, the camera, the QR panel).
-        for (const rel of ['assets/css/site.css', 'rsvp/css/rsvp.css', 'proveedor/css/proveedor.css', 'check-in/css/scanner.css']) {
+        for (const rel of ['assets/css/site.css', 'rsvp/css/rsvp.css', 'proveedor/css/proveedor.css', 'check-in/css/scanner.css', 'plantillas/plantillas.css']) {
             const hexes = (stripComments(read(rel)).match(/#[0-9a-fA-F]{3,8}\b/g) || [])
                 .filter((h) => !/^#(000|000000|fff|ffffff)$/i.test(h));
             assert.deepEqual(hexes, [], `${rel} hard-codes ${hexes.join(', ')}`);

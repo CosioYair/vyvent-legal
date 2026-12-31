@@ -1,0 +1,134 @@
+/* THE GALLERY OF INVITATION DESIGNS. The covers are the colour of this page;
+ * everything around them stays quiet and comes from tokens.css. */
+html { color-scheme: light; }
+.page-gallery { padding-top: 0; }
+.page-gallery main { width: 100%; max-width: 1120px; margin: 0 auto; }
+.page-gallery ul { list-style: none; }
+
+/* ── The welcome ────────────────────────────────────────────────────────── */
+.gallery-hero {
+    display: grid; justify-items: center; gap: var(--orb-space-5);
+    padding: calc(var(--orb-space-5) + env(safe-area-inset-top)) 0 var(--orb-space-6);
+    text-align: center; overflow: hidden;
+}
+.gallery-brand { width: 190px; }
+.gallery-brand .logo { width: 100%; max-width: none; margin: 0; }
+.gallery-hero h1 { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); text-wrap: balance; max-width: 18em; }
+.gallery-hero p { margin-top: var(--orb-space-3); color: var(--orb-text-muted); font: var(--orb-type-reading); text-wrap: balance; }
+
+/* Three covers held like a hand of cards; they open once, on arrival. */
+.fan { display: grid; justify-items: center; padding: var(--orb-space-4) 0 var(--orb-space-5); }
+.fan img {
+    grid-area: 1 / 1; width: clamp(128px, 36vw, 190px);
+    border-radius: var(--orb-radius-sm); border: 3px solid var(--orb-surface);
+    box-shadow: 0 14px 34px rgba(23, 18, 43, 0.22);
+    transform-origin: 50% 110%;
+}
+.fan img:nth-child(1) { z-index: 2; animation: fan-middle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fan img:nth-child(2) { transform: translateX(-58%) rotate(-11deg) scale(0.9); animation: fan-left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fan img:nth-child(3) { transform: translateX(58%) rotate(11deg) scale(0.9); animation: fan-right 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes fan-middle { from { transform: translateY(28px); opacity: 0; } }
+@keyframes fan-left { from { transform: none; opacity: 0; } }
+@keyframes fan-right { from { transform: none; opacity: 0; } }
+
+/* ── The kinds of event ─────────────────────────────────────────────────── */
+.kinds {
+    position: sticky; top: 0; z-index: 5;
+    margin: 0 calc(var(--orb-gutter) * -1);
+    padding: calc(var(--orb-space-2) + env(safe-area-inset-top)) 0 var(--orb-space-2);
+    background: var(--orb-bg);
+}
+.kinds ul { display: flex; gap: var(--orb-space-2); padding: 0 var(--orb-gutter); overflow-x: auto; scrollbar-width: none; }
+.kinds ul::-webkit-scrollbar { display: none; }
+.kinds li:first-child { margin-left: auto; }
+.kinds li:last-child { margin-right: auto; }
+.kinds a {
+    display: flex; align-items: center; min-height: var(--orb-tap); padding: 0 var(--orb-btn-pad-md);
+    border: 1px solid var(--orb-border); border-radius: var(--orb-radius-pill);
+    background: var(--orb-surface); color: var(--orb-text);
+    font: var(--orb-type-body-sm-strong); text-decoration: none; white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.kinds a:hover { border-color: var(--orb-brand-line); }
+.kinds a:active { background: var(--orb-surface-raised); }
+
+/* ── The designs ────────────────────────────────────────────────────────── */
+.kind { padding-top: var(--orb-space-6); scroll-margin-top: 48px; }
+.kind h2, .make h2 { font: var(--orb-type-title-l); letter-spacing: var(--orb-track-title-l); }
+.designs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--orb-space-5) var(--orb-space-3);
+    margin-top: var(--orb-space-4);
+}
+.design { display: block; color: var(--orb-text); text-decoration: none; border-radius: var(--orb-radius-md); }
+.design__cover {
+    display: block; aspect-ratio: 2 / 3; overflow: hidden;
+    border-radius: var(--orb-radius-md); background: var(--orb-surface-2);
+    box-shadow: 0 1px 2px rgba(23, 18, 43, 0.08), 0 10px 26px rgba(23, 18, 43, 0.12);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.design__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.design__name { display: block; margin-top: var(--orb-space-3); font: var(--orb-type-row-title); }
+.design__text { display: block; margin-top: 2px; color: var(--orb-text-muted); font: var(--orb-type-caption); }
+.design:active .design__cover { transform: scale(0.975); }
+@media (hover: hover) {
+    .design:hover .design__cover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 2px 4px rgba(23, 18, 43, 0.08), 0 22px 44px rgba(23, 18, 43, 0.2); }
+    .design:hover:active .design__cover { transform: scale(0.985); }
+}
+/* Covers rise as they come into view, where the browser can do it by itself. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .designs li { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+        @keyframes arrive { from { opacity: 0.2; transform: translateY(36px); } }
+    }
+}
+
+/* ── Make it yours ──────────────────────────────────────────────────────── */
+.make {
+    margin-top: var(--orb-space-8); padding: var(--orb-space-6) var(--orb-space-4);
+    border-radius: var(--orb-radius-lg); background: var(--orb-surface); border: 1px solid var(--orb-border);
+    box-shadow: var(--orb-shadow-card); text-align: center; scroll-margin-top: 72px;
+}
+.make p { margin: var(--orb-space-2) auto var(--orb-space-5); max-width: 34em; color: var(--orb-text-muted); text-wrap: balance; }
+.make .stores { max-width: 600px; margin: 0 auto; }
+
+/* ── The live preview ───────────────────────────────────────────────────── */
+.viewer {
+    --ground: var(--orb-surface);
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    border: 0; background: var(--orb-bg); color: var(--orb-text);
+    flex-direction: column;
+}
+.viewer[open] { display: flex; animation: viewer-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes viewer-in { from { opacity: 0; transform: translateY(24px); } }
+body:has(.viewer[open]) { overflow: hidden; }
+.viewer__bar {
+    display: flex; align-items: center; gap: var(--orb-space-3);
+    padding: calc(var(--orb-space-2) + env(safe-area-inset-top)) var(--orb-gutter) var(--orb-space-2);
+}
+.viewer__bar h2 { flex: 1; min-width: 0; font: var(--orb-type-title-s); letter-spacing: var(--orb-track-title-s); }
+.round {
+    position: relative; flex: none; display: grid; place-items: center;
+    width: var(--orb-icon-btn-size); height: var(--orb-icon-btn-size);
+    border: 1px solid var(--orb-icon-btn-rim); border-radius: 50%;
+    background: var(--orb-icon-btn-fill); color: var(--orb-icon-btn-ink); cursor: pointer;
+}
+.round::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.round svg { width: 20px; height: 20px; }
+.round:active { opacity: 0.85; }
+.viewer__page { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--ground); transition: background-color 0.4s ease; }
+.viewer__page img, .viewer__page iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.viewer__page img { object-fit: cover; object-position: top; }
+.viewer__page iframe { opacity: 0; transition: opacity 0.4s ease; }
+.viewer__page iframe.is-ready { opacity: 1; }
+.viewer__foot { padding: var(--orb-space-3) var(--orb-gutter) calc(var(--orb-space-3) + env(safe-area-inset-bottom)); }
+.viewer__foot .btn { display: flex; width: 100%; max-width: 440px; margin: 0 auto; }
+
+@media (min-width: 760px) {
+    .gallery-hero h1 { font-size: 2.75rem; line-height: 1.1; }
+    .designs { grid-template-columns: repeat(4, 1fr); gap: var(--orb-space-6) var(--orb-space-5); }
+    .kind { padding-top: var(--orb-space-7); }
+    /* On a wide screen the invitation is held in a phone's proportions. */
+    .viewer { background: var(--orb-surface-2); }
+    .viewer__bar { width: 100%; max-width: 480px; margin: 0 auto; }
+    .viewer__page { width: min(420px, 100%); margin: 0 auto; border-radius: var(--orb-radius-lg); box-shadow: 0 20px 60px rgba(23, 18, 43, 0.25); }
+}

@@ -49,6 +49,7 @@ export const SHARED_FILES = [
   // same edges the same way, and so a promotion carries the mechanism with
   // the graph it versions.
   'scripts/set-web-build.mjs',
+  'scripts/make-gallery.mjs',
 ];
 
 /**
@@ -76,6 +77,8 @@ export const SHARED_DIRS = [
   // The provider's reply page ("Enlace de proveedor"). It imports the reply
   // page's modules and stylesheet, so the two must always travel together.
   'proveedor',
+  // The public gallery of designs, generated from the registry.
+  'plantillas',
 ];
 
 /**
