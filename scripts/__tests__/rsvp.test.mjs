@@ -1503,6 +1503,28 @@ describe('passes', () => {
         assert.match(render(managing({}, null)).text, /Cargando tus pases…/);
     });
 
+    test('a pass shows where the person sits, under the organizer’s name for it; none when not assigned', () => {
+        const base = passesOk();
+        const data = { ...base, table_field_label: 'Zona', passes: [{ ...base.passes[0], table_label: 'A-4' }, base.passes[1]] };
+        const out = render(managing({ event: { qr_enabled: true } }, { status: 'ok', data }));
+        const cards = out.node.querySelectorAll('.rsvp-pass');
+        assert.equal(cards[0].querySelector('.rsvp-pass__table-field').textContent, 'Zona');
+        assert.equal(cards[0].querySelector('.rsvp-pass__table-value').textContent, 'A-4');
+        assert.equal(cards[1].querySelector('.rsvp-pass__table'), null);
+        // The QR is untouched by it.
+        assert.equal(qrs(out.node).length, 2);
+        // "Mesa" when the field was never renamed; hostile text stays text, bounded.
+        const plain = render(managing({ event: { qr_enabled: true } }, {
+            status: 'ok',
+            data: { ...base, passes: [{ ...base.passes[0], table_label: '<img src=x onerror=1>' + 'x'.repeat(40) }, base.passes[1]] },
+        }));
+        const card = plain.node.querySelectorAll('.rsvp-pass')[0];
+        assert.equal(card.querySelector('.rsvp-pass__table-field').textContent, 'Mesa');
+        assert.equal(card.querySelector('.rsvp-pass__table-value').textContent.length <= 12, true);
+        assert.equal(plain.node.querySelectorAll('img[src="x"]').length, 0);
+        assert.equal(render(managing({ event: { qr_enabled: true } }, { status: 'ok', data: base })).node.querySelectorAll('.rsvp-pass__table').length, 0);
+    });
+
     test('active: one ticket per pass — number, state badge, who — with a QR only where a payload exists', () => {
         const out = render(managing({ event: { qr_enabled: true } }, { status: 'ok', data: passesOk() }));
         const cards = out.node.querySelectorAll('.rsvp-pass');

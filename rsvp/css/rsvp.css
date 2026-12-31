@@ -623,6 +623,15 @@ body.rsvp-viewer-open { overflow: hidden; }
 .rsvp-pass__title { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; padding: 0 16px; }
 .rsvp-pass__kind { font: var(--orb-type-caption); color: var(--muted); }
 .rsvp-pass__who { font: var(--orb-type-row-title); overflow-wrap: anywhere; }
+/* Where this person sits ("Mesa 12"): the organizer's short text, next to the
+ * QR. The value is the thing to read; the field's name is its quiet label. */
+.rsvp-pass__table {
+    display: flex; align-items: baseline; justify-content: center; gap: 8px;
+    margin: 12px 16px 0; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: var(--orb-radius-sm); background: var(--surface-raised);
+}
+.rsvp-pass__table-field { font: var(--orb-type-caption-strong); color: var(--muted); overflow-wrap: anywhere; }
+.rsvp-pass__table-value { font: var(--orb-type-title-xl); font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
 .rsvp-pass__qr {
     display: flex; justify-content: center;
     margin: 14px 16px 0; padding: 12px;

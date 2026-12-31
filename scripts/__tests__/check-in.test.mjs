@@ -247,6 +247,23 @@ describe('results', () => {
         assert.deepEqual(v.lines, ['Aaron', 'Acompañante de Yair Cosio', 'Pase 2 de 3']);
     });
 
+    test('the guest’s table is read out with the name, as the organizer calls it', () => {
+        const v = ui.describeResult({
+            status: 'CHECKED_IN', occupant_label: 'Yair Cosio', seat_label: 'Pase 1 de 3',
+            table_label: '12', table_field_label: 'Mesa',
+        });
+        assert.deepEqual(v.lines, ['Yair Cosio', 'Pase 1 de 3 · Titular', 'Mesa 12']);
+        assert.equal(ui.tableLine({ table_label: ' A-4 ', table_field_label: 'Zona' }), 'Zona A-4');
+        // The field's name missing: "Mesa". No table: no line at all.
+        assert.equal(ui.tableLine({ table_label: '7' }), 'Mesa 7');
+        assert.equal(ui.tableLine({ table_field_label: 'Mesa' }), '');
+        assert.equal(ui.tableLine({ table_label: '   ' }), '');
+        const none = ui.describeResult({ status: 'CHECKED_IN', occupant_label: 'Yair Cosio', seat_label: 'Pase 1 de 3' });
+        assert.deepEqual(none.lines, ['Yair Cosio', 'Pase 1 de 3 · Titular']);
+        // It is the organizer's free text: bounded, whatever arrives.
+        assert.equal(ui.tableLine({ table_label: 'x'.repeat(80), table_field_label: 'y'.repeat(80) }).length, 12 + 1 + 20);
+    });
+
     test('the HOLDER reads as Titular, never as anyone’s companion', () => {
         const v = ui.describeResult({
             status: 'CHECKED_IN', occupant_label: 'Yair Cosio',

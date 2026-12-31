@@ -1122,6 +1122,10 @@ function passCard(pass, index, total, holder, o) {
         ? 'Ingresó'
         : (state === 'active' ? null : (STATE_LABEL[state] || 'No disponible'));
     var badgeKind = Number.isFinite(checkedIn) ? 'checked' : 'off';
+    // Where this person sits, when the organizer assigned it (owner,
+    // 2026-12-31): read next to the QR, never part of it.
+    var table = text(pass.table_label, 12);
+    var tableField = text(o.tableField, 20) || 'Mesa';
 
     return el('article', {
         class: 'rsvp-pass',
@@ -1145,6 +1149,16 @@ function passCard(pass, index, total, holder, o) {
                 ],
                 document: d,
             }),
+            table
+                ? el('p', {
+                    class: 'rsvp-pass__table',
+                    children: [
+                        el('span', { class: 'rsvp-pass__table-field', text: tableField, document: d }),
+                        el('strong', { class: 'rsvp-pass__table-value', text: table, document: d }),
+                    ],
+                    document: d,
+                })
+                : null,
             qr ? el('div', { class: 'rsvp-pass__qr', children: [qr], document: d }) : null,
             state === 'qr_disabled'
                 ? el('p', { class: 'rsvp-pass__state', text: COPY.qrDisabled, document: d })
@@ -1180,7 +1194,8 @@ function passesSection(model, party, handlers, o) {
         if (data.qr_enabled !== true) {
             list.appendChild(el('p', { class: 'rsvp-passes__notice', text: COPY.qrDisabledNote, document: d }));
         }
-        for (var i = 0; i < rows.length; i += 1) list.appendChild(passCard(rows[i], i, total, holder, o));
+        var passOptions = Object.assign({}, o, { tableField: data.table_field_label });
+        for (var i = 0; i < rows.length; i += 1) list.appendChild(passCard(rows[i], i, total, holder, passOptions));
         if (!rows.length) list.appendChild(el('p', { class: 'rsvp-muted', text: COPY.passesGone, document: d }));
     } else if (passes.status === 'error') {
         var error = errorLine(d);

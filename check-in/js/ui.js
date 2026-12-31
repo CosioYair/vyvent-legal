@@ -149,7 +149,20 @@ function identityLines(result) {
             ? String(result.seat_label)
             : String(result.seat_label) + ' · Titular');
     }
+    // Where this person sits ("Mesa 12"), when the organizer assigned it
+    // (owner, 2026-12-31). The door reads it out with the name; what the field
+    // is called is the organizer's choice. Bounded: it is their free text.
+    var table = tableLine(result);
+    if (table) lines.push(table);
     return lines;
+}
+
+/** "Mesa 12" for a scan result; '' when the pass has no table. */
+export function tableLine(result) {
+    var value = typeof result.table_label === 'string' ? result.table_label.trim().slice(0, 12) : '';
+    if (!value) return '';
+    var field = typeof result.table_field_label === 'string' ? result.table_field_label.trim().slice(0, 20) : '';
+    return (field || 'Mesa') + ' ' + value;
 }
 
 /**
