@@ -148,6 +148,7 @@ async function loadDemoConfig(demoId) {
 async function paint(template, config, route, storageUrl, handoff, passSummary) {
     const styled = await loadTemplateStylesheet(templateResourceUrl(BASES.templates, template.stylesheet));
     document.documentElement.classList.add(template.themeClass);
+    if (template.kit) document.documentElement.classList.add('inv-kit');
     await readyFonts(template, document, window);
 
     const result = renderInvitation({

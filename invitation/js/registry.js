@@ -29,6 +29,13 @@ import weddingEnvelopeV1 from '../templates/wedding-envelope/template.js?v=20261
 import weddingHaciendaV1 from '../templates/wedding-hacienda/template.js?v=20261231b';
 import weddingCoverV1 from '../templates/wedding-cover/template.js?v=20261231b';
 import customDesignV1 from '../templates/custom-design/template.js?v=20261231b';
+import quince from '../templates/celebrations/quince.js?v=20261231b';
+import birthday from '../templates/celebrations/birthday.js?v=20261231b';
+import carneAsada from '../templates/celebrations/carne_asada.js?v=20261231b';
+import baptism from '../templates/celebrations/baptism.js?v=20261231b';
+import communion from '../templates/celebrations/communion.js?v=20261231b';
+import graduation from '../templates/celebrations/graduation.js?v=20261231b';
+import babyShower from '../templates/celebrations/baby_shower.js?v=20261231b';
 import { CONTRACT_VERSION } from './config.js?v=20261231b';
 
 /** Categories the registry knows. Used by the editor in Milestone B.
@@ -36,6 +43,13 @@ import { CONTRACT_VERSION } from './config.js?v=20261231b';
  *  uploaded finished image is the whole invitation. */
 export const CATEGORIES = Object.freeze({
     wedding: { key: 'wedding', label: 'Boda' },
+    quince: { key: 'quince', label: 'XV años' },
+    birthday: { key: 'birthday', label: 'Cumpleaños' },
+    carne_asada: { key: 'carne_asada', label: 'Carne asada' },
+    baptism: { key: 'baptism', label: 'Bautizo' },
+    communion: { key: 'communion', label: 'Primera comunión' },
+    graduation: { key: 'graduation', label: 'Graduación' },
+    baby_shower: { key: 'baby_shower', label: 'Baby shower' },
     custom: { key: 'custom', label: 'Personalizada' },
 });
 
@@ -65,6 +79,7 @@ for (const template of [
     // Best first: this is the order the app's picker draws.
     weddingEnvelopeV1, weddingHaciendaV1, weddingCoverV1, weddingCelestialV1,
     weddingBotanicalV1, weddingEditorialV1, weddingClassicGoldV1, weddingRomanticV1,
+    ...quince, ...birthday, ...carneAsada, ...baptism, ...communion, ...graduation, ...babyShower,
     customDesignV1,
 ]) {
     TEMPLATES[assertIdentity(template).id] = Object.freeze(template);

@@ -28,7 +28,7 @@
     "can author something that cannot be drawn or cannot be stored."
   ],
   "contractVersion": 1,
-  "categories": ["wedding", "custom"],
+  "categories": ["wedding", "quince", "birthday", "carne_asada", "baptism", "communion", "graduation", "baby_shower", "custom"],
   "templates": [
     {
       "id": "wedding_envelope_v1",

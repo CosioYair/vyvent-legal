@@ -19,6 +19,14 @@
  * send to your guests?
  */
 
+import quince from './demo/quince.js?v=20261231b';
+import birthday from './demo/birthday.js?v=20261231b';
+import carneAsada from './demo/carne_asada.js?v=20261231b';
+import baptism from './demo/baptism.js?v=20261231b';
+import communion from './demo/communion.js?v=20261231b';
+import graduation from './demo/graduation.js?v=20261231b';
+import babyShower from './demo/baby_shower.js?v=20261231b';
+
 /** Demo configurations, keyed by registry identifier. Null-prototype: a lookup
  *  can never reach an inherited member. */
 const DEMOS = Object.create(null);
@@ -1098,6 +1106,8 @@ DEMOS.wedding_cover_v1 = {
         map: true
     }
 };
+
+Object.assign(DEMOS, quince, birthday, carneAsada, baptism, communion, graduation, babyShower);
 
 /**
  * Look up a demonstration configuration.

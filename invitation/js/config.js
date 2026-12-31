@@ -45,6 +45,16 @@ export const CONTRACT_VERSION = 1;
  *  coupling the category registry exists to prevent. */
 export const CUSTOM_CATEGORY_KEY = 'custom';
 
+/** The kinds with ONE guest of honour. They share every section with a wedding;
+ *  only the hero differs: `honoree` (and an optional short `detail`, such as an
+ *  age or a degree) instead of the two partners. */
+export const CELEBRATION_CATEGORY_KEYS = Object.freeze([
+    'quince', 'birthday', 'carne_asada', 'baptism', 'communion', 'graduation', 'baby_shower',
+]);
+
+/** Longest `hero.detail`: it is drawn large, beside the name. */
+export const MAX_HERO_DETAIL = 60;
+
 /** Sections that must be present and valid for a WEDDING invitation to
  *  render. The custom category has its own single required section, `design`,
  *  enforced in `normalizeCustomConfig`. */
@@ -192,16 +202,17 @@ const SECTION_NORMALIZERS = {
      * The ampersand between the names is NOT here: it is a decorative separator
      * the template draws, not something the couple wrote. See the `labels` block
      * in the template descriptor. */
-    hero(raw) {
+    hero(raw, ctx) {
         if (!raw || typeof raw !== 'object') return null;
-        const partnerA = sanitizeText(raw.partnerA, LIMITS.NAME);
-        const partnerB = sanitizeText(raw.partnerB, LIMITS.NAME);
         const date = parseInstant(raw.date);
-        if (!partnerA || !partnerB || !date) return null;
+        const who = CELEBRATION_CATEGORY_KEYS.includes(ctx.categoryKey)
+            ? { honoree: sanitizeText(raw.honoree, LIMITS.NAME), detail: sanitizeText(raw.detail, MAX_HERO_DETAIL) }
+            : { partnerA: sanitizeText(raw.partnerA, LIMITS.NAME), partnerB: sanitizeText(raw.partnerB, LIMITS.NAME) };
+        const named = 'honoree' in who ? who.honoree : who.partnerA && who.partnerB;
+        if (!named || !date) return null;
         return {
             eyebrow: sanitizeText(raw.eyebrow, LIMITS.HEADING),
-            partnerA,
-            partnerB,
+            ...who,
             date,
             location: sanitizeText(raw.location, LIMITS.LINE),
             image: imageRef(raw.image),
@@ -493,7 +504,7 @@ export function normalizeConfig(raw) {
 
     const rawSections = raw.sections && typeof raw.sections === 'object' ? raw.sections : {};
     const sections = {};
-    const ctx = {};
+    const ctx = { categoryKey };
 
     for (const name of REQUIRED_SECTIONS) {
         const value = SECTION_NORMALIZERS[name](rawSections[name], ctx);

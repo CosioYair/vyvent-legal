@@ -29,7 +29,7 @@ const DEFAULT_DURATION_MS = 5 * 60 * 60 * 1000;
  *
  * @returns {?object} `buildIcs` input, or null when there is nothing to add.
  */
-export function calendarEventFromConfig(config) {
+export function calendarEventFromConfig(config, labels) {
     if (!config || !config.sections) return null;
     const { hero, ceremony, reception } = config.sections;
     if (!hero || !ceremony || !ceremony.startsAt) return null;
@@ -38,7 +38,9 @@ export function calendarEventFromConfig(config) {
     const lastMs = reception && reception.startsAt ? reception.startsAt.ms : startMs;
     const endMs = lastMs + DEFAULT_DURATION_MS;
 
-    const title = 'Boda de ' + hero.partnerA + ' y ' + hero.partnerB;
+    const title = hero.honoree
+        ? ((labels && labels.calendarPrefix) || '') + hero.honoree
+        : 'Boda de ' + hero.partnerA + ' y ' + hero.partnerB;
     const location = [ceremony.venueName, ceremony.address].filter(Boolean).join(', ');
 
     return {
@@ -58,7 +60,7 @@ export function calendarEventFromConfig(config) {
 
 function calendarControl(config, ctx) {
     if (!config.actions.calendar) return null;
-    const event = calendarEventFromConfig(config);
+    const event = calendarEventFromConfig(config, ctx.labels);
     if (!event) return null;
     const href = icsDataUrl(buildIcs(event));
     if (!href) return null;

@@ -1,7 +1,10 @@
 /* MOTION — an opt-in layer a template asks for in its descriptor.
  *
  *   motion:  true          sections appear once as the reader reaches them
- *   opening: 'envelope'    a sealed envelope the guest taps to open
+ *   opening: 'envelope'    something closed the guest taps to open: an envelope, a
+ *                          gift box, a curtain. The five parts are the same; the
+ *                          stylesheet decides what they are. `openingHint` is the
+ *                          line under it
  *   fitNames: true         each partner's name grows to fill the column
  *   fonts:   ['…']         faces to have ready before the first paint
  *
@@ -52,26 +55,27 @@ export function readyFonts(template, doc, win) {
 }
 
 /** The sealed envelope. One real button: the whole envelope is the target. */
-export function buildEnvelope(config, d) {
+export function buildEnvelope(config, d, hint) {
     const hero = config.sections.hero;
+    const people = hero.honoree ? [hero.honoree] : [hero.partnerA, hero.partnerB];
     const part = (name, children) => el('span', {
         class: 'inv-envelope__' + name, attrs: { 'aria-hidden': 'true' }, children, document: d,
     });
-    const seal = part('seal', [initial(hero.partnerA), initial(hero.partnerB)].map((letter) => el('span', {
+    const seal = part('seal', people.map(initial).map((letter) => el('span', {
         class: 'inv-envelope__initial', text: letter, document: d,
     })));
     const button = el('button', {
         class: 'inv-envelope__button',
-        attrs: { type: 'button', 'aria-label': 'Abrir la invitación de ' + hero.partnerA + ' y ' + hero.partnerB },
+        attrs: { type: 'button', 'aria-label': 'Abrir la invitación' + (hero.honoree ? ': ' : ' de ') + people.join(' y ') },
         children: [part('back'), part('letter'), part('pocket'), part('flap'), seal],
         document: d,
     });
     const node = el('div', {
         class: 'inv-envelope',
         children: [
-            el('p', { class: 'inv-envelope__names', text: hero.partnerA + ' & ' + hero.partnerB, attrs: { 'aria-hidden': 'true' }, document: d }),
+            el('p', { class: 'inv-envelope__names', text: people.join(' & '), attrs: { 'aria-hidden': 'true' }, document: d }),
             button,
-            el('p', { class: 'inv-envelope__hint', text: 'Toca el sello para abrir', attrs: { 'aria-hidden': 'true' }, document: d }),
+            el('p', { class: 'inv-envelope__hint', text: hint || 'Toca el sello para abrir', attrs: { 'aria-hidden': 'true' }, document: d }),
         ],
         document: d,
     });
@@ -99,7 +103,7 @@ function everythingElse(article, node, d) {
 function mountEnvelope(o, onOpen) {
     const { article, config, document: d, window: win } = o;
     const root = d.documentElement;
-    const { node, button } = buildEnvelope(config, d);
+    const { node, button } = buildEnvelope(config, d, o.template.openingHint);
     article.insertBefore(node, article.firstChild);
     const behind = everythingElse(article, node, d);
     behind.forEach((child) => { child.inert = true; });

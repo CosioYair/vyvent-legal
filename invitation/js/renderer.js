@@ -126,7 +126,7 @@ export function renderInvitation(opts) {
     }
 
     const article = el('article', {
-        class: 'inv-invitation ' + template.themeClass,
+        class: 'inv-invitation ' + template.themeClass + (template.kit ? ' inv-kit' : ''),
         attrs: { 'data-section': 'invitation' },
         children: nodes,
         document: d,

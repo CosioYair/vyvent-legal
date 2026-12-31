@@ -52,7 +52,12 @@ export default function renderHero(data, ctx) {
         }).node
         : null;
 
-    const names = el('h1', {
+    // A celebration names one guest of honour; a wedding names two partners.
+    const names = data.honoree ? el('h1', {
+        class: 'inv-hero__names',
+        children: [el('span', { class: 'inv-hero__name', text: data.honoree, document: d })],
+        document: d,
+    }) : el('h1', {
         class: 'inv-hero__names',
         children: [
             el('span', { class: 'inv-hero__name', text: data.partnerA, document: d }),
@@ -91,6 +96,9 @@ export default function renderHero(data, ctx) {
                         ? el('p', { class: 'inv-hero__eyebrow', text: data.eyebrow, document: d })
                         : null,
                     names,
+                    data.detail
+                        ? el('p', { class: 'inv-hero__detail', text: data.detail, document: d })
+                        : null,
                     el('span', { class: 'inv-hero__flourish', attrs: { 'aria-hidden': 'true' }, document: d }),
                     dateText
                         ? el('p', {
