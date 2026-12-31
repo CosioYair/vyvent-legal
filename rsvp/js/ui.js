@@ -1124,8 +1124,8 @@ function passCard(pass, index, total, holder, o) {
     var badgeKind = Number.isFinite(checkedIn) ? 'checked' : 'off';
     // Where this person sits, when the organizer assigned it (owner,
     // 2026-12-31): read next to the QR, never part of it.
-    var table = text(pass.table_label, 12);
-    var tableField = text(o.tableField, 20) || 'Mesa';
+    var table = text(pass.table_label, 20);
+    var tableField = text(o.tableField, 20) || 'Lugar';
 
     return el('article', {
         class: 'rsvp-pass',

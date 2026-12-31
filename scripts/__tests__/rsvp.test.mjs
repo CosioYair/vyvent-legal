@@ -1513,14 +1513,14 @@ describe('passes', () => {
         assert.equal(cards[1].querySelector('.rsvp-pass__table'), null);
         // The QR is untouched by it.
         assert.equal(qrs(out.node).length, 2);
-        // "Mesa" when the field was never renamed; hostile text stays text, bounded.
+        // "Lugar" when the field was never renamed; hostile text stays text, bounded.
         const plain = render(managing({ event: { qr_enabled: true } }, {
             status: 'ok',
             data: { ...base, passes: [{ ...base.passes[0], table_label: '<img src=x onerror=1>' + 'x'.repeat(40) }, base.passes[1]] },
         }));
         const card = plain.node.querySelectorAll('.rsvp-pass')[0];
-        assert.equal(card.querySelector('.rsvp-pass__table-field').textContent, 'Mesa');
-        assert.equal(card.querySelector('.rsvp-pass__table-value').textContent.length <= 12, true);
+        assert.equal(card.querySelector('.rsvp-pass__table-field').textContent, 'Lugar');
+        assert.equal(card.querySelector('.rsvp-pass__table-value').textContent.length <= 20, true);
         assert.equal(plain.node.querySelectorAll('img[src="x"]').length, 0);
         assert.equal(render(managing({ event: { qr_enabled: true } }, { status: 'ok', data: base })).node.querySelectorAll('.rsvp-pass__table').length, 0);
     });
