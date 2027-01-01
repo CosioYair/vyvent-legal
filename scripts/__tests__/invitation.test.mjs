@@ -530,7 +530,7 @@ describe('no real invitation can inherit demonstration content', () => {
     test('the demo values appear in demo-data.js and nowhere else', () => {
         const FICTION = [
             'Valentina', 'Mateo', 'San Miguel de Allende', 'Santa Cruz',
-            'Los Arcos', 'Rosal', 'Serrano', 'Herrera', 'Lozano',
+            'Los Arcos', 'Calle del Rosal', 'Serrano', 'Herrera', 'Lozano',
             '2027-04-17', 'liverpool', 'amazon.com.mx', 'lluvia de sobres',
             'Etiqueta jard', 'tacón de aguja',
         ];
@@ -3361,7 +3361,8 @@ describe('the third wedding template', () => {
         // no demo — the shared-geometry property is the wedding category's.
         for (const id of listDemoIds()) {
             const raw = demoConfig(id);
-            raw.interludeImages.afterMessage.image = { ...shot };
+            // A kind may leave this band empty; the slot is the same for all.
+            raw.interludeImages.afterMessage = { alt: 'Banda', ...raw.interludeImages.afterMessage, image: { ...shot } };
             const { ok, config } = normalizeConfig(raw);
             assert.equal(ok, true);
             const stored = config.interludeImages.afterMessage.image;
@@ -3663,7 +3664,8 @@ describe('the fourth wedding template', () => {
         // and no placement geometry to compare.
         for (const id of listDemoIds()) {
             const raw = demoConfig(id);
-            raw.interludeImages.afterMessage.image = { ...shot };
+            // A kind may leave this band empty; the slot is the same for all.
+            raw.interludeImages.afterMessage = { alt: 'Banda', ...raw.interludeImages.afterMessage, image: { ...shot } };
             const { ok, config } = normalizeConfig(raw);
             assert.equal(ok, true);
             const stored = config.interludeImages.afterMessage.image;
@@ -3982,7 +3984,8 @@ describe('the fifth wedding template', () => {
         // The drawn designs — the set that shares the category geometry.
         for (const id of listDemoIds()) {
             const raw = demoConfig(id);
-            raw.interludeImages.afterMessage.image = { ...shot };
+            // A kind may leave this band empty; the slot is the same for all.
+            raw.interludeImages.afterMessage = { alt: 'Banda', ...raw.interludeImages.afterMessage, image: { ...shot } };
             const { ok, config } = normalizeConfig(raw);
             assert.equal(ok, true);
             const stored = config.interludeImages.afterMessage.image;
