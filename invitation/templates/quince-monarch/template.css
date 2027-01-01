@@ -1,0 +1,130 @@
+/* TEMPLATE — quince_monarch, version 1 · "Monarca".
+ *
+ * A naturalist's field book. The guest uncorks a jar of monarchs; they fly out
+ * and settle on the first plate, the oyamel forest where they spend the winter.
+ *
+ * CONTRAST: on #FBF3E4 / #F3E4C9, ink 15.4 / 13.6, muted 7.1 / 6.2, rust 6.0 /
+ * 5.3. TEXT OVER PHOTOGRAPHS: none; the picture dissolves into the paper first.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'IM Fell DW Pica'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../assets/fonts/IMFellDWPica-i400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IM Fell DW Pica'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/IMFellDWPica-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-quince-monarch {
+    --inv-bg: #FBF3E4;
+    --inv-surface: #F3E4C9;
+    --inv-ink: #24140E;
+    --inv-muted: #674A37;
+    --inv-accent: #E27A1C;
+    --inv-accent-ink: #9C3D0A;
+    --inv-line: rgba(36, 20, 14, 0.28);
+    --inv-font-display: 'IM Fell DW Pica', 'Hoefler Text', Georgia, serif;
+    --inv-font-body: 'IM Fell DW Pica', 'Hoefler Text', Georgia, serif;
+    --inv-section-y: 4rem;
+}
+.tpl-quince-monarch .inv-invitation, .tpl-quince-monarch.inv-invitation { counter-reset: plate; font-size: 1.28rem; line-height: 1.45; }
+
+/* ── Hero: the forest, and those who come back to it ────────────────────── */
+.tpl-quince-monarch .inv-hero { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 50svh; }
+.tpl-quince-monarch .inv-hero__media { position: absolute; inset: 0 0 auto; height: 74svh; container-type: size; }
+.tpl-quince-monarch .inv-hero__art { position: absolute; top: 50%; left: 50%; width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); max-width: none; object-fit: cover; translate: -50% -50%; clip-path: inset(calc((100% - 100cqh) / 2) calc((100% - 100cqw) / 2)); }
+.tpl-quince-monarch .inv-hero__veil { position: absolute; inset: 55% 0 -1px; background: linear-gradient(transparent, var(--inv-bg) 88%); }
+.tpl-quince-monarch .inv-hero::before, .tpl-quince-monarch .inv-hero::after, .tpl-quince-monarch .inv-hero__media::before, .tpl-quince-monarch .inv-hero__media::after, .tpl-quince-monarch .inv-hero__content::before { content: ""; position: absolute; z-index: 2; background: url('open.svg') center / contain no-repeat; filter: drop-shadow(0 10px 8px rgba(60, 25, 8, 0.28)); }
+.tpl-quince-monarch .inv-hero::before { top: 8svh; right: 1%; width: min(62%, 27rem); aspect-ratio: 360 / 260; rotate: 24deg; }
+.tpl-quince-monarch .inv-hero::after { top: 31svh; left: 5%; width: min(37%, 15rem); aspect-ratio: 330 / 270; rotate: -26deg; background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-hero__media::before { top: 9%; left: 9%; width: min(20%, 8rem); aspect-ratio: 230 / 280; rotate: -12deg; background-image: url('side.svg'); }
+.tpl-quince-monarch .inv-hero__media::after { top: 55%; right: 34%; width: min(16%, 7rem); aspect-ratio: 330 / 270; rotate: 14deg; background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-hero__content { position: relative; z-index: 1; padding: 0 1.5rem 2.1rem; }
+.tpl-quince-monarch .inv-hero__content::before { right: 1.3rem; top: -4.4rem; width: min(25%, 8rem); aspect-ratio: 230 / 280; rotate: 10deg; background-image: url('side.svg'); }
+.tpl-quince-monarch .inv-hero__eyebrow { font-size: 1.45rem; }
+.tpl-quince-monarch .inv-hero__names { font-size: clamp(3.3rem, 18vw, 7.4rem); font-style: italic; line-height: 0.86; letter-spacing: -0.02em; color: var(--inv-accent-ink); }
+.tpl-quince-monarch .inv-hero__detail { margin-top: 0.7rem; }
+.tpl-quince-monarch .inv-hero__flourish { display: block; width: 100%; height: 5px; margin: 1.2rem 0 0.9rem; border: solid var(--inv-ink); border-width: 2px 0 1px; }
+.tpl-quince-monarch .inv-hero__date { font-size: 1.38rem; }
+.tpl-quince-monarch .inv-hero__place { color: var(--inv-muted); font-style: italic; }
+
+/* ── Sections: numbered plates, one left margin ─────────────────────────── */
+.tpl-quince-monarch .inv-section__inner { text-align: left; }
+.tpl-quince-monarch .inv-heading { counter-increment: plate; font-size: clamp(2.8rem, 12.5vw, 4.2rem); font-style: italic; line-height: 0.98; letter-spacing: -0.015em; text-transform: none; text-wrap: balance; }
+.tpl-quince-monarch .inv-heading::before { content: "Lám. " counter(plate, upper-roman); display: block; margin-bottom: 0.45rem; font-size: 1.2rem; font-style: normal; letter-spacing: 0.02em; line-height: 1.2; color: var(--inv-accent-ink); }
+.tpl-quince-monarch .inv-rule { width: 100%; height: 5px; margin: 0.9rem 0 1.5rem; opacity: 1; background: none; border: solid var(--inv-ink); border-width: 2px 0 1px; }
+.tpl-quince-monarch .inv-message__body { font-size: 1.44rem; text-wrap: pretty; }
+.tpl-quince-monarch .inv-message__hosts { margin-top: 1.7rem; color: var(--inv-muted); font-style: italic; }
+.tpl-quince-monarch .inv-countdown-section, .tpl-quince-monarch .inv-gallery-section { background: var(--inv-surface); }
+/* The specimen drawer. */
+.tpl-quince-monarch .inv-countdown { gap: 0; background: #FFFBF1; border: 7px solid #8A5A32; box-shadow: inset 0 3px 8px rgba(60, 25, 8, 0.35), 0 8px 16px rgba(60, 25, 8, 0.2); }
+.tpl-quince-monarch .inv-countdown__unit { position: relative; padding: 3.6rem 0.1rem 0.8rem; text-align: center; background: url('open.svg') 50% 0.7rem / min(72%, 3.9rem) auto no-repeat; }
+.tpl-quince-monarch .inv-countdown__unit:nth-child(2) { background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-countdown__unit:nth-child(3) { background-image: url('side.svg'); background-size: min(44%, 2.4rem) auto; background-position: 50% 0.5rem; }
+.tpl-quince-monarch .inv-countdown__unit + .inv-countdown__unit { border-left: 1px solid var(--inv-line); }
+.tpl-quince-monarch .inv-countdown__value { font-size: clamp(2.4rem, 11.5vw, 3.6rem); line-height: 1; }
+.tpl-quince-monarch .inv-countdown__label { color: var(--inv-muted); font-size: clamp(0.92rem, 4vw, 1.1rem); font-style: italic; font-weight: 400; }
+.tpl-quince-monarch .inv-countdown__done { font-size: 2.6rem; font-style: italic; }
+.tpl-quince-monarch .inv-place__when { color: var(--inv-accent-ink); }
+.tpl-quince-monarch .inv-place__venue { font-size: clamp(1.8rem, 7.6vw, 2.3rem); font-style: italic; line-height: 1.1; }
+.tpl-quince-monarch .inv-section--reception { padding-top: 0; }
+.tpl-quince-monarch .inv-dress__title { font-size: 1.8rem; font-style: italic; line-height: 1.1; }
+.tpl-quince-monarch .inv-dress__guideline { padding: 0.75rem 0 0 2.6rem; border-top: 1px solid var(--inv-line); }
+.tpl-quince-monarch .inv-dress__guideline::before { left: 0; top: 0.62rem; width: 1.9rem; height: 1.9rem; background: url('open.svg') center / contain no-repeat; }
+.tpl-quince-monarch .inv-actions-section { padding-block: 1.6rem 2.6rem; }
+.tpl-quince-monarch .inv-hero__date, .tpl-quince-monarch .inv-hero__place, .tpl-quince-monarch .inv-envelope__hint, .tpl-quince-monarch .inv-section p { text-wrap: balance; }
+.tpl-quince-monarch .inv-interlude { width: calc(100% - 3rem); margin: 0.5rem auto 3.6rem; border: 1px solid var(--inv-ink); outline: 1px solid var(--inv-ink); outline-offset: 5px; }
+/* Mounted on card and pinned. */
+.tpl-quince-monarch .inv-gallery { gap: 1.1rem; }
+.tpl-quince-monarch .inv-gallery__item { overflow: visible; background: #FFFBF1; border: 0.55rem solid #FFFBF1; border-bottom-width: 1.7rem; box-shadow: 0 0 0 1px rgba(36, 20, 14, 0.16), 0 8px 14px rgba(60, 25, 8, 0.24); }
+.tpl-quince-monarch .inv-gallery__item::after { content: ""; position: absolute; left: 50%; top: -0.95rem; width: 0.95rem; height: 0.95rem; margin-left: -0.48rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFD9A6, #E27A1C 45%, #8E3A08); box-shadow: 2px 5px 4px rgba(36, 20, 14, 0.4); }
+.tpl-quince-monarch .inv-gifts__item, .tpl-quince-monarch .inv-gifts { justify-items: start; }
+.tpl-quince-monarch .inv-passes .inv-section__inner { padding: 1.7rem 1.3rem; background: #FFFBF1; border: 1px solid var(--inv-ink); outline: 1px solid var(--inv-ink); outline-offset: -7px; }
+.tpl-quince-monarch .inv-passes__actions, .tpl-quince-monarch .inv-actions { justify-content: flex-start; }
+.tpl-quince-monarch .inv-passes__code-value { background: var(--inv-surface); }
+.tpl-quince-monarch .inv-btn { min-height: 52px; border-width: 2px; border-radius: 3px; font-size: 1.24rem; font-weight: 400; letter-spacing: 0; }
+.tpl-quince-monarch .inv-closing { position: relative; overflow: hidden; padding-bottom: 14rem; }
+.tpl-quince-monarch .inv-closing__signature { font-size: clamp(3.2rem, 15vw, 5rem); font-style: italic; line-height: 0.95; color: var(--inv-accent-ink); }
+.tpl-quince-monarch .inv-closing__flourish { position: absolute; inset: auto 0 1rem; height: 12.5rem; background: url('open.svg') 90% 100% / 10rem auto no-repeat, url('flying.svg') 50% 8% / 5.6rem auto no-repeat, url('side.svg') 8% 84% / 5.2rem auto no-repeat, url('flying.svg') 16% 0 / 3.4rem auto no-repeat; }
+
+/* ── The jar ────────────────────────────────────────────────────────────── */
+.tpl-quince-monarch .inv-envelope { gap: clamp(0.8rem, 5svh, 2.6rem); background: radial-gradient(circle at 50% 55%, #FFFAEE, #F3E4C9 85%); overflow: hidden; }
+.tpl-quince-monarch .inv-envelope__names { font-size: clamp(3rem, min(16vw, 10svh), 5rem); font-style: italic; line-height: 0.95; }
+.tpl-quince-monarch .inv-envelope p.inv-envelope__names { color: var(--inv-accent-ink); }
+.tpl-quince-monarch .inv-envelope__hint { font-size: 1.35rem; }
+.tpl-quince-monarch .inv-envelope__button { width: min(72%, 18rem, 38svh); aspect-ratio: 320 / 440; margin-top: 2.2rem; }
+.tpl-quince-monarch .inv-envelope__button > .inv-envelope__back { inset: 0; background: url('jar-back.svg') center / contain no-repeat; }
+.tpl-quince-monarch .inv-envelope__button > .inv-envelope__letter { inset: 0; z-index: 1; }
+.tpl-quince-monarch .inv-envelope__button::before, .tpl-quince-monarch .inv-envelope__button::after, .tpl-quince-monarch .inv-envelope__letter::before, .tpl-quince-monarch .inv-envelope__letter::after, .tpl-quince-monarch .inv-envelope__back::before, .tpl-quince-monarch .inv-envelope__back::after { content: ""; position: absolute; z-index: 1; width: 36%; aspect-ratio: 360 / 260; background: url('open.svg') center / contain no-repeat; }
+.tpl-quince-monarch .inv-envelope__button::before { left: 18%; top: 35%; rotate: -22deg; }
+.tpl-quince-monarch .inv-envelope__button::after { left: 50%; top: 29%; rotate: 16deg; background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-envelope__letter::before { left: 46%; top: 53%; width: 40%; rotate: 28deg; }
+.tpl-quince-monarch .inv-envelope__letter::after { left: 16%; top: 61%; width: 27%; aspect-ratio: 230 / 280; background-image: url('side.svg'); }
+.tpl-quince-monarch .inv-envelope__back::before { left: 34%; top: 21%; width: 24%; background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-envelope__back::after { left: 58%; top: 72%; width: 25%; rotate: -14deg; background-image: url('flying.svg'); }
+.tpl-quince-monarch .inv-envelope__button > .inv-envelope__pocket { z-index: 3; inset: 0; background: url('jar-front.svg') center / contain no-repeat; }
+.tpl-quince-monarch .inv-envelope__button > .inv-envelope__flap { z-index: 2; left: 24%; top: 1%; width: 52%; aspect-ratio: 2; background: url('cork.svg') center / contain no-repeat; }
+.tpl-quince-monarch .inv-envelope__button > .inv-envelope__seal { z-index: 4; right: -17%; top: 21%; display: grid; place-items: center; width: 52%; aspect-ratio: 180 / 130; padding: 0 0 0 16%; background: url('tag.svg') center / contain no-repeat; rotate: 7deg; transform-origin: 0 0; }
+.tpl-quince-monarch .inv-envelope__initial { font-family: var(--inv-font-display); font-size: 2.9rem; font-style: italic; line-height: 1; color: var(--inv-accent-ink); }
+.tpl-quince-monarch .is-opening .inv-envelope__flap { animation: quince-monarch-cork 0.75s cubic-bezier(0.2, 0.7, 0.5, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__seal { animation: quince-monarch-tag 0.8s ease; }
+.tpl-quince-monarch .is-opening .inv-envelope__button::before { animation: quince-monarch-a 1.9s 0.25s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__button::after { animation: quince-monarch-b 1.75s 0.15s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__letter::before { animation: quince-monarch-c 1.9s 0.5s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__letter::after { animation: quince-monarch-a 1.8s 0.65s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__back::before { animation: quince-monarch-c 1.7s 0.1s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+.tpl-quince-monarch .is-opening .inv-envelope__back::after { animation: quince-monarch-b 1.7s 0.75s cubic-bezier(0.45, 0, 0.6, 1) forwards; }
+@keyframes quince-monarch-cork { 100% { transform: translate(95%, -190%) rotate(130deg); opacity: 0; } }
+@keyframes quince-monarch-tag { 25% { transform: rotate(-10deg); } 55% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); } }
+/* Up through the neck, then each its own way; the wings beat as they go. */
+@keyframes quince-monarch-a { 14% { transform: translate(28%, -60%) scale(0.8, 0.9); } 26% { transform: translate(40%, -190%) scale(0.4, 1); } 38% { transform: translate(10%, -280%) scale(1.2); } 50% { transform: translate(-40%, -330%) scale(0.5, 1.5); } 62% { transform: translate(-100%, -380%) scale(1.9); } 78% { transform: translate(-190%, -430%) scale(0.9, 2.5); } 100% { transform: translate(-380%, -640%) scale(3.2) rotate(-40deg); } }
+@keyframes quince-monarch-b { 14% { transform: translate(-28%, -60%) scale(0.8, 0.9); } 26% { transform: translate(-32%, -170%) scale(0.4, 1); } 38% { transform: translate(10%, -260%) scale(1.3); } 50% { transform: translate(60%, -300%) scale(0.6, 1.7); } 62% { transform: translate(110%, -360%) scale(2.1); } 78% { transform: translate(190%, -420%) scale(1, 2.7); } 100% { transform: translate(400%, -600%) scale(3.4) rotate(40deg); } }
+@keyframes quince-monarch-c { 14% { transform: translate(-24%, -80%) scale(0.8, 0.9); } 28% { transform: translate(-28%, -230%) scale(0.45, 1.1); } 42% { transform: translate(-4%, -290%) scale(1.6); } 56% { transform: translate(24%, -340%) scale(0.8, 2.3); } 72% { transform: translate(0, -400%) scale(3); } 100% { transform: translate(-60%, -620%) scale(4.4, 4) rotate(14deg); } }
+
+/* The same flock lands on the page. */
+.tpl-quince-monarch.inv-motion .inv-hero::before, .tpl-quince-monarch.inv-motion .inv-hero::after, .tpl-quince-monarch.inv-motion .inv-hero__media::before, .tpl-quince-monarch.inv-motion .inv-hero__media::after, .tpl-quince-monarch.inv-motion .inv-hero__content::before { opacity: 0; transform: translate(60%, 130%) scale(0.5, 0.8); }
+.tpl-quince-monarch.inv-started .inv-hero::before { animation: quince-monarch-land 1.6s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.tpl-quince-monarch.inv-started .inv-hero::after { animation: quince-monarch-land 1.5s 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.tpl-quince-monarch.inv-started .inv-hero__media::before { animation: quince-monarch-land 1.4s 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.tpl-quince-monarch.inv-started .inv-hero__media::after { animation: quince-monarch-land 1.3s 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.tpl-quince-monarch.inv-started .inv-hero__content::before { animation: quince-monarch-land 1.5s 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes quince-monarch-land { 0% { opacity: 0; transform: translate(60%, 130%) scale(0.5, 0.8); } 20% { opacity: 1; } 35% { transform: translate(30%, 70%) scale(0.35, 0.9); } 55% { transform: translate(12%, 26%) scale(1, 0.95); } 72% { transform: translate(4%, 8%) scale(0.45, 1); } 100% { opacity: 1; transform: none; } }
+.tpl-quince-monarch.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-quince-monarch.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.3s; }
+
+@media (max-width: 22em) { .tpl-quince-monarch .inv-hero__content { padding-inline: 1.2rem; } }
+@media (prefers-reduced-motion: reduce) { .tpl-quince-monarch * { animation: none !important; transition: none !important; } }

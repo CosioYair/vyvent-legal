@@ -1,0 +1,114 @@
+/* TEMPLATE — quince_musicbox, version 1 · "Cajita musical".
+ *
+ * A wind-up music box in peach and mint. Tapped, its lid lifts and the dancer
+ * rises; the cover is that same box, open, with the photograph in its mirror.
+ *
+ * CONTRAST: on #FFF6EE / #DDF2E6, ink 11.6 / 10.7, muted 6.6 / 6.1, terracotta
+ * 5.7 / 5.3. TEXT OVER PHOTOGRAPHS: none; the name is on the front of the box.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Niconne'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Niconne-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Niconne'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Niconne-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Quicksand'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../../assets/fonts/Quicksand-500_700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Quicksand'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../../assets/fonts/Quicksand-500_700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-quince-musicbox {
+    --inv-bg: #FFF6EE;
+    --inv-surface: #DDF2E6;
+    --inv-ink: #4A2B2A;
+    --inv-muted: #74504B;
+    --inv-accent: #D9A94F;
+    --inv-accent-ink: #A23B28;
+    --inv-line: rgba(201, 143, 63, 0.5);
+    --tpl-gold: linear-gradient(#F7DFA0, #D9A94F 50%, #A9762B);
+    --inv-font-display: 'Niconne', 'Snell Roundhand', cursive;
+    --inv-font-body: 'Quicksand', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-quince-musicbox .inv-invitation, .tpl-quince-musicbox.inv-invitation { font-size: 1.14rem; font-weight: 500; line-height: 1.6; }
+
+/* ── Hero: the open box ─────────────────────────────────────────────────── */
+.tpl-quince-musicbox .inv-hero { display: grid; align-content: center; justify-items: center; padding: 1.6rem 1.1rem 2.6rem; background: repeating-linear-gradient(90deg, #FFEDE0 0 1.4rem, #FFF6EE 1.4rem 2.8rem); }
+.tpl-quince-musicbox .inv-hero__media { position: relative; z-index: 1; width: min(98%, 27rem, 54svh); aspect-ratio: 640 / 700; margin-bottom: -0.4rem; container-type: size; }
+/* The mirror's window is 440 × 548 of the shell's 640 × 700, centred at 366. */
+.tpl-quince-musicbox .inv-hero__art { position: absolute; top: 52.3%; left: 50%; width: 70cqw; height: 124.4cqw; max-width: none; object-fit: cover; translate: -50% -50%; clip-path: ellipse(35cqw 43.4cqw at 50% 50%); }
+.tpl-quince-musicbox .inv-hero__veil { position: absolute; inset: 0; background: url('shell.svg') center / 100% 100% no-repeat; }
+.tpl-quince-musicbox .inv-hero__media::after { content: ""; position: absolute; left: 50%; bottom: -0.35rem; width: 32%; aspect-ratio: 220 / 330; margin-left: -16%; background: url('dancer.svg') center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(74, 43, 42, 0.35)); }
+.tpl-quince-musicbox .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__media::after { width: 52%; margin-left: -26%; }
+.tpl-quince-musicbox .inv-hero__content { position: relative; z-index: 2; width: min(100%, 27rem); padding: 2.75rem 1.5rem 2.6rem; text-align: center; background: linear-gradient(#FFF3D0, #FFF3D0) 50% 0.45rem / calc(100% - 1.4rem) 2px no-repeat, radial-gradient(circle, #FFF3D0 0.17rem, transparent 0.2rem) 50% 1.02rem / 1.1rem 0.5rem repeat-x, var(--tpl-gold) 0 0 / 100% 1.7rem no-repeat, var(--tpl-gold) 0 100% / 100% 1.35rem no-repeat, linear-gradient(#FBC9AE, #EE9F82); border-radius: 0.5rem 0.5rem 0.9rem 0.9rem; box-shadow: 0 1.2rem 1.4rem -0.6rem rgba(74, 43, 42, 0.45); }
+.tpl-quince-musicbox .inv-hero__content::before { content: ""; position: absolute; z-index: -1; inset: 2.6rem 0.9rem 2.2rem; background: linear-gradient(#E9F8F0, #C2E8D5); border: 3px solid #C98F3F; border-radius: 0.6rem; }
+.tpl-quince-musicbox .inv-hero__content::after { content: ""; position: absolute; z-index: -2; left: 1.3rem; right: 1.3rem; bottom: -1.3rem; height: 1.4rem; background: var(--tpl-gold) 0 0 / 3rem 100% no-repeat, var(--tpl-gold) 100% 0 / 3rem 100% no-repeat; }
+.tpl-quince-musicbox .inv-hero__content > :first-child { padding-top: 1.05rem; }
+.tpl-quince-musicbox .inv-hero__content > :last-child { padding-bottom: 1.15rem; }
+.tpl-quince-musicbox .inv-hero__eyebrow { font-size: 1.16rem; font-weight: 700; }
+.tpl-quince-musicbox .inv-hero__names { font-size: clamp(3.3rem, min(17.5vw, 10svh), 5.4rem); line-height: 0.95; color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .inv-hero__detail { font-weight: 700; }
+.tpl-quince-musicbox .inv-hero__flourish { display: block; width: 9rem; height: 1.7rem; margin: 0.35rem auto 0.3rem; background: url('note.svg') center / contain no-repeat; }
+.tpl-quince-musicbox .inv-hero__date { font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+.tpl-quince-musicbox .inv-hero__place { line-height: 1.4; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-quince-musicbox .inv-heading { font-size: clamp(2.7rem, 12vw, 3.8rem); line-height: 1; letter-spacing: 0; text-transform: none; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .inv-rule { width: 12rem; height: 3rem; margin: 0.5rem auto 1.3rem; opacity: 1; background: url('note.svg') center / contain no-repeat; }
+.tpl-quince-musicbox .inv-message__body { font-size: 1.24rem; text-wrap: pretty; }
+.tpl-quince-musicbox .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+/* Scalloped edges, like the shell. */
+.tpl-quince-musicbox .inv-countdown-section, .tpl-quince-musicbox .inv-dress { position: relative; margin-block: 1.1rem; background: var(--inv-surface); }
+.tpl-quince-musicbox .inv-countdown-section::before, .tpl-quince-musicbox .inv-countdown-section::after, .tpl-quince-musicbox .inv-dress::before, .tpl-quince-musicbox .inv-dress::after { content: ""; position: absolute; left: 0; right: 0; top: -1.05rem; height: 1.1rem; background: radial-gradient(circle at 50% 100%, var(--inv-surface) 0 0.93rem, var(--inv-accent) 0.95rem 1.06rem, transparent 1.08rem) 50% 0 / 2.2rem 100% repeat-x; }
+.tpl-quince-musicbox .inv-countdown-section::after, .tpl-quince-musicbox .inv-dress::after { top: auto; bottom: -1.05rem; transform: scaleY(-1); }
+.tpl-quince-musicbox .inv-countdown { gap: 0.6rem; }
+.tpl-quince-musicbox .inv-countdown__unit { padding: 0.8rem 0.1rem 0.7rem; background: linear-gradient(#FFF6EE, #FBD5C0); border: 2px solid #C98F3F; border-radius: 999px 999px 0.7rem 0.7rem; }
+.tpl-quince-musicbox .inv-countdown__value { padding-top: 0.5rem; font-size: clamp(2.5rem, 12vw, 3.5rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .inv-countdown__label { font-size: clamp(0.8rem, 3.7vw, 0.98rem); }
+.tpl-quince-musicbox .inv-countdown__done, .tpl-quince-musicbox .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(3rem, 14vw, 4.2rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .inv-place__when { font-weight: 700; color: #2E6A50; }
+.tpl-quince-musicbox .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.05; }
+.tpl-quince-musicbox .inv-section--reception { padding-top: 0; }
+.tpl-quince-musicbox .inv-dress__title { font-size: 1.35rem; font-weight: 700; }
+.tpl-quince-musicbox .inv-dress__guideline::before { top: 0.36em; width: 0.95rem; height: 0.95rem; background: radial-gradient(circle, #FFF3D0 0.16rem, transparent 0.18rem), radial-gradient(circle at 50% 14%, #EE9F82 0.2rem, transparent 0.22rem), radial-gradient(circle at 88% 40%, #EE9F82 0.2rem, transparent 0.22rem), radial-gradient(circle at 74% 84%, #EE9F82 0.2rem, transparent 0.22rem), radial-gradient(circle at 26% 84%, #EE9F82 0.2rem, transparent 0.22rem), radial-gradient(circle at 12% 40%, #EE9F82 0.2rem, transparent 0.22rem); }
+.tpl-quince-musicbox .inv-actions-section { padding-block: 1.6rem 2.6rem; }
+.tpl-quince-musicbox .inv-hero__date, .tpl-quince-musicbox .inv-hero__place, .tpl-quince-musicbox .inv-envelope__hint, .tpl-quince-musicbox .inv-section p { text-wrap: balance; }
+.tpl-quince-musicbox .inv-interlude { width: calc(100% - 2.6rem); margin: 1rem auto 3.4rem; border-radius: 1.1rem; box-shadow: 0 0 0 5px #FFF6EE, 0 0 0 8px var(--inv-accent); }
+/* Small mirrors: ovals with a gold rim. */
+.tpl-quince-musicbox .inv-gallery { gap: 2.1rem; padding: 0.7rem; }
+.tpl-quince-musicbox .inv-gallery__item { border-radius: 50%; box-shadow: 0 0 0 3px #FFF3D0, 0 0 0 9px #D9A94F, 0 0 0 11px #A9762B; }
+.tpl-quince-musicbox .inv-passes .inv-section__inner { padding: 3.1rem 1.4rem 2.6rem; background: var(--tpl-gold) 0 0 / 100% 1.3rem no-repeat, var(--tpl-gold) 0 100% / 100% 1rem no-repeat, linear-gradient(#FFE6D8, #FFD9C6); border-radius: 0.5rem 0.5rem 1rem 1rem; }
+.tpl-quince-musicbox .inv-passes__code-value { border: 2px solid #C98F3F; border-radius: 0.6rem; }
+.tpl-quince-musicbox .inv-btn { min-height: 52px; border-width: 2px; font-size: 1.08rem; font-weight: 700; letter-spacing: 0; }
+.tpl-quince-musicbox .inv-btn--ghost { background: #FFFBF7; }
+.tpl-quince-musicbox .inv-closing { position: relative; padding-bottom: 17rem; overflow: hidden; }
+.tpl-quince-musicbox .inv-closing__flourish { position: absolute; left: 50%; bottom: 0; width: 20rem; height: 15.4rem; margin-left: -10rem; background: url('dancer.svg') 50% 0 / auto 11.6rem no-repeat, url('box.svg') 50% 100% / 9.6rem auto no-repeat; }
+
+/* ── The closed box ─────────────────────────────────────────────────────── */
+.tpl-quince-musicbox .inv-envelope { gap: clamp(1rem, 5svh, 2.4rem); overflow: hidden; background: radial-gradient(circle at 50% 56%, rgba(255, 250, 245, 0.95), rgba(255, 246, 238, 0) 62%), repeating-linear-gradient(90deg, #FFE3D2 0 1.4rem, #FFF0E5 1.4rem 2.8rem); }
+.tpl-quince-musicbox .inv-envelope__names { font-size: clamp(3.4rem, min(17vw, 11svh), 5.4rem); line-height: 0.95; }
+.tpl-quince-musicbox .inv-envelope p.inv-envelope__names { color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .inv-envelope__hint { font-size: 1.2rem; font-weight: 700; }
+.tpl-quince-musicbox .inv-envelope__button { width: min(86%, 24rem, 46svh); aspect-ratio: 640 / 620; margin-top: 0.6rem; perspective: 700px; }
+.tpl-quince-musicbox .inv-envelope__button > .inv-envelope__back { left: 7%; right: 7%; bottom: 47%; aspect-ratio: 640 / 700; background: url('shell.svg') center / 100% 100% no-repeat, radial-gradient(ellipse 34% 40% at 50% 52%, #FFFDF6, #FFE3D2 98%, transparent) ; transform: scaleY(0); transform-origin: 50% 100%; }
+.tpl-quince-musicbox .inv-envelope__button > .inv-envelope__letter { z-index: 1; left: 35%; right: 35%; bottom: 50%; aspect-ratio: 220 / 330; background: url('dancer.svg') center / contain no-repeat; transform: translateY(91%); }
+.tpl-quince-musicbox .inv-envelope__button > .inv-envelope__pocket { z-index: 3; left: 0; right: 0; bottom: 0; aspect-ratio: 640 / 330; background: url('box.svg') center / contain no-repeat; }
+.tpl-quince-musicbox .inv-envelope__button > .inv-envelope__flap { z-index: 2; left: 0; right: 0; bottom: 51%; aspect-ratio: 640 / 170; background: url('lid.svg') center / contain no-repeat; transform-origin: 50% 100%; }
+.tpl-quince-musicbox .inv-envelope__button::after { content: ""; position: absolute; z-index: 2; left: 92%; bottom: 17%; width: 15%; aspect-ratio: 120 / 200; background: url('key.svg') center / contain no-repeat; }
+.tpl-quince-musicbox .inv-envelope__button > .inv-envelope__seal { z-index: 4; left: 50%; bottom: 36%; display: grid; place-items: center; width: 5.6rem; height: 5.6rem; margin-left: -2.8rem; padding-bottom: 0.5rem; background: url('lock.svg') center / contain no-repeat; transition: scale 0.2s ease; }
+.tpl-quince-musicbox .inv-envelope__button:active .inv-envelope__seal { scale: 0.93; }
+.tpl-quince-musicbox .inv-envelope__initial { font-family: var(--inv-font-display); font-size: 2.5rem; line-height: 1; color: var(--inv-accent-ink); }
+.tpl-quince-musicbox .is-opening .inv-envelope__button::after { animation: quince-musicbox-key 1.6s linear forwards; }
+.tpl-quince-musicbox .is-opening .inv-envelope__seal { animation: quince-musicbox-lock 0.5s ease forwards; }
+.tpl-quince-musicbox .is-opening .inv-envelope__flap { animation: quince-musicbox-lid 0.5s 0.3s ease-in forwards; }
+.tpl-quince-musicbox .is-opening .inv-envelope__back { animation: quince-musicbox-shell 0.6s 0.75s cubic-bezier(0.2, 0.8, 0.3, 1.15) forwards; }
+.tpl-quince-musicbox .is-opening .inv-envelope__letter { animation: quince-musicbox-rise 1.4s 1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes quince-musicbox-key { 0% { transform: scaleY(1); } 17% { transform: scaleY(0.1); } 34% { transform: scaleY(1); } 51% { transform: scaleY(0.1); } 68% { transform: scaleY(1); } 84% { transform: scaleY(0.1); } 100% { transform: scaleY(1); } }
+@keyframes quince-musicbox-lock { 35% { transform: scale(1.12); opacity: 1; } 100% { transform: translateY(40%) scale(0.7); opacity: 0; } }
+@keyframes quince-musicbox-lid { 100% { transform: scaleY(0); } }
+@keyframes quince-musicbox-shell { to { transform: scaleY(1); } }
+@keyframes quince-musicbox-rise { 0% { transform: translateY(91%) scaleX(1); } 35% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(0) scaleX(0.12); } 62% { transform: translateY(0) scaleX(-1); } 74% { transform: translateY(0) scaleX(-0.12); } 100% { transform: translateY(0) scaleX(1); } }
+
+/* The cover takes over in the same pose; she turns once more. */
+.tpl-quince-musicbox.inv-motion .inv-hero__media { opacity: 0; transform: translateY(8%); }
+.tpl-quince-musicbox.inv-started .inv-hero__media { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-quince-musicbox.inv-started .inv-hero__media::after { animation: quince-musicbox-turn 1.5s 0.7s ease-in-out; }
+@keyframes quince-musicbox-turn { 25% { transform: scaleX(0.12); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.12); } 100% { transform: scaleX(1); } }
+.tpl-quince-musicbox.inv-motion .inv-hero__content { opacity: 0; transform: translateY(24px); }
+.tpl-quince-musicbox.inv-started .inv-hero__content { opacity: 1; transform: none; transition: opacity 0.7s 0.1s ease, transform 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (min-width: 40em) { .tpl-quince-musicbox .inv-gallery { gap: 2.2rem; padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .tpl-quince-musicbox * { animation: none !important; transition: none !important; } }

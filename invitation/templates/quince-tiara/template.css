@@ -1,0 +1,88 @@
+/* TEMPLATE — quince_tiara, version 1 · "Tiara".
+ *
+ * One gold line on ivory: it comes in from the left, becomes a crown and goes
+ * on. Everything else is space.
+ *
+ * CONTRAST: on #FBF8F1 / #F3EDDF, ink 11.6 / 10.6, muted 6.1 / 5.6, gold ink
+ * 5.9 / 5.4. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Italiana-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../assets/fonts/Jost-400_600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../assets/fonts/Jost-400_600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-quince-tiara {
+    --inv-bg: #FBF8F1;
+    --inv-surface: #F3EDDF;
+    --inv-ink: #38312A;
+    --inv-muted: #665C4D;
+    --inv-accent: #B8913F;
+    --inv-accent-ink: #7C5A1A;
+    --inv-line: rgba(184, 145, 63, 0.55);
+    --inv-font-display: 'Italiana', 'Didot', 'Optima', serif;
+    --inv-font-body: 'Jost', 'Century Gothic', 'Segoe UI', sans-serif;
+    --inv-section-y: 5rem;
+}
+.tpl-quince-tiara .inv-invitation, .tpl-quince-tiara.inv-invitation { font-size: 1.17rem; line-height: 1.65; }
+
+/* ── Hero: crown, name, gown ────────────────────────────────────────────── */
+.tpl-quince-tiara .inv-hero { display: grid; grid-template: auto auto minmax(18rem, 1fr) / minmax(0, 1fr); }
+.tpl-quince-tiara .inv-hero::before { content: ""; width: 100%; aspect-ratio: 1080 / 440; margin-top: clamp(1.2rem, 5svh, 3.4rem); background: url('crown.svg') center / 100% 100% no-repeat; }
+.tpl-quince-tiara .inv-hero__content { grid-row: 2; padding: 1.3rem 1.4rem 0; text-align: center; }
+.tpl-quince-tiara .inv-hero__eyebrow { font-size: 1.16rem; color: var(--inv-accent-ink); }
+.tpl-quince-tiara .inv-hero__names { margin-top: 0.1rem; font-size: clamp(2.9rem, min(15vw, 9svh), 6rem); line-height: 1.05; letter-spacing: 0.05em; text-wrap: balance; }
+.tpl-quince-tiara .inv-hero__detail { margin-top: 0.3rem; }
+.tpl-quince-tiara .inv-hero__flourish { display: none; }
+.tpl-quince-tiara .inv-hero .inv-hero__date { margin-top: 0.7rem; font-size: 1.16rem; }
+.tpl-quince-tiara .inv-hero__place { color: var(--inv-muted); }
+.tpl-quince-tiara .inv-hero__media { grid-row: 3; position: relative; width: min(72%, 25rem); min-height: 18rem; margin: 1.8rem auto 0; container-type: size; }
+.tpl-quince-tiara .inv-hero__art { position: absolute; top: 50%; left: 50%; width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); max-width: none; object-fit: cover; translate: -50% -50%; clip-path: inset(calc((100% - 100cqh) / 2) calc((100% - 100cqw) / 2) calc((100% - 100cqh) / 2) round 50cqw 50cqw 0 0); }
+.tpl-quince-tiara .inv-hero__veil { position: absolute; inset: -0.55rem -0.55rem 0; border: 1px solid var(--inv-accent); border-bottom: 0; border-radius: 999px 999px 0 0; }
+/* Without a photograph the gown stands on the page itself, whole. */
+.tpl-quince-tiara .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__media { width: 100%; margin-top: 0.4rem; overflow: hidden; }
+.tpl-quince-tiara .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__art { top: auto; bottom: 0; width: 86cqh; height: 152.9cqh; translate: -50% 13.6%; clip-path: none; }
+.tpl-quince-tiara .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__veil { display: none; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-quince-tiara .inv-heading { font-size: clamp(2.2rem, 9.6vw, 3.2rem); line-height: 1.1; letter-spacing: 0.02em; text-transform: none; text-wrap: balance; }
+.tpl-quince-tiara .inv-rule { width: 100%; max-width: 20rem; height: 3.6rem; margin: 0.2rem auto 1.3rem; opacity: 1; background: url('thread.svg') center / contain no-repeat; }
+.tpl-quince-tiara .inv-message__body { font-size: 1.28rem; text-wrap: balance; }
+.tpl-quince-tiara .inv-message__hosts { margin-top: 1.8rem; color: var(--inv-muted); }
+.tpl-quince-tiara .inv-countdown-section { padding-block: 4rem; border-block: 1px solid var(--inv-line); }
+.tpl-quince-tiara .inv-countdown-section .inv-rule { display: none; }
+.tpl-quince-tiara .inv-countdown-section .inv-heading { margin-bottom: 1.4rem; font-size: 1.7rem; }
+.tpl-quince-tiara .inv-countdown__value { font-size: clamp(2.9rem, 14vw, 4.8rem); line-height: 1; }
+.tpl-quince-tiara .inv-countdown__label { margin-top: 0.4rem; color: var(--inv-muted); font-size: clamp(0.88rem, 3.8vw, 1.05rem); font-weight: 400; }
+.tpl-quince-tiara .inv-countdown__done, .tpl-quince-tiara .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(2.8rem, 13vw, 4.4rem); line-height: 1.1; letter-spacing: 0.05em; }
+.tpl-quince-tiara .inv-place__when { color: var(--inv-accent-ink); }
+.tpl-quince-tiara .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.75rem, 7.8vw, 2.3rem); line-height: 1.15; text-wrap: balance; }
+.tpl-quince-tiara .inv-section--reception { padding-top: 1rem; }
+.tpl-quince-tiara .inv-dress { background: var(--inv-surface); }
+.tpl-quince-tiara .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.8rem; line-height: 1.15; }
+.tpl-quince-tiara .inv-dress__guidelines { justify-items: center; gap: 0.5rem; text-align: center; }
+.tpl-quince-tiara .inv-dress__guideline { padding: 0; }
+.tpl-quince-tiara .inv-dress__guideline::before { display: none; }
+.tpl-quince-tiara .inv-actions-section { padding-block: 1.6rem 2.6rem; }
+.tpl-quince-tiara .inv-hero__date, .tpl-quince-tiara .inv-hero__place, .tpl-quince-tiara .inv-envelope__hint, .tpl-quince-tiara .inv-section p { text-wrap: balance; }
+.tpl-quince-tiara .inv-interlude { width: calc(100% - 3rem); margin: 0 auto 3.4rem; }
+/* One tall window, the rest in a quiet column beside it. */
+.tpl-quince-tiara .inv-gallery { gap: 1.5rem; }
+.tpl-quince-tiara .inv-gallery__item:nth-child(odd) { border-radius: 999px 999px 0 0; }
+.tpl-quince-tiara .inv-gallery__item:nth-child(even) { border-radius: 0 0 999px 999px; }
+.tpl-quince-tiara .inv-passes .inv-section__inner { padding: 2.8rem 1.2rem; border: 1px solid var(--inv-accent); }
+.tpl-quince-tiara .inv-passes__code-value { background: var(--inv-surface); }
+.tpl-quince-tiara .inv-btn { min-height: 52px; border-radius: 0; font-size: 1.08rem; font-weight: 500; letter-spacing: 0.02em; }
+.tpl-quince-tiara .inv-closing { position: relative; padding: 11rem var(--inv-gutter) 5rem; }
+.tpl-quince-tiara .inv-closing__flourish { position: absolute; top: 0; left: 0; right: 0; height: 10rem; background: url('crown.svg') 50% 50% / auto 100% no-repeat; }
+.tpl-quince-tiara .inv-section .inv-closing__signature { margin-top: 1.4rem; }
+
+/* ── Motion: the line is drawn from edge to edge ────────────────────────── */
+.tpl-quince-tiara.inv-motion .inv-hero::before { clip-path: inset(-5% 100% -5% 0); }
+.tpl-quince-tiara.inv-started .inv-hero::before { clip-path: inset(-5% 0 -5% 0); transition: clip-path 1.9s 0.1s cubic-bezier(0.45, 0.05, 0.4, 1); }
+.tpl-quince-tiara.inv-motion .inv-hero__content > * { opacity: 0; transition: opacity 1s ease; }
+.tpl-quince-tiara.inv-started .inv-hero__content > * { opacity: 1; transition-delay: 1s; }
+.tpl-quince-tiara.inv-motion .inv-hero__media { clip-path: inset(-2rem -2rem 100% -2rem); }
+.tpl-quince-tiara.inv-started .inv-hero__media { clip-path: inset(-2rem -2rem 0 -2rem); transition: clip-path 1.4s 0.95s cubic-bezier(0.45, 0.05, 0.3, 1); }
+:root.tpl-quince-tiara { --inv-reveal-from: none; }
+
+@media (min-width: 40em) { .tpl-quince-tiara .inv-hero::before { width: 80%; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .tpl-quince-tiara * { animation: none !important; transition: none !important; } }

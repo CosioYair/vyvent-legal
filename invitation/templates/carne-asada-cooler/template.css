@@ -1,0 +1,116 @@
+/* TEMPLATE — carne_asada_cooler, version 1 · "Hielera".
+ *
+ * A bottle just out of the ice. The guest pops the cap, foam covers the screen
+ * and the cover is the inside of the cooler, with the name on the label.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-cooler`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion` or the opening. */
+@font-face { font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Shrikhand-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Shrikhand-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Figtree-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Figtree-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Figtree-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Figtree-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-cooler {
+    --inv-bg: #E9F7FC;
+    --inv-surface: #CDEAF5;
+    --inv-ink: #0B2F52;
+    --inv-muted: #2F4F6C;
+    --inv-accent: #D8261C;
+    --inv-accent-ink: #A81A12;
+    --inv-line: rgba(11, 47, 82, 0.28);
+    --tpl-navy: #0E3A66;
+    --tpl-label: #FFF6E0;
+    --inv-font-display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+    --inv-font-body: 'Figtree', 'Segoe UI', Roboto, sans-serif;
+    --inv-radius: 18px;
+}
+.tpl-carne-asada-cooler .inv-invitation, .tpl-carne-asada-cooler.inv-invitation { font-size: 1.14rem; line-height: 1.6; }
+
+/* ── Hero: bottles above, ice below, the label in between ───────────────── */
+.tpl-carne-asada-cooler .inv-hero { display: grid; grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) auto; background: #DDF3FA; }
+.tpl-carne-asada-cooler .inv-hero__media { position: relative; min-height: 18rem; }
+.tpl-carne-asada-cooler .inv-hero__art { position: absolute; inset: 0; width: 100%; height: calc(100% + 1.5rem); object-fit: cover; object-position: 50% 25%; }
+.tpl-carne-asada-cooler .inv-hero__art.inv-framed { height: auto; min-height: calc(100% + 1.5rem); aspect-ratio: 9 / 16; }
+.tpl-carne-asada-cooler .inv-hero__media { overflow: visible; clip-path: inset(0 0 -1.5rem); }
+.tpl-carne-asada-cooler .inv-hero__content { position: relative; z-index: 2; padding: 0 1.1rem 2rem; text-align: center; background: linear-gradient(rgba(221, 243, 250, 0.1), #DDF3FA 45%), url('cubes.svg') 50% 0 / 330px #DDF3FA; }
+.tpl-carne-asada-cooler .inv-hero__content::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1.6rem); height: 6.6rem; background: url('icebank.svg') 50% 0 / auto 8.2rem repeat-x; }
+/* The label: bands above and below, name across it. */
+.tpl-carne-asada-cooler .inv-hero__names { position: relative; margin: -5.4rem auto 0; padding: 2.9rem 0.8rem 1.25rem; max-width: 31rem; background: linear-gradient(var(--tpl-navy), var(--tpl-navy)) 0 0.45rem / 100% 2.05rem no-repeat, linear-gradient(var(--inv-accent), var(--inv-accent)) 0 calc(100% - 0.45rem) / 100% 0.4rem no-repeat, var(--tpl-label); border: 0.2rem solid var(--tpl-navy); border-radius: 1.2rem / 2.2rem; box-shadow: 0 0 0 0.35rem var(--tpl-label), 0 0 0 0.5rem var(--tpl-navy), 0 1.1rem 1.6rem rgba(11, 47, 82, 0.38); font-size: clamp(2.2rem, 12vw, 4.4rem); line-height: 1.02; text-wrap: balance; color: var(--inv-accent-ink); transform: rotate(-3deg); }
+.tpl-carne-asada-cooler .inv-hero__name { text-shadow: 0.025em 0.03em 0 #fff, 0.05em 0.06em 0 rgba(14, 58, 102, 0.28); }
+/* Written on the label's top band. */
+.tpl-carne-asada-cooler .inv-hero__eyebrow { position: absolute; z-index: 3; left: 1.1rem; right: 1.1rem; top: -5.02rem; max-width: 29rem; margin-inline: auto !important; padding-inline: 1rem; color: #FFF6E0; font-size: 1.12rem; font-weight: 700; line-height: 2.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: rotate(-3deg) translateY(0.32rem); }
+.tpl-carne-asada-cooler .inv-hero__detail { margin-top: 1.6rem !important; font-size: 1.2rem; font-weight: 700; }
+.tpl-carne-asada-cooler .inv-hero__flourish { display: block; height: 1.7rem; }
+.tpl-carne-asada-cooler .inv-hero__date { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.tpl-carne-asada-cooler .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-carne-asada-cooler .inv-heading { font-size: clamp(2rem, 9.4vw, 3.1rem); line-height: 1.08; letter-spacing: 0; text-transform: none; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-carne-asada-cooler .inv-rule { width: 6.4rem; height: 1.7rem; margin: 0.8rem auto 1.4rem; opacity: 1; background: url('cap.svg') 0 50% / 1.7rem no-repeat, url('cap.svg') 50% 50% / 1.7rem no-repeat, url('cap.svg') 100% 50% / 1.7rem no-repeat; }
+.tpl-carne-asada-cooler .inv-message__body { font-size: 1.25rem; text-wrap: pretty; }
+.tpl-carne-asada-cooler .inv-message__hosts { margin-top: 1.6rem; font-weight: 700; color: var(--inv-muted); }
+.tpl-carne-asada-cooler .inv-countdown-section { position: relative; margin-top: 4.5rem; padding-top: 3.4rem; background: linear-gradient(rgba(221, 243, 250, 0.4), #DDF3FA), url('cubes.svg') 50% 0 / 330px #DDF3FA; }
+.tpl-carne-asada-cooler .inv-countdown-section::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1.6rem); height: 5.6rem; background: url('icebank.svg') 50% 0 / auto 7.2rem repeat-x; }
+.tpl-carne-asada-cooler .inv-countdown-section .inv-section__inner { position: relative; }
+/* Four caps. */
+.tpl-carne-asada-cooler .inv-countdown { gap: 0.4rem; }
+.tpl-carne-asada-cooler .inv-countdown__unit { display: grid; justify-items: center; row-gap: 0.5rem; }
+.tpl-carne-asada-cooler .inv-countdown__value { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: url('cap.svg') center / contain no-repeat; color: #fff; font-size: clamp(1.15rem, 5.9vw, 2.5rem); line-height: 1; padding: 0 0.15em 0.08em 0; filter: drop-shadow(0 5px 6px rgba(11, 47, 82, 0.35)); }
+.tpl-carne-asada-cooler .inv-countdown__label { font-size: clamp(0.82rem, 3.6vw, 1.1rem); }
+.tpl-carne-asada-cooler .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.2rem; color: var(--inv-accent-ink); }
+.tpl-carne-asada-cooler .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-cooler .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.55rem, 7vw, 2.2rem); line-height: 1.12; text-wrap: balance; }
+.tpl-carne-asada-cooler .inv-section--reception, .tpl-carne-asada-cooler .inv-gifts-section { background: var(--inv-surface); }
+/* The cooler itself: lid, body, handle. */
+.tpl-carne-asada-cooler .inv-dress { position: relative; --inv-accent-ink: #FFF6E0; --inv-muted: #E3F2FA; background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 12% 88%, rgba(0, 10, 30, 0.16)), #17588F; color: #fff; border-top: 2.6rem solid #FFF6E0; padding-top: 3rem; box-shadow: inset 0 0.5rem 0 rgba(6, 26, 48, 0.4); }
+.tpl-carne-asada-cooler .inv-dress .inv-heading { color: #fff; }
+.tpl-carne-asada-cooler .inv-dress__title { font-size: 1.35rem; font-weight: 700; color: #FFE07A; }
+.tpl-carne-asada-cooler .inv-dress__guideline { padding: 0.35rem 0 0.35rem 3.1rem; }
+.tpl-carne-asada-cooler .inv-dress__guideline::before { left: 0.2rem; top: 0.25rem; width: 2.1rem; height: 2.1rem; background: url('cap.svg') center / contain no-repeat; }
+.tpl-carne-asada-cooler .inv-dress .inv-rule { width: 9rem; height: 3.3rem; margin-block: 0.6rem 0.8rem; background: url('opener.svg') center / contain no-repeat; }
+.tpl-carne-asada-cooler .inv-interlude { width: calc(100% - 2.2rem); margin-inline: auto; margin-block: 1.6rem 3.4rem; border-radius: 1.2rem / 2.2rem; border: 0.35rem solid var(--tpl-label); box-shadow: 0 0 0 0.18rem var(--tpl-navy), 0 0.8rem 1.4rem rgba(11, 47, 82, 0.24); aspect-ratio: auto; }
+.tpl-carne-asada-cooler .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+.tpl-carne-asada-cooler .inv-gallery { gap: 1rem; }
+.tpl-carne-asada-cooler .inv-gallery__item { border: 0.3rem solid #fff; border-radius: 1.2rem; box-shadow: 0 0.5rem 1.1rem rgba(11, 47, 82, 0.24); }
+.tpl-carne-asada-cooler .inv-passes { background: linear-gradient(rgba(221, 243, 250, 0.35), rgba(221, 243, 250, 0.75)), url('cubes.svg') 50% 0 / 330px #DDF3FA; }
+.tpl-carne-asada-cooler .inv-passes .inv-section__inner { padding: 3.6rem 1.3rem 2.6rem; background: linear-gradient(var(--tpl-navy), var(--tpl-navy)) 0 0.6rem / 100% 1.3rem no-repeat, linear-gradient(var(--inv-accent), var(--inv-accent)) 0 calc(100% - 0.6rem) / 100% 0.6rem no-repeat, var(--tpl-label); border: 0.2rem solid var(--tpl-navy); border-radius: 1.4rem / 2.4rem; box-shadow: 0 0 0 0.35rem var(--tpl-label), 0 0 0 0.5rem var(--tpl-navy), 0 1rem 1.6rem rgba(11, 47, 82, 0.28); }
+.tpl-carne-asada-cooler .inv-passes__code-value { border: 2px dashed var(--tpl-navy); border-radius: 0.6rem; background: #fff; }
+.tpl-carne-asada-cooler .inv-btn { border-width: 2px; border-radius: 999px; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.tpl-carne-asada-cooler .inv-closing { padding-bottom: 0; }
+.tpl-carne-asada-cooler .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(1.9rem, 8.8vw, 2.9rem); line-height: 1.06; color: var(--inv-accent-ink); }
+.tpl-carne-asada-cooler .inv-closing__flourish { display: block; position: relative; height: 15rem; margin: 1.6rem calc(var(--inv-gutter) * -1) 0; background: url('neck.svg') 50% 2.2rem / 9.4rem no-repeat; }
+.tpl-carne-asada-cooler .inv-closing__flourish::before { content: ""; position: absolute; left: 50%; top: 0; width: 4.7rem; aspect-ratio: 1; margin-left: -2.35rem; background: url('cap.svg') center / contain no-repeat; }
+.tpl-carne-asada-cooler .inv-closing__flourish::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7.4rem; background: url('icebank.svg') 50% 0 / auto 9rem repeat-x; }
+
+/* ── The bottle ─────────────────────────────────────────────────────────── */
+.tpl-carne-asada-cooler .inv-envelope { align-content: center; background: linear-gradient(rgba(63, 182, 227, 0.05), rgba(10, 55, 99, 0.6)), url('cubes.svg') 50% 50% / 330px, radial-gradient(circle at 50% 40%, #3FB6E3, #1272AE 55%, #0A3763); }
+.tpl-carne-asada-cooler .inv-envelope .inv-envelope__names { color: #fff; text-shadow: 0 0.06em 0 var(--tpl-navy), 0 0 1.4rem var(--tpl-navy), 0 0 0.6rem var(--tpl-navy); }
+.tpl-carne-asada-cooler .inv-envelope .inv-envelope__hint { justify-self: center; padding: 0.4rem 1.2rem; border-radius: 999px; background: var(--tpl-navy); color: #fff; font-weight: 700; }
+.tpl-carne-asada-cooler .inv-envelope__names, .tpl-carne-asada-cooler .inv-envelope__hint { position: relative; z-index: 3; }
+.tpl-carne-asada-cooler .inv-envelope__button { width: min(74%, 17rem, 38svh); aspect-ratio: 0.72; }
+.tpl-carne-asada-cooler .inv-envelope__back { left: -30%; right: -30%; bottom: -6%; height: 34%; background: radial-gradient(ellipse, rgba(4, 26, 50, 0.6), transparent 68%); }
+.tpl-carne-asada-cooler .inv-envelope__pocket { z-index: 2; left: 0; right: 0; top: 21%; bottom: 0; background: url('neck.svg') 50% 0 / 82% auto no-repeat; -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); }
+.tpl-carne-asada-cooler .inv-envelope__letter { z-index: 3; left: 50%; bottom: 79%; width: 90%; aspect-ratio: 400 / 420; margin-left: -45%; background: url('foam.svg') 50% 100% / contain no-repeat; opacity: 0; transform-origin: 50% 100%; }
+.tpl-carne-asada-cooler .inv-envelope__flap { z-index: 1; opacity: 0; }
+.tpl-carne-asada-cooler .inv-envelope__seal { z-index: 4; left: 50%; top: 0; width: 58%; aspect-ratio: 1; margin-left: -29%; display: grid !important; place-items: center; background: url('cap.svg') center / contain no-repeat; filter: drop-shadow(0 8px 9px rgba(4, 26, 50, 0.45)); }
+.tpl-carne-asada-cooler .inv-envelope__initial { padding: 0 0.1em 0.06em 0; font-family: var(--inv-font-display); font-size: min(4rem, 9svh); line-height: 1; color: #fff; text-shadow: 0 0.05em 0 #7E0F0A; }
+.tpl-carne-asada-cooler .inv-envelope__button:active .inv-envelope__seal { transform: rotate(-7deg); }
+.tpl-carne-asada-cooler .is-opening .inv-envelope__seal { animation: carne-asada-cooler-pop 1.15s cubic-bezier(0.2, 0.7, 0.5, 1) forwards; }
+.tpl-carne-asada-cooler .is-opening .inv-envelope__letter { animation: carne-asada-cooler-foam 1.9s 0.22s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+.tpl-carne-asada-cooler .is-opening .inv-envelope__pocket { animation: carne-asada-cooler-kick 0.6s 0.12s ease both; }
+@keyframes carne-asada-cooler-pop { 14% { transform: rotate(-14deg) translateY(3%); } 55% { transform: translate(58%, -230%) rotate(300deg) scale(1.25); opacity: 1; } 100% { transform: translate(150%, 60%) rotate(620deg) scale(1.5); opacity: 0; } }
+@keyframes carne-asada-cooler-foam { 0% { opacity: 1; transform: scale(0.2, 0.05); } 30% { opacity: 1; transform: scale(0.9, 1); } 50% { opacity: 1; transform: scale(1.25, 1.12); } 92%, 100% { opacity: 1; transform: translateY(400%) scale(14); } }
+@keyframes carne-asada-cooler-kick { 40% { transform: translateY(3%); } }
+
+.tpl-carne-asada-cooler.inv-motion .inv-hero__names { opacity: 0; transform: rotate(-9deg) scale(0.7); }
+.tpl-carne-asada-cooler.inv-motion .inv-hero__eyebrow { opacity: 0; }
+.tpl-carne-asada-cooler.inv-started .inv-hero__names { opacity: 1; transform: rotate(-3deg); transition: opacity 0.35s 0.25s ease, transform 0.8s 0.25s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.tpl-carne-asada-cooler.inv-started .inv-hero__eyebrow { opacity: 1; transition: opacity 0.5s 0.8s ease; }
+.tpl-carne-asada-cooler.inv-started .inv-hero__art { animation: carne-asada-cooler-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes carne-asada-cooler-rise { from { transform: translateY(9%) scale(1.06); } }
+@media (min-width: 700px) { .tpl-carne-asada-cooler .inv-hero__art { object-position: 50% 14%; } }
+@media (max-width: 379px) { .tpl-carne-asada-cooler .inv-hero__names { font-size: 10.6vw; padding-inline: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-cooler * { animation: none !important; transition: none !important; } }

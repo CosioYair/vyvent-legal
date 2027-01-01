@@ -1,0 +1,106 @@
+/* TEMPLATE — carne_asada_match, version 1 · "Día de partido".
+ *
+ * The match programme: a full photograph, the scoreboard above it and the name
+ * in jersey lettering. Below, the page is the pitch, sidelines and all.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-match`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: the name, on a
+ * veil that still holds over a pure white photograph.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Saira Extra Condensed'; font-style: normal; font-weight: 900; font-display: swap; src: url('../../assets/fonts/SairaExtraCondensed-900-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Saira Extra Condensed'; font-style: normal; font-weight: 900; font-display: swap; src: url('../../assets/fonts/SairaExtraCondensed-900-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/SairaSemiCondensed-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/SairaSemiCondensed-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/SairaSemiCondensed-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Saira Semi Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/SairaSemiCondensed-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-match {
+    --inv-bg: #1C6331;
+    --inv-surface: #14482A;
+    --inv-ink: #FBFAEF;
+    --inv-muted: #E0EDD3;
+    --inv-accent: #F2C230;
+    --inv-accent-ink: #FFE27A;
+    --inv-line: rgba(251, 250, 239, 0.5);
+    --tpl-board: #0B1D14;
+    --inv-font-display: 'Saira Extra Condensed', 'Arial Narrow', Impact, sans-serif;
+    --inv-font-body: 'Saira Semi Condensed', 'Segoe UI', Roboto, sans-serif;
+    --inv-radius: 8px;
+}
+:root.tpl-carne-asada-match body { background: var(--inv-bg) url('grass.svg') 0 0 / 200px 160px; }
+.tpl-carne-asada-match .inv-invitation, .tpl-carne-asada-match.inv-invitation { font-size: 1.16rem; line-height: 1.55; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.tpl-carne-asada-match .inv-hero { display: grid; align-items: end; background: var(--tpl-board); }
+.tpl-carne-asada-match .inv-hero__media { position: absolute; inset: 0; }
+.tpl-carne-asada-match .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tpl-carne-asada-match .inv-hero__art.inv-framed { inset: 50% auto auto 0; height: auto; min-height: 100%; aspect-ratio: 9 / 16; transform: translateY(-50%); }
+/* The scoreboard. Neutral on purpose: it fits any host and any team. */
+.tpl-carne-asada-match .inv-hero::before { content: "ASADA  3 – 0  HAMBRE"; content: "ASADA  3 – 0  HAMBRE" / ""; position: absolute; z-index: 3; left: 50%; top: 2.6rem; width: max-content; max-width: calc(100% - 2.4rem); padding: 0.35rem 1.2rem 0.45rem; border: 3px solid #D5DADF; border-radius: 0.5rem; background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1.4px) 0 0 / 5px 5px, var(--tpl-board); box-shadow: 0 0 0 3px var(--tpl-board), 0 10px 26px rgba(0, 0, 0, 0.5); color: #FFD84A; font-family: var(--inv-font-display); font-size: 2rem; font-weight: 900; line-height: 1.1; letter-spacing: 0.05em; white-space: pre; transform: translateX(-50%); }
+.tpl-carne-asada-match .inv-hero__content { position: relative; z-index: 2; padding: 6rem 1.2rem 2.1rem; background: linear-gradient(transparent, rgba(7, 21, 13, 0.82) 5.4rem, rgba(7, 21, 13, 0.92)); }
+.tpl-carne-asada-match .inv-hero__eyebrow { font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--inv-accent-ink); }
+.tpl-carne-asada-match .inv-hero__names { font-size: clamp(3.2rem, 20vw, 8rem); font-weight: 900; line-height: 0.86; text-transform: uppercase; padding-block: 0.08em 0.06em; }
+.tpl-carne-asada-match .inv-hero__name { font-weight: 900; }
+.tpl-carne-asada-match .inv-hero__detail { margin-top: 0.4rem !important; font-size: 1.25rem; font-weight: 700; }
+.tpl-carne-asada-match .inv-hero__flourish { display: block; height: 0.55rem; margin: 0.75rem 0 0.8rem; background: linear-gradient(90deg, var(--inv-accent) 32%, transparent 32% 34%, #fff 34% 66%, transparent 66% 68%, #D8261C 68%); }
+.tpl-carne-asada-match .inv-hero__date { padding-right: 5.4rem; font-size: 1.32rem; font-weight: 700; line-height: 1.25; }
+.tpl-carne-asada-match .inv-hero__place { padding-right: 5.4rem; color: var(--inv-muted); }
+.tpl-carne-asada-match .inv-hero__content::after { content: ""; position: absolute; right: 1.2rem; bottom: 1.6rem; width: 4.6rem; aspect-ratio: 1; background: url('ball.svg') center / contain no-repeat; }
+
+/* ── Sections: on the pitch ─────────────────────────────────────────────── */
+.tpl-carne-asada-match .inv-invitation > .inv-section { position: relative; }
+.tpl-carne-asada-match .inv-section::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0.55rem; right: 0.55rem; border-inline: 3px solid var(--inv-line); pointer-events: none; }
+.tpl-carne-asada-match .inv-heading { font-size: clamp(2.7rem, 13vw, 4.4rem); font-weight: 900; line-height: 0.92; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; }
+.tpl-carne-asada-match .inv-rule { width: 9rem; height: 0.5rem; margin: 0.8rem auto 1.5rem; opacity: 1; background: linear-gradient(90deg, var(--inv-accent) 32%, transparent 32% 34%, #fff 34% 66%, transparent 66% 68%, #D8261C 68%); }
+.tpl-carne-asada-match .inv-message__body { font-size: 1.28rem; text-wrap: pretty; }
+.tpl-carne-asada-match .inv-message__hosts { margin-top: 1.6rem; font-weight: 700; color: var(--inv-accent-ink); }
+/* The scoreboard again, now counting. */
+.tpl-carne-asada-match .inv-countdown-section { background: url('pitch.svg') 50% 50% / cover no-repeat; }
+.tpl-carne-asada-match .inv-countdown-section::before { content: none; }
+.tpl-carne-asada-match .inv-countdown-section .inv-section__inner { position: relative; padding: 1.7rem 0.9rem 1.5rem; border: 4px solid #D5DADF; border-radius: 0.7rem; background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.4px) 0 0 / 5px 5px, var(--tpl-board); box-shadow: 0 0 0 4px var(--tpl-board), 0 16px 34px rgba(0, 0, 0, 0.45); }
+.tpl-carne-asada-match .inv-countdown__unit { padding: 0.35rem 0 0.5rem; border-radius: 0.4rem; background: #1A3426; }
+.tpl-carne-asada-match .inv-countdown__value { font-size: clamp(2.7rem, 14.5vw, 5rem); font-weight: 900; line-height: 1; color: #FFD84A; }
+.tpl-carne-asada-match .inv-countdown__label { color: #FBFAEF; font-size: clamp(0.78rem, 3.4vw, 1.05rem); }
+.tpl-carne-asada-match .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.6rem; font-weight: 900; color: #FFD84A; }
+.tpl-carne-asada-match .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-match .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(2.1rem, 9.6vw, 3rem); font-weight: 900; line-height: 0.98; text-transform: uppercase; text-wrap: balance; }
+.tpl-carne-asada-match .inv-section--reception { border-top: 3px solid var(--inv-line); }
+.tpl-carne-asada-match .inv-section--reception::after { content: ""; position: absolute; left: 50%; top: -3px; width: 9rem; height: 4.5rem; margin-left: -4.5rem; border: 3px solid var(--inv-line); border-top: 0; border-radius: 0 0 9rem 9rem; }
+.tpl-carne-asada-match .inv-section--reception { padding-top: 6.6rem; }
+/* The chalk board in the dressing room. */
+.tpl-carne-asada-match .inv-dress { background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.07), transparent 60%), #14352A; box-shadow: inset 0 0 0 0.8rem #8A5A2B, inset 0 0 0 0.95rem #5C3816; padding: 4rem 2rem; }
+.tpl-carne-asada-match .inv-dress::before { content: none; }
+.tpl-carne-asada-match .inv-dress .inv-section__inner::before { content: ""; display: block; width: min(100%, 26rem); aspect-ratio: 64 / 26; margin: 0 auto 1.8rem; background: url('tactic.svg') center / contain no-repeat; }
+.tpl-carne-asada-match .inv-dress__title { font-size: 1.4rem; font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-match .inv-dress__guidelines { counter-reset: jugador 6; gap: 0.9rem; }
+.tpl-carne-asada-match .inv-dress__guideline { counter-increment: jugador; min-height: 2.9rem; padding: 0.5rem 0 0.2rem 3.7rem; line-height: 1.4; }
+.tpl-carne-asada-match .inv-dress__guideline::before { content: counter(jugador); left: 0; top: 0; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding-top: 0.2rem; clip-path: polygon(28% 0, 38% 9%, 62% 9%, 72% 0, 100% 18%, 88% 42%, 78% 36%, 78% 100%, 22% 100%, 22% 36%, 12% 42%, 0 18%); background: var(--inv-accent); color: var(--tpl-board); font-family: var(--inv-font-display); font-size: 1.6rem; font-weight: 900; line-height: 1; }
+.tpl-carne-asada-match .inv-interlude { border-block: 0.5rem solid #FBFAEF; aspect-ratio: auto; }
+.tpl-carne-asada-match .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+/* Album stickers. */
+.tpl-carne-asada-match .inv-gallery { gap: 1rem; counter-reset: estampa; }
+.tpl-carne-asada-match .inv-gallery__item { counter-increment: estampa; border: 0.4rem solid #FBFAEF; border-radius: 0.6rem; background: #FBFAEF; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.35); aspect-ratio: auto; padding-bottom: 2.1rem; }
+.tpl-carne-asada-match .inv-gallery__item > * { aspect-ratio: 4 / 5; height: auto; border-radius: 0.3rem; }
+.tpl-carne-asada-match .inv-gallery__item::after { content: "N.º " counter(estampa, decimal-leading-zero); position: absolute; left: 0; right: 0; bottom: 0; height: 2rem; color: var(--tpl-board); font-family: var(--inv-font-display); font-size: 1.4rem; font-weight: 900; line-height: 2.05rem; background: linear-gradient(var(--inv-accent), var(--inv-accent)) 0 50% / 0.9rem 0.7rem no-repeat, linear-gradient(#D8261C, #D8261C) 100% 50% / 0.9rem 0.7rem no-repeat; }
+.tpl-carne-asada-match .inv-gifts-section { background: var(--inv-surface); }
+.tpl-carne-asada-match .inv-passes { --inv-muted: #3C4A3F; background: var(--inv-surface); }
+/* A stand ticket with its stub. */
+.tpl-carne-asada-match .inv-passes .inv-section__inner { padding: 2.1rem 1.2rem 2.2rem; background: linear-gradient(90deg, var(--inv-accent) 32%, #fff 32% 66%, #D8261C 66%) 0 0 / 100% 0.7rem no-repeat, #FBFAEF; color: var(--tpl-board); -webkit-mask: radial-gradient(circle at 0 6.4rem, transparent 0.85rem, #000 0.9rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 6.4rem, transparent 0.85rem, #000 0.9rem) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 6.4rem, transparent 0.85rem, #000 0.9rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 6.4rem, transparent 0.85rem, #000 0.9rem) 100% 0 / 51% 100% no-repeat; }
+.tpl-carne-asada-match .inv-passes .inv-heading { color: var(--tpl-board); }
+.tpl-carne-asada-match .inv-passes__code-value { background: #fff; color: var(--tpl-board); border: 2px solid var(--tpl-board); border-radius: 0.3rem; }
+.tpl-carne-asada-match .inv-passes .inv-btn--ghost { border-color: var(--tpl-board); color: var(--tpl-board); }
+.tpl-carne-asada-match .inv-passes .inv-btn--solid { background: var(--tpl-board); border-color: var(--tpl-board); color: #FFD84A; }
+.tpl-carne-asada-match .inv-btn { border-width: 2px; border-radius: 0.4rem; font-size: 1.12rem; font-weight: 700; letter-spacing: 0; }
+.tpl-carne-asada-match .inv-btn--solid { color: var(--tpl-board); }
+.tpl-carne-asada-match .inv-closing { padding-bottom: 4rem; }
+.tpl-carne-asada-match .inv-closing__signature { margin-top: 1rem; font-family: var(--inv-font-display); font-size: clamp(2.6rem, 12.5vw, 4.2rem); font-weight: 900; line-height: 0.92; text-transform: uppercase; color: var(--inv-accent-ink); }
+.tpl-carne-asada-match .inv-closing__flourish { display: block; width: 16rem; height: 7rem; margin: 1.8rem auto 0; background: url('whistle.svg') 0 50% / 9rem no-repeat, url('ball.svg') 100% 50% / 6rem no-repeat; }
+
+/* ── Motion: the board lights up and the ball rolls in ──────────────────── */
+.tpl-carne-asada-match.inv-motion .inv-hero::before { transform: translate(-50%, -8rem); }
+.tpl-carne-asada-match.inv-started .inv-hero::before { transform: translateX(-50%); transition: transform 0.8s 0.1s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.tpl-carne-asada-match.inv-motion .inv-hero__names { clip-path: inset(-10% 0 110%); transform: translateY(30%); }
+.tpl-carne-asada-match.inv-started .inv-hero__names { clip-path: inset(-10% 0 -10%); transform: none; transition: clip-path 0.7s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tpl-carne-asada-match.inv-started .inv-hero__content::after { animation: carne-asada-match-ball 1.6s 0.5s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@keyframes carne-asada-match-ball { from { transform: translateX(-46rem) rotate(-1400deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-match * { animation: none !important; transition: none !important; } }

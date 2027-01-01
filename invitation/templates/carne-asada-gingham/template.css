@@ -1,0 +1,95 @@
+/* TEMPLATE — carne_asada_gingham, version 1 · "Mantel de cuadros".
+ *
+ * The table from above: red gingham, an enamel plate with the photograph
+ * served on it, and everything the family passes around the edges.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-gingham`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: none; no text
+ * on the checks either. MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Caprasimo'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Caprasimo-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Caprasimo'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Caprasimo-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Karla-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Karla-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Karla-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Karla-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-gingham {
+    --inv-bg: #FFFBF0;
+    --inv-surface: #F6EBD6;
+    --inv-ink: #3A1712;
+    --inv-muted: #664238;
+    --inv-accent: #C4201A;
+    --inv-accent-ink: #B01B15;
+    --inv-line: rgba(196, 32, 26, 0.4);
+    --tpl-blue: #22588C;
+    --tpl-check: linear-gradient(90deg, rgba(200, 32, 26, 0.6) 50%, transparent 0) 50% 0 / 3.5rem 3.5rem, linear-gradient(rgba(200, 32, 26, 0.6) 50%, transparent 0) 50% 0 / 3.5rem 3.5rem, repeating-linear-gradient(45deg, rgba(120, 10, 10, 0.07) 0 1px, transparent 1px 3px), #FFFBF0;
+    --inv-font-display: 'Caprasimo', 'Cooper Black', Georgia, serif;
+    --inv-font-body: 'Karla', 'Segoe UI', Roboto, sans-serif;
+    --inv-radius: 16px;
+}
+.tpl-carne-asada-gingham .inv-invitation, .tpl-carne-asada-gingham.inv-invitation { font-size: 1.18rem; line-height: 1.55; }
+
+/* ── Hero: the set table ────────────────────────────────────────────────── */
+.tpl-carne-asada-gingham .inv-hero { --plate: min(58%, 21rem, 36svh); display: grid; align-content: space-evenly; justify-items: center; padding: min(6.6rem, 11svh) 0 min(3rem, 5svh); background: var(--tpl-check); }
+/* What gets passed around: one layer from the left, one from the right. */
+.tpl-carne-asada-gingham .inv-hero::before, .tpl-carne-asada-gingham .inv-hero::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 50%; background-repeat: no-repeat; pointer-events: none; }
+.tpl-carne-asada-gingham .inv-hero::before { left: 0; background-image: url('molcajete.svg'), url('onions.svg'); background-position: max(-3.4rem, calc(50% - 6rem)) -3.6rem, max(-4.6rem, calc(50% - 8rem)) calc(100% + 3.4rem); background-size: 12rem, 12.4rem; }
+.tpl-carne-asada-gingham .inv-hero::after { right: 0; background-image: url('tortillas.svg'), url('limes.svg'), url('chile.svg'); background-position: calc(100% + 4.4rem) -3.9rem, calc(100% + 1.6rem) calc(100% + 1.6rem), calc(100% - 6.6rem) calc(100% + 3.6rem); background-size: 13rem, 8.4rem, 3.9rem; }
+.tpl-carne-asada-gingham .inv-hero__media { position: relative; z-index: 2; width: var(--plate); aspect-ratio: 1; border-radius: 50%; background: #FFFEFA; box-shadow: 0 0 0 1.15rem #FFFEFA, 0 0 0 1.5rem var(--tpl-blue), 0 1.6rem 1.7rem 1rem rgba(70, 8, 5, 0.36); }
+.tpl-carne-asada-gingham .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 50%; }
+.tpl-carne-asada-gingham .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -38.89%; bottom: auto; border-radius: 0; clip-path: ellipse(50% 28.125% at 50% 50%); }
+.tpl-carne-asada-gingham .inv-hero__veil { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0.4rem 1rem rgba(70, 30, 10, 0.4), 0 0 0 1px rgba(34, 88, 140, 0.35); }
+.tpl-carne-asada-gingham .inv-hero__media::before, .tpl-carne-asada-gingham .inv-hero__media::after { content: ""; position: absolute; top: 7%; height: 86%; aspect-ratio: 100 / 470; background: url('fork.svg') center / contain no-repeat; }
+.tpl-carne-asada-gingham .inv-hero__media::before { right: calc(100% + 1.75rem); }
+.tpl-carne-asada-gingham .inv-hero__media::after { left: calc(100% + 1.8rem); background-image: url('knife.svg'); }
+/* The note under the plate, on butcher's paper with a scalloped edge. */
+.tpl-carne-asada-gingham .inv-hero__content { position: relative; z-index: 2; width: min(calc(100% - 2.4rem), 31rem); margin-top: 2.6rem; padding: 1.7rem 1.1rem 1.8rem; text-align: center; background: #FFFEFA; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0.62rem, transparent 0.66rem) -0.5rem -0.62rem / 1.05rem 1.24rem repeat-x, radial-gradient(circle at 50% 50%, #000 0.62rem, transparent 0.66rem) -0.5rem calc(100% + 0.62rem) / 1.05rem 1.24rem repeat-x, linear-gradient(#000, #000) 0 0.5rem / 100% calc(100% - 1rem) no-repeat; mask: radial-gradient(circle at 50% 50%, #000 0.62rem, transparent 0.66rem) -0.5rem 0 / 1.05rem 1.24rem repeat-x, radial-gradient(circle at 50% 50%, #000 0.62rem, transparent 0.66rem) -0.5rem 100% / 1.05rem 1.24rem repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 1.24rem) no-repeat; }
+.tpl-carne-asada-gingham .inv-hero__eyebrow { font-size: 1.2rem; font-weight: 700; color: var(--tpl-blue); line-height: 1.25; }
+.tpl-carne-asada-gingham .inv-hero__names { margin: 0.3rem 0 0; font-size: clamp(2.05rem, 10.8vw, 3.7rem); line-height: 1; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-carne-asada-gingham .inv-hero__detail { margin-top: 0.4rem !important; }
+.tpl-carne-asada-gingham .inv-hero__flourish { display: block; width: 8rem; height: 0.8rem; margin: 0.8rem auto 0.55rem; background: linear-gradient(90deg, var(--inv-accent) 50%, transparent 0) 0 0 / 0.8rem 0.4rem repeat-x, linear-gradient(90deg, transparent 50%, var(--inv-accent) 0) 0 100% / 0.8rem 0.4rem repeat-x; }
+.tpl-carne-asada-gingham .inv-hero__date { font-size: 1.24rem; font-weight: 700; line-height: 1.3; }
+.tpl-carne-asada-gingham .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-carne-asada-gingham .inv-heading { font-size: clamp(2.05rem, 9.4vw, 3.1rem); line-height: 1.05; letter-spacing: 0; text-transform: none; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-carne-asada-gingham .inv-rule { width: 8rem; height: 0.8rem; margin: 0.9rem auto 1.5rem; opacity: 1; background: linear-gradient(90deg, var(--inv-accent) 50%, transparent 0) 0 0 / 0.8rem 0.4rem repeat-x, linear-gradient(90deg, transparent 50%, var(--inv-accent) 0) 0 100% / 0.8rem 0.4rem repeat-x; }
+.tpl-carne-asada-gingham .inv-message__body { font-size: 1.28rem; text-wrap: pretty; }
+.tpl-carne-asada-gingham .inv-message__hosts { margin-top: 1.6rem; font-weight: 700; color: var(--inv-muted); }
+.tpl-carne-asada-gingham .inv-countdown-section { background: var(--tpl-check); }
+.tpl-carne-asada-gingham .inv-countdown-section .inv-section__inner { padding: 1.9rem 0.8rem 1.7rem; background: #FFFEFA; border-radius: 1.4rem; box-shadow: 0 0 0 0.35rem #FFFEFA, 0 0 0 0.6rem var(--tpl-blue), 0 1rem 1.6rem 0.4rem rgba(70, 8, 5, 0.32); }
+/* Four little plates. */
+.tpl-carne-asada-gingham .inv-countdown__unit { display: grid; justify-items: center; }
+.tpl-carne-asada-gingham .inv-countdown__value { display: grid; place-items: center; width: calc(100% - 0.4rem); aspect-ratio: 1; margin: 0.2rem; border-radius: 50%; background: #FFFEFA; box-shadow: inset 0 0 0 0.28rem #FFFEFA, inset 0 0 0 0.36rem rgba(34, 88, 140, 0.3), 0 0 0 0.2rem var(--tpl-blue), 0 0.35rem 0.5rem 0.15rem rgba(70, 8, 5, 0.25); font-size: clamp(1.25rem, 6.2vw, 2.4rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-carne-asada-gingham .inv-countdown__label { margin-top: 0.6rem; font-size: clamp(0.78rem, 3.4vw, 1.05rem); }
+.tpl-carne-asada-gingham .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.1rem; color: var(--inv-accent-ink); }
+.tpl-carne-asada-gingham .inv-place__when { font-weight: 700; color: var(--tpl-blue); }
+.tpl-carne-asada-gingham .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.55rem, 7vw, 2.2rem); line-height: 1.12; text-wrap: balance; }
+.tpl-carne-asada-gingham .inv-section--reception { background: var(--inv-surface); }
+/* A blue kitchen cloth. */
+.tpl-carne-asada-gingham .inv-dress { --inv-accent-ink: #FFFBF0; --inv-muted: #E8F0F6; background: repeating-linear-gradient(90deg, transparent 0 0.5rem, rgba(255, 255, 255, 0.06) 0.5rem 1rem), linear-gradient(#FFFBF0, #FFFBF0) 0 1rem / 100% 0.4rem no-repeat, linear-gradient(#FFFBF0, #FFFBF0) 0 1.8rem / 100% 0.16rem no-repeat, linear-gradient(#FFFBF0, #FFFBF0) 0 calc(100% - 1rem) / 100% 0.4rem no-repeat, linear-gradient(#FFFBF0, #FFFBF0) 0 calc(100% - 1.8rem) / 100% 0.16rem no-repeat, var(--tpl-blue); color: #FFFBF0; padding-block: 4.6rem; }
+.tpl-carne-asada-gingham .inv-dress .inv-rule { --inv-accent: #FFFBF0; }
+.tpl-carne-asada-gingham .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.45rem; line-height: 1.2; color: #FFDF8A; }
+.tpl-carne-asada-gingham .inv-dress__guideline { padding: 0.3rem 0 0.3rem 2.9rem; }
+.tpl-carne-asada-gingham .inv-dress__guideline::before { left: 0; top: 0.1rem; width: 2.3rem; height: 2rem; background: url('limes.svg') center / contain no-repeat; }
+.tpl-carne-asada-gingham .inv-interlude { border-block: 1.15rem solid transparent; background: linear-gradient(90deg, var(--inv-accent) 50%, transparent 0) 0 0 / 1.15rem 0.575rem repeat-x border-box, linear-gradient(90deg, transparent 50%, var(--inv-accent) 0) 0 0.575rem / 1.15rem 0.575rem repeat-x border-box, linear-gradient(90deg, var(--inv-accent) 50%, transparent 0) 0 calc(100% - 0.575rem) / 1.15rem 0.575rem repeat-x border-box, linear-gradient(90deg, transparent 50%, var(--inv-accent) 0) 0 100% / 1.15rem 0.575rem repeat-x border-box, #FFFEFA; aspect-ratio: auto; }
+.tpl-carne-asada-gingham .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+.tpl-carne-asada-gingham .inv-gallery { gap: 1.2rem; }
+.tpl-carne-asada-gingham .inv-gallery__item { border: 0.5rem solid #FFFEFA; border-radius: 1.4rem; box-shadow: 0 0 0 0.2rem var(--tpl-blue), 0 0.6rem 1rem 0.2rem rgba(70, 8, 5, 0.22); }
+.tpl-carne-asada-gingham .inv-passes { background: var(--tpl-check); }
+.tpl-carne-asada-gingham .inv-passes .inv-section__inner { padding: 2.2rem 1.2rem; background: #FFFEFA; border-radius: 0.4rem; box-shadow: 0 0.9rem 1.6rem 0.2rem rgba(70, 8, 5, 0.32); border-top: 0.6rem solid var(--inv-accent); }
+.tpl-carne-asada-gingham .inv-passes__code-value { border: 2px dashed var(--inv-accent-ink); border-radius: 0.5rem; }
+.tpl-carne-asada-gingham .inv-btn { border-width: 2px; border-radius: 0.9rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.tpl-carne-asada-gingham .inv-closing { padding-bottom: 0; }
+.tpl-carne-asada-gingham .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(1.8rem, 8.4vw, 2.8rem); line-height: 1.05; color: var(--inv-accent-ink); }
+.tpl-carne-asada-gingham .inv-closing__flourish { display: block; height: 13rem; margin: 2.2rem calc(var(--inv-gutter) * -1) 0; background: url('molcajete.svg') 50% 2rem / 9.6rem no-repeat, url('bottle.svg') calc(50% - 7.6rem) 1.4rem / 4.4rem no-repeat, url('limes.svg') calc(50% + 8rem) 3.6rem / 7rem no-repeat, var(--tpl-check); }
+
+/* ── Motion: the table gets set ─────────────────────────────────────────── */
+.tpl-carne-asada-gingham.inv-motion .inv-hero::before { transform: translateX(-110%) rotate(-12deg); }
+.tpl-carne-asada-gingham.inv-motion .inv-hero::after { transform: translateX(110%) rotate(12deg); }
+.tpl-carne-asada-gingham.inv-started .inv-hero::before, .tpl-carne-asada-gingham.inv-started .inv-hero::after { transform: none; transition: transform 1s 0.55s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.tpl-carne-asada-gingham.inv-motion .inv-hero__media { opacity: 0; transform: scale(1.35); }
+.tpl-carne-asada-gingham.inv-started .inv-hero__media { opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.65s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.tpl-carne-asada-gingham.inv-motion .inv-hero__content { opacity: 0; transform: translateY(40px) rotate(2deg); }
+.tpl-carne-asada-gingham.inv-started .inv-hero__content { opacity: 1; transform: none; transition: opacity 0.5s 0.35s ease, transform 0.8s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-gingham * { animation: none !important; transition: none !important; } }

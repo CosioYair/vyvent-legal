@@ -1,0 +1,99 @@
+/* TEMPLATE — carne_asada_rotulo, version 1 · "Rótulo".
+ *
+ * A taquería wall painted by hand: yellow lime-wash, brush lettering with its
+ * hard blue shadow, a red dado, and Don Bistec, who is very pleased to see you.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-rotulo`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Oleo Script'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/OleoScript-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Oleo Script'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/OleoScript-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-rotulo {
+    --inv-bg: #FFC629;
+    --inv-surface: #FFF4D2;
+    --inv-ink: #16224F;
+    --inv-muted: #2B3254;
+    --inv-accent: #D21F1B;
+    --inv-accent-ink: #A30F0C;
+    --inv-line: rgba(22, 34, 79, 0.35);
+    --tpl-red: #AD110D;
+    --inv-font-display: 'Oleo Script', 'Brush Script MT', cursive;
+    --inv-font-body: 'Cabin', 'Gill Sans', 'Segoe UI', sans-serif;
+    --inv-radius: 14px;
+}
+:root.tpl-carne-asada-rotulo body { background: var(--inv-bg) url('wall.svg') 50% 0 / 400px; }
+.tpl-carne-asada-rotulo .inv-invitation, .tpl-carne-asada-rotulo.inv-invitation { font-size: 1.2rem; line-height: 1.5; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.tpl-carne-asada-rotulo .inv-hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: url('wall.svg') 50% 0 / 400px; }
+.tpl-carne-asada-rotulo .inv-hero__content { display: contents; text-align: center; }
+.tpl-carne-asada-rotulo .inv-hero__eyebrow { grid-row: 1; font-size: 1.35rem; font-weight: 700; }
+.tpl-carne-asada-rotulo .inv-hero { grid-template-rows: auto auto auto minmax(15rem, 1fr) auto auto; justify-items: center; padding-top: 2.9rem; text-align: center; }
+.tpl-carne-asada-rotulo .inv-hero__names { grid-row: 2; position: relative; z-index: 3; width: calc(100% - 1.5rem); padding: 0.1em 0 0.32em; font-size: clamp(2.9rem, 16.4vw, 6.4rem); font-weight: 700; line-height: 0.92; text-wrap: balance; color: var(--tpl-red); transform: rotate(-4deg); }
+.tpl-carne-asada-rotulo .inv-hero__name { text-shadow: 0.028em 0 #fff, -0.028em 0 #fff, 0 0.028em #fff, 0 -0.028em #fff, 0.02em 0.02em #fff, -0.02em 0.02em #fff, 0.02em -0.02em #fff, -0.02em -0.02em #fff, 0.045em 0.045em var(--inv-ink), 0.06em 0.06em var(--inv-ink), 0.075em 0.075em var(--inv-ink), 0.09em 0.09em var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-hero__names::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -0.02em; height: 0.26em; background: url('swash.svg') center / 100% 100% no-repeat; }
+.tpl-carne-asada-rotulo .inv-hero__detail { grid-row: 3; margin-top: 0.6rem; padding-inline: 1.2rem; font-size: 1.3rem; font-weight: 700; }
+.tpl-carne-asada-rotulo .inv-hero__media { grid-row: 4; position: relative; z-index: 1; width: 100%; min-height: 15rem; margin-top: 0.6rem; overflow: hidden; }
+.tpl-carne-asada-rotulo .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.tpl-carne-asada-rotulo .inv-hero__art.inv-framed { inset: auto; left: 0; top: 50%; height: auto; aspect-ratio: 9 / 16; transform: translateY(-50%); }
+/* A guest's own photograph gets the painted frame; Don Bistec is already wall. */
+.tpl-carne-asada-rotulo .inv-hero__media:has([src*='/assets/']:not([src*='hero-default'])), .tpl-carne-asada-rotulo .inv-hero__media:has(.inv-framed), .tpl-carne-asada-rotulo .inv-hero__media:has(img:not([src*='hero-default'])) { width: calc(100% - 2.4rem); max-width: 34rem; margin-bottom: 1.2rem; border: 0.45rem solid #fff; border-radius: 1.4rem; box-shadow: 0 0 0 0.3rem var(--inv-ink), 0.35rem 0.5rem 0 0.3rem var(--tpl-red); }
+.tpl-carne-asada-rotulo .inv-hero__flourish { display: none; }
+.tpl-carne-asada-rotulo .inv-hero__date, .tpl-carne-asada-rotulo .inv-hero__place { z-index: 2; width: 100%; padding-inline: 1.2rem; background: var(--tpl-red); color: #fff; }
+.tpl-carne-asada-rotulo .inv-hero .inv-hero__date { grid-row: 5; padding-top: 1.7rem; background: url('curb.svg') 50% 0 / 160px 60px repeat-x var(--tpl-red); font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+.tpl-carne-asada-rotulo .inv-hero .inv-hero__place { grid-row: 6; padding-bottom: 1.7rem; font-size: 1.2rem; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-carne-asada-rotulo .inv-heading { font-size: clamp(2.5rem, 12vw, 3.9rem); font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; text-wrap: balance; color: var(--tpl-red); transform: rotate(-2deg); text-shadow: 0.025em 0 #fff, -0.025em 0 #fff, 0 0.025em #fff, 0 -0.025em #fff, 0.045em 0.045em var(--inv-ink), 0.065em 0.065em var(--inv-ink), 0.08em 0.08em var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-rule { width: 9rem; height: 1.05rem; margin: 0.45rem auto 1.4rem; opacity: 1; background: url('swash.svg') center / 100% 100% no-repeat; }
+.tpl-carne-asada-rotulo .inv-message__body { font-size: 1.32rem; text-wrap: pretty; }
+.tpl-carne-asada-rotulo .inv-message__hosts { margin-top: 1.5rem; font-weight: 700; }
+.tpl-carne-asada-rotulo .inv-countdown-section { background: var(--tpl-red); color: #fff; box-shadow: inset 0 0.5rem 0 #fff, inset 0 0.8rem 0 var(--inv-ink), inset 0 -0.5rem 0 #fff, inset 0 -0.8rem 0 var(--inv-ink); padding-block: 4.4rem; }
+.tpl-carne-asada-rotulo .inv-countdown-section .inv-heading { color: #FFC629; text-shadow: 0.045em 0.045em var(--inv-ink), 0.065em 0.065em var(--inv-ink), 0.08em 0.08em var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-countdown-section .inv-rule { filter: brightness(0) invert(1); }
+/* Prices painted on the wall. */
+.tpl-carne-asada-rotulo .inv-countdown__unit { padding: 0.5rem 0 0.7rem; background: #fff; border-radius: 0.7rem; box-shadow: 0.25rem 0.25rem 0 var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-countdown__unit:nth-child(even) { background: #FFC629; }
+.tpl-carne-asada-rotulo .inv-countdown__value { font-size: clamp(2.1rem, 11vw, 3.7rem); font-weight: 700; line-height: 1.15; color: var(--tpl-red); }
+.tpl-carne-asada-rotulo .inv-countdown__label { color: var(--inv-ink); font-size: clamp(0.8rem, 3.6vw, 1.1rem); }
+.tpl-carne-asada-rotulo .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.4rem; font-weight: 700; color: #FFC629; }
+.tpl-carne-asada-rotulo .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-rotulo .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.tpl-carne-asada-rotulo .inv-section--ceremony .inv-section__inner::after { content: ""; display: block; width: 11rem; aspect-ratio: 36 / 23; margin: 2.2rem auto 0; background: url('taco.svg') center / contain no-repeat; }
+.tpl-carne-asada-rotulo .inv-section--reception, .tpl-carne-asada-rotulo .inv-gallery-section { background: var(--inv-surface); }
+.tpl-carne-asada-rotulo .inv-dress { --inv-accent-ink: #fff; --inv-muted: #E8F6F4; background: #0D5F5B; color: #fff; }
+.tpl-carne-asada-rotulo .inv-dress .inv-heading { color: #FFC629; text-shadow: 0.045em 0.045em var(--inv-ink), 0.065em 0.065em var(--inv-ink), 0.08em 0.08em var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-dress .inv-rule { filter: brightness(0) invert(1); }
+.tpl-carne-asada-rotulo .inv-dress__title { font-size: 1.45rem; font-weight: 700; color: #FFE27A; }
+.tpl-carne-asada-rotulo .inv-dress__guideline { padding: 0.5rem 0 0.5rem 2.9rem; }
+.tpl-carne-asada-rotulo .inv-dress__guideline::before { left: 0.4rem; top: 0.1rem; width: 1.5rem; height: 2.9rem; background: url('chile.svg') center / contain no-repeat; transform: rotate(28deg); }
+.tpl-carne-asada-rotulo .inv-interlude { border-block: 0.5rem solid #fff; box-shadow: 0 0 0 0.3rem var(--inv-ink); margin-block: 0.3rem; aspect-ratio: auto; }
+.tpl-carne-asada-rotulo .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+.tpl-carne-asada-rotulo .inv-gallery { gap: 1.1rem; }
+.tpl-carne-asada-rotulo .inv-gallery__item { border: 0.35rem solid #fff; border-radius: 1rem; box-shadow: 0 0 0 0.2rem var(--inv-ink), 0.35rem 0.4rem 0 0.2rem var(--tpl-red); }
+.tpl-carne-asada-rotulo .inv-gallery__item:nth-child(even) { box-shadow: 0 0 0 0.2rem var(--inv-ink), 0.35rem 0.4rem 0 0.2rem #2AA7A0; }
+.tpl-carne-asada-rotulo .inv-passes { background: var(--inv-surface); }
+.tpl-carne-asada-rotulo .inv-passes .inv-section__inner { padding: 2.2rem 1.2rem; background: #fff; border: 0.3rem solid var(--inv-ink); border-radius: 1.3rem; box-shadow: 0.4rem 0.5rem 0 var(--tpl-red); }
+.tpl-carne-asada-rotulo .inv-passes__code-value { background: #FFF4D2; border: 2px solid var(--inv-ink); border-radius: 0.5rem; }
+.tpl-carne-asada-rotulo .inv-btn { border-width: 3px; border-color: var(--inv-ink); border-radius: 0.8rem; background: #fff; color: var(--inv-ink); font-size: 1.15rem; font-weight: 700; letter-spacing: 0; box-shadow: 0.22rem 0.22rem 0 var(--inv-ink); }
+.tpl-carne-asada-rotulo .inv-btn--ghost:hover { background: #FFF4D2; }
+.tpl-carne-asada-rotulo .inv-btn--solid { background: var(--tpl-red); color: #fff; }
+.tpl-carne-asada-rotulo .inv-closing { padding-bottom: 0; }
+.tpl-carne-asada-rotulo .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(2.2rem, 10.4vw, 3.6rem); font-weight: 700; line-height: 1; color: var(--tpl-red); }
+.tpl-carne-asada-rotulo .inv-closing__flourish { display: block; height: 11rem; margin: 2rem calc(var(--inv-gutter) * -1) 0; background: url('taco.svg') 50% 0 / auto 8.4rem no-repeat, url('curb.svg') 50% 100% / 160px 60px repeat-x; }
+
+/* ── Motion: the sign painter's brush, once ─────────────────────────────── */
+.tpl-carne-asada-rotulo.inv-motion .inv-hero__name { clip-path: inset(-20% 100% -30% -5%); }
+.tpl-carne-asada-rotulo.inv-started .inv-hero__name { clip-path: inset(-20% -8% -30% -5%); transition: clip-path 1.3s 0.2s cubic-bezier(0.5, 0, 0.3, 1); }
+.tpl-carne-asada-rotulo.inv-motion .inv-hero__names::after { clip-path: inset(0 100% 0 0); }
+.tpl-carne-asada-rotulo.inv-started .inv-hero__names::after { clip-path: inset(0); transition: clip-path 0.55s 1.35s cubic-bezier(0.4, 0, 0.2, 1); }
+.tpl-carne-asada-rotulo.inv-started .inv-hero__art { animation: carne-asada-rotulo-don 0.9s 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; transform-origin: 50% 80%; }
+@keyframes carne-asada-rotulo-don { from { opacity: 0; scale: 0.72; } }
+/* On wide or short screens Don Bistec keeps his hat: he shrinks instead of being cropped. */
+.tpl-carne-asada-rotulo .inv-hero__art[src*='hero-default'] { inset: 0 auto auto 50%; width: auto; max-width: 100%; height: 100%; aspect-ratio: 1; transform: translateX(-50%); }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-rotulo * { animation: none !important; transition: none !important; } }
