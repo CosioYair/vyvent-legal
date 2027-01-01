@@ -8,7 +8,7 @@ export const PACKAGES = [
       { title: 'Invitación digital', detail: 'Más de 60 diseños para elegir' },
       { title: 'Control de acceso', detail: 'Pases con QR y escáner' },
       { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
-      { title: 'Videos de 30 segundos', detail: 'Guardados por 3 años' },
+      { title: 'Videos de 30 segundos', detail: 'Por 3 años, y puedes extenderlos' },
       { title: 'Tus proveedores', detail: 'Música, foto y banquete' },
     ] },
   { slug: 'planeta', name: 'Planeta', guests: 150, price: 249, video: '2 minutos', space: 10, renewal: 199, sky: 'sky-planeta', body: 'planet',
@@ -17,7 +17,7 @@ export const PACKAGES = [
       { title: 'Todo lo de Luna', detail: 'Invitación, acceso y proveedores' },
       { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
       { title: 'Videos de hasta 2 minutos', detail: 'El brindis completo' },
-      { title: 'Videos por 3 años', detail: 'Y puedes renovarlos' },
+      { title: 'Videos por 3 años', detail: 'Y puedes extenderlos' },
       { title: '10 GB para recuerdos', detail: 'Más del triple que Luna' },
     ] },
   { slug: 'galaxia', name: 'Galaxia', guests: 500, price: 499, video: '5 minutos', space: 20, renewal: 399, sky: 'sky-galaxia', body: 'galaxy',
@@ -26,13 +26,13 @@ export const PACKAGES = [
       { title: 'Todo lo de Planeta', detail: 'Invitación, acceso y proveedores' },
       { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
       { title: 'Videos de hasta 5 minutos', detail: 'El vals de principio a fin' },
-      { title: 'Videos por 3 años', detail: 'Y puedes renovarlos' },
+      { title: 'Videos por 3 años', detail: 'Y puedes extenderlos' },
       { title: '20 GB para recuerdos', detail: 'El doble que Planeta' },
     ] },
 ];
 
 /** What "para siempre" means: beside the packages, wherever they are shown. */
-export const KEEPING = 'Tus fotos se guardan para siempre: mientras conserves el evento y Orbiventt siga en operación. Los videos, 3 años, y puedes renovarlos.';
+export const KEEPING = 'Tus fotos se guardan para siempre: mientras conserves el evento y Orbiventt siga en operación. Los videos, 3 años, y puedes extenderlos.';
 
 export const STORES = {
   android: 'https://play.google.com/store/apps/details?id=com.vyvent.mobile',

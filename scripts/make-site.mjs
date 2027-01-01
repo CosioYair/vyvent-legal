@@ -228,7 +228,7 @@ const QUESTIONS = [
   ['¿Cuándo pago?', 'Al activar tu evento. Crearlo, editarlo y preparar la invitación no cuesta; lo activas cuando quieras empezar a invitar. Es un solo pago por evento, no una suscripción.'],
   ['¿Mis invitados pagan algo?', 'No. Recibir la invitación, confirmar, entrar con su QR y ver las fotos no les cuesta.'],
   ['¿Qué incluye mi primer evento gratis?', 'Las funciones de Planeta para hasta 30 invitados. Es una vez por cuenta.'],
-  ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, para siempre: no tienen fecha de vencimiento mientras conserves el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes conservarlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
+  ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, para siempre: no tienen fecha de vencimiento mientras conserves el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes extenderlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
   ['¿Cómo se paga?', 'Todavía no se cobra: el pago llegará pronto. Será dentro de la app, con tu cuenta de App Store o Google Play.'],
 ];
 const PACK_TITLE = 'Paquetes y precios | Orbiventt';
@@ -251,7 +251,7 @@ ${head({ title: PACK_TITLE, description: PACK_TEXT, path: 'paquetes/', css: ['as
             <h2>Lo que cambia entre uno y otro</h2>
             <table>
                 <thead><tr><td></td>${PACKAGES.map((p) => `<th scope="col">${p.name}</th>`).join('')}</tr></thead>
-                <tbody>${row('Invitados', PACKAGES.map((p) => `hasta ${p.guests}`))}${row('Duración de cada video', PACKAGES.map((p) => p.video))}${row('Espacio para fotos y videos', PACKAGES.map((p) => `${p.space} GB`))}${row('Fotos guardadas', PACKAGES.map(() => 'para siempre'))}${row('Videos guardados', PACKAGES.map(() => '3 años, renovables'))}${row('Invitación digital', [yes, yes, yes])}${row('Pases y acceso con QR', [yes, yes, yes])}${row('Itinerario, mesas y chat', [yes, yes, yes])}${row('Proveedores en tu evento', [yes, yes, yes])}
+                <tbody>${row('Invitados', PACKAGES.map((p) => `hasta ${p.guests}`))}${row('Duración de cada video', PACKAGES.map((p) => p.video))}${row('Espacio para fotos y videos', PACKAGES.map((p) => `${p.space} GB`))}${row('Fotos guardadas', PACKAGES.map(() => 'para siempre'))}${row('Videos guardados', PACKAGES.map(() => '3 años'))}${row('Extender tus videos 3 años más', PACKAGES.map((p) => pesos(p.renewal)))}${row('Invitación digital', [yes, yes, yes])}${row('Pases y acceso con QR', [yes, yes, yes])}${row('Itinerario, mesas y chat', [yes, yes, yes])}${row('Proveedores en tu evento', [yes, yes, yes])}
                 </tbody>
             </table>
         </section>

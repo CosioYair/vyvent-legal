@@ -66,6 +66,7 @@ test('"para siempre" is said of the photos only, and always with what it depends
             if (/3 años/.test(l.title + l.detail)) assert.match(l.title, /^Videos/, `${p.name}: only the videos have a date`);
             if (/proveedores/i.test(l.title)) assert.doesNotMatch(l.detail, /años|siempre/);
         }
+        assert.ok(p.includes.some((l) => /^Videos/.test(l.title) && /extenderlos/.test(l.detail)), `${p.name}: they can be extended`);
         assert.ok(p.includes.some((l) => /fotos.*para siempre/i.test(`${l.title} ${l.detail}`)), p.name);
     }
 });
