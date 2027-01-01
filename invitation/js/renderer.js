@@ -20,9 +20,9 @@
  *   • An OPTIONAL section that THROWS is caught and skipped. One malformed
  *     value in a gallery item can never take down the ceremony details.
  */
-import { el } from './dom.js?v=20270101c';
-import { resolveSection } from './sections/index.js?v=20270101c';
-import { matchesConfig } from './registry.js?v=20270101c';
+import { el } from './dom.js?v=20270101d';
+import { resolveSection } from './sections/index.js?v=20270101d';
+import { matchesConfig } from './registry.js?v=20270101d';
 
 /**
  * @param {object} opts

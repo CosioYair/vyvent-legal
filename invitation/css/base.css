@@ -446,3 +446,7 @@ a { color: var(--inv-accent-ink); }
 .inv-kit .is-opening .inv-envelope__names, .inv-kit .is-opening .inv-envelope__hint { opacity: 0; transition: opacity 0.4s ease; }
 @keyframes kit-leave { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .inv-kit * { animation: none !important; transition: none !important; } }
+
+/* The bar at the side wears the colours of the design (owner, 2026-12-31: a
+ * white strip broke it). Every design sets both tokens, the next ones too. */
+:root { scrollbar-width: thin; scrollbar-color: var(--inv-accent-ink) var(--inv-bg); }

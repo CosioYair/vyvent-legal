@@ -30,11 +30,11 @@
  * collapsed says so from the first visit, on the confirmation screen, and on
  * every return.
  */
-import { el, setText, clear, paragraphs } from './dom.js?v=20270101c';
-import { displayCode } from './session.js?v=20270101c';
-import { qrNode } from './qr.js?v=20270101c';
-import { photoList, galleryNode, lineIcon } from './gallery.js?v=20270101c';
-import { itineraryList, itineraryNode } from './itinerary.js?v=20270101c';
+import { el, setText, clear, paragraphs } from './dom.js?v=20270101d';
+import { displayCode } from './session.js?v=20270101d';
+import { qrNode } from './qr.js?v=20270101d';
+import { photoList, galleryNode, lineIcon } from './gallery.js?v=20270101d';
+import { itineraryList, itineraryNode } from './itinerary.js?v=20270101d';
 
 export var LIMITS = {
     NAME: 80,

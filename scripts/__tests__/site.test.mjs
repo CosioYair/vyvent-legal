@@ -105,3 +105,12 @@ test('movement is a courtesy: still for who asks for stillness, and never endles
         assert.doesNotMatch(read(css), /infinite/);
     }
 });
+
+test('the side bar of an invitation wears the colours of its design', () => {
+    assert.match(read('invitation/css/base.css'), /scrollbar-color: var\(--inv-accent-ink\) var\(--inv-bg\)/);
+    for (const t of listTemplates()) {
+        const css = read('invitation/templates/' + t.stylesheet);
+        assert.match(css, /--inv-accent-ink:/, t.id);
+        assert.doesNotMatch(css, /scrollbar-color:/, t.id);
+    }
+});
