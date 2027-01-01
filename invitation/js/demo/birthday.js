@@ -1,5 +1,5 @@
 /* Demonstrations of Cumpleaños. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20261231e';
+import { celebrationDemos } from './build.js?v=20261231f';
 
 const photo = (name, alt) => ({ image: { source: 'demo', path: 'birthday-photos/' + name + '.jpg' }, alt });
 const cover = { source: 'template', assetKey: 'hero-default' };
