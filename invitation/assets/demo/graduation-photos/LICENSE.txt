@@ -1,0 +1,13 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+cap-hand: https://images.unsplash.com/photo-1627556704302-624286467c65
+red-gown: https://images.unsplash.com/photo-1519070994522-88c6b756330e
+academics: https://images.unsplash.com/photo-1607013407627-6ee814329547
+tassel: https://images.unsplash.com/photo-1523580846011-d3a5bc25702b
+open-book: https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8
+friends-sunset: https://images.unsplash.com/photo-1541339907198-e08756dedf3f
+library: https://images.unsplash.com/photo-1481627834876-b7833e8f5570
+caps-crowd: https://images.unsplash.com/photo-1590012314607-cda9d9b699ae
+campus: https://images.unsplash.com/photo-1562774053-701939374585

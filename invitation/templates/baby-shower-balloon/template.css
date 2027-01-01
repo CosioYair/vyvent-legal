@@ -1,0 +1,80 @@
+/* TEMPLATE — baby_shower_balloon, version 1 · "Globo".
+ *
+ * Paper-cut hot-air balloon: the photograph is the medallion on its envelope,
+ * a rabbit and a fox ride in the basket, and the text is the bank of cloud it
+ * rises from.
+ * CONTRAST on #FFF8EA: ink 12, muted 6.3, rust 6; cream on the green block 7.6.
+ * MOTION: the balloon climbs once; the clouds slide apart as it does. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Fraunces-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Fraunces-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('../../assets/fonts/Nunito-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('../../assets/fonts/Nunito-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-baby-shower-balloon { --inv-bg: #FFF8EA; --inv-surface: #FBE9CB; --inv-ink: #3A2A20; --inv-muted: #6B5242; --inv-accent: #F2B24A; --inv-accent-ink: #A03C1C; --inv-line: rgba(122, 63, 30, 0.22); --tpl-green: #24584F; --inv-font-display: 'Fraunces', Georgia, serif; --inv-font-body: 'Nunito', 'Segoe UI', sans-serif; --inv-reveal-from: translateY(34px); }
+.tpl-baby-shower-balloon .inv-invitation, .tpl-baby-shower-balloon.inv-invitation { font-size: 1.14rem; font-weight: 500; line-height: 1.55; }
+.tpl-baby-shower-balloon .inv-hero { display: grid; align-content: space-between; background: linear-gradient(#B9D6CD, #DDE6D0 38%, #F9DBA9 74%); }
+.tpl-baby-shower-balloon .inv-hero__media { position: relative; z-index: 1; width: min(72%, 20rem, 37svh); margin: 2.1rem auto -2.6rem; aspect-ratio: 2 / 3; }
+.tpl-baby-shower-balloon .inv-hero__media::before { content: ""; position: absolute; inset: 0; background: url('globo.svg') center / contain no-repeat; }
+.tpl-baby-shower-balloon .inv-hero__art { position: absolute; left: 16.35%; top: 9.33%; width: 67.3%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 46%; border-radius: 50%; }
+.tpl-baby-shower-balloon .inv-hero__art.inv-framed { left: 16.35%; top: -6.72%; width: 67.3%; height: auto; aspect-ratio: 9 / 16; border-radius: 0; clip-path: inset(20.12% 0 23.62% round 50% / 28.12%); }
+.tpl-baby-shower-balloon .inv-hero__veil { display: none; }
+.tpl-baby-shower-balloon .inv-hero::before, .tpl-baby-shower-balloon .inv-hero::after { content: ""; position: absolute; top: 0; left: -20%; right: -20%; height: 60svh; pointer-events: none; }
+.tpl-baby-shower-balloon .inv-hero::before { background: url('nube.svg') calc(16% - 4rem) 9svh / 13rem no-repeat, url('nube.svg') calc(84% + 4rem) 30svh / 12rem no-repeat; }
+.tpl-baby-shower-balloon .inv-hero::after { z-index: 2; background: url('nube.svg') calc(16% - 3rem) 43svh / 10rem no-repeat, url('nube.svg') calc(84% + 4.5rem) 4svh / 11rem no-repeat; }
+.tpl-baby-shower-balloon .inv-hero__content { position: relative; z-index: 3; margin-top: 5.6rem; padding: 0 1.4rem 2.6rem; background: var(--inv-bg); text-align: center; }
+.tpl-baby-shower-balloon .inv-hero__content::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 18px); height: 13rem; -webkit-mask: linear-gradient(#000 calc(100% - 16px), transparent calc(100% - 3px)); mask: linear-gradient(#000 calc(100% - 16px), transparent calc(100% - 3px)); background: url('nubes.svg') 50% 100% / max(100%, 30rem) auto no-repeat; pointer-events: none; }
+.tpl-baby-shower-balloon .inv-hero__eyebrow { font-size: 1.2rem; font-weight: 800; color: var(--tpl-green); }
+/* js/motion.js fits the longest word to this column; a very long one may use the margins. */
+.tpl-baby-shower-balloon .inv-hero__names { width: 74%; margin: 0.15rem auto 0; font-size: clamp(2.7rem, 13vw, 4.4rem); line-height: 1.02; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-baby-shower-balloon .inv-hero__name { margin-inline: -17.5%; }
+.tpl-baby-shower-balloon .inv-hero__detail { margin-top: 0.5rem; }
+.tpl-baby-shower-balloon .inv-hero__flourish { display: none; }
+.tpl-baby-shower-balloon .inv-hero .inv-hero__date { margin-top: 1.3rem; font-size: 1.2rem; font-weight: 800; }
+.tpl-baby-shower-balloon .inv-hero__place { color: var(--inv-muted); }
+
+/* Short phones and wide screens: the whole drawing and the name stay above the fold. */
+@media (max-height: 700px) { .tpl-baby-shower-balloon .inv-hero__media { width: 30svh; margin-top: 1.3rem; } .tpl-baby-shower-balloon .inv-hero__content { margin-top: 7rem; } }
+@media (min-width: 640px) { .tpl-baby-shower-balloon .inv-hero__media { width: 29svh; margin-top: 1.3rem; } .tpl-baby-shower-balloon .inv-hero__content { margin-top: 9.4rem; padding-bottom: 1.8rem; } .tpl-baby-shower-balloon .inv-hero__names { width: 18.5rem; } }
+
+.tpl-baby-shower-balloon .inv-heading { font-size: clamp(2.1rem, 9.2vw, 2.9rem); line-height: 1.08; letter-spacing: 0; text-transform: none; color: var(--tpl-green); text-wrap: balance; }
+.tpl-baby-shower-balloon .inv-rule { width: 6.6rem; height: 1.6rem; margin: 0.7rem auto 1.4rem; opacity: 1; background: url('guia.svg') center / contain no-repeat; }
+.tpl-baby-shower-balloon .inv-message__body { font-size: 1.28rem; text-wrap: pretty; }
+.tpl-baby-shower-balloon .inv-message__hosts { margin-top: 1.5rem; font-weight: 800; color: var(--tpl-green); }
+.tpl-baby-shower-balloon .inv-countdown-section { background: #CFE0D2; }
+.tpl-baby-shower-balloon .inv-countdown__value { display: grid; place-items: center; aspect-ratio: 1 / 1.12; border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%; background: #A03C1C; color: #FFF8EA; font-size: clamp(1.6rem, 8vw, 2.7rem); line-height: 1; box-shadow: inset -0.5rem -0.3rem 0 rgba(58, 20, 8, 0.16), 0 0.5rem 0.8rem rgba(90, 60, 30, 0.22); }
+.tpl-baby-shower-balloon .inv-countdown__unit:nth-child(2) .inv-countdown__value { background: #F2B24A; color: #3A2A20; }
+.tpl-baby-shower-balloon .inv-countdown__unit:nth-child(3) .inv-countdown__value { background: #24584F; }
+.tpl-baby-shower-balloon .inv-countdown__unit:nth-child(4) .inv-countdown__value { background: #FFF8EA; color: #A03C1C; }
+.tpl-baby-shower-balloon .inv-countdown__label { position: relative; margin-top: 1.5rem; font-size: clamp(0.8rem, 3.5vw, 1rem); font-weight: 800; }
+.tpl-baby-shower-balloon .inv-countdown__label::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 0.15rem); width: 1.5rem; height: 1.3rem; margin-left: -0.75rem; background: linear-gradient(#8A5A34, #8A5A34) 50% 100% / 0.95rem 0.6rem no-repeat, linear-gradient(80deg, transparent 47%, #6E4526 47% 55%, transparent 55%) 0 0 / 0.6rem 0.75rem no-repeat, linear-gradient(-80deg, transparent 47%, #6E4526 47% 55%, transparent 55%) 100% 0 / 0.6rem 0.75rem no-repeat; border-radius: 0 0 0.25rem 0.25rem; }
+.tpl-baby-shower-balloon .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2rem; color: var(--inv-accent-ink); }
+.tpl-baby-shower-balloon .inv-place__when { font-weight: 800; color: var(--inv-accent-ink); }
+.tpl-baby-shower-balloon .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.5rem, 6.4vw, 1.9rem); line-height: 1.15; text-wrap: balance; }
+.tpl-baby-shower-balloon .inv-section--reception { background: var(--inv-surface); }
+.tpl-baby-shower-balloon .inv-dress { --inv-accent-ink: #FFF8EA; background: var(--tpl-green); color: #FFF8EA; }
+.tpl-baby-shower-balloon .inv-dress .inv-heading { color: #FFF8EA; }
+.tpl-baby-shower-balloon .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.5rem; line-height: 1.2; color: #F8CB7C; }
+.tpl-baby-shower-balloon .inv-dress__guideline::before { width: 0.85rem; height: 0.95rem; border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%; background: #F2B24A; }
+.tpl-baby-shower-balloon .inv-interlude::before, .tpl-baby-shower-balloon .inv-interlude::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 1.5rem; background: radial-gradient(circle at 50% 1.9rem, var(--inv-bg) 1.85rem, transparent 1.9rem) 50% 100% / 3rem 1.5rem repeat-x; }
+.tpl-baby-shower-balloon .inv-interlude::before { top: -1px; transform: scaleY(-1); }
+.tpl-baby-shower-balloon .inv-interlude::after { bottom: -1px; }
+.tpl-baby-shower-balloon .inv-gallery { gap: 0.9rem; }
+.tpl-baby-shower-balloon .inv-gallery__item { border: 0.4rem solid #FFFDF6; border-radius: 1.4rem; box-shadow: 0 0.5rem 1rem rgba(90, 60, 30, 0.22); }
+.tpl-baby-shower-balloon .inv-gallery__item:nth-child(4n + 1), .tpl-baby-shower-balloon .inv-gallery__item:nth-child(4n) { border-radius: 50% 50% 1.4rem 1.4rem / 40% 40% 1.4rem 1.4rem; }
+.tpl-baby-shower-balloon .inv-gifts-section { background: var(--inv-surface); }
+.tpl-baby-shower-balloon .inv-gifts__note { margin-top: 1.4rem; }
+.tpl-baby-shower-balloon .inv-passes .inv-section__inner { padding: 2rem 1.2rem; border: 3px dashed #C9552F; border-radius: 1.6rem; background: #FFFDF6; }
+.tpl-baby-shower-balloon .inv-passes__code-value { background: var(--inv-surface); border-radius: 0.7rem; }
+.tpl-baby-shower-balloon .inv-btn { border-width: 2px; font-size: 1.08rem; font-weight: 800; letter-spacing: 0; }
+.tpl-baby-shower-balloon .inv-closing { position: relative; overflow: hidden; padding-bottom: 19rem; background: linear-gradient(var(--inv-bg), #CFE0D2 60%); }
+.tpl-baby-shower-balloon .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-baby-shower-balloon .inv-closing__flourish { position: absolute; left: 0; right: 0; bottom: 0; height: 18rem; background: url('colinas.svg') 50% 100% / max(100%, 40rem) auto no-repeat; }
+
+.tpl-baby-shower-balloon.inv-motion .inv-hero__media { transform: translateY(92svh); }
+.tpl-baby-shower-balloon.inv-started .inv-hero__media { animation: baby-shower-balloon-rise 2.6s cubic-bezier(0.22, 0.75, 0.3, 1) forwards; }
+@keyframes baby-shower-balloon-rise { 0% { transform: translateY(92svh) rotate(3deg); } 55% { transform: translateY(2svh) rotate(-2.4deg); } 78% { transform: translateY(-1.4svh) rotate(1.2deg); } 100% { transform: none; } }
+.tpl-baby-shower-balloon.inv-motion .inv-hero::before { transform: translateX(-10%); }
+.tpl-baby-shower-balloon.inv-motion .inv-hero::after { transform: translateX(10%); }
+.tpl-baby-shower-balloon.inv-started .inv-hero::before, .tpl-baby-shower-balloon.inv-started .inv-hero::after { transform: none; transition: transform 3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-baby-shower-balloon.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.tpl-baby-shower-balloon.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.7s; }
+.tpl-baby-shower-balloon.inv-started .inv-hero__content > .inv-hero__date, .tpl-baby-shower-balloon.inv-started .inv-hero__content > .inv-hero__place { transition-delay: 1s; }

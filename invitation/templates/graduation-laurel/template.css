@@ -1,0 +1,82 @@
+/* TEMPLATE — graduation_laurel, version 1 · "Laurel".
+ *
+ * An academic seal, engraved in gold on bottle green: inscriptional capitals,
+ * a round portrait, and a laurel crown that grows around it once.
+ *
+ * CONTRAST (on #0F3325 / #154532): cream 12.4 / 9.6, muted 8.6 / 6.7, gold 8.2 /
+ * 6.4. Cream sections carry ink green, 11 or more. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each. */
+@font-face { font-family: 'Castoro Titling'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/CastoroTitling-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Castoro Titling'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/CastoroTitling-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Castoro'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Castoro-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Castoro'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Castoro-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-graduation-laurel {
+    --inv-bg: #0F3325;
+    --inv-surface: #154532;
+    --inv-ink: #F8F0DA;
+    --inv-muted: #CFD6BC;
+    --inv-accent: #DDB867;
+    --inv-accent-ink: #EBCB84;
+    --inv-line: rgba(221, 184, 103, 0.55);
+    --inv-font-display: 'Castoro Titling', 'Trajan Pro', 'Palatino Linotype', serif;
+    --inv-font-body: 'Castoro', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-graduation-laurel .inv-invitation, .tpl-graduation-laurel.inv-invitation { font-size: 1.2rem; line-height: 1.55; }
+
+/* ── Hero: the seal ─────────────────────────────────────────────────────── */
+.tpl-graduation-laurel .inv-hero { display: grid; align-content: center; justify-items: center; gap: clamp(4.4rem, 12.6svh, 7rem); padding: 5rem 1.4rem 2.6rem; background: radial-gradient(circle at 50% 34%, #1D5A41, #0F3325 62%); }
+.tpl-graduation-laurel .inv-hero::before { content: ""; position: absolute; inset: 0.8rem; border: 1px solid var(--inv-line); pointer-events: none; }
+.tpl-graduation-laurel .inv-hero__media { position: relative; width: min(52%, 14rem, 27svh); aspect-ratio: 1; }
+.tpl-graduation-laurel .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; border-radius: 50%; }
+.tpl-graduation-laurel .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -35.8%; bottom: auto; clip-path: inset(20.12% 0 23.63% round 50% / 28.12%); border-radius: 0; }
+.tpl-graduation-laurel .inv-hero__veil { position: absolute; inset: -9.5%; background: url('canto.svg') center / contain no-repeat; }
+/* The crown is two branches, so that each can grow on its own side. */
+.tpl-graduation-laurel .inv-hero__media::before, .tpl-graduation-laurel .inv-hero__media::after { content: ""; position: absolute; z-index: 1; top: -39%; left: -40%; width: 90%; height: 180%; background: url('corona.svg') 0 0 / 200% 100% no-repeat; }
+.tpl-graduation-laurel .inv-hero__media::after { left: 50%; background-position: 100% 0; }
+.tpl-graduation-laurel .inv-hero__content { position: relative; z-index: 2; width: 100%; text-align: center; }
+.tpl-graduation-laurel .inv-hero__eyebrow { font-size: 1.2rem; line-height: 1.35; color: var(--inv-muted); text-wrap: balance; }
+.tpl-graduation-laurel .inv-hero .inv-hero__names { margin-top: 0.7rem; font-size: clamp(1.75rem, 9.1vw, 3.7rem); line-height: 1.12; letter-spacing: 0.02em; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-graduation-laurel .inv-hero .inv-hero__detail { margin-top: 0.8rem; font-size: 1.3rem; line-height: 1.3; text-wrap: balance; }
+.tpl-graduation-laurel .inv-hero__flourish { display: block; width: 11rem; height: 2.2rem; margin: 0.9rem auto 0.7rem; background: url('rama.svg') center / contain no-repeat; }
+.tpl-graduation-laurel .inv-hero__date { font-size: 1.2rem; }
+.tpl-graduation-laurel .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-graduation-laurel .inv-section p { text-wrap: pretty; }
+.tpl-graduation-laurel .inv-heading { font-size: clamp(1.7rem, 8vw, 2.7rem); line-height: 1.18; letter-spacing: 0.03em; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-graduation-laurel .inv-rule { width: 11rem; height: 2.2rem; margin: 0.8rem auto 1.3rem; opacity: 1; background: url('rama.svg') center / contain no-repeat; }
+.tpl-graduation-laurel .inv-message__body { font-size: 1.3rem; text-wrap: pretty; }
+.tpl-graduation-laurel .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-accent-ink); }
+.tpl-graduation-laurel .inv-countdown-section { background: var(--inv-surface); }
+.tpl-graduation-laurel .inv-countdown { border-block: 1px solid var(--inv-line); gap: 0; padding: 1.2rem 0; }
+.tpl-graduation-laurel .inv-countdown__unit + .inv-countdown__unit { border-left: 1px solid var(--inv-line); }
+.tpl-graduation-laurel .inv-countdown__value { font-size: clamp(2rem, 10vw, 3.3rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-graduation-laurel .inv-countdown__label { padding-top: 0.3rem; font-size: 1.05rem; font-weight: 400; color: var(--inv-muted); }
+.tpl-graduation-laurel .inv-countdown__done { font-family: var(--inv-font-display); font-size: 1.9rem; color: var(--inv-accent-ink); }
+.tpl-graduation-laurel .inv-place__when { color: var(--inv-accent-ink); }
+.tpl-graduation-laurel .inv-place__venue, .tpl-graduation-laurel .inv-dress__title { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.2; text-wrap: balance; }
+.tpl-graduation-laurel .inv-section--reception { padding-top: 0.8rem; }
+/* Two leaves of ivory paper between the green ones. */
+.tpl-graduation-laurel .inv-dress, .tpl-graduation-laurel .inv-gifts-section { background: #F8F0DA; color: #0F3325; --inv-bg: #F8F0DA; --inv-ink: #0F3325; --inv-muted: #3E5A4A; --inv-accent-ink: #1A5139; --inv-surface: #EDE2C2; }
+.tpl-graduation-laurel .inv-dress .inv-rule, .tpl-graduation-laurel .inv-gifts-section .inv-rule { height: 1.9rem; background: #0F3325 url('rama.svg') center / 9rem no-repeat; border-radius: 99px; }
+.tpl-graduation-laurel .inv-dress__guideline::before { width: 0.6rem; height: 0.95rem; top: 0.35em; left: 0.25rem; border-radius: 100% 0; background: #1A5139; }
+.tpl-graduation-laurel .inv-interlude { width: calc(100% - 3rem); margin: 1.2rem auto; border: 1px solid var(--inv-accent); padding: 6px; background: none; }
+.tpl-graduation-laurel .inv-gallery { gap: 1rem; }
+.tpl-graduation-laurel .inv-gallery__item { border: 1px solid var(--inv-accent); padding: 6px; background: none; }
+.tpl-graduation-laurel .inv-gallery__item > .inv-framed { height: 100%; }
+.tpl-graduation-laurel .inv-passes .inv-section__inner { padding: 2.1rem 1.3rem; border: 1px solid var(--inv-accent); outline: 1px solid var(--inv-line); outline-offset: -8px; background: var(--inv-surface); }
+.tpl-graduation-laurel .inv-passes__code-value { border: 1px solid var(--inv-accent); }
+.tpl-graduation-laurel .inv-btn { border-radius: 2px; font-size: 1.14rem; font-weight: 400; letter-spacing: 0; }
+.tpl-graduation-laurel .inv-btn--ghost:hover { background: transparent; }
+.tpl-graduation-laurel .inv-closing { position: relative; padding-top: 14.5rem; background: radial-gradient(circle at 50% 20%, #1D5A41, #0F3325 62%); }
+.tpl-graduation-laurel .inv-section .inv-closing__signature { margin-top: 1.4rem; font-family: var(--inv-font-display); font-size: clamp(1.8rem, 8.6vw, 2.8rem); line-height: 1.15; color: var(--inv-accent-ink); }
+.tpl-graduation-laurel .inv-closing__flourish { position: absolute; left: 50%; top: 2.6rem; width: 11rem; height: 11rem; margin-left: -5.5rem; background: url('corona.svg') center / contain no-repeat; }
+
+/* ── Motion: the crown grows from the knot, both branches at once ───────── */
+.tpl-graduation-laurel.inv-motion .inv-hero__media::before, .tpl-graduation-laurel.inv-motion .inv-hero__media::after { clip-path: inset(96% 0 0); }
+.tpl-graduation-laurel.inv-started .inv-hero__media::before, .tpl-graduation-laurel.inv-started .inv-hero__media::after { clip-path: inset(0); transition: clip-path 1.9s 0.3s cubic-bezier(0.4, 0, 0.3, 1); }
+.tpl-graduation-laurel.inv-motion .inv-hero__art, .tpl-graduation-laurel.inv-motion .inv-hero__veil, .tpl-graduation-laurel.inv-motion .inv-hero__content > * { opacity: 0; transition: opacity 1s ease; }
+.tpl-graduation-laurel.inv-started .inv-hero__art, .tpl-graduation-laurel.inv-started .inv-hero__veil, .tpl-graduation-laurel.inv-started .inv-hero__content > * { opacity: 1; }
+.tpl-graduation-laurel.inv-started .inv-hero__content > * { transition-delay: 0.9s; }
+.tpl-graduation-laurel.inv-started .inv-hero__content > .inv-hero__flourish ~ * { transition-delay: 1.4s; }
+.tpl-graduation-laurel.inv-motion { --inv-reveal-from: translateY(12px); }

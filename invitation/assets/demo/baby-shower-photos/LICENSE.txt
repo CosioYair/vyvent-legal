@@ -1,0 +1,17 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+hands-dots-hero: https://images.unsplash.com/photo-1532706302136-347336b002ec
+field-couple-hero: https://images.unsplash.com/photo-1782786399834-71935f1175cb
+sneakers: https://images.unsplash.com/photo-1438962136829-452260720431
+teddy, basket-wide: https://images.unsplash.com/photo-1559454403-b8fb88521f11
+sheep-mobile: https://images.unsplash.com/photo-1543346242-2b8e41fb91ca
+feet-blanket: https://images.unsplash.com/photo-1555252333-9f8e92e65df9
+socks-line: https://images.unsplash.com/photo-1542355581-caf7454785ca
+crib: https://images.unsplash.com/photo-1792541630583-8e1272a84dfb
+booties: https://images.unsplash.com/photo-1602685365252-c13f549f1f5f
+lemonade: https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e
+sunset-hands-wide: https://images.unsplash.com/photo-1763106377335-578cf40ce82e
+nursery-wide: https://images.unsplash.com/photo-1796691444920-30906e59c6fb
+crochet-wide: https://images.unsplash.com/photo-1513091250092-b06c2b7981bc

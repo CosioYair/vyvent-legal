@@ -2964,17 +2964,11 @@ describe('the second wedding template', () => {
         return { ...result, config, document, template };
     }
 
-    test('the registry holds exactly the designs that can be drawn', () => {
-        const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
-        // The invariant the registry rests on: every WEDDING design ships a
-        // demo; the custom category alone has none, by decision — see the
-        // "every WEDDING template ships a demo configuration" test.
-        assert.deepEqual(
-            listTemplates().filter((t) => t.categoryKey === 'wedding').map((t) => t.id).sort(),
-            listDemoIds().sort(),
-        );
+    test('every registered design but Tu diseño ships a demonstration', () => {
+        // Which designs exist, and in what order, is pinned once: by the shared
+        // template contract at the end of this file.
+        assert.deepEqual(listTemplates().filter((t) => t.categoryKey !== 'custom').map((t) => t.id).sort(),
+            listDemoIds().sort());
     });
 
     test('Classic Gold resolves, and an unknown design still fails closed', () => {
@@ -3271,19 +3265,6 @@ describe('the third wedding template', () => {
         };
     }
 
-    test('the registry now holds exactly the drawable designs', () => {
-        const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
-        assert.deepEqual(listDemoIds().sort(), weddingDemos);
-        assert.deepEqual(
-            listTemplates().filter((t) => t.categoryKey === 'wedding').map((t) => t.id).sort(),
-            listDemoIds().sort(),
-        );
-    });
-
     test('its identity is valid and unknown variants fail closed', () => {
         const t = resolveTemplate(BOT_ID);
         assert.equal(t.categoryKey, 'wedding');
@@ -3571,19 +3552,6 @@ describe('the fourth wedding template', () => {
             document,
         };
     }
-
-    test('the registry now holds exactly the drawable designs', () => {
-        const registered = ['custom_design_v1', 'wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        assert.deepEqual(listTemplates().map((t) => t.id).sort(), registered);
-        assert.deepEqual(listDemoIds().sort(), weddingDemos);
-        assert.deepEqual(
-            listTemplates().filter((t) => t.categoryKey === 'wedding').map((t) => t.id).sort(),
-            listDemoIds().sort(),
-        );
-    });
 
     test('its identity is valid and unknown variants fail closed', () => {
         const t = resolveTemplate(ED_ID);
@@ -3926,19 +3894,6 @@ describe('the fifth wedding template', () => {
             document,
         };
     }
-
-    test('the registry holds the five wedding designs plus the custom one', () => {
-        const weddingDemos = ['wedding_botanical_v1', 'wedding_celestial_v1',
-            'wedding_classic_gold_v1', 'wedding_cover_v1', 'wedding_editorial_v1', 'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_romantic_v1'];
-        assert.deepEqual(listTemplates().map((t) => t.id).sort(),
-            ['custom_design_v1', ...weddingDemos]);
-        assert.deepEqual(listDemoIds().sort(), weddingDemos);
-        assert.deepEqual(
-            listTemplates().filter((t) => t.categoryKey === 'wedding').map((t) => t.id).sort(),
-            listDemoIds().sort(),
-        );
-        assert.equal(listTemplates().length, 9);
-    });
 
     test('its identity is valid and unknown variants fail closed', () => {
         const t = resolveTemplate(CEL_ID);
@@ -4316,12 +4271,18 @@ describe('the shared template contract', () => {
             CONTRACT_SHA256);
     });
 
-    test('lists exactly the nine designs, in order', () => {
-        assert.deepEqual(contract.templates.map((t) => t.id), [
+    test('lists the weddings in their order, then the celebrations, then Tu diseño', () => {
+        const ids = contract.templates.map((t) => t.id);
+        assert.deepEqual(ids.slice(0, 8), [
             'wedding_envelope_v1', 'wedding_hacienda_v1', 'wedding_cover_v1',
             'wedding_celestial_v1', 'wedding_botanical_v1', 'wedding_editorial_v1',
-            'wedding_classic_gold_v1', 'wedding_romantic_v1', 'custom_design_v1',
+            'wedding_classic_gold_v1', 'wedding_romantic_v1',
         ]);
+        assert.equal(ids.at(-1), 'custom_design_v1');
+        // Eight of each kind, kept together (owner, 2026-12-31).
+        const kinds = contract.templates.map((t) => t.categoryKey);
+        assert.equal(new Set(kinds).size, kinds.filter((k, i) => k !== kinds[i - 1]).length);
+        for (const k of new Set(kinds)) if (k !== 'custom') assert.equal(kinds.filter((x) => x === k).length, 8, k);
         assert.deepEqual(contract.categories, Object.keys(CATEGORIES));
         assert.equal(contract.contractVersion, CONTRACT_VERSION);
     });
@@ -4331,10 +4292,10 @@ describe('the shared template contract', () => {
         // a set comparison would let a reshuffle through unnoticed.
         assert.deepEqual(listTemplates().map((t) => t.id),
             contract.templates.map((t) => t.id));
-        // Demos remain WEDDING-only by decision: a demo of "your own design"
+        // Everything has a demo except Tu diseño: a demo of "your own design"
         // would have to invent the design.
         assert.deepEqual(listDemoIds().sort(),
-            contract.templates.filter((t) => t.categoryKey === 'wedding')
+            contract.templates.filter((t) => t.categoryKey !== 'custom')
                 .map((t) => t.id).sort());
     });
 

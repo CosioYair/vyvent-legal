@@ -1,0 +1,100 @@
+/* TEMPLATE — graduation_caps, version 1 · "Birretes".
+ *
+ * A screen-printed poster: flat blocks of colour, one enormous name, caps that
+ * are thrown from below and stay in the air.
+ *
+ * CONTRAST: ink on cream 16.6, sun 11, pink 10, red 4.9; cream on green 7.4,
+ * on ink 16.6. Red never carries cream text. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each. */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/BricolageGrotesque-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/BricolageGrotesque-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800; font-display: swap; src: url('../../assets/fonts/BricolageGrotesque-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800; font-display: swap; src: url('../../assets/fonts/BricolageGrotesque-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-graduation-caps {
+    --inv-bg: #FFF3DC;
+    --inv-surface: #FFE2A0;
+    --inv-ink: #17130F;
+    --inv-muted: #544636;
+    --inv-accent: #E8442A;
+    --inv-accent-ink: #0B5B45;
+    --inv-line: #17130F;
+    --tpl-sun: #FFBE2E;
+    --tpl-pink: #FFA9BF;
+    --tpl-red: #F0593F;
+    --inv-font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+    --inv-font-body: 'Bricolage Grotesque', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-graduation-caps .inv-invitation, .tpl-graduation-caps.inv-invitation { font-size: 1.16rem; font-weight: 500; line-height: 1.45; }
+
+/* ── Hero: the poster ───────────────────────────────────────────────────── */
+.tpl-graduation-caps .inv-hero { display: grid; grid-template: "p s" auto "c c" 1fr / 70fr 30fr; background: var(--tpl-sun); }
+.tpl-graduation-caps .inv-hero__media { grid-area: p; position: relative; aspect-ratio: 4 / 5; max-height: 52svh; width: 100%; }
+.tpl-graduation-caps .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 21%; }
+.tpl-graduation-caps .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -8.86%; bottom: auto; clip-path: inset(6.24% 0 23.45%); }
+.tpl-graduation-caps .inv-hero__veil { display: none; }
+/* The side column: a half moon over a quarter, on pink, red and green. */
+.tpl-graduation-caps .inv-hero::before { content: ""; grid-area: s; background: radial-gradient(circle at 100% 50%, var(--tpl-red) 0 99%, transparent 100%) 0 0 / 100% 40% no-repeat, radial-gradient(circle at 0 100%, #FFF3DC 0 99%, transparent 100%) 0 100% / 100% 30% no-repeat, linear-gradient(var(--tpl-pink) 40%, var(--tpl-sun) 40% 70%, #0B5B45 70%); }
+.tpl-graduation-caps .inv-hero__content { grid-area: c; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 1.7rem 1.25rem 1.9rem; }
+.tpl-graduation-caps .inv-hero__eyebrow { font-size: 1.4rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.tpl-graduation-caps .inv-hero__names { width: 100%; }
+.tpl-graduation-caps .inv-hero .inv-hero__names { margin-top: 0.3rem; font-weight: 800; font-size: clamp(3.2rem, 20vw, 9rem); line-height: 0.84; }
+/* On the name, not the title: the fitted size must scale its own spacing. */
+.tpl-graduation-caps .inv-hero__name { letter-spacing: -0.055em; font-optical-sizing: none; }
+.tpl-graduation-caps .inv-hero .inv-hero__detail { margin-top: 1.1rem; padding: 0.5rem 0.95rem 0.55rem; background: var(--inv-ink); color: #FFF3DC; font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+.tpl-graduation-caps .inv-hero .inv-hero__date { margin-top: 1.1rem; font-size: 1.25rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.tpl-graduation-caps .inv-hero__place { font-size: 1.16rem; }
+/* Three caps cross the seams between the blocks. */
+.tpl-graduation-caps .inv-hero::after, .tpl-graduation-caps .inv-hero__content::before, .tpl-graduation-caps .inv-hero__flourish { content: ""; position: absolute; aspect-ratio: 1; background: center / contain no-repeat; }
+.tpl-graduation-caps .inv-hero::after { z-index: 3; right: -5%; top: 7%; width: 48%; background-image: url('birrete-1.svg'); rotate: 8deg; }
+.tpl-graduation-caps .inv-hero__content::before { right: 1%; top: -8.6rem; width: 42%; max-width: 15rem; background-image: url('birrete-3.svg'); }
+.tpl-graduation-caps .inv-hero__flourish { right: 3%; bottom: 0.9rem; width: 26%; max-width: 14rem; background-image: url('birrete-2.svg'); rotate: -14deg; z-index: -1; }
+
+/* ── Sections: one colour each ──────────────────────────────────────────── */
+.tpl-graduation-caps .inv-section p { text-wrap: pretty; }
+.tpl-graduation-caps .inv-section__inner { text-align: left; }
+.tpl-graduation-caps .inv-heading { font-weight: 800; font-size: clamp(2.6rem, 13vw, 4.6rem); line-height: 0.92; letter-spacing: -0.055em; text-transform: none; text-wrap: balance; }
+.tpl-graduation-caps .inv-rule { width: 4.8rem; height: 1.2rem; margin: 1.1rem 0 1.4rem; opacity: 1; background: radial-gradient(circle at 50% 100%, var(--tpl-a, var(--tpl-red)) 1.2rem, transparent 1.23rem) 0 0 / 2.4rem 100% no-repeat, linear-gradient(var(--tpl-b, #0B5B45), var(--tpl-b, #0B5B45)) 100% 0 / 2.4rem 100% no-repeat; }
+.tpl-graduation-caps .inv-message__body { font-size: 1.32rem; line-height: 1.38; text-wrap: pretty; }
+.tpl-graduation-caps .inv-message__hosts { margin-top: 1.5rem; font-weight: 800; color: var(--inv-accent-ink); }
+.tpl-graduation-caps .inv-countdown-section { background: var(--tpl-pink); --tpl-b: #FFF3DC; }
+.tpl-graduation-caps .inv-countdown { grid-template-columns: repeat(2, 1fr); gap: 0; margin-inline: calc(var(--inv-gutter) * -1); margin-bottom: calc(var(--inv-section-y) * -1); }
+.tpl-graduation-caps .inv-countdown__unit { padding: 1rem var(--inv-gutter) 1.2rem; }
+.tpl-graduation-caps .inv-countdown__unit:nth-child(1) { background: var(--tpl-red); }
+.tpl-graduation-caps .inv-countdown__unit:nth-child(2) { background: var(--tpl-sun); }
+.tpl-graduation-caps .inv-countdown__unit:nth-child(3) { background: #0B5B45; color: #FFF3DC; }
+.tpl-graduation-caps .inv-countdown__unit:nth-child(4) { background: #FFF3DC; }
+.tpl-graduation-caps .inv-countdown__value { font-weight: 800; font-size: clamp(4rem, 21vw, 7rem); line-height: 0.95; letter-spacing: -0.06em; }
+.tpl-graduation-caps .inv-countdown__label { font-size: 1.16rem; font-weight: 800; }
+.tpl-graduation-caps .inv-countdown__done { font-weight: 800; font-size: 2.6rem; line-height: 1; }
+.tpl-graduation-caps .inv-place__when { font-weight: 800; }
+.tpl-graduation-caps .inv-place__venue, .tpl-graduation-caps .inv-dress__title { font-weight: 800; font-size: clamp(1.6rem, 7.4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.tpl-graduation-caps .inv-section--reception { background: var(--tpl-sun); --inv-muted: #3D3020; --inv-accent-ink: #17130F; }
+.tpl-graduation-caps .inv-dress { background: #0B5B45; color: #FFF3DC; --tpl-b: var(--tpl-pink); }
+.tpl-graduation-caps .inv-dress .inv-heading { color: #FFF3DC; }
+.tpl-graduation-caps .inv-dress__title { color: var(--tpl-sun); }
+.tpl-graduation-caps .inv-dress__guideline::before { width: 1rem; height: 1rem; top: 0.25em; border-radius: 1rem 0 0 0; background: var(--tpl-pink); }
+.tpl-graduation-caps .inv-gallery-section { padding-inline: 0; padding-bottom: 0; }
+.tpl-graduation-caps .inv-gallery-section .inv-heading, .tpl-graduation-caps .inv-gallery-section .inv-rule { margin-inline: var(--inv-gutter); }
+.tpl-graduation-caps .inv-gallery-section .inv-section__inner { max-width: none; }
+.tpl-graduation-caps .inv-gallery { gap: 0; }
+.tpl-graduation-caps .inv-gifts-section { background: var(--tpl-pink); --inv-muted: #3D2A2A; --inv-accent-ink: #17130F; --tpl-b: #FFF3DC; }
+.tpl-graduation-caps .inv-gifts { justify-items: start; }
+.tpl-graduation-caps .inv-passes { background: var(--inv-surface); }
+.tpl-graduation-caps .inv-passes__code-value { border: 3px solid var(--inv-ink); font-weight: 700; }
+.tpl-graduation-caps .inv-btn { border-width: 3px; border-radius: 0; font-size: 1.14rem; font-weight: 800; letter-spacing: -0.01em; }
+.tpl-graduation-caps .inv-btn--ghost:hover { background: transparent; }
+.tpl-graduation-caps .inv-actions { justify-content: flex-start; }
+.tpl-graduation-caps .inv-closing { position: relative; padding-bottom: 13.5rem; background: var(--tpl-red); --tpl-a: #FFF3DC; --tpl-b: var(--tpl-sun); overflow: hidden; }
+.tpl-graduation-caps .inv-closing__body { font-size: 1.3rem; }
+.tpl-graduation-caps .inv-section .inv-closing__signature { margin-top: 1.2rem; font-weight: 800; font-size: clamp(3rem, 16vw, 5.6rem); line-height: 0.9; letter-spacing: -0.06em; }
+.tpl-graduation-caps .inv-closing__flourish { position: absolute; inset: auto 0 0; height: 13rem; background: url('birrete-1.svg') 4% 60% / 11rem no-repeat, url('birrete-2.svg') 104% 20% / 10rem no-repeat, url('birrete-3.svg') 56% 130% / 9rem no-repeat; }
+
+/* ── Motion: thrown from below, all the way up, and they stay there ─────── */
+.tpl-graduation-caps.inv-motion .inv-hero::after, .tpl-graduation-caps.inv-motion .inv-hero__content::before, .tpl-graduation-caps.inv-motion .inv-hero__flourish { translate: 0 105svh; transform: rotate(-200deg); }
+.tpl-graduation-caps.inv-started .inv-hero::after, .tpl-graduation-caps.inv-started .inv-hero__content::before, .tpl-graduation-caps.inv-started .inv-hero__flourish { translate: none; transform: none; animation: graduation-caps-toss 1.6s 0.15s cubic-bezier(0.2, 0.75, 0.3, 1) backwards; }
+.tpl-graduation-caps.inv-started .inv-hero__content::before { animation-delay: 0.4s; }
+.tpl-graduation-caps.inv-started .inv-hero__flourish { animation-delay: 0.6s; }
+@keyframes graduation-caps-toss { from { translate: 0 105svh; transform: rotate(-200deg); } 62% { translate: 0 -34px; transform: rotate(14deg); } to { translate: 0 0; transform: none; } }
+.tpl-graduation-caps.inv-motion { --inv-reveal-from: translateY(34px); }
+@media (min-width: 40em) { .tpl-graduation-caps .inv-hero__content { padding-inline: 2.25rem; } }
+.tpl-graduation-caps .inv-passes__note { font-size: 1.14rem; }

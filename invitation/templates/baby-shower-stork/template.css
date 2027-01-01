@@ -1,0 +1,97 @@
+/* TEMPLATE — baby_shower_stork, version 1 · "Cigüeña".
+ *
+ * A letter by air mail: the guest unties the bundle the stork is carrying and
+ * finds a perforated stamp, a postmark and the stork itself crossing the page.
+ * CONTRAST on #FBF3E2: ink 13, muted 5.8, brick 6.4; cream on pine 9.
+ * MOTION: the knot loosens, the card rises; the stork crosses the stamp once. */
+@font-face { font-family: 'Berkshire Swash'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/BerkshireSwash-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Berkshire Swash'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/BerkshireSwash-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../../assets/fonts/Lora-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../../assets/fonts/Lora-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-baby-shower-stork { --inv-bg: #FBF3E2; --inv-surface: #F3E6CB; --inv-ink: #1B2E2D; --inv-muted: #50605B; --inv-accent: #E9B04A; --inv-accent-ink: #A8311F; --inv-line: rgba(31, 75, 72, 0.25); --tpl-pine: #1F4B48; --inv-font-display: 'Berkshire Swash', Georgia, serif; --inv-font-body: 'Lora', Georgia, serif; --tpl-air: repeating-linear-gradient(-45deg, #C6402B 0 0.95rem, #FBF3E2 0.95rem 1.5rem, #1F4B48 1.5rem 2.45rem, #FBF3E2 2.45rem 3rem); }
+.tpl-baby-shower-stork .inv-invitation, .tpl-baby-shower-stork.inv-invitation { font-size: 1.14rem; font-weight: 500; line-height: 1.6; }
+.tpl-baby-shower-stork .inv-hero { display: grid; align-content: space-evenly; padding: 2.4rem 1.9rem 2.2rem 2.3rem; }
+.tpl-baby-shower-stork .inv-hero::before { content: ""; position: absolute; inset: 0; background: var(--tpl-air); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 0.7rem; pointer-events: none; }
+.tpl-baby-shower-stork .inv-hero::after { content: ""; position: absolute; z-index: 2; top: 2.7rem; right: 1.2rem; width: min(46%, 13rem); aspect-ratio: 420 / 190; background: url('matasellos.svg') center / contain no-repeat; }
+.tpl-baby-shower-stork .inv-hero__media { position: relative; z-index: 1; width: min(76%, 21rem, 40svh); margin: 1.6rem 0 0; aspect-ratio: 4 / 5; filter: drop-shadow(0 0.5rem 0.7rem rgba(60, 40, 15, 0.28)); }
+.tpl-baby-shower-stork .inv-hero__media::before { content: ""; position: absolute; inset: -0.95rem; background: #FFFDF6; --r: 0.32rem; -webkit-mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; }
+.tpl-baby-shower-stork .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.tpl-baby-shower-stork .inv-hero__art.inv-framed { inset: auto; left: 0%; top: -21.11%; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 0; clip-path: inset(14.84% 0 14.84%); }
+.tpl-baby-shower-stork .inv-hero__veil { position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgba(31, 75, 72, 0.5); }
+.tpl-baby-shower-stork .inv-hero__media::after { content: ""; position: absolute; z-index: 3; left: 2%; bottom: -17%; width: 128%; aspect-ratio: 980 / 600; background: url('ciguena.svg') center / contain no-repeat; }
+.tpl-baby-shower-stork .inv-hero__content { position: relative; z-index: 3; padding-top: 4.4rem; text-align: left; }
+.tpl-baby-shower-stork .inv-hero__eyebrow { font-size: 1.15rem; font-weight: 700; color: var(--tpl-pine); }
+.tpl-baby-shower-stork .inv-hero__names { width: 78%; margin: 0.2rem 0 0; font-size: clamp(2.8rem, 14vw, 5rem); line-height: 1.02; color: var(--inv-accent-ink); }
+.tpl-baby-shower-stork .inv-hero__name { margin-right: -28%; }
+.tpl-baby-shower-stork .inv-hero__detail { margin-top: 0.4rem; }
+.tpl-baby-shower-stork .inv-hero__flourish { display: block; width: 100%; height: 0.4rem; margin: 1rem 0 0.9rem; background: var(--tpl-air); }
+.tpl-baby-shower-stork .inv-hero__date { font-size: 1.16rem; font-weight: 700; }
+.tpl-baby-shower-stork .inv-hero__place { color: var(--inv-muted); }
+
+.tpl-baby-shower-stork .inv-section__inner { text-align: left; }
+/* Short phones and wide screens: the whole drawing and the name stay above the fold. */
+@media (min-width: 640px) { .tpl-baby-shower-stork .inv-hero::after { right: auto; left: calc(2.3rem + min(21rem, 40svh) - 5.4rem); } }
+
+.tpl-baby-shower-stork .inv-heading { font-size: clamp(2.2rem, 9.6vw, 3rem); line-height: 1.08; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-baby-shower-stork .inv-rule { width: 5rem; height: 0.4rem; margin: 0.9rem 0 1.4rem; opacity: 1; background: var(--tpl-air); }
+.tpl-baby-shower-stork .inv-message__body { font-size: 1.26rem; text-wrap: pretty; }
+.tpl-baby-shower-stork .inv-message__hosts { margin-top: 1.5rem; font-weight: 700; color: var(--tpl-pine); }
+.tpl-baby-shower-stork .inv-countdown-section { background: var(--tpl-pine); color: #FBF3E2; }
+.tpl-baby-shower-stork .inv-countdown-section .inv-heading { color: #FBD98B; }
+.tpl-baby-shower-stork .inv-countdown__unit { padding: 1rem 0.1rem 0.9rem; background: #FFFDF6; color: var(--inv-ink); text-align: center; --r: 0.24rem; -webkit-mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; }
+.tpl-baby-shower-stork .inv-countdown__value { font-size: clamp(1.8rem, 9vw, 2.9rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-baby-shower-stork .inv-countdown__label { font-size: clamp(0.76rem, 3.3vw, 0.95rem); }
+.tpl-baby-shower-stork .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2rem; }
+.tpl-baby-shower-stork .inv-place__when { font-weight: 700; color: var(--tpl-pine); }
+.tpl-baby-shower-stork .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.6rem, 6.8vw, 2.05rem); line-height: 1.15; }
+.tpl-baby-shower-stork .inv-section--reception { background: var(--inv-surface); }
+.tpl-baby-shower-stork .inv-dress { background: #E9B04A; }
+.tpl-baby-shower-stork .inv-dress .inv-heading { color: #7C1F10; }
+.tpl-baby-shower-stork .inv-dress__title { font-size: 1.25rem; font-weight: 700; }
+.tpl-baby-shower-stork .inv-dress__guideline::before { width: 0.95rem; height: 0.7rem; background: linear-gradient(to bottom right, transparent 48%, #A8311F 48% 56%, transparent 56%) 0 0 / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 48%, #A8311F 48% 56%, transparent 56%) 100% 0 / 50% 60% no-repeat, #FFFDF6; box-shadow: 0 0 0 1.5px #A8311F; }
+.tpl-baby-shower-stork .inv-interlude { border-block: 0.7rem solid transparent; border-image: var(--tpl-air) 11 0 / 0.7rem 0; aspect-ratio: auto; }
+.tpl-baby-shower-stork .inv-interlude__img { height: auto; aspect-ratio: 16 / 9; }
+.tpl-baby-shower-stork .inv-gallery { gap: 1.1rem; }
+.tpl-baby-shower-stork .inv-gallery__item { padding: 0.75rem; background: #FFFDF6; aspect-ratio: auto; --r: 0.27rem; -webkit-mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 94%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; }
+.tpl-baby-shower-stork .inv-gallery__img { height: auto; aspect-ratio: 4 / 5; }
+.tpl-baby-shower-stork .inv-gallery-section { background: var(--inv-surface); }
+.tpl-baby-shower-stork .inv-gifts, .tpl-baby-shower-stork .inv-actions { justify-items: start; justify-content: flex-start; }
+.tpl-baby-shower-stork .inv-gifts__note { margin-top: 1.4rem; }
+.tpl-baby-shower-stork .inv-passes .inv-section__inner { padding: 2.4rem 1.4rem 2rem; background: #FFFDF6; border: 0.6rem solid transparent; border-image: var(--tpl-air) 10; }
+.tpl-baby-shower-stork .inv-passes__code-value { background: var(--inv-surface); }
+.tpl-baby-shower-stork .inv-passes__actions { justify-content: flex-start; }
+.tpl-baby-shower-stork .inv-btn { border-width: 2px; border-radius: 0.35rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
+.tpl-baby-shower-stork .inv-closing { position: relative; overflow: hidden; padding-bottom: 17rem; }
+.tpl-baby-shower-stork .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(2rem, 8.5vw, 2.7rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-baby-shower-stork .inv-closing__flourish { position: absolute; left: 50%; bottom: 1.8rem; width: min(94%, 24rem); height: 14.5rem; transform: translateX(-50%); background: url('ciguena.svg') center / contain no-repeat; }
+
+.tpl-baby-shower-stork .inv-envelope { background: radial-gradient(circle at 50% 58%, #FFF3D6 0 7rem, rgba(255, 243, 214, 0.5) 7.2rem 11rem, transparent 11.2rem), linear-gradient(#F0BE74, #FBE6BF); }
+.tpl-baby-shower-stork .inv-envelope__names { color: #7C1F10; }
+.tpl-baby-shower-stork .inv-envelope__hint { font-weight: 700; }
+.tpl-baby-shower-stork .inv-envelope__button { width: min(100%, 24rem, 60svh); }
+.tpl-baby-shower-stork .inv-envelope__button::before { content: ""; position: absolute; z-index: 6; left: -14%; top: 7%; width: 66%; aspect-ratio: 900 / 540; background: url('ciguena-sola.svg') center / contain no-repeat; }
+.tpl-baby-shower-stork .inv-envelope__button > .inv-envelope__back { z-index: 1; left: 13%; width: 74%; top: 34%; aspect-ratio: 500 / 230; background: url('atado-dentro.svg') center / contain no-repeat; }
+.tpl-baby-shower-stork .inv-envelope__button > .inv-envelope__letter { z-index: 2; left: 25%; right: 25%; top: 50%; bottom: 8%; background: url('matasellos.svg') 50% 1.1rem / 62% auto no-repeat, #FFFDF6; box-shadow: inset 0 0 0 0.35rem #FFFDF6, inset 0 0 0 0.45rem #C6402B, 0 0.2rem 0.8rem rgba(60, 40, 15, 0.3); }
+.tpl-baby-shower-stork .inv-envelope__button > .inv-envelope__pocket { z-index: 3; left: 13%; width: 74%; top: 34%; aspect-ratio: 500 / 440; background: url('atado.svg') center / contain no-repeat; transform-origin: 50% 100%; filter: drop-shadow(0 0.9rem 0.8rem rgba(90, 50, 10, 0.3)); }
+.tpl-baby-shower-stork .inv-envelope__button > .inv-envelope__flap { z-index: 4; left: 18%; width: 64%; top: 24.5%; aspect-ratio: 500 / 240; background: url('nudo.svg') center / contain no-repeat; transform-origin: 50% 80%; }
+.tpl-baby-shower-stork .inv-envelope__button > .inv-envelope__seal { z-index: 5; left: 38%; top: 50%; display: grid; place-items: center; width: 24%; aspect-ratio: 160 / 210; padding-top: 11%; background: url('etiqueta.svg') center / contain no-repeat; transform-origin: 50% 4%; transition: transform 0.2s ease; }
+.tpl-baby-shower-stork .inv-envelope__button:active .inv-envelope__seal { transform: rotate(5deg); }
+.tpl-baby-shower-stork .inv-envelope__initial { font-family: var(--inv-font-display); font-size: 2.3rem; line-height: 1; color: #A8311F; }
+.tpl-baby-shower-stork .is-opening .inv-envelope__seal { animation: baby-shower-stork-tag 0.7s ease-in forwards; }
+.tpl-baby-shower-stork .is-opening .inv-envelope__button::before { animation: baby-shower-stork-away 1.7s 0.15s cubic-bezier(0.5, 0, 0.7, 0.6) forwards; }
+.tpl-baby-shower-stork .is-opening .inv-envelope__flap { animation: baby-shower-stork-untie 0.8s 0.3s cubic-bezier(0.4, 0, 0.3, 1) forwards; }
+.tpl-baby-shower-stork .is-opening .inv-envelope__pocket { animation: baby-shower-stork-open 1s 0.75s cubic-bezier(0.4, 0, 0.3, 1) forwards; }
+.tpl-baby-shower-stork .is-opening .inv-envelope__letter { animation: baby-shower-stork-card 1.2s 0.8s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes baby-shower-stork-tag { 25% { transform: rotate(-9deg); opacity: 1; } 100% { transform: translateY(120%) rotate(24deg); opacity: 0; } }
+@keyframes baby-shower-stork-away { to { transform: translate(150%, -120%) rotate(-8deg); } }
+@keyframes baby-shower-stork-untie { 50% { transform: scale(1.08, 0.7); opacity: 1; } 100% { transform: scale(1.5, 0.12); opacity: 0; } }
+@keyframes baby-shower-stork-open { to { transform: scale(1.16, 0.5); } }
+@keyframes baby-shower-stork-card { to { transform: translateY(-52%) scale(1.25); } }
+
+.tpl-baby-shower-stork.inv-motion .inv-hero__media::after { transform: translate(-150%, 26%) rotate(6deg); }
+.tpl-baby-shower-stork.inv-started .inv-hero__media::after { transform: none; transition: transform 2s 0.35s cubic-bezier(0.16, 0.8, 0.3, 1); }
+.tpl-baby-shower-stork.inv-motion .inv-hero::after { opacity: 0; transform: scale(1.7) rotate(-8deg); }
+.tpl-baby-shower-stork.inv-started .inv-hero::after { opacity: 1; transform: none; transition: opacity 0.2s 1.7s ease-in, transform 0.28s 1.65s cubic-bezier(0.5, 0, 0.9, 0.5); }
+.tpl-baby-shower-stork.inv-motion .inv-hero__content > * { opacity: 0; transform: translateX(-18px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tpl-baby-shower-stork.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.5s; }
+.tpl-baby-shower-stork.inv-started .inv-hero__content > .inv-hero__date, .tpl-baby-shower-stork.inv-started .inv-hero__content > .inv-hero__place { transition-delay: 0.8s; }

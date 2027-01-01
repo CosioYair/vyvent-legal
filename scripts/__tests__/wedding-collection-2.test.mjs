@@ -101,7 +101,7 @@ describe('the motion layer', () => {
     const config = (id) => normalizeConfig(demoConfig(id)).config;
 
     test('the five earlier designs do not opt in, so nothing about them changed', () => {
-        const moving = listTemplates().filter((t) => t.motion || t.opening || t.fitNames || t.fonts).map((t) => t.id);
+        const moving = listTemplates().filter((t) => t.categoryKey === 'wedding').filter((t) => t.motion || t.opening || t.fitNames || t.fonts).map((t) => t.id);
         assert.deepEqual(moving, DESIGNS);
     });
 

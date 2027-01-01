@@ -1,0 +1,107 @@
+/* TEMPLATE — graduation_boarding, version 1 · "Pase de abordar".
+ *
+ * Next destination: a jet-age ticket over a sea of clouds. The guest stamps the
+ * wallet and the pass slides out; the countdown is a split-flap board.
+ *
+ * CONTRAST (on #FFF8E9 / #FBE8C8): ink 11.4 / 10, muted 6.4 / 5.6, rust 5.6 / 4.9.
+ * On the teal (#0D3B45): cream 11, sun yellow 7.7. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each. */
+@font-face { font-family: 'Krona One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/KronaOne-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Krona One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/KronaOne-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'B612'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/B612-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'B612'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/B612-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-graduation-boarding {
+    --inv-bg: #FFF8E9;
+    --inv-surface: #FBE8C8;
+    --inv-ink: #0D3B45;
+    --inv-muted: #3F5F64;
+    --inv-accent: #F2683C;
+    --inv-accent-ink: #A83A14;
+    --inv-line: rgba(13, 59, 69, 0.28);
+    --tpl-sun: #FFC46B;
+    --inv-font-display: 'Krona One', 'Arial Black', sans-serif;
+    --inv-font-body: 'B612', Verdana, sans-serif;
+}
+.tpl-graduation-boarding .inv-invitation, .tpl-graduation-boarding.inv-invitation { font-size: 1.125rem; line-height: 1.55; }
+
+/* ── Hero: the pass, whole ──────────────────────────────────────────────── */
+.tpl-graduation-boarding .inv-hero { display: grid; align-content: center; justify-items: center; padding: 1.5rem 1.15rem 5.2rem; background: url('nubes.svg') 50% 100% / 480px 90px repeat-x, #0D3B45; }
+.tpl-graduation-boarding .inv-hero__media { position: relative; width: min(100%, 27rem); aspect-ratio: 5 / 4; max-height: 41svh; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0; }
+.tpl-graduation-boarding .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 41%; }
+.tpl-graduation-boarding .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: 50%; bottom: auto; transform: translateY(-46%); }
+.tpl-graduation-boarding .inv-hero__veil { display: none; }
+.tpl-graduation-boarding .inv-hero__content { position: relative; z-index: 2; display: flex; flex-direction: column; width: min(100%, 27rem); padding: 0 1.25rem 1.3rem; border-radius: 0 0 1.2rem 1.2rem; background: var(--inv-bg); text-align: left; }
+.tpl-graduation-boarding .inv-hero .inv-hero__eyebrow { margin: 0 -1.25rem; padding: 0.7rem 4.6rem 0.65rem 1.25rem; background: url('avion-tinta.svg') right 1rem center / 3rem no-repeat, var(--tpl-sun); font-size: 1.125rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.tpl-graduation-boarding .inv-hero .inv-hero__names { margin-top: 1.05rem; font-size: clamp(1.55rem, 7.7vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; hyphens: auto; color: var(--inv-accent-ink); }
+.tpl-graduation-boarding .inv-hero .inv-hero__detail { margin-top: 0.5rem; font-size: 1.15rem; line-height: 1.35; }
+/* The perforation, with the two notches where the stub tears. */
+.tpl-graduation-boarding .inv-hero__flourish { position: relative; height: 1.5rem; margin: 0.75rem -1.25rem 0.65rem; background: radial-gradient(circle at 0 50%, #0D3B45 0.74rem, transparent 0.78rem), radial-gradient(circle at 100% 50%, #0D3B45 0.74rem, transparent 0.78rem), linear-gradient(90deg, var(--inv-ink) 55%, transparent 55%) 50% 50% / 0.8rem 2px repeat-x; }
+.tpl-graduation-boarding .inv-hero .inv-hero__flourish { -webkit-mask: linear-gradient(#000, #000); mask: linear-gradient(#000, #000); }
+.tpl-graduation-boarding .inv-hero__date { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.tpl-graduation-boarding .inv-hero__place { line-height: 1.4; color: var(--inv-muted); }
+.tpl-graduation-boarding .inv-hero__content::after { content: ""; aspect-ratio: 320 / 60; max-height: 3.6rem; margin-top: 1rem; background: url('barras.svg') 0 0 / contain no-repeat; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-graduation-boarding .inv-section p { text-wrap: pretty; }
+.tpl-graduation-boarding .inv-heading { font-size: clamp(1.45rem, 6.6vw, 2.1rem); line-height: 1.2; letter-spacing: -0.03em; text-transform: none; text-wrap: balance; }
+/* A flight path: departure, dotted line, arrival. */
+.tpl-graduation-boarding .inv-rule { width: 9.4rem; height: 1rem; margin: 0.9rem auto 1.5rem; opacity: 1; background: url('ruta.svg') center / contain no-repeat; }
+.tpl-graduation-boarding .inv-message__body { font-size: 1.17rem; text-wrap: pretty; }
+.tpl-graduation-boarding .inv-message__hosts { margin-top: 1.5rem; font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-graduation-boarding .inv-countdown-section { background: #0D3B45; color: #FFF8E9; }
+.tpl-graduation-boarding .inv-countdown-section .inv-heading { color: #FFF8E9; }
+.tpl-graduation-boarding .inv-countdown { gap: 0.45rem; }
+.tpl-graduation-boarding .inv-countdown__value { padding: 1rem 0; border-radius: 0.45rem; background: linear-gradient(transparent calc(50% - 1px), #0D3B45 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(#17262A 50%, #223338 50%); box-shadow: inset 0 0 0 1px rgba(255, 248, 233, 0.16), 0 5px 0 #082A32; font-size: clamp(1.3rem, 6.4vw, 2.2rem); line-height: 1.2; color: var(--tpl-sun); letter-spacing: -0.04em; }
+.tpl-graduation-boarding .inv-countdown__label { margin-top: 0.8rem; font-size: 1rem; font-weight: 400; }
+.tpl-graduation-boarding .inv-countdown__done { font-family: var(--inv-font-display); font-size: 1.7rem; color: var(--tpl-sun); }
+/* Every place is another ticket, with its own notches. */
+.tpl-graduation-boarding .inv-place { padding-inline: 1.15rem; }
+.tpl-graduation-boarding .inv-place .inv-section__inner { padding: 2rem 1.4rem; border-radius: 1.2rem; background: radial-gradient(circle at 0 50%, transparent 0.75rem, #0D3B45 0.78rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 0.75rem, #0D3B45 0.78rem) 100% 0 / 51% 100% no-repeat; color: #FFF8E9; --inv-muted: #C9DBD8; --inv-accent-ink: #FFC46B; }
+.tpl-graduation-boarding .inv-place .inv-heading { color: #FFF8E9; }
+.tpl-graduation-boarding .inv-section--ceremony { padding-bottom: 0.7rem; }
+.tpl-graduation-boarding .inv-section--reception { padding-top: 0.7rem; }
+.tpl-graduation-boarding .inv-section--reception .inv-section__inner { background: radial-gradient(circle at 0 50%, transparent 0.75rem, var(--tpl-sun) 0.78rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 0.75rem, var(--tpl-sun) 0.78rem) 100% 0 / 51% 100% no-repeat; color: var(--inv-ink); --inv-muted: #173F47; --inv-accent-ink: #0D3B45; }
+.tpl-graduation-boarding .inv-section--reception .inv-heading { color: var(--inv-ink); }
+.tpl-graduation-boarding .inv-section--reception .inv-rule { filter: brightness(0.62); }
+.tpl-graduation-boarding .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-graduation-boarding .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.15rem, 5.2vw, 1.5rem); line-height: 1.3; letter-spacing: -0.03em; text-wrap: balance; }
+.tpl-graduation-boarding .inv-section--reception .inv-btn:hover, .tpl-graduation-boarding .inv-section--ceremony .inv-btn:hover { background: transparent; }
+.tpl-graduation-boarding .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.3rem; color: var(--inv-accent-ink); }
+.tpl-graduation-boarding .inv-dress__guideline::before { border-radius: 50%; border: 3px solid var(--inv-accent); top: 0.45em; }
+/* Photographs through the cabin window. */
+.tpl-graduation-boarding .inv-interlude { width: calc(100% - 2.3rem); margin: 0.8rem auto; border-radius: 1.8rem; border: 6px solid #FFF; box-shadow: 0 0 0 2px rgba(13, 59, 69, 0.2), 0 6px 14px rgba(13, 59, 69, 0.2); }
+.tpl-graduation-boarding .inv-gallery-section, .tpl-graduation-boarding .inv-passes { background: var(--inv-surface); }
+.tpl-graduation-boarding .inv-gallery { gap: 1rem; }
+.tpl-graduation-boarding .inv-gallery__item { border-radius: 38% / 30%; border: 7px solid #FFF; box-shadow: 0 0 0 2px rgba(13, 59, 69, 0.2), inset 0 0 12px rgba(13, 59, 69, 0.4), 0 6px 12px rgba(13, 59, 69, 0.18); }
+.tpl-graduation-boarding .inv-passes .inv-section__inner { padding: 1.9rem 1.2rem 5.6rem; border-radius: 1.2rem; background: url('barras.svg') 50% calc(100% - 1.4rem) / calc(100% - 2.6rem) 3rem no-repeat, var(--inv-bg); }
+.tpl-graduation-boarding .inv-passes__code-value { border-radius: 0.4rem; background: var(--tpl-sun); font-weight: 700; }
+.tpl-graduation-boarding .inv-btn { border-width: 2px; border-radius: 0.7rem; font-size: 1.14rem; font-weight: 700; letter-spacing: 0; }
+.tpl-graduation-boarding .inv-closing { position: relative; padding-bottom: 12rem; background: url('nubes.svg') 50% 100% / 480px 90px repeat-x, #0D3B45; color: #FFF8E9; overflow: hidden; }
+.tpl-graduation-boarding .inv-closing .inv-heading { color: #FFF8E9; }
+.tpl-graduation-boarding .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(1.5rem, 7vw, 2.2rem); line-height: 1.15; color: var(--tpl-sun); }
+.tpl-graduation-boarding .inv-closing__flourish { position: absolute; left: 50%; bottom: 4.6rem; width: 11rem; height: 7.4rem; margin-left: -5rem; background: url('avion.svg') center / contain no-repeat; }
+
+/* ── The wallet ─────────────────────────────────────────────────────────── */
+.tpl-graduation-boarding .inv-envelope { background: url('nubes.svg') 50% 100% / 480px 90px repeat-x, #0D3B45; }
+.tpl-graduation-boarding .inv-envelope p { color: #FFF8E9; }
+.tpl-graduation-boarding .inv-envelope__names { font-size: clamp(1.5rem, 7.4vw, 2.4rem); letter-spacing: -0.035em; text-wrap: balance; }
+.tpl-graduation-boarding .inv-envelope__button { aspect-ratio: 1.02; filter: drop-shadow(0 14px 16px rgba(2, 20, 25, 0.5)); }
+.tpl-graduation-boarding .inv-envelope__button > .inv-envelope__back { inset: 17% 0 0; border-radius: 1rem; background: #B83F18; }
+.tpl-graduation-boarding .inv-envelope__button > .inv-envelope__letter { left: 6%; right: 6%; top: 4%; height: 76%; border-radius: 0.8rem; background: url('avion-tinta.svg') right 1rem top 0.45rem / 2.9rem no-repeat, linear-gradient(var(--tpl-sun) 2.9rem, transparent 2.9rem), url('barras.svg') 50% 6.6rem / 82% 3rem no-repeat, var(--inv-bg); }
+.tpl-graduation-boarding .inv-envelope__button > .inv-envelope__pocket { left: 0; right: 0; bottom: 0; height: 66%; border-radius: 0 0 1rem 1rem; background: radial-gradient(circle at 50% 128%, #FFF0CF 26%, #FCCB80 26.4% 41%, #FAB568 41.4% 56%, #F79A54 56.4% 71%, #F47F45 71.4% 86%, #F2683C 86.4%); -webkit-mask: radial-gradient(circle at 50% 0, transparent 2.3rem, #000 2.36rem); mask: radial-gradient(circle at 50% 0, transparent 2.3rem, #000 2.36rem); }
+.tpl-graduation-boarding .inv-envelope__button > .inv-envelope__flap { left: 6%; right: 6%; bottom: 7%; height: 2px; background: linear-gradient(90deg, #A83A14 55%, transparent 55%) 0 0 / 0.8rem 2px; }
+.tpl-graduation-boarding .inv-envelope__button > .inv-envelope__seal { left: 50%; top: 64%; display: grid; place-items: center; width: 44%; aspect-ratio: 1; margin: -22% 0 0 -22%; background: url('sello.svg') center / contain no-repeat; transform: rotate(-12deg); transition: transform 0.2s ease; }
+.tpl-graduation-boarding .inv-envelope__button:active .inv-envelope__seal { transform: rotate(-12deg) scale(0.93); }
+.tpl-graduation-boarding .inv-envelope__initial { font-family: var(--inv-font-display); font-size: 2.5rem; line-height: 1; color: #C8401B; }
+.tpl-graduation-boarding .is-opening .inv-envelope__seal { animation: graduation-boarding-stamp 0.5s cubic-bezier(0.3, 0, 0.6, 1) forwards; }
+.tpl-graduation-boarding .is-opening .inv-envelope__letter { animation: graduation-boarding-slide 1.15s 0.55s cubic-bezier(0.4, 0, 0.15, 1) forwards; }
+.tpl-graduation-boarding .is-opening .inv-envelope__pocket, .tpl-graduation-boarding .is-opening .inv-envelope__back, .tpl-graduation-boarding .is-opening .inv-envelope__flap { animation: graduation-boarding-drop 1s 1.15s cubic-bezier(0.6, 0, 0.7, 0.6) forwards; }
+.tpl-graduation-boarding .inv-envelope.is-opening .inv-envelope__button > .inv-envelope__seal { animation: graduation-boarding-stamp 0.5s cubic-bezier(0.3, 0, 0.6, 1) forwards, graduation-boarding-drop-seal 1s 1.15s cubic-bezier(0.6, 0, 0.7, 0.6) forwards; }
+@keyframes graduation-boarding-stamp { 45% { transform: rotate(-12deg) scale(1.35); } 75% { transform: rotate(-12deg) scale(0.92); } 100% { transform: rotate(-12deg); } }
+@keyframes graduation-boarding-slide { to { transform: translateY(-34%); } }
+@keyframes graduation-boarding-drop { to { transform: translateY(110vh); } }
+@keyframes graduation-boarding-drop-seal { from { transform: rotate(-12deg); } to { transform: translateY(110vh) rotate(-12deg); } }
+
+.tpl-graduation-boarding.inv-motion .inv-hero__media, .tpl-graduation-boarding.inv-motion .inv-hero__content { transform: translateY(105svh); }
+.tpl-graduation-boarding.inv-started .inv-hero__media, .tpl-graduation-boarding.inv-started .inv-hero__content { transform: none; transition: transform 1s cubic-bezier(0.2, 0.75, 0.25, 1); }
+.tpl-graduation-boarding .inv-passes__note { font-size: 1.14rem; }

@@ -1,0 +1,81 @@
+/* TEMPLATE — graduation_chalk, version 1 · "Pizarrón".
+ *
+ * The last day of school: a green board in its wooden frame, doodles, and the
+ * name written by a stick of chalk.
+ *
+ * CONTRAST (on #24413A / #1C342E): chalk 10 / 12, muted 7.6 / 9, yellow 8.4 / 10.
+ * TEXT OVER PHOTOGRAPHS: none. MOTION: once each. */
+@font-face { font-family: 'Cabin Sketch'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/CabinSketch-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Patrick Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/PatrickHand-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-graduation-chalk {
+    --inv-bg: #24413A;
+    --inv-surface: #1C342E;
+    --inv-ink: #F7F4EA;
+    --inv-muted: #D3DCCB;
+    --inv-accent: #FFB9A6;
+    --inv-accent-ink: #FFE08A;
+    --inv-line: rgba(247, 244, 234, 0.5);
+    --tpl-dust: radial-gradient(ellipse 60% 9% at 22% 12%, rgba(240, 248, 238, 0.1), transparent), radial-gradient(ellipse 55% 7% at 82% 38%, rgba(240, 248, 238, 0.09), transparent), radial-gradient(ellipse 70% 8% at 30% 71%, rgba(240, 248, 238, 0.09), transparent), radial-gradient(ellipse 50% 6% at 80% 92%, rgba(240, 248, 238, 0.08), transparent);
+    --inv-font-display: 'Cabin Sketch', 'Chalkboard SE', 'Comic Sans MS', cursive;
+    --inv-font-body: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+}
+.tpl-graduation-chalk .inv-invitation, .tpl-graduation-chalk.inv-invitation { font-size: 1.32rem; line-height: 1.42; }
+
+/* ── Hero: the board on the wall ────────────────────────────────────────── */
+.tpl-graduation-chalk .inv-hero { display: grid; align-content: center; justify-items: center; padding: 1.4rem 1rem 3.2rem; border: 0.85rem solid #8A5A33; border-bottom-width: 1.15rem; border-image: linear-gradient(135deg, #A87144, #7C4F2B 45%, #9A663C 70%, #6B4323) 1; background: var(--tpl-dust), var(--inv-bg); box-shadow: inset 0 0 0 3px rgba(10, 24, 20, 0.55), inset 0 6px 24px rgba(5, 18, 14, 0.5); }
+.tpl-graduation-chalk .inv-hero__media { position: relative; width: min(88%, 20rem, 37svh); aspect-ratio: 4 / 5; }
+.tpl-graduation-chalk .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
+.tpl-graduation-chalk .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -22.8%; bottom: auto; clip-path: inset(16% 0 13.7%); }
+.tpl-graduation-chalk .inv-hero__veil { position: absolute; inset: -4%; background: url('marco-gis.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-hero__content { position: relative; z-index: 2; width: 100%; padding-top: 1.7rem; text-align: center; }
+.tpl-graduation-chalk .inv-hero__eyebrow { font-size: 1.42rem; line-height: 1.2; color: var(--inv-accent); text-wrap: balance; }
+.tpl-graduation-chalk .inv-hero .inv-hero__names { position: relative; width: fit-content; max-width: 100%; margin: 0.2rem auto 0; font-weight: 700; font-size: clamp(2.6rem, 14vw, 5rem); line-height: 0.98; text-wrap: balance; }
+.tpl-graduation-chalk .inv-hero__names::after { content: ""; position: absolute; left: 0; top: 18%; width: 3.6rem; height: 3.6rem; background: url('gis.svg') center / contain no-repeat; visibility: hidden; }
+.tpl-graduation-chalk .inv-hero .inv-hero__detail { margin-top: 0.5rem; font-size: 1.42rem; line-height: 1.2; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-graduation-chalk .inv-hero__flourish { display: block; width: 11rem; height: 0.95rem; margin: 0.7rem auto 0.6rem; background: url('raya.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-hero__date { font-size: 1.38rem; line-height: 1.3; }
+.tpl-graduation-chalk .inv-hero__place { color: var(--inv-muted); line-height: 1.3; }
+/* Chalk and eraser on the ledge. */
+.tpl-graduation-chalk .inv-hero::after { content: ""; position: absolute; right: 1rem; bottom: 0; width: 9rem; height: 1.2rem; background: url('gises.svg') center bottom / contain no-repeat; }
+
+/* ── Sections: the rest of the board ────────────────────────────────────── */
+.tpl-graduation-chalk .inv-section p { text-wrap: pretty; }
+.tpl-graduation-chalk .inv-section { background: var(--tpl-dust); }
+.tpl-graduation-chalk .inv-heading { font-weight: 700; font-size: clamp(2.3rem, 10.6vw, 3.4rem); line-height: 1; letter-spacing: 0; text-transform: none; text-wrap: balance; }
+.tpl-graduation-chalk .inv-rule { width: 10rem; height: 0.9rem; margin: 0.6rem auto 1.3rem; opacity: 1; background: url('raya.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-message__body { font-size: 1.42rem; text-wrap: pretty; }
+.tpl-graduation-chalk .inv-message__hosts { margin-top: 1.4rem; color: var(--inv-accent); }
+.tpl-graduation-chalk .inv-message .inv-section__inner::before { content: ""; display: block; height: 7.5rem; margin-bottom: 1rem; background: url('garabatos-1.svg') center / contain no-repeat; }
+.tpl-graduation-chalk .inv-countdown { gap: 0.6rem; }
+.tpl-graduation-chalk .inv-countdown__value { display: grid; place-items: center; aspect-ratio: 1; max-width: 7rem; margin: 0 auto; background: url('casilla.svg') center / 100% 100% no-repeat; font-weight: 700; font-size: clamp(1.6rem, 8.1vw, 2.9rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-graduation-chalk .inv-countdown__label { margin-top: 0.4rem; font-size: 1.15rem; font-weight: 400; }
+.tpl-graduation-chalk .inv-countdown__done { font-family: var(--inv-font-display); font-weight: 700; font-size: 2.4rem; color: var(--inv-accent-ink); }
+.tpl-graduation-chalk .inv-place__when { color: var(--inv-accent-ink); }
+.tpl-graduation-chalk .inv-place__venue, .tpl-graduation-chalk .inv-dress__title { font-family: var(--inv-font-display); font-weight: 700; font-size: clamp(1.7rem, 7.8vw, 2.2rem); line-height: 1.1; text-wrap: balance; }
+.tpl-graduation-chalk .inv-section--reception { padding-top: 1rem; }
+/* A list to tick off. */
+.tpl-graduation-chalk .inv-dress__guideline { padding-left: 2.2rem; }
+.tpl-graduation-chalk .inv-dress__guideline::before { width: 1.45rem; height: 1.45rem; top: 0.1em; background: url('casilla.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-interlude { width: calc(100% - 2.6rem); margin: 1rem auto; border: 0.6rem solid #FBF8EE; rotate: -1deg; box-shadow: 0 8px 18px rgba(5, 18, 14, 0.5); }
+.tpl-graduation-chalk .inv-gallery { gap: 1.3rem; padding: 0.3rem; }
+.tpl-graduation-chalk .inv-gallery__item { overflow: visible; background: none; rotate: -1.4deg; }
+.tpl-graduation-chalk .inv-gallery__item:nth-child(even) { rotate: 1.4deg; }
+.tpl-graduation-chalk .inv-gallery__item::after { content: ""; position: absolute; inset: -5%; background: url('marco-gis.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-gallery__item > .inv-framed { height: 100%; }
+.tpl-graduation-chalk .inv-gifts-section .inv-section__inner::before { content: ""; display: block; height: 8rem; margin-bottom: 0.8rem; background: url('garabatos-2.svg') center / contain no-repeat; }
+.tpl-graduation-chalk .inv-passes .inv-section__inner { padding: 2.2rem 1.6rem; background: url('marco-gis.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-chalk .inv-passes__code-value { border: 2px dashed var(--inv-accent-ink); }
+.tpl-graduation-chalk .inv-btn { border-width: 2px; border-radius: 14px 9px 16px 8px; font-size: 1.28rem; font-weight: 400; letter-spacing: 0; }
+.tpl-graduation-chalk .inv-btn--ghost { background: rgba(255, 255, 255, 0.04); }
+.tpl-graduation-chalk .inv-section .inv-closing__signature { margin-top: 1.1rem; font-family: var(--inv-font-display); font-weight: 700; font-size: clamp(2.5rem, 12vw, 3.8rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-graduation-chalk .inv-closing { padding-bottom: 6.5rem; position: relative; border-bottom: 1.15rem solid #8A5A33; }
+.tpl-graduation-chalk .inv-closing__flourish { position: absolute; left: 50%; bottom: 0; width: 14rem; height: 1.85rem; margin-left: -7rem; background: url('gises.svg') center bottom / contain no-repeat; }
+
+/* ── Motion: the chalk writes the name ──────────────────────────────────── */
+.tpl-graduation-chalk.inv-motion .inv-hero__name { clip-path: inset(-10% 100% -20% 0); }
+.tpl-graduation-chalk.inv-started .inv-hero__name { clip-path: inset(-10% -4% -20% 0); transition: clip-path 1.5s 0.35s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+.tpl-graduation-chalk.inv-started.inv-motion .inv-hero__names::after { animation: graduation-chalk-write 1.5s 0.35s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+@keyframes graduation-chalk-write { 0% { visibility: visible; left: 0; transform: translateY(0); } 12%, 36%, 60%, 84% { transform: translateY(26%) rotate(-7deg); } 24%, 48%, 72% { transform: translateY(-14%) rotate(5deg); } 100% { visibility: visible; left: 96%; transform: translateY(0); } }
+.tpl-graduation-chalk.inv-motion .inv-hero__detail, .tpl-graduation-chalk.inv-motion .inv-hero__flourish, .tpl-graduation-chalk.inv-motion .inv-hero__date, .tpl-graduation-chalk.inv-motion .inv-hero__place { opacity: 0; transition: opacity 0.6s 1.7s ease; }
+.tpl-graduation-chalk.inv-started .inv-hero__detail, .tpl-graduation-chalk.inv-started .inv-hero__flourish, .tpl-graduation-chalk.inv-started .inv-hero__date, .tpl-graduation-chalk.inv-started .inv-hero__place { opacity: 1; }
+.tpl-graduation-chalk.inv-motion { --inv-reveal-from: none; }

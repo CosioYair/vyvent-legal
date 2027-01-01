@@ -1,0 +1,98 @@
+/* TEMPLATE — graduation_diploma, version 1 · "Diploma".
+ *
+ * A degree certificate: parchment, security-print guilloche, blackletter, an
+ * oval portrait and a gold foil seal. The guest unties the scroll first.
+ *
+ * CONTRAST (on #FBF5E4 / #F0E5C8): ink 15 / 13, muted 6.9 / 6, crimson 7.7 / 6.7.
+ * Gold only decorates. TEXT OVER PHOTOGRAPHS: none. MOTION: once each. */
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/GrenzeGotisch-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/GrenzeGotisch-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Old Standard TT'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/OldStandardTT-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Old Standard TT'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/OldStandardTT-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Old Standard TT'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/OldStandardTT-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Old Standard TT'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/OldStandardTT-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Old Standard TT'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../assets/fonts/OldStandardTT-i400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root.tpl-graduation-diploma {
+    --inv-bg: #FBF5E4;
+    --inv-surface: #F0E5C8;
+    --inv-ink: #2A2117;
+    --inv-muted: #62533C;
+    --inv-accent: #C9972F;
+    --inv-accent-ink: #93182A;
+    --inv-line: rgba(47, 93, 74, 0.4);
+    --tpl-green: #2F5D4A;
+    --inv-font-display: 'Grenze Gotisch', 'Old English Text MT', serif;
+    --inv-font-body: 'Old Standard TT', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-graduation-diploma .inv-invitation, .tpl-graduation-diploma.inv-invitation { font-size: 1.22rem; line-height: 1.5; }
+
+/* ── Hero: the certificate itself ───────────────────────────────────────── */
+.tpl-graduation-diploma .inv-hero { display: grid; align-content: center; justify-items: center; padding: 4.2rem 2.6rem 3.4rem; background: radial-gradient(ellipse at 50% 40%, #FFFBF0, #F5EAD0); }
+.tpl-graduation-diploma .inv-hero::before { content: ""; position: absolute; inset: 0.45rem; border: 2.5rem solid transparent; border-image: url('marco.svg') 60 round; pointer-events: none; }
+.tpl-graduation-diploma .inv-hero__media { position: relative; width: min(58%, 13.5rem, 29svh); aspect-ratio: 4 / 5; }
+.tpl-graduation-diploma .inv-hero__media::before { content: ""; position: absolute; left: 50%; top: 50%; width: 168%; aspect-ratio: 1; transform: translate(-50%, -50%); background: url('roseta.svg') center / contain no-repeat; opacity: 0.5; }
+.tpl-graduation-diploma .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; border-radius: 50%; }
+.tpl-graduation-diploma .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -23.2%; bottom: auto; clip-path: inset(16.33% 0 13.36% round 50% / 35.15%); border-radius: 0; }
+.tpl-graduation-diploma .inv-hero__veil { position: absolute; inset: -0.55rem; border: 0.3rem solid #C9972F; border-radius: 50%; box-shadow: inset 0 0 0 0.25rem #FBF5E4, 0 0 0 1px #7F5B14, 0 6px 16px rgba(60, 40, 10, 0.25); }
+.tpl-graduation-diploma .inv-hero__content { position: relative; z-index: 2; width: 100%; margin-top: 2.9rem; text-align: center; }
+.tpl-graduation-diploma .inv-hero__eyebrow { font-style: italic; font-size: 1.16rem; line-height: 1.3; color: var(--inv-muted); text-wrap: balance; }
+.tpl-graduation-diploma .inv-hero .inv-hero__names { margin-top: 0.5rem; font-weight: 600; font-size: clamp(2.7rem, 13.4vw, 4.6rem); line-height: 0.92; text-wrap: balance; }
+.tpl-graduation-diploma .inv-hero .inv-hero__detail { margin-top: 0.8rem; font-size: 1.28rem; font-weight: 700; line-height: 1.25; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-graduation-diploma .inv-hero__flourish { display: block; width: 9rem; height: 1px; margin: 1rem auto 0.8rem; background: linear-gradient(90deg, transparent, var(--tpl-green) 20% 80%, transparent); }
+.tpl-graduation-diploma .inv-hero__date { padding-inline: 0.6rem; font-size: 1.16rem; text-wrap: balance; }
+.tpl-graduation-diploma .inv-hero__place { font-size: 1.14rem; color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-graduation-diploma .inv-section p { text-wrap: pretty; }
+.tpl-graduation-diploma .inv-heading { font-weight: 600; font-size: clamp(2.5rem, 11vw, 3.4rem); line-height: 1; letter-spacing: 0; text-transform: none; color: var(--tpl-green); text-wrap: balance; }
+.tpl-graduation-diploma .inv-rule { width: 11rem; height: 2.6rem; margin: 0.7rem auto 1.1rem; opacity: 1; background: url('roseta.svg') center / 2.6rem no-repeat, linear-gradient(90deg, transparent, var(--tpl-green)) 0 50% / 4rem 1px no-repeat, linear-gradient(270deg, transparent, var(--tpl-green)) 100% 50% / 4rem 1px no-repeat; }
+.tpl-graduation-diploma .inv-message__body { font-size: 1.3rem; text-wrap: pretty; }
+.tpl-graduation-diploma .inv-message__hosts { margin-top: 1.6rem; font-style: italic; color: var(--inv-muted); }
+.tpl-graduation-diploma .inv-countdown-section, .tpl-graduation-diploma .inv-dress { background: var(--inv-surface); }
+/* Each figure is signed on its line, like the foot of a degree. */
+.tpl-graduation-diploma .inv-countdown { gap: 0.8rem; }
+.tpl-graduation-diploma .inv-countdown__value { padding-bottom: 0.1rem; border-bottom: 1.5px solid var(--inv-ink); font-weight: 600; font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-graduation-diploma .inv-countdown__label { padding-top: 0.35rem; font-size: 1.02rem; font-weight: 400; font-style: italic; color: var(--inv-muted); }
+.tpl-graduation-diploma .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.6rem; line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-graduation-diploma .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-graduation-diploma .inv-place__venue, .tpl-graduation-diploma .inv-dress__title { font-size: 1.6rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.tpl-graduation-diploma .inv-place__note, .tpl-graduation-diploma .inv-passes__note { font-style: italic; }
+.tpl-graduation-diploma .inv-section--reception { padding-top: 0.5rem; }
+.tpl-graduation-diploma .inv-dress__guideline::before { width: 0.55rem; height: 0.55rem; top: 0.55em; left: 0.2rem; background: var(--inv-accent-ink); transform: rotate(45deg); }
+.tpl-graduation-diploma .inv-interlude { width: calc(100% - 3rem); margin: 1rem auto 1.4rem; border: 5px solid #FFFBF0; outline: 1.5px solid var(--tpl-green); outline-offset: 0; box-shadow: 0 0 0 6px #FBF5E4, 0 0 0 7px var(--tpl-green); overflow: hidden; }
+.tpl-graduation-diploma .inv-gallery { gap: 1rem; }
+.tpl-graduation-diploma .inv-gallery__item { border: 5px solid #FFFBF0; outline: 1.5px solid var(--tpl-green); }
+.tpl-graduation-diploma .inv-passes .inv-section__inner { padding: 1rem 0.7rem 1.3rem; border: 2.2rem solid transparent; border-image: url('marco.svg') 60 fill round; background: radial-gradient(ellipse at 50% 40%, #FFFBF0, #F5EAD0); }
+.tpl-graduation-diploma .inv-passes__code-value { border: 1.5px solid var(--inv-accent-ink); }
+.tpl-graduation-diploma .inv-btn { border-width: 1.5px; border-radius: 3px; font-size: 1.14rem; font-weight: 700; letter-spacing: 0; }
+.tpl-graduation-diploma .inv-closing { padding-bottom: 14.5rem; position: relative; }
+.tpl-graduation-diploma .inv-section .inv-closing__signature { margin-top: 1.4rem; font-family: var(--inv-font-display); font-weight: 600; font-size: clamp(2.4rem, 11vw, 3.2rem); line-height: 1.05; color: var(--inv-accent-ink); }
+.tpl-graduation-diploma .inv-closing__flourish { position: absolute; left: 50%; bottom: 2.4rem; width: 8.2rem; height: 10.7rem; margin-left: -4.1rem; background: url('sello.svg') center / contain no-repeat; filter: drop-shadow(0 5px 7px rgba(60, 40, 10, 0.28)); }
+
+/* ── The scroll: two rollers held shut by one ribbon ────────────────────── */
+.tpl-graduation-diploma .inv-envelope { background: radial-gradient(circle at 50% 46%, #3E735C, #1B3B2F 78%); }
+.tpl-graduation-diploma .inv-envelope p { color: #FBF3DC; }
+.tpl-graduation-diploma .inv-envelope__names { font-weight: 600; line-height: 1; text-wrap: balance; }
+.tpl-graduation-diploma .inv-envelope__hint { font-size: 1.25rem; font-style: italic; }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__back { left: 6%; right: 6%; top: 47%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 20, 14, 0.6), transparent); }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__letter { left: 4.5%; right: 4.5%; top: 0; bottom: 0; border: 1.7rem solid transparent; border-image: url('marco.svg') 60 fill round; background: url('roseta.svg') center / 11rem no-repeat, linear-gradient(#EBDCB6, #FFFBF0 16% 84%, #EBDCB6); clip-path: inset(50% 0); }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__pocket, .tpl-graduation-diploma .inv-envelope__button > .inv-envelope__flap { left: 0; right: 0; top: 50%; height: 19%; margin-top: -9.5%; background: url('rollo.svg') center / 100% 100% no-repeat; }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__pocket { filter: brightness(0.86); }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__flap { z-index: 1; }
+.tpl-graduation-diploma .inv-envelope__button > .inv-envelope__seal { z-index: 2; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; margin: -31% 0 0 -31%; display: grid; place-items: center; background: url('mono.svg') center / contain no-repeat; filter: drop-shadow(0 6px 6px rgba(20, 10, 0, 0.35)); transition: transform 0.2s ease; }
+.tpl-graduation-diploma .inv-envelope__button:active .inv-envelope__seal { transform: scale(0.95); }
+.tpl-graduation-diploma .inv-envelope__initial { font-family: var(--inv-font-display); font-weight: 600; font-size: 2.6rem; line-height: 1; color: #6B420A; text-shadow: 0 1px 0 #FFF1BF; }
+.tpl-graduation-diploma .is-opening .inv-envelope__seal { animation: graduation-diploma-untie 0.75s cubic-bezier(0.5, 0, 0.8, 0.5) forwards; }
+.tpl-graduation-diploma .is-opening .inv-envelope__flap { animation: graduation-diploma-up 1.35s 0.5s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+.tpl-graduation-diploma .is-opening .inv-envelope__pocket { animation: graduation-diploma-down 1.35s 0.5s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+.tpl-graduation-diploma .is-opening .inv-envelope__letter { animation: graduation-diploma-unroll 1.35s 0.5s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+@keyframes graduation-diploma-untie { 22% { transform: scale(1.08) rotate(-4deg); opacity: 1; } 100% { transform: translateY(150%) rotate(24deg); opacity: 0; } }
+@keyframes graduation-diploma-up { to { transform: translateY(-262%); } }
+@keyframes graduation-diploma-down { to { transform: translateY(262%); filter: none; } }
+@keyframes graduation-diploma-unroll { to { clip-path: inset(0); } }
+
+.tpl-graduation-diploma.inv-motion .inv-hero__media, .tpl-graduation-diploma.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-graduation-diploma.inv-started .inv-hero__media, .tpl-graduation-diploma.inv-started .inv-hero__content > * { opacity: 1; transform: none; }
+.tpl-graduation-diploma.inv-started .inv-hero__content > * { transition-delay: 0.25s; }
+.tpl-graduation-diploma.inv-started .inv-hero__content > .inv-hero__flourish ~ * { transition-delay: 0.5s; }
+@media (min-width: 40em) { .tpl-graduation-diploma .inv-hero { padding-inline: 5rem; } .tpl-graduation-diploma .inv-interlude { width: calc(100% - 5rem); } }
