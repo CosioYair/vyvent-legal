@@ -40,7 +40,7 @@ const packageCard = (p) => `
                     <div class="pack__facts">
                         <p class="pack__price">${pesos(p.price)} <small>MXN por evento</small></p>
                         <p class="pack__tag">${p.tagline}</p>
-                        <ul>${p.includes.map((x) => `<li>${ICON.check}<span><strong>${x.title}</strong>${x.detail}</span></li>`).join('')}</ul>
+                        <ul>${[{ title: `Hasta ${p.guests} invitados`, detail: 'Confirman sin instalar nada' }, ...p.includes].map((x) => `<li>${ICON.check}<span><strong>${x.title}</strong>${x.detail}</span></li>`).join('')}</ul>
                     </div>
                 </li>`;
 const packages = `<ul class="packs">${PACKAGES.map(packageCard).join('')}
