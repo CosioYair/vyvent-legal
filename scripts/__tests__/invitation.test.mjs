@@ -4266,7 +4266,7 @@ describe('the shared template contract', () => {
      * each other in CI, so each pins the digest of its own copy: if the two
      * ever disagree, one of them is stale and this is where it shows. */
     const CONTRACT_SHA256 =
-        '20c3c4d218d4ce5f0dcfdcfc49933eaefb6ebf31fe9f956b608b73415636beb5';
+        'c9e662942a9fc008224b1b40604a35f070a28d2b38396490aff6d9e4faaff63d';
 
     test('is the copy both repositories agreed on', () => {
         const normalized = CONTRACT_RAW.replace(/\r\n/g, '\n');

@@ -185,6 +185,78 @@
       "assetDir": "quince-tiara"
     },
     {
+      "id": "birthday_pinata_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_pinata",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Piñata",
+      "assetDir": "birthday-pinata"
+    },
+    {
+      "id": "birthday_gift_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_gift",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Regalo",
+      "assetDir": "birthday-gift"
+    },
+    {
+      "id": "birthday_cinema_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_cinema",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Función especial",
+      "assetDir": "birthday-cinema"
+    },
+    {
+      "id": "birthday_rocket_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_rocket",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Cohete",
+      "assetDir": "birthday-rocket"
+    },
+    {
+      "id": "birthday_number_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_number",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "El número",
+      "assetDir": "birthday-number"
+    },
+    {
+      "id": "birthday_neon_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_neon",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Neón",
+      "assetDir": "birthday-neon"
+    },
+    {
+      "id": "birthday_dino_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_dino",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Dinosaurios",
+      "assetDir": "birthday-dino"
+    },
+    {
+      "id": "birthday_vinyl_v1",
+      "categoryKey": "birthday",
+      "templateKey": "birthday_vinyl",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Vinilo",
+      "assetDir": "birthday-vinyl"
+    },
+    {
       "id": "carne_asada_loteria_v1",
       "categoryKey": "carne_asada",
       "templateKey": "carne_asada_loteria",

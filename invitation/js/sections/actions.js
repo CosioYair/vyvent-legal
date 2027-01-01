@@ -16,9 +16,9 @@
  * whole section is, so no empty block ever reaches the page. There is never a
  * button that looks live and does nothing.
  */
-import { el } from '../dom.js?v=20261231d';
-import { buildIcs, icsDataUrl, icsFileName } from '../calendar.js?v=20261231d';
-import { section } from './shell.js?v=20261231d';
+import { el } from '../dom.js?v=20261231e';
+import { buildIcs, icsDataUrl, icsFileName } from '../calendar.js?v=20261231e';
+import { section } from './shell.js?v=20261231e';
 
 /** A reception that runs late is the real end of the day; otherwise assume 5 h. */
 const DEFAULT_DURATION_MS = 5 * 60 * 60 * 1000;
