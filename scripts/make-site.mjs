@@ -69,6 +69,14 @@ const DOOR = [
   ['Un pase, una entrada', 'Si alguien presenta un código ya usado o de otro evento, el escáner avisa al momento.'],
   ['Sabes quién llegó y a qué hora', 'Cada ingreso queda registrado, también el de cada acompañante. Y cierras la puerta de un escáner cuando quieras.'],
 ];
+/** What the scanner of the page reads, in order: the answers are the real ones (`check-in/js/ui.js`). */
+const SCANS = [
+  { name: 'Mariana López', tone: 'ok', title: 'Acceso registrado', detail: 'Mesa 4, pase 1 de 3', time: '7:42', count: 87 },
+  { name: 'Diego Rentería', tone: 'ok', title: 'Acceso registrado', detail: 'Mesa 2, pase 1 de 1', time: '7:43', count: 88 },
+  { name: 'Mariana López', tone: 'used', title: 'Pase ya utilizado', detail: 'Registrado a las 7:42 p.m.', count: 88 },
+  { name: 'Carla Núñez', tone: 'ok', title: 'Acceso registrado', detail: 'Mesa 7, pase 2 de 2', time: '7:44', count: 89 },
+  { name: 'Pase de otra fiesta', tone: 'no', title: 'Otro evento', detail: 'Este pase pertenece a otro evento.', count: 89 },
+];
 const HOME_TITLE = 'Orbiventt | Invitaciones digitales y todo tu evento en un solo lugar';
 const HOME_TEXT = 'Invitaciones digitales que se abren con un toque, confirmaciones, pases con QR, itinerario y las fotos de todos. Para tu boda, XV años, cumpleaños o carne asada. Descárgala gratis para iPhone y Android.';
 const first = kinds.find((k) => k.key === 'quince') ?? kinds[0];
@@ -137,9 +145,19 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                     <li>${ICON.check}<div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}
                 </ul>
             </div>
-            <div class="door__scans" role="img" aria-label="Ejemplo del escáner: el pase de Mariana López queda registrado a las 7:42; el segundo intento avisa que ya se usó">
-                <div class="scan scan--ok" data-reveal><strong>Acceso registrado</strong><span>Mariana López</span><small>Mesa 4, pase 1 de 3</small></div>
-                <div class="scan scan--used" data-reveal><strong>Pase ya utilizado</strong><span>Mariana López</span><small>Registrado a las 7:42 p.m.</small></div>
+            <div class="door__demo" id="door">
+                <div class="phone">
+                    <div class="phone__screen scanner">
+                        <p class="scanner__bar">Entrada principal<b><span id="door-count">${SCANS[0].count}</span> adentro</b></p>
+                        <div class="scanner__view" aria-hidden="true">
+                            <div class="pass"><strong id="door-pass">${SCANS[0].name}</strong><img src="${QR_FILE}" width="132" height="132" alt=""></div>
+                            <span class="scanner__frame"></span><span class="scanner__beam"></span>
+                        </div>
+                        <div class="scanner__result" id="door-result" data-tone="${SCANS[0].tone}" role="status"><strong>${SCANS[0].title}</strong><span>${SCANS[0].name}</span><small>${SCANS[0].detail}</small></div>
+                        <ol class="scanner__last" id="door-last" aria-label="Últimos ingresos"><li><span>${SCANS[0].name}</span><small>${SCANS[0].time}</small></li><li><span>Sofía Herrera</span><small>7:41</small></li><li><span>Luis Ortega</span><small>7:39</small></li></ol>
+                    </div>
+                </div>
+                <button type="button" class="btn secondary" id="door-next">Escanear otro pase</button>
             </div>
         </section>
 
@@ -201,9 +219,26 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
         </section>
 
         <section class="also">
-            <article data-reveal><h2>¿Buscas plan?</h2><p>Descubre eventos públicos cerca de ti, en lista o en el mapa, y entérate de quién va.</p></article>
-            <article data-reveal><h2>¿Trabajas en eventos?</h2><p>Música, foto, banquete o salón: arma tu perfil de proveedor y enseña tu portafolio a quien está organizando.</p></article>
-            <article data-reveal><h2>Gana seguidores</h2><p>Con tus eventos o con tus servicios, la gente te sigue. Publicas un evento nuevo y les llega el aviso, sin avisar uno por uno.</p></article>
+            <article data-gesture>
+                <div class="scene scene--map" aria-hidden="true">
+                    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><path d="M-10 128C60 96 96 150 168 118S276 62 334 84M58-8C76 52 40 96 84 190M214-8c-16 60 34 92 18 198M-10 42c84 22 150-18 344 10" fill="none" stroke="#fff" stroke-width="11"/><path d="M250 128h86v60h-86zM-8 148h64v40H-8z" fill="#CFE8D2"/></svg>
+                    <span class="pin"><img src="assets/site/plan-concierto.webp" width="200" height="200" alt="" loading="lazy"></span><span class="pin"><img src="assets/site/plan-brindis.webp" width="200" height="200" alt="" loading="lazy"></span><span class="pin"><img src="assets/site/plan-tacos.webp" width="200" height="200" alt="" loading="lazy"></span>
+                </div>
+                <h2>¿Buscas plan?</h2><p>Descubre eventos públicos cerca de ti, en lista o en el mapa, y entérate de quién va.</p>
+            </article>
+            <article data-gesture>
+                <div class="scene scene--work" aria-hidden="true">
+                    <img src="assets/site/obra-flores.webp" width="240" height="300" alt="" loading="lazy"><img src="assets/site/obra-vinilos.webp" width="240" height="300" alt="" loading="lazy"><img src="assets/site/obra-mesa.webp" width="240" height="300" alt="" loading="lazy">
+                </div>
+                <h2>¿Trabajas en eventos?</h2><p>Música, foto, banquete o salón: arma tu perfil de proveedor y enseña tu portafolio a quien está organizando.</p>
+            </article>
+            <article data-gesture>
+                <div class="scene scene--fans" aria-hidden="true">
+                    <ul><li>MR</li><li>JL</li><li>AC</li><li>+</li></ul>
+                    <div class="notice">${ICON.bell}<div><strong>Diego publicó un evento</strong><span>Noche de vinilos y café</span></div></div>
+                </div>
+                <h2>Gana seguidores</h2><p>Con tus eventos o con tus servicios, la gente te sigue. Publicas un evento nuevo y les llega el aviso.</p>
+            </article>
         </section>
 
         <section class="get" id="descargar">
@@ -214,6 +249,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
         </section>
         ${footer}
     </main>
+    ${data('scans', SCANS)}
     ${data('designs', kinds.map((k) => ({ slug: k.slug, key: k.key, designs: k.designs.map((t) => ({ id: t.id, label: t.label, ground: ground(t), ...people[t.id] })) })))}
     <script type="module" src="${v('assets/site/site.js')}"></script>
     <script type="module" src="${v('assets/site/home.js')}"></script>

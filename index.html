@@ -28,10 +28,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" as="image" href="assets/site/app-detalle.webp" type="image/webp">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orbiventt.com/#organization","name":"Orbiventt","url":"https://orbiventt.com/","email":"contact@orbiventt.com","logo":{"@type":"ImageObject","@id":"https://orbiventt.com/#logo","url":"https://orbiventt.com/assets/orbiventt-logo.png"}},{"@type":"WebSite","@id":"https://orbiventt.com/#website","url":"https://orbiventt.com/","name":"Orbiventt","inLanguage":"es-MX","publisher":{"@id":"https://orbiventt.com/#organization"}},{"@type":["SoftwareApplication","MobileApplication"],"@id":"https://orbiventt.com/#app","name":"Orbiventt","url":"https://orbiventt.com/","description":"Invitaciones digitales que se abren con un toque, confirmaciones, pases con QR, itinerario y las fotos de todos. Para tu boda, XV años, cumpleaños o carne asada. Descárgala gratis para iPhone y Android.","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS","inLanguage":"es-MX","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"},"image":"https://orbiventt.com/assets/favicon.png","installUrl":["https://play.google.com/store/apps/details?id=com.vyvent.mobile","https://apps.apple.com/mx/app/orbiventt/id6788249586"],"publisher":{"@id":"https://orbiventt.com/#organization"}}]}</script>
-    <link rel="stylesheet" href="assets/css/tokens.css?v=20270101d">
-    <link rel="stylesheet" href="assets/css/site.css?v=20270101d">
-    <link rel="stylesheet" href="assets/css/shell.css?v=20270101d">
-    <link rel="stylesheet" href="assets/css/home.css?v=20270101d">
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20270101e">
+    <link rel="stylesheet" href="assets/css/site.css?v=20270101e">
+    <link rel="stylesheet" href="assets/css/shell.css?v=20270101e">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270101e">
 </head>
 <body class="has-shell page-home">
     <nav class="tabs" aria-label="Principal">
@@ -101,9 +101,19 @@
                     <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Sabes quién llegó y a qué hora</h3><p>Cada ingreso queda registrado, también el de cada acompañante. Y cierras la puerta de un escáner cuando quieras.</p></div></li>
                 </ul>
             </div>
-            <div class="door__scans" role="img" aria-label="Ejemplo del escáner: el pase de Mariana López queda registrado a las 7:42; el segundo intento avisa que ya se usó">
-                <div class="scan scan--ok" data-reveal><strong>Acceso registrado</strong><span>Mariana López</span><small>Mesa 4, pase 1 de 3</small></div>
-                <div class="scan scan--used" data-reveal><strong>Pase ya utilizado</strong><span>Mariana López</span><small>Registrado a las 7:42 p.m.</small></div>
+            <div class="door__demo" id="door">
+                <div class="phone">
+                    <div class="phone__screen scanner">
+                        <p class="scanner__bar">Entrada principal<b><span id="door-count">87</span> adentro</b></p>
+                        <div class="scanner__view" aria-hidden="true">
+                            <div class="pass"><strong id="door-pass">Mariana López</strong><img src="assets/site/qr.svg" width="132" height="132" alt=""></div>
+                            <span class="scanner__frame"></span><span class="scanner__beam"></span>
+                        </div>
+                        <div class="scanner__result" id="door-result" data-tone="ok" role="status"><strong>Acceso registrado</strong><span>Mariana López</span><small>Mesa 4, pase 1 de 3</small></div>
+                        <ol class="scanner__last" id="door-last" aria-label="Últimos ingresos"><li><span>Mariana López</span><small>7:42</small></li><li><span>Sofía Herrera</span><small>7:41</small></li><li><span>Luis Ortega</span><small>7:39</small></li></ol>
+                    </div>
+                </div>
+                <button type="button" class="btn secondary" id="door-next">Escanear otro pase</button>
             </div>
         </section>
 
@@ -212,9 +222,26 @@
         </section>
 
         <section class="also">
-            <article data-reveal><h2>¿Buscas plan?</h2><p>Descubre eventos públicos cerca de ti, en lista o en el mapa, y entérate de quién va.</p></article>
-            <article data-reveal><h2>¿Trabajas en eventos?</h2><p>Música, foto, banquete o salón: arma tu perfil de proveedor y enseña tu portafolio a quien está organizando.</p></article>
-            <article data-reveal><h2>Gana seguidores</h2><p>Con tus eventos o con tus servicios, la gente te sigue. Publicas un evento nuevo y les llega el aviso, sin avisar uno por uno.</p></article>
+            <article data-gesture>
+                <div class="scene scene--map" aria-hidden="true">
+                    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><path d="M-10 128C60 96 96 150 168 118S276 62 334 84M58-8C76 52 40 96 84 190M214-8c-16 60 34 92 18 198M-10 42c84 22 150-18 344 10" fill="none" stroke="#fff" stroke-width="11"/><path d="M250 128h86v60h-86zM-8 148h64v40H-8z" fill="#CFE8D2"/></svg>
+                    <span class="pin"><img src="assets/site/plan-concierto.webp" width="200" height="200" alt="" loading="lazy"></span><span class="pin"><img src="assets/site/plan-brindis.webp" width="200" height="200" alt="" loading="lazy"></span><span class="pin"><img src="assets/site/plan-tacos.webp" width="200" height="200" alt="" loading="lazy"></span>
+                </div>
+                <h2>¿Buscas plan?</h2><p>Descubre eventos públicos cerca de ti, en lista o en el mapa, y entérate de quién va.</p>
+            </article>
+            <article data-gesture>
+                <div class="scene scene--work" aria-hidden="true">
+                    <img src="assets/site/obra-flores.webp" width="240" height="300" alt="" loading="lazy"><img src="assets/site/obra-vinilos.webp" width="240" height="300" alt="" loading="lazy"><img src="assets/site/obra-mesa.webp" width="240" height="300" alt="" loading="lazy">
+                </div>
+                <h2>¿Trabajas en eventos?</h2><p>Música, foto, banquete o salón: arma tu perfil de proveedor y enseña tu portafolio a quien está organizando.</p>
+            </article>
+            <article data-gesture>
+                <div class="scene scene--fans" aria-hidden="true">
+                    <ul><li>MR</li><li>JL</li><li>AC</li><li>+</li></ul>
+                    <div class="notice"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.2a6 6 0 0 1 12 0c0 5 2 6.3 2 6.3H4s2-1.3 2-6.3Z"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0"/></svg><div><strong>Diego publicó un evento</strong><span>Noche de vinilos y café</span></div></div>
+                </div>
+                <h2>Gana seguidores</h2><p>Con tus eventos o con tus servicios, la gente te sigue. Publicas un evento nuevo y les llega el aviso.</p>
+            </article>
         </section>
 
         <section class="get" id="descargar">
@@ -238,8 +265,9 @@
             <p>&copy; 2026 Orbiventt. Todos los derechos reservados.</p>
         </footer>
     </main>
+    <script type="application/json" id="scans">[{"name":"Mariana López","tone":"ok","title":"Acceso registrado","detail":"Mesa 4, pase 1 de 3","time":"7:42","count":87},{"name":"Diego Rentería","tone":"ok","title":"Acceso registrado","detail":"Mesa 2, pase 1 de 1","time":"7:43","count":88},{"name":"Mariana López","tone":"used","title":"Pase ya utilizado","detail":"Registrado a las 7:42 p.m.","count":88},{"name":"Carla Núñez","tone":"ok","title":"Acceso registrado","detail":"Mesa 7, pase 2 de 2","time":"7:44","count":89},{"name":"Pase de otra fiesta","tone":"no","title":"Otro evento","detail":"Este pase pertenece a otro evento.","count":89}]</script>
     <script type="application/json" id="designs">[{"slug":"boda","key":"wedding","designs":[{"id":"wedding_envelope_v1","label":"Sobre lacrado","ground":"#FAF4E8","name":"Mariana","partner":"Santiago"},{"id":"wedding_hacienda_v1","label":"Hacienda","ground":"#FFF7E8","name":"Ximena","partner":"Emiliano"},{"id":"wedding_cover_v1","label":"Portada","ground":"#FFFFFF","name":"Renata","partner":"Leonardo"},{"id":"wedding_celestial_v1","label":"Noche estelar","ground":"#0D1323","name":"Valeria Alejandra","partner":"Rodrigo Emiliano"},{"id":"wedding_botanical_v1","label":"Botánica","ground":"#FCFAF5","name":"Ximena Guadalupe","partner":"Sebastián Andrés"},{"id":"wedding_editorial_v1","label":"Editorial moderna","ground":"#FCFBF8","name":"Regina Montserrat","partner":"Maximiliano Andrés"},{"id":"wedding_classic_gold_v1","label":"Clásica elegante","ground":"#FDFBF6","name":"María Fernanda","partner":"Alejandro"},{"id":"wedding_romantic_v1","label":"Romántica","ground":"#FBF8F4","name":"Valentina","partner":"Mateo"}]},{"slug":"xv-anos","key":"quince","designs":[{"id":"quince_gala_v1","label":"Gran gala","ground":"#0B2F26","name":"Isabella"},{"id":"quince_monarch_v1","label":"Monarca","ground":"#FBF3E4","name":"Itzel Amaya"},{"id":"quince_musicbox_v1","label":"Cajita musical","ground":"#FFF6EE","name":"Luciana"},{"id":"quince_roses_v1","label":"Rosal","ground":"#FDF2EA","name":"Ana Lucía"},{"id":"quince_talavera_v1","label":"Talavera","ground":"#FCFBF5","name":"María José"},{"id":"quince_disco_v1","label":"Pista","ground":"#0D0A12","name":"Regina"},{"id":"quince_collage_v1","label":"Collage","ground":"#FFF9EC","name":"Camila"},{"id":"quince_tiara_v1","label":"Tiara","ground":"#FBF8F1","name":"Victoria"}]},{"slug":"cumpleanos","key":"birthday","designs":[{"id":"birthday_pinata_v1","label":"Piñata","ground":"#FFF6E6","name":"Santi"},{"id":"birthday_gift_v1","label":"Regalo","ground":"#FFF8EC","name":"Valentina"},{"id":"birthday_cinema_v1","label":"Función especial","ground":"#4A0B17","name":"Fernanda"},{"id":"birthday_rocket_v1","label":"Cohete","ground":"#14294A","name":"Leo"},{"id":"birthday_number_v1","label":"El número","ground":"#FFD52B","name":"Mateo"},{"id":"birthday_neon_v1","label":"Neón","ground":"#1B0D12","name":"Rodrigo"},{"id":"birthday_dino_v1","label":"Dinosaurios","ground":"#FFF6E0","name":"Emilia"},{"id":"birthday_vinyl_v1","label":"Vinilo","ground":"#F9EBCB","name":"Carolina"}]},{"slug":"carne-asada","key":"carne_asada","designs":[{"id":"carne_asada_loteria_v1","label":"Lotería","ground":"#FFF8E6","name":"Los Rivera"},{"id":"carne_asada_grill_v1","label":"La parrilla","ground":"#1B0E0A","name":"La asada de Beto"},{"id":"carne_asada_rotulo_v1","label":"Rótulo","ground":"#FFC629","name":"Taquiza en casa de Nacho"},{"id":"carne_asada_cooler_v1","label":"Hielera","ground":"#E9F7FC","name":"La Hielera de Toño"},{"id":"carne_asada_norte_v1","label":"Norteña","ground":"#FFDF9E","name":"Los Cantú Bojórquez"},{"id":"carne_asada_gingham_v1","label":"Mantel de cuadros","ground":"#FFFBF0","name":"Domingo con los abuelos"},{"id":"carne_asada_butcher_v1","label":"Papel de carnicero","ground":"#D9B384","name":"Parrillada en lo de Memo"},{"id":"carne_asada_match_v1","label":"Día de partido","ground":"#1C6331","name":"Asada y Clásico"}]},{"slug":"bautizo","key":"baptism","designs":[{"id":"baptism_stained_v1","label":"Vitral","ground":"#14132A","name":"Leonardo"},{"id":"baptism_shell_v1","label":"Concha","ground":"#F2F9F6","name":"Marina"},{"id":"baptism_embroidery_v1","label":"Bordado","ground":"#FBF7EE","name":"Lucía"},{"id":"baptism_dove_v1","label":"Paloma","ground":"#FBFCFC","name":"Emilia"},{"id":"baptism_filigree_v1","label":"Filigrana","ground":"#F3F5F3","name":"Inés"},{"id":"baptism_olive_v1","label":"Olivo","ground":"#FBF8EF","name":"Julián"},{"id":"baptism_cloud_v1","label":"Nubes","ground":"#FFFAF6","name":"Gael"},{"id":"baptism_linen_v1","label":"Lino","ground":"#F1ECE2","name":"Tomás"}]},{"slug":"primera-comunion","key":"communion","designs":[{"id":"communion_missal_v1","label":"Misal","ground":"#FBF4E3","name":"Jimena"},{"id":"communion_altarpiece_v1","label":"Retablo","ground":"#FBF1DC","name":"Leonardo"},{"id":"communion_candle_v1","label":"Cirio","ground":"#1A110B","name":"Mateo"},{"id":"communion_radiance_v1","label":"Resplandor","ground":"#FBF6EA","name":"Ana Lucía"},{"id":"communion_crayon_v1","label":"Crayón","ground":"#FFFDF6","name":"Nicolás"},{"id":"communion_lilies_v1","label":"Azucenas","ground":"#F8F6E9","name":"Renata"},{"id":"communion_arch_v1","label":"Capilla blanca","ground":"#F7F1E6","name":"Emilio"},{"id":"communion_rosary_v1","label":"Rosario","ground":"#F1E9DF","name":"Regina"}]},{"slug":"graduacion","key":"graduation","designs":[{"id":"graduation_varsity_v1","label":"Generación","ground":"#FAF1DC","name":"Regina"},{"id":"graduation_diploma_v1","label":"Diploma","ground":"#FBF5E4","name":"Ana Sofía Cárdenas"},{"id":"graduation_laurel_v1","label":"Laurel","ground":"#0F3325","name":"Dra. Valentina Robles"},{"id":"graduation_caps_v1","label":"Birretes","ground":"#FFF3DC","name":"Emilio"},{"id":"graduation_boarding_v1","label":"Pase de abordar","ground":"#FFF8E9","name":"Diego Armenta"},{"id":"graduation_newspaper_v1","label":"Primera plana","ground":"#F6F1E5","name":"Paulina Arriaga"},{"id":"graduation_blueprint_v1","label":"Plano","ground":"#0F4078","name":"Julián Tovar"},{"id":"graduation_chalk_v1","label":"Pizarrón","ground":"#24413A","name":"Maestra Lupita"}]},{"slug":"baby-shower","key":"baby_shower","designs":[{"id":"baby_shower_balloon_v1","label":"Globo","ground":"#FFF8EA","name":"Mariana y Diego"},{"id":"baby_shower_popup_v1","label":"Cuento","ground":"#FFF6E4","name":"Lucía"},{"id":"baby_shower_stork_v1","label":"Cigüeña","ground":"#FBF3E2","name":"Emilia"},{"id":"baby_shower_moon_v1","label":"Luna","ground":"#14263B","name":"Noah"},{"id":"baby_shower_citrus_v1","label":"Limonada","ground":"#FFFBEC","name":"Renata"},{"id":"baby_shower_clothesline_v1","label":"Tendedero","ground":"#FBF6EA","name":"Paula y Andrés"},{"id":"baby_shower_forest_v1","label":"Bosque","ground":"#FBF5E4","name":"Julián"},{"id":"baby_shower_mobile_v1","label":"Móvil","ground":"#F6F0E4","name":"Leo"}]}]</script>
-    <script type="module" src="assets/site/site.js?v=20270101d"></script>
-    <script type="module" src="assets/site/home.js?v=20270101d"></script>
+    <script type="module" src="assets/site/site.js?v=20270101e"></script>
+    <script type="module" src="assets/site/home.js?v=20270101e"></script>
 </body>
 </html>

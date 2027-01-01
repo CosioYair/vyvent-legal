@@ -19,6 +19,7 @@ export const ICON = {
   list: line('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17.5" r="1"/>'),
   seat: line('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4"/>'),
   photo: line('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.8-4.2 3.4 2.8 3-2.6 4.8 4"/>'),
+  bell: line('<path d="M6 10.2a6 6 0 0 1 12 0c0 5 2 6.3 2 6.3H4s2-1.3 2-6.3Z"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0"/>'),
   check: line('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 18),
   arrow: line('<path d="M5 12h14M13 6l6 6-6 6"/>', 18),
 };

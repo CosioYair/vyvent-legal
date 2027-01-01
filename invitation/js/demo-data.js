@@ -19,13 +19,13 @@
  * send to your guests?
  */
 
-import quince from './demo/quince.js?v=20270101d';
-import birthday from './demo/birthday.js?v=20270101d';
-import carneAsada from './demo/carne_asada.js?v=20270101d';
-import baptism from './demo/baptism.js?v=20270101d';
-import communion from './demo/communion.js?v=20270101d';
-import graduation from './demo/graduation.js?v=20270101d';
-import babyShower from './demo/baby_shower.js?v=20270101d';
+import quince from './demo/quince.js?v=20270101e';
+import birthday from './demo/birthday.js?v=20270101e';
+import carneAsada from './demo/carne_asada.js?v=20270101e';
+import baptism from './demo/baptism.js?v=20270101e';
+import communion from './demo/communion.js?v=20270101e';
+import graduation from './demo/graduation.js?v=20270101e';
+import babyShower from './demo/baby_shower.js?v=20270101e';
 
 /** Demo configurations, keyed by registry identifier. Null-prototype: a lookup
  *  can never reach an inherited member. */

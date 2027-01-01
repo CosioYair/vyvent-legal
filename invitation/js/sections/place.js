@@ -7,9 +7,9 @@
  * or path. When no usable target exists the button is simply absent — there is
  * no dead control.
  */
-import { el } from '../dom.js?v=20270101d';
-import { formatLongDate, formatTime } from '../config.js?v=20270101d';
-import { section, timeEl, externalButton } from './shell.js?v=20270101d';
+import { el } from '../dom.js?v=20270101e';
+import { formatLongDate, formatTime } from '../config.js?v=20270101e';
+import { section, timeEl, externalButton } from './shell.js?v=20270101e';
 
 export function renderPlace(id, heading, data, ctx) {
     if (!data) return null;

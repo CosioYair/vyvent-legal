@@ -14,7 +14,7 @@
  * spaces are different, and a provider's code left where `rsvp/` looks for one
  * would open that page on "invitation not available".
  */
-import { normalizeCode, parseFragment, stripAddressBar } from '../../rsvp/js/session.js?v=20270101d';
+import { normalizeCode, parseFragment, stripAddressBar } from '../../rsvp/js/session.js?v=20270101e';
 
 export var CODE_KEY = 'orb.provider.code';
 export var CARD_KEY = 'orb.providerCard.v1';

@@ -45,6 +45,52 @@ phone.addEventListener('touchend', (event) => {
 }, { passive: true });
 phone.addEventListener('click', () => show((at + 1) % buttons.length));
 
+// ── The door ────────────────────────────────────────────────────────────────
+// It reads two passes by itself when it is seen, and one more with each touch.
+const scans = JSON.parse($('scans').textContent);
+const door = $('door').closest('.door');
+const result = $('door-result');
+const last = $('door-last');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+let turn = 0;
+let reading = false;
+async function scan() {
+    if (reading) return;
+    reading = true;
+    turn = (turn + 1) % scans.length;
+    const now = scans[turn];
+    door.classList.remove('is-read');
+    door.classList.add('is-reading');
+    $('door-pass').textContent = now.name;
+    if (!calm.matches) await wait(1050);
+    result.dataset.tone = now.tone;
+    [now.title, now.name, now.detail].forEach((words, i) => { result.children[i].textContent = words; });
+    $('door-count').textContent = String(now.count);
+    // A new round starts the list again: nobody enters twice.
+    if (turn === 0) last.replaceChildren();
+    if (now.time) {
+        const row = document.createElement('li');
+        const name = document.createElement('span'); name.textContent = now.name;
+        const time = document.createElement('small'); time.textContent = now.time;
+        row.className = 'is-new'; row.append(name, time);
+        last.prepend(row);
+        while (last.children.length > 4) last.lastElementChild.remove();
+    }
+    door.classList.remove('is-reading');
+    door.classList.add('is-read');
+    reading = false;
+}
+$('door-next').addEventListener('click', scan);
+if ('IntersectionObserver' in window && !calm.matches) {
+    const arrives = new IntersectionObserver(async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        arrives.disconnect();
+        for (let i = 0; i < 2; i += 1) { await wait(i ? 1700 : 500); await scan(); }
+    }, { threshold: 0.5 });
+    arrives.observe($('door'));
+}
+
 // ── With your name ──────────────────────────────────────────────────────────
 const kinds = JSON.parse($('designs').textContent);
 const ASK = {
