@@ -1,0 +1,102 @@
+/* TEMPLATE — birthday_neon, version 1 · "Neón".
+ *
+ * A bar sign on an old brick wall. It catches, flickers once and stays lit; the
+ * wall takes its colour. The photograph is lit by its own tube.
+ *
+ * SCOPE: every rule sits under `.tpl-birthday-neon`. CONTRAST on #1B0D12 / #2B161D:
+ * ink 17 / 15, muted 10 / 9, pink 9.5 / 8.6; on the lightest brick, 7 or more.
+ * TEXT OVER PHOTOGRAPHS: the name crosses the lower edge of the photograph over
+ * a veil that belongs to it. MOTION: once each, under `.inv-motion`. */
+@font-face { font-family: 'Grand Hotel'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/GrandHotel-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Grand Hotel'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/GrandHotel-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Outfit-400_700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Outfit-400_700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Figures of the age only: three times the size of the words beside them. */
+@font-face { font-family: 'Grand Hotel Age'; font-weight: 400; font-display: swap; size-adjust: 300%; ascent-override: 84%; descent-override: 8%; line-gap-override: 0%; src: url('../../assets/fonts/GrandHotel-400-latin.woff2') format('woff2'); unicode-range: U+0030-0039; }
+
+:root.tpl-birthday-neon {
+    --inv-bg: #1B0D12;
+    --inv-surface: #2B161D;
+    --inv-ink: #FFF1F4;
+    --inv-muted: #DDBEC8;
+    --inv-accent: #FF2E83;
+    --inv-accent-ink: #FF9BC2;
+    --inv-line: rgba(255, 155, 194, 0.35);
+    --tpl-pink: 0 0 0.02em #fff, 0 0 0.07em #FF2E83, 0 0 0.16em #FF2E83, 0 0 0.42em rgba(255, 46, 131, 0.75), 0 0 0.9em rgba(255, 46, 131, 0.4);
+    --tpl-cyan: 0 0 0.02em #fff, 0 0 0.07em #16D9EA, 0 0 0.16em #16D9EA, 0 0 0.42em rgba(22, 217, 234, 0.7), 0 0 0.9em rgba(22, 217, 234, 0.35);
+    --tpl-gold: 0 0 0.02em #fff, 0 0 0.07em #FFB52E, 0 0 0.16em #FFB52E, 0 0 0.42em rgba(255, 181, 46, 0.65);
+    --tpl-ring: 0 0 0 2px #FF2E83, 0 0 14px 3px rgba(255, 46, 131, 0.75), 0 0 46px 10px rgba(255, 46, 131, 0.35), inset 0 0 14px 3px rgba(255, 46, 131, 0.65);
+    --tpl-ring-cyan: 0 0 0 2px #16D9EA, 0 0 14px 3px rgba(22, 217, 234, 0.65), 0 0 46px 10px rgba(22, 217, 234, 0.25), inset 0 0 14px 3px rgba(22, 217, 234, 0.5);
+    --inv-font-display: 'Grand Hotel', 'Snell Roundhand', cursive;
+    --inv-font-body: 'Outfit', 'Segoe UI', Roboto, sans-serif;
+    color-scheme: dark;
+}
+:root.tpl-birthday-neon, :root.tpl-birthday-neon body { background: #1B0D12 url('wall.svg') 50% 0 / 330px; }
+.tpl-birthday-neon .inv-invitation, .tpl-birthday-neon.inv-invitation { font-size: 1.16rem; line-height: 1.5; font-synthesis: none; }
+
+/* ── Hero: the sign ─────────────────────────────────────────────────────── */
+/* The slot keeps the photograph's own 9:16 and covers the window, so a framed
+ * photograph and a plain one show the same part of it. */
+.tpl-birthday-neon .inv-hero__media { container-type: size; overflow: hidden; }
+.tpl-birthday-neon .inv-hero__art { position: absolute; left: 50%; top: var(--tpl-focus, 50%); width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); max-width: none; object-fit: cover; translate: -50% calc(-1 * var(--tpl-focus, 50%)); }
+.tpl-birthday-neon .inv-hero { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); grid-template-rows: auto minmax(17rem, 1fr) auto auto auto; column-gap: 1.1rem; padding: 1.5rem 1.4rem 1.9rem; }
+/* The light the tubes throw on the bricks, and the dark of the street. */
+.tpl-birthday-neon .inv-hero::before { content: ""; position: absolute; z-index: 0; inset: 0; background: radial-gradient(60% 34% at 32% 38%, rgba(255, 46, 131, 0.42), transparent), radial-gradient(44% 26% at 84% 30%, rgba(22, 217, 234, 0.32), transparent), radial-gradient(80% 26% at 50% 72%, rgba(255, 46, 131, 0.4), transparent); }
+.tpl-birthday-neon .inv-hero::after { content: ""; position: relative; z-index: 1; grid-area: 2 / 2; align-self: end; justify-self: center; width: min(100%, 9rem); aspect-ratio: 220 / 330; max-height: 24svh; margin-bottom: 5.4rem; background: url('glass.svg') center / contain no-repeat; }
+@media (max-height: 700px) { .tpl-birthday-neon .inv-hero::after { max-height: 18svh; margin-bottom: 4.4rem; } }
+.tpl-birthday-neon .inv-hero__media { --tpl-focus: 34%; position: relative; z-index: 1; grid-area: 2 / 1; min-height: 46svh; margin: 1.3rem 0 0 0.3rem; border-radius: 12rem; background: #2B161D; }
+.tpl-birthday-neon .inv-hero:has(.inv-hero__art[src*="hero-default"]) .inv-hero__media { --tpl-focus: 40%; }
+.tpl-birthday-neon .inv-hero__veil { position: absolute; inset: 0; border-radius: inherit; border: 5px solid #FFE3EE; background: linear-gradient(transparent 52%, rgba(27, 13, 18, 0.72) 82%); box-shadow: inset 0 0 0 2px #FF2E83, inset 0 0 18px 4px rgba(255, 46, 131, 0.7); }
+.tpl-birthday-neon .inv-hero__content { display: contents; }
+.tpl-birthday-neon .inv-hero__content > * { position: relative; z-index: 2; }
+/* The halo outside the tube: the photograph's own box clips what is inside. */
+.tpl-birthday-neon .inv-hero__flourish { grid-area: 2 / 1; z-index: 0 !important; margin: 1.3rem 0 0 0.3rem; border-radius: 12rem; box-shadow: 0 0 0 2px #FF2E83, 0 0 14px 4px rgba(255, 46, 131, 0.8), 0 0 60px 14px rgba(255, 46, 131, 0.42); }
+.tpl-birthday-neon .inv-hero .inv-hero__eyebrow { grid-area: 1 / 1 / 2 / 3; padding-right: 3rem; font-family: var(--inv-font-display); font-size: 1.9rem; line-height: 1.05; color: #FFF3D6; text-shadow: var(--tpl-gold); }
+.tpl-birthday-neon .inv-hero .inv-hero__detail { grid-area: 2 / 2; align-self: start; min-width: 0; margin-top: 1.6rem; text-align: center; font-family: 'Grand Hotel Age', var(--inv-font-display); font-size: clamp(1.9rem, 8.4vw, 2.8rem); line-height: normal; color: #E6FCFF; text-shadow: var(--tpl-cyan); overflow-wrap: anywhere; }
+.tpl-birthday-neon .inv-hero__names { grid-area: 3 / 1 / 4 / 3; justify-self: center; width: 94%; margin: -4.9rem 0 0; padding-bottom: 0.4rem; font-size: 6rem; line-height: 0.95; text-align: center; color: #FFE6F0; text-shadow: var(--tpl-pink); rotate: -6deg; }
+.tpl-birthday-neon .inv-hero .inv-hero__date { grid-area: 4 / 1 / 5 / 3; margin-top: 0.7rem; text-align: center; font-size: 1.24rem; font-weight: 600; }
+.tpl-birthday-neon .inv-hero__place { grid-area: 5 / 1 / 6 / 3; text-align: center; color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-birthday-neon .inv-section { background: radial-gradient(70% 16rem at 50% 4.5rem, rgba(255, 46, 131, 0.3), transparent), rgba(27, 13, 18, 0.62); }
+.tpl-birthday-neon .inv-section:nth-of-type(even) { background: radial-gradient(70% 16rem at 50% 4.5rem, rgba(22, 217, 234, 0.2), transparent), rgba(27, 13, 18, 0.8); }
+.tpl-birthday-neon .inv-heading { font-size: clamp(3rem, 14vw, 4.4rem); line-height: 1; letter-spacing: 0; text-transform: none; color: #FFE6F0; text-shadow: var(--tpl-pink); text-wrap: balance; }
+.tpl-birthday-neon .inv-section:nth-of-type(even) .inv-heading { color: #E6FCFF; text-shadow: var(--tpl-cyan); }
+.tpl-birthday-neon .inv-rule { width: 6rem; height: 4px; margin: 1.1rem auto 1.5rem; opacity: 1; border-radius: 4px; background: #FFF3D6; box-shadow: 0 0 0 1px #FFB52E, 0 0 9px 2px rgba(255, 181, 46, 0.75), 0 0 26px 5px rgba(255, 181, 46, 0.35); }
+.tpl-birthday-neon .inv-message__body { font-size: 1.36rem; line-height: 1.42; text-wrap: pretty; }
+.tpl-birthday-neon .inv-message__hosts { color: var(--inv-muted); }
+.tpl-birthday-neon .inv-countdown { gap: 0; }
+.tpl-birthday-neon .inv-countdown__value { font-size: clamp(3.4rem, 17vw, 5.4rem); line-height: 1; color: #FFF3D6; text-shadow: var(--tpl-gold); }
+.tpl-birthday-neon .inv-countdown__label { font-weight: 500; color: var(--inv-muted); }
+.tpl-birthday-neon .inv-countdown__done { font-family: var(--inv-font-display); font-size: 3rem; line-height: 1; }
+.tpl-birthday-neon .inv-place__when { font-weight: 600; text-wrap: balance; }
+.tpl-birthday-neon .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1.05; color: #FFF3D6; text-shadow: var(--tpl-gold); text-wrap: balance; }
+.tpl-birthday-neon .inv-dress__title { font-family: var(--inv-font-display); font-size: 2.3rem; line-height: 1.05; color: #FFF3D6; text-shadow: var(--tpl-gold); }
+.tpl-birthday-neon .inv-dress__guideline { padding-left: 2.2rem; }
+.tpl-birthday-neon .inv-dress__guideline::before { left: 0.25rem; top: 0.42em; width: 0.8rem; height: 0.8rem; border: 3px solid #FFE3EE; border-radius: 50%; box-shadow: 0 0 0 1px #FF2E83, 0 0 9px 2px rgba(255, 46, 131, 0.8); }
+.tpl-birthday-neon .inv-interlude { width: calc(100% - 2.8rem); margin: 0 auto; border: 5px solid #DDFBFF; border-radius: 1.4rem; box-shadow: var(--tpl-ring-cyan); margin-block: 1.6rem; }
+.tpl-birthday-neon .inv-gallery { gap: 1.7rem 1.4rem; }
+.tpl-birthday-neon .inv-gallery__item { border: 4px solid #FFE3EE; border-radius: 1.2rem; box-shadow: var(--tpl-ring); }
+.tpl-birthday-neon .inv-gallery__item:nth-child(4n + 2), .tpl-birthday-neon .inv-gallery__item:nth-child(4n + 3) { border-color: #DDFBFF; box-shadow: var(--tpl-ring-cyan); }
+.tpl-birthday-neon .inv-passes .inv-section__inner { padding: 2rem 1.2rem; border: 5px solid #FFE3EE; border-radius: 1.8rem; background: #1B0D12; box-shadow: var(--tpl-ring); }
+.tpl-birthday-neon .inv-passes__code-value { background: #2B161D; border-radius: 0.6rem; color: #FFF3D6; }
+.tpl-birthday-neon .inv-btn { min-height: 52px; border-width: 2px; font-size: 1.1rem; font-weight: 600; letter-spacing: 0; background: rgba(27, 13, 18, 0.7); box-shadow: 0 0 12px rgba(255, 46, 131, 0.45); }
+.tpl-birthday-neon .inv-btn--solid { background: #FF9BC2; color: #1B0D12; box-shadow: 0 0 22px 2px rgba(255, 46, 131, 0.7); }
+.tpl-birthday-neon .inv-closing { position: relative; padding-top: 9rem; padding-bottom: 5rem; }
+.tpl-birthday-neon .inv-closing__flourish { position: absolute; top: 2.4rem; left: 50%; width: 17rem; height: 5.1rem; margin-left: -9rem; background: url('arrow.svg') center / contain no-repeat; }
+.tpl-birthday-neon .inv-closing__signature { padding: 0.3rem 0; font-family: var(--inv-font-display); font-size: clamp(4rem, 21vw, 7rem); line-height: 1; color: #FFE6F0; text-shadow: var(--tpl-pink); rotate: -5deg; }
+.tpl-birthday-neon .inv-footer { background: rgba(27, 13, 18, 0.8); }
+
+/* ── Motion: it catches, flickers and stays ─────────────────────────────── */
+.tpl-birthday-neon.inv-motion .inv-hero::before { opacity: 0; }
+.tpl-birthday-neon.inv-motion .inv-hero__media, .tpl-birthday-neon.inv-motion .inv-hero::after, .tpl-birthday-neon.inv-motion .inv-hero__eyebrow, .tpl-birthday-neon.inv-motion .inv-hero__names, .tpl-birthday-neon.inv-motion .inv-hero__detail, .tpl-birthday-neon.inv-motion .inv-hero__flourish { filter: brightness(0.24) saturate(0.4); }
+.tpl-birthday-neon.inv-started .inv-hero::before { animation: birthday-neon-wall 2.3s 0.3s linear both; }
+.tpl-birthday-neon.inv-started .inv-hero__names { animation: birthday-neon-catch 2.3s 0.3s linear both; }
+.tpl-birthday-neon.inv-started .inv-hero__media, .tpl-birthday-neon.inv-started .inv-hero__flourish { animation: birthday-neon-catch 1.7s 0.9s linear both; }
+.tpl-birthday-neon.inv-started .inv-hero__detail { animation: birthday-neon-catch 1.5s 1.25s linear both; }
+.tpl-birthday-neon.inv-started .inv-hero::after { animation: birthday-neon-catch 1.5s 1.5s linear both; }
+.tpl-birthday-neon.inv-started .inv-hero__eyebrow { animation: birthday-neon-catch 1.2s 1.9s linear both; }
+@keyframes birthday-neon-catch { 0%, 9% { filter: brightness(0.24) saturate(0.4); } 10%, 14% { filter: brightness(1.15); } 15%, 30% { filter: brightness(0.24) saturate(0.4); } 31%, 35% { filter: brightness(0.8); } 36%, 41% { filter: brightness(0.3) saturate(0.5); } 42%, 58% { filter: brightness(1.1); } 59%, 63% { filter: brightness(0.5); } 64% { filter: brightness(1.35); } 100% { filter: none; } }
+@keyframes birthday-neon-wall { 0%, 9% { opacity: 0; } 10%, 14% { opacity: 0.8; } 15%, 30% { opacity: 0.05; } 31%, 35% { opacity: 0.5; } 36%, 41% { opacity: 0.1; } 42%, 58% { opacity: 0.85; } 59%, 63% { opacity: 0.3; } 64%, 100% { opacity: 1; } }
+
+@media (min-width: 40em) { .tpl-birthday-neon .inv-hero { padding-inline: 3rem; } }

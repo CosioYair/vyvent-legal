@@ -1,0 +1,112 @@
+/* TEMPLATE — birthday_rocket, version 1 · "Cohete".
+ *
+ * A toy rocket on its pad. One tap: it shakes, lights and leaves, and the smoke
+ * fills the page. In the sky, the photograph travels in the window.
+ *
+ * SCOPE: every rule sits under `.tpl-birthday-rocket`. CONTRAST on #14294A / #1D3A66:
+ * ink 13 / 10.2, muted 8.6 / 6.8, gold 8.7 / 6.9; navy on cream 13.
+ * TEXT OVER PHOTOGRAPHS: none. MOTION: once each, under `.inv-motion`. */
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Fredoka-400_700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Fredoka-400_700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-birthday-rocket {
+    --inv-bg: #14294A;
+    --inv-surface: #1D3A66;
+    --inv-ink: #FFF2D9;
+    --inv-muted: #C6D3E6;
+    --inv-accent: #F0583C;
+    --inv-accent-ink: #FFC24A;
+    --inv-line: rgba(255, 242, 217, 0.3);
+    --inv-font-display: 'Fredoka', 'Arial Rounded MT Bold', Verdana, sans-serif;
+    --inv-font-body: 'Fredoka', 'Arial Rounded MT Bold', Verdana, sans-serif;
+    color-scheme: dark;
+}
+:root.tpl-birthday-rocket, :root.tpl-birthday-rocket body { background: #14294A url('stars.svg') 50% 0 / 420px; }
+.tpl-birthday-rocket .inv-invitation, .tpl-birthday-rocket.inv-invitation { font-size: 1.16rem; line-height: 1.5; font-synthesis: none; }
+
+/* ── Hero: already above the clouds ─────────────────────────────────────── */
+.tpl-birthday-rocket .inv-hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(19rem, 1fr) auto auto; justify-items: center; padding: 1.5rem 1.25rem 1.7rem; text-align: center; background: url('comet.svg') 7% 40% / 5.6rem no-repeat, url('saturn.svg') calc(100% + 1.4rem) 47% / 9.4rem no-repeat, url('moon.svg') 5% 62% / 3.9rem no-repeat, linear-gradient(rgba(10, 22, 44, 0.75), rgba(42, 85, 131, 0.55) 75%); }
+.tpl-birthday-rocket .inv-hero__content { display: contents; }
+.tpl-birthday-rocket .inv-hero__eyebrow { grid-area: 1 / 1; padding: 0 2.6rem; font-size: 1.28rem; font-weight: 500; }
+.tpl-birthday-rocket .inv-hero__names { grid-area: 2 / 1; width: 84%; font-size: 5rem; font-weight: 700; line-height: 0.98; color: var(--inv-accent-ink); text-shadow: 0.035em 0.05em 0 #C93A20; }
+.tpl-birthday-rocket .inv-hero .inv-hero__detail { grid-area: 3 / 1; max-width: 100%; margin-top: 0.7rem; padding: 0.15rem 1.3rem; border-radius: 2rem; background: #C93A20; color: #fff; font-size: 1.45rem; font-weight: 600; line-height: 1.35; }
+.tpl-birthday-rocket .inv-hero__flourish { display: none; }
+.tpl-birthday-rocket .inv-hero__media { position: relative; z-index: 1; grid-area: 4 / 1; align-self: end; width: min(78%, 20rem, 33svh); aspect-ratio: 320 / 480; margin: 1rem 0 3.4rem; container-type: size; background: url('body.svg') center / contain no-repeat; }
+.tpl-birthday-rocket .inv-hero__media::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 92%; width: 42%; aspect-ratio: 160 / 300; margin-left: -21%; background: url('flame.svg') center / contain no-repeat; transform-origin: 50% 0; }
+/* The window: a round cut in the photograph's own 9:16. */
+.tpl-birthday-rocket .inv-hero__art { --f: 0.4; position: absolute; left: 50%; top: 44.6%; width: 52.5cqw; height: 93.33cqw; max-width: none; object-fit: cover; translate: -50% calc(var(--f) * -100%); clip-path: circle(26.25cqw at 50% calc(var(--f) * 100%)); }
+.tpl-birthday-rocket .inv-hero__art[src*="hero-default"] { --f: 0.475; }
+.tpl-birthday-rocket .inv-hero__veil { position: absolute; left: 50%; top: 44.6%; width: 52.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: linear-gradient(125deg, rgba(255, 255, 255, 0.42) 12%, transparent 12.5% 17%, rgba(255, 255, 255, 0.26) 17.5% 23%, transparent 23.5%); box-shadow: inset 0 0.35rem 0.9rem rgba(10, 22, 44, 0.55); }
+/* The clouds carry the date. */
+.tpl-birthday-rocket .inv-hero::after { content: ""; position: relative; z-index: 2; grid-area: 5 / 1 / 7 / 2; justify-self: stretch; margin: -4.6rem -1.25rem -1.8rem; background: linear-gradient(#FFF2D9, #FFF2D9) 0 9rem / 100% 100% no-repeat, url('smoke.svg') 50% 0 / 34rem 9.35rem repeat-x; clip-path: inset(3px 0 0); }
+.tpl-birthday-rocket .inv-hero__date, .tpl-birthday-rocket .inv-hero__place { position: relative; z-index: 3; color: #14294A; }
+.tpl-birthday-rocket .inv-hero .inv-hero__date { grid-area: 5 / 1; margin-top: 1.9rem; font-size: 1.26rem; font-weight: 600; }
+.tpl-birthday-rocket .inv-hero__place { grid-area: 6 / 1; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-birthday-rocket .inv-heading { font-weight: 700; font-size: clamp(2.2rem, 10vw, 3.3rem); line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-birthday-rocket .inv-rule { width: 4.4rem; height: 3rem; margin: 0.6rem auto 1.1rem; opacity: 1; background: url('comet.svg') center / contain no-repeat; }
+.tpl-birthday-rocket .inv-message { background: linear-gradient(#FFF2D9, #FBD3AE); color: #14294A; }
+.tpl-birthday-rocket .inv-message .inv-heading { color: #B5331A; }
+.tpl-birthday-rocket .inv-message__body { font-size: 1.32rem; text-wrap: pretty; }
+.tpl-birthday-rocket .inv-message__hosts { font-weight: 600; }
+/* The launch panel: four dials. */
+.tpl-birthday-rocket .inv-countdown__unit { display: grid; align-content: center; aspect-ratio: 1; border-radius: 50%; background: #0D1D38; box-shadow: inset 0 0 0 0.3rem #FFBE3D, inset 0 0 0 0.5rem #A8690F; }
+.tpl-birthday-rocket .inv-countdown__unit:nth-child(even) { box-shadow: inset 0 0 0 0.3rem #F0583C, inset 0 0 0 0.5rem #8F2412; }
+.tpl-birthday-rocket .inv-countdown { gap: 0.35rem; }
+.tpl-birthday-rocket .inv-countdown__value { font-weight: 600; font-size: clamp(1.45rem, 7.6vw, 2.7rem); line-height: 1; }
+.tpl-birthday-rocket .inv-countdown__label { font-size: clamp(0.66rem, 2.9vw, 0.95rem); font-weight: 500; line-height: 1.2; }
+.tpl-birthday-rocket .inv-countdown__done { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+.tpl-birthday-rocket .inv-place__when { font-weight: 600; text-wrap: balance; }
+.tpl-birthday-rocket .inv-place__venue { font-size: clamp(1.6rem, 7.2vw, 2.2rem); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.tpl-birthday-rocket .inv-section--ceremony { background: url('saturn.svg') calc(100% + 2.6rem) 1.6rem / 8.5rem no-repeat, var(--inv-surface); }
+.tpl-birthday-rocket .inv-section--reception { --inv-muted: #14294A; --inv-accent-ink: #14294A; background: url('moon.svg') -2.4rem calc(100% + 2.4rem) / 9rem no-repeat, #6CCBC2; color: #14294A; }
+.tpl-birthday-rocket .inv-dress { background: rgba(16, 33, 61, 0.82); }
+.tpl-birthday-rocket .inv-dress__title { font-size: 1.6rem; font-weight: 600; }
+.tpl-birthday-rocket .inv-dress__guideline { padding-left: 2.2rem; }
+.tpl-birthday-rocket .inv-dress__guideline::before { top: 0.16em; width: 1.25rem; height: 1.25rem; background: var(--inv-accent-ink); clip-path: polygon(50% 0, 63% 34%, 100% 36%, 71% 58%, 81% 95%, 50% 74%, 19% 95%, 29% 58%, 0 36%, 37% 34%); }
+.tpl-birthday-rocket .inv-interlude { width: calc(100% - 2rem); margin-inline: auto; border-radius: 2.2rem; box-shadow: 0 0 0 0.35rem #FFF2D9; margin-block: 0 2.4rem; }
+.tpl-birthday-rocket .inv-gallery { gap: 1.1rem; }
+/* Cabin windows. */
+.tpl-birthday-rocket .inv-gallery__item { border: 0.45rem solid #FFBE3D; border-radius: 3.2rem; }
+.tpl-birthday-rocket .inv-gallery__item:nth-child(4n + 2), .tpl-birthday-rocket .inv-gallery__item:nth-child(4n + 3) { border-color: #F0583C; }
+.tpl-birthday-rocket .inv-gifts-section { background: var(--inv-surface); }
+.tpl-birthday-rocket .inv-passes .inv-section__inner { padding: 1.9rem 1.2rem; border-radius: 2rem; background: #FFF2D9; color: #14294A; box-shadow: 0 0 0 0.4rem #F0583C; }
+.tpl-birthday-rocket .inv-passes { --inv-muted: #3E4F6B; }
+.tpl-birthday-rocket .inv-passes .inv-heading { color: #B5331A; }
+.tpl-birthday-rocket .inv-passes__code-value { background: #14294A; color: #FFF2D9; border-radius: 0.8rem; }
+.tpl-birthday-rocket .inv-passes .inv-btn--ghost { --inv-accent-ink: #14294A; }
+.tpl-birthday-rocket .inv-btn { min-height: 52px; border-width: 0.15rem; font-size: 1.12rem; font-weight: 600; letter-spacing: 0; }
+.tpl-birthday-rocket .inv-btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.tpl-birthday-rocket .inv-closing { position: relative; padding-bottom: 17rem; overflow: hidden; isolation: isolate; background: rgba(16, 33, 61, 0.82); }
+.tpl-birthday-rocket .inv-closing::after { content: ""; position: absolute; z-index: 1; inset: auto 0 -1px; height: 9.35rem; clip-path: inset(3px 0 0); background: url('smoke.svg') 50% 100% / 34rem 9.35rem repeat-x; }
+.tpl-birthday-rocket .inv-closing__signature { font-size: clamp(2.2rem, 10.5vw, 3.6rem); font-weight: 700; line-height: 1.05; color: var(--inv-accent-ink); }
+.tpl-birthday-rocket .inv-closing__flourish { position: absolute; z-index: -1; left: 50%; bottom: 5.4rem; width: 8rem; height: 12rem; margin-left: -4rem; background: url('body.svg') center / contain no-repeat; }
+.tpl-birthday-rocket .inv-footer { background: #FFF2D9; color: #14294A; }
+.tpl-birthday-rocket .inv-footer a { color: #14294A; }
+
+/* ── The launch ─────────────────────────────────────────────────────────── */
+.tpl-birthday-rocket .inv-envelope { overflow: hidden auto; align-content: safe start; padding-top: clamp(1rem, 7svh, 4.5rem); gap: clamp(0.5rem, 3svh, 1.6rem); background: url('saturn.svg') calc(100% + 1.6rem) 32% / 9.4rem no-repeat, url('moon.svg') 6% 46% / 4rem no-repeat, linear-gradient(rgba(10, 22, 44, 0.7), rgba(42, 85, 131, 0.75)), #14294A url('stars.svg') 50% 0 / 420px; }
+.tpl-birthday-rocket .inv-envelope .inv-envelope__names { font-weight: 700; font-size: clamp(2.6rem, min(15vw, 10svh), 4.8rem); color: var(--inv-accent-ink); text-shadow: 0.035em 0.05em 0 #C93A20; }
+.tpl-birthday-rocket .inv-envelope .inv-envelope__hint { order: 1; position: relative; z-index: 3; font-size: 1.25rem; font-weight: 500; }
+.tpl-birthday-rocket .inv-envelope__button { order: 2; width: min(76%, 18rem, 37svh); aspect-ratio: 320 / 480; margin-top: 0.4rem; }
+.tpl-birthday-rocket .inv-envelope__letter { left: 29%; top: 92%; width: 42%; aspect-ratio: 160 / 300; background: url('flame.svg') center / contain no-repeat; transform: scaleY(0); transform-origin: 50% 0; }
+.tpl-birthday-rocket .inv-envelope__pocket { inset: 0; background: url('body.svg') center / contain no-repeat; }
+.tpl-birthday-rocket .inv-envelope__button > .inv-envelope__seal { left: 50%; top: 44.6%; display: grid; place-items: center; width: 52.5%; aspect-ratio: 1; margin: -26.25% 0 0 -26.25%; border-radius: 50%; background: linear-gradient(125deg, rgba(255, 255, 255, 0.35) 12%, transparent 12.5% 17%, rgba(255, 255, 255, 0.2) 17.5% 23%, transparent 23.5%), #1D3A66; }
+.tpl-birthday-rocket .inv-envelope__initial { font-size: clamp(3rem, 21vw, 5.4rem); font-weight: 700; line-height: 1; color: var(--inv-accent-ink); }
+/* The pad and its smoke: one strip that swells until it is the whole page. */
+.tpl-birthday-rocket .inv-envelope__flap { z-index: 2; left: 50%; top: 96%; width: 68rem; height: 200svh; margin-left: -34rem; background: linear-gradient(#FFF2D9, #FFF2D9) 0 9rem / 100% 100% no-repeat, url('smoke.svg') 50% 0 / 34rem 9.35rem repeat-x; clip-path: inset(3px 0 0); }
+
+.tpl-birthday-rocket .is-opening .inv-envelope__button > .inv-envelope__pocket, .tpl-birthday-rocket .is-opening .inv-envelope__button > .inv-envelope__seal { animation: birthday-rocket-launch 1.75s ease-in both; }
+.tpl-birthday-rocket .is-opening .inv-envelope__letter { animation: birthday-rocket-flame 1.75s ease-in both; }
+.tpl-birthday-rocket .is-opening .inv-envelope__flap { animation: birthday-rocket-smoke 1.7s 0.45s ease-in-out both; }
+@keyframes birthday-rocket-launch { 0% { transform: none; } 6% { transform: translateX(-4px); } 12% { transform: translateX(5px); } 18% { transform: translateX(-5px); } 24% { transform: translateX(5px); } 30% { transform: translateX(-3px); } 36% { transform: translateY(0); } 100% { transform: translateY(-130svh); } }
+@keyframes birthday-rocket-flame { 0%, 10% { transform: scaleY(0); } 30% { transform: scaleY(0.7); } 36% { transform: translateY(0) scaleY(1); } 100% { transform: translateY(-130svh) scaleY(1.5); } }
+@keyframes birthday-rocket-smoke { 0% { transform: none; } 48% { transform: translateY(-15svh) scale(1.12); } 100% { transform: translateY(10svh); } }
+
+/* ── Motion: it arrives from below and settles over the clouds ──────────── */
+.tpl-birthday-rocket.inv-motion .inv-hero__media { transform: translateY(75svh); }
+.tpl-birthday-rocket.inv-started .inv-hero__media { transform: none; transition: transform 1.7s 0.35s cubic-bezier(0.15, 0.85, 0.25, 1); }
+.tpl-birthday-rocket.inv-motion .inv-hero__names, .tpl-birthday-rocket.inv-motion .inv-hero__detail { transform: scale(0.4); opacity: 0; }
+.tpl-birthday-rocket.inv-started .inv-hero__names, .tpl-birthday-rocket.inv-started .inv-hero__detail { transform: none; opacity: 1; transition: transform 0.8s 1.1s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.25s 1.1s ease; }
+.tpl-birthday-rocket.inv-started .inv-hero__detail { transition-delay: 1.35s; }

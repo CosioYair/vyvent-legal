@@ -1,0 +1,109 @@
+/* TEMPLATE — birthday_cinema, version 1 · "Función especial".
+ *
+ * Opening night: a deco marquee with the name in lights, the poster between
+ * two curtains, and a ticket with the date. The bulbs come on one after another.
+ *
+ * SCOPE: every rule sits under `.tpl-birthday-cinema`. CONTRAST on #4A0B17 / #37070F:
+ * ink 13 / 15, muted 9 / 10, gold 7.6 / 8.6; oxblood on cream 11.
+ * TEXT OVER PHOTOGRAPHS: none. MOTION: once each, under `.inv-motion`. */
+@font-face { font-family: 'Limelight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Limelight-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Limelight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Limelight-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Barlow-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Barlow-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Barlow-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Barlow-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@property --birthday-cinema-lit { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+:root.tpl-birthday-cinema {
+    --inv-bg: #4A0B17;
+    --inv-surface: #37070F;
+    --inv-ink: #FFF3D8;
+    --inv-muted: #EBCDB4;
+    --inv-accent: #E9B44C;
+    --inv-accent-ink: #F0BE5C;
+    --inv-line: rgba(233, 180, 76, 0.45);
+    --tpl-wine: #6B0F1F;
+    --tpl-cream: #FFF3D8;
+    --inv-font-display: 'Limelight', 'Broadway', Georgia, serif;
+    --inv-font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: dark;
+}
+.tpl-birthday-cinema .inv-invitation, .tpl-birthday-cinema.inv-invitation { font-size: 1.2rem; line-height: 1.48; font-synthesis: none; }
+
+/* ── Hero: the front of the house ───────────────────────────────────────── */
+.tpl-birthday-cinema .inv-hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(11rem, 1fr) auto auto; justify-items: center; padding: 1.2rem 1.25rem 1.6rem; text-align: center; }
+.tpl-birthday-cinema .inv-hero::before { content: ""; grid-area: 1 / 1 / 8 / 2; justify-self: stretch; margin: -1.2rem -1.25rem -1.6rem; background: url('curtain.svg') 50% 0 / 100% 100% no-repeat; }
+.tpl-birthday-cinema .inv-hero__content { display: contents; }
+.tpl-birthday-cinema .inv-hero__eyebrow { position: relative; z-index: 3; grid-area: 1 / 1; padding: 0 2.6rem; font-size: 1.32rem; font-weight: 600; color: var(--tpl-cream); }
+/* The deco crown, then the lightbox. */
+.tpl-birthday-cinema .inv-hero::after { content: ""; z-index: 1; grid-area: 2 / 1; width: min(88%, 24rem); aspect-ratio: 800 / 210; margin-top: 0.5rem; background: url('crown.svg') center / contain no-repeat; }
+.tpl-birthday-cinema .inv-hero__names { position: relative; z-index: 2; grid-area: 3 / 1; justify-self: stretch; margin: 0; padding: 0; border: solid transparent; border-width: 2.1rem 1.9rem 0.4rem; background: #37070F; background-origin: border-box; background-image: linear-gradient(#FFFBEF, #FFF0CB); background-size: calc(100% - 2.7rem) calc(100% - 1.3rem); background-position: 50% calc(100% + 0.06rem); background-repeat: no-repeat; border-radius: 0.5rem 0.5rem 0 0; font-size: 4rem; line-height: 1; color: #6B0F1F; }
+.tpl-birthday-cinema .inv-hero .inv-hero__detail { position: relative; z-index: 2; grid-area: 4 / 1; justify-self: stretch; margin: -3px 0 0; padding: 0 1.9rem 2rem; background: #37070F; background-image: linear-gradient(#FFF0CB, #FFE5AE); background-size: calc(100% - 2.7rem) calc(100% - 1.35rem); background-position: 50% 0; background-repeat: no-repeat; border-radius: 0 0 0.5rem 0.5rem; font-family: var(--inv-font-display); font-size: 2.5rem; line-height: 1.15; color: #3A0A12; }
+.tpl-birthday-cinema .inv-hero__names:not(:has(~ .inv-hero__detail)) { border-bottom-width: 2.2rem; background-size: calc(100% - 2.7rem) calc(100% - 2.7rem); background-position: 50% 50%; border-radius: 0.5rem; }
+/* `zoom` lets a long surname go under the 40 px floor of the fitter. */
+.tpl-birthday-cinema .inv-hero__name { zoom: 0.72; }
+/* The bulbs: sockets always there, light on top. */
+.tpl-birthday-cinema .inv-hero__flourish { position: relative; z-index: 3; display: block; grid-area: 3 / 1 / 5 / 2; align-self: stretch; justify-self: stretch; width: auto; height: auto; margin: 0; opacity: 1; border: 0; background: none; pointer-events: none; }
+.tpl-birthday-cinema .inv-hero__flourish > * { display: none; }
+.tpl-birthday-cinema .inv-hero__flourish::before, .tpl-birthday-cinema .inv-hero__flourish::after { content: ""; position: absolute; inset: 0; --b: radial-gradient(circle, #8A5A17 0 0.2rem, transparent 0.24rem); background: var(--b) 0 0 / 1.35rem 1.35rem round no-repeat, var(--b) 0 100% / 1.35rem 1.35rem round no-repeat, var(--b) 0 0 / 1.35rem 1.35rem no-repeat round, var(--b) 100% 0 / 1.35rem 1.35rem no-repeat round; }
+.tpl-birthday-cinema .inv-hero__flourish::after { --b: radial-gradient(circle, #FFFDF2 0 0.17rem, #FFD36B 0.25rem, rgba(255, 190, 70, 0.55) 0.32rem, rgba(255, 170, 50, 0) 0.66rem); -webkit-mask-image: conic-gradient(#000 var(--birthday-cinema-lit), transparent 0); mask-image: conic-gradient(#000 var(--birthday-cinema-lit), transparent 0); }
+/* The poster in its case. */
+.tpl-birthday-cinema .inv-hero__media { --tpl-focus: 30%; position: relative; z-index: 1; grid-area: 5 / 1; align-self: stretch; width: min(66%, 17rem); max-height: 24rem; margin-top: 0.9rem; border: 0.4rem solid #E9B44C; outline: 0.16rem solid #37070F; outline-offset: -0.56rem; box-shadow: 0 0 0 0.18rem #37070F, 0 0 0 0.3rem #B8842C, 0 1rem 2rem rgba(0, 0, 0, 0.55); }
+/* The slot keeps the photograph's own 9:16 and covers the window, so a framed
+ * photograph and a plain one show the same part of it. */
+.tpl-birthday-cinema .inv-hero__media { container-type: size; overflow: hidden; }
+.tpl-birthday-cinema .inv-hero__art { position: absolute; left: 50%; top: var(--tpl-focus, 50%); width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); max-width: none; object-fit: cover; translate: -50% calc(-1 * var(--tpl-focus, 50%)); }
+.tpl-birthday-cinema .inv-hero__art[src*="hero-default"] { --tpl-focus: 58%; }
+.tpl-birthday-cinema .inv-hero__veil { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 14%, transparent 14.5% 22%, rgba(255, 255, 255, 0.12) 22.5% 27%, transparent 27.5%); }
+/* The ticket: two halves and the line between them. */
+.tpl-birthday-cinema .inv-hero__date, .tpl-birthday-cinema .inv-hero__place { position: relative; z-index: 3; justify-self: center; width: min(100%, 22rem); margin: 0; background: linear-gradient(#FFF3D8, #FFE9BC); color: #3A0A12; }
+.tpl-birthday-cinema .inv-hero .inv-hero__date { grid-area: 6 / 1; margin-top: -1.7rem; padding: 0.85rem 1.1rem 0.6rem; font-size: clamp(1.12rem, 5.2vw, 1.26rem); font-weight: 600; line-height: 1.3; -webkit-mask: radial-gradient(circle at 0 100%, transparent 0.55rem, #000 0.58rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 0.55rem, #000 0.58rem) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 100%, transparent 0.55rem, #000 0.58rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 0.55rem, #000 0.58rem) 100% 0 / 51% 100% no-repeat; }
+.tpl-birthday-cinema .inv-hero__place { grid-area: 7 / 1; padding: 0.55rem 1.1rem 0.8rem; background: linear-gradient(90deg, #6B0F1F 58%, transparent 0) 50% 0 / 0.72rem 0.12rem repeat-x content-box, #FFE9BC; -webkit-mask: radial-gradient(circle at 0 0, transparent 0.55rem, #000 0.58rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 0.55rem, #000 0.58rem) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 0, transparent 0.55rem, #000 0.58rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 0.55rem, #000 0.58rem) 100% 0 / 51% 100% no-repeat; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-birthday-cinema .inv-heading { font-weight: 400; font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.08; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-birthday-cinema .inv-rule { width: 8.4rem; height: 2.8rem; margin: 0.7rem auto 1.2rem; opacity: 1; background: url('reel.svg') center / contain no-repeat; }
+.tpl-birthday-cinema .inv-message { background: var(--tpl-cream); color: #3A0A12; }
+.tpl-birthday-cinema .inv-message .inv-heading { color: #8C1A2A; }
+.tpl-birthday-cinema .inv-message__body { font-size: 1.36rem; text-wrap: pretty; }
+.tpl-birthday-cinema .inv-message__hosts { font-weight: 600; }
+/* The leader before the film: four frames with the sweep of the clock. */
+.tpl-birthday-cinema .inv-countdown-section { background: var(--inv-surface); }
+.tpl-birthday-cinema .inv-countdown { gap: 0.45rem; }
+.tpl-birthday-cinema .inv-countdown__unit { display: grid; align-content: center; aspect-ratio: 0.88; border-radius: 0.3rem; background: radial-gradient(circle at 50% 50%, #FFF3D8 1.95rem, #B8842C 2rem 2.1rem, transparent 2.15rem), linear-gradient(#8C1A2A, #8C1A2A) 50% 0 / 0.09rem 100% no-repeat, linear-gradient(#8C1A2A, #8C1A2A) 0 50% / 100% 0.09rem no-repeat, conic-gradient(#F3D79A 62%, #FFF3D8 0); color: #3A0A12; }
+.tpl-birthday-cinema .inv-countdown__value { font-size: clamp(1.4rem, 7.4vw, 2.5rem); line-height: 1; }
+.tpl-birthday-cinema .inv-countdown__label { font-weight: 600; font-size: clamp(0.72rem, 3vw, 0.98rem); line-height: 1.2; }
+.tpl-birthday-cinema .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.1rem; line-height: 1.15; }
+.tpl-birthday-cinema .inv-place__when { font-weight: 600; text-wrap: balance; }
+.tpl-birthday-cinema .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.7rem, 7.6vw, 2.4rem); line-height: 1.12; text-wrap: balance; }
+/* Two tickets, cut at the sides. */
+.tpl-birthday-cinema .inv-section--ceremony .inv-section__inner, .tpl-birthday-cinema .inv-section--reception .inv-section__inner, .tpl-birthday-cinema .inv-passes .inv-section__inner { --inv-muted: #5C3029; --inv-accent-ink: #8C1A2A; --inv-line: #8C1A2A; padding: 2.4rem 1.6rem; background: linear-gradient(#FFF3D8, #FFE9BC); color: #3A0A12; -webkit-mask: radial-gradient(circle at 0 50%, transparent 0.42rem, #000 0.46rem) 0 0 / 51% 1.25rem repeat-y, radial-gradient(circle at 100% 50%, transparent 0.42rem, #000 0.46rem) 100% 0 / 51% 1.25rem repeat-y; mask: radial-gradient(circle at 0 50%, transparent 0.42rem, #000 0.46rem) 0 0 / 51% 1.25rem repeat-y, radial-gradient(circle at 100% 50%, transparent 0.42rem, #000 0.46rem) 100% 0 / 51% 1.25rem repeat-y; }
+.tpl-birthday-cinema .inv-section--reception .inv-section__inner { background: linear-gradient(#F0BE5C, #E3A93F); --inv-muted: #3A0A12; --inv-accent-ink: #5A0F1C; }
+.tpl-birthday-cinema .inv-section--reception .inv-rule { filter: brightness(0.4) saturate(1.7); }
+.tpl-birthday-cinema .inv-section--ceremony { padding-bottom: 1.2rem; }
+.tpl-birthday-cinema .inv-section--reception { padding-top: 1.2rem; }
+.tpl-birthday-cinema .inv-dress { background: var(--inv-surface); }
+.tpl-birthday-cinema .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.75rem; line-height: 1.15; }
+.tpl-birthday-cinema .inv-dress__guideline { padding-left: 2.5rem; }
+.tpl-birthday-cinema .inv-dress__guideline::before { top: -0.02em; width: 1.7rem; height: 1.7rem; background: url('kernel.svg') center / contain no-repeat; }
+.tpl-birthday-cinema .inv-dress__guideline:nth-child(even)::before { transform: rotate(110deg); }
+/* A strip of film: the frames between two rows of holes. */
+.tpl-birthday-cinema .inv-interlude, .tpl-birthday-cinema .inv-gallery { --hole: linear-gradient(#EBCDB4, #EBCDB4); }
+.tpl-birthday-cinema .inv-interlude { padding-block: 1.7rem; background: radial-gradient(circle, transparent, transparent), repeating-linear-gradient(90deg, #EBCDB4 0 0.75rem, transparent 0 1.5rem) 0 0.5rem / 100% 0.65rem no-repeat, repeating-linear-gradient(90deg, #EBCDB4 0 0.75rem, transparent 0 1.5rem) 0 calc(100% - 0.5rem) / 100% 0.65rem no-repeat, #16040A; }
+.tpl-birthday-cinema .inv-gallery { gap: 0.5rem; padding: 0.6rem 1.7rem; background: repeating-linear-gradient(#EBCDB4 0 0.75rem, transparent 0 1.5rem) 0.5rem 0 / 0.65rem 100% no-repeat, repeating-linear-gradient(#EBCDB4 0 0.75rem, transparent 0 1.5rem) calc(100% - 0.5rem) 0 / 0.65rem 100% no-repeat, #16040A; }
+.tpl-birthday-cinema .inv-gallery__item { border-radius: 0.3rem; }
+.tpl-birthday-cinema .inv-gifts-section { background: var(--inv-surface); }
+.tpl-birthday-cinema .inv-passes .inv-heading { color: #8C1A2A; }
+.tpl-birthday-cinema .inv-passes__code-value { background: #6B0F1F; color: #FFF3D8; border-radius: 0.2rem; }
+.tpl-birthday-cinema .inv-btn { min-height: 52px; border-radius: 0.3rem; border-width: 0.12rem; font-size: 1.14rem; font-weight: 600; letter-spacing: 0; }
+.tpl-birthday-cinema .inv-closing { padding-top: 11rem; padding-bottom: 6rem; background: url('valance.svg') 50% 0 / 9rem auto repeat-x, radial-gradient(circle at 50% 62%, #7A1826, #2E060D 75%); }
+.tpl-birthday-cinema .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(2.6rem, 13vw, 4.6rem); line-height: 1.05; color: var(--tpl-cream); }
+
+/* ── Motion: the bulbs come on, one by one, all the way round ───────────── */
+.tpl-birthday-cinema.inv-motion .inv-hero__flourish::after { --birthday-cinema-lit: 0deg; }
+.tpl-birthday-cinema.inv-started .inv-hero__flourish::after { animation: birthday-cinema-lights 1.5s 0.3s cubic-bezier(0.4, 0.1, 0.4, 1) both; }
+@keyframes birthday-cinema-lights { from { --birthday-cinema-lit: 0deg; } to { --birthday-cinema-lit: 360deg; } }
+.tpl-birthday-cinema.inv-motion .inv-hero__names, .tpl-birthday-cinema.inv-motion .inv-hero__detail { filter: brightness(0.62); }
+.tpl-birthday-cinema.inv-started .inv-hero__names, .tpl-birthday-cinema.inv-started .inv-hero__detail { filter: none; transition: filter 0.4s 1.45s ease-out; }
+
+@media (min-width: 40em) { .tpl-birthday-cinema .inv-hero .inv-hero__detail, .tpl-birthday-cinema .inv-hero__flourish { justify-self: center; width: min(100%, 36rem); } .tpl-birthday-cinema .inv-hero__names { justify-self: center; width: min(100%, 36rem); } }

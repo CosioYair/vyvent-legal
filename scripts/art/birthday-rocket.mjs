@@ -1,0 +1,45 @@
+/* AUTHORING ONLY — Cohete: a toy rocket, printed planets, a lot of smoke. */
+import { save, defs, lin, rad, rng, n, polar, star, TAU } from './birthday-kit.mjs';
+
+const D = 'rocket'; const NIGHT = '#14294A'; const CREAM = '#FFF2D9'; const CORAL = '#F0583C'; const GOLD = '#FFBE3D'; const TEAL = '#3DB3A8';
+/* Body 320 x 480; the window is centred on 160,214 with radius 82. */
+const rocket = (p) => [defs(lin(p + 'b', [[0, '#FFFDF6'], [0.6, CREAM], [1, '#E3C79A']], 1, 0), lin(p + 'n', [[0, '#FF8468'], [0.55, CORAL], [1, '#B9331C']], 1, 0), lin(p + 'f', [[0, '#FFD36F'], [1, '#EE9A1C']], 1, 0)),
+    `<path d="M70 300C10 330 -4 400 8 456C30 424 62 410 92 408Z" fill="url(#${p}f)"/><path d="M250 300C310 330 324 400 312 456C290 424 258 410 228 408Z" fill="url(#${p}f)"/><path d="M250 300C310 330 324 400 312 456C304 400 286 350 246 330Z" fill="#B96A0C" opacity=".35"/>`,
+    '<path d="M112 414H208L222 452H98Z" fill="#3B4A63"/><path d="M104 436H216L222 452H98Z" fill="#232F45"/>',
+    `<path d="M160 4C226 54 274 138 268 238C264 316 242 376 218 418H102C78 376 56 316 52 238C46 138 94 54 160 4Z" fill="url(#${p}b)"/>`,
+    `<path d="M160 4C200 34 233 77 252 128Q160 92 68 128C87 77 120 34 160 4Z" fill="url(#${p}n)"/><path d="M66 134Q160 98 254 134" fill="none" stroke="${GOLD}" stroke-width="9"/>`,
+    `<path d="M74 350Q160 384 246 350L232 388Q160 414 88 388Z" fill="${CORAL}"/><path d="M160 366L166 379L180 380L169 389L173 402L160 395L147 402L151 389L140 380L154 379Z" fill="${CREAM}"/>`,
+    '<path d="M78 236C76 170 96 110 128 70" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>',
+    `<circle cx="160" cy="216" r="97" fill="#B07B2C" opacity=".3"/><circle cx="160" cy="214" r="95" fill="${GOLD}"/><circle cx="160" cy="214" r="84" fill="#1D3A66"/>`,
+    ...Array.from({ length: 12 }, (_, i) => { const [x, y] = polar(160, 214, 89.5, i * TAU / 12 + 0.26); return `<circle cx="${x}" cy="${y}" r="3.6" fill="#A8690F"/>`; })].join('');
+save(D, 'body.svg', 320, 480, rocket('r'));
+save(D, 'flame.svg', 160, 300, [defs(lin('a', [[0, CORAL], [1, '#F0583C', 0]]), lin('g', [[0, GOLD], [1, '#FFBE3D', 0.1]]), lin('w', [[0, '#fff'], [1, CREAM, 0.2]])), '<path d="M20 0H140C166 90 110 130 122 210Q104 190 98 230Q90 262 80 298Q70 262 62 230Q56 190 38 210C50 130 -6 90 20 0Z" fill="url(#a)"/><path d="M40 0H120C138 70 100 110 92 200Q84 180 80 220Q76 180 68 200C60 110 22 70 40 0Z" fill="url(#g)"/><path d="M58 0H102C110 44 88 80 80 140C72 80 50 44 58 0Z" fill="url(#w)"/>']);
+/** A puffy bank of smoke across `w`; `top` is the average crest. */
+function smoke(w, h, top, R, seed, fill, shade) {
+    const r = rng(seed); const k = Math.round(w / (R * 1.05)); let a = ''; let b = '';
+    for (let i = 0; i < k; i += 1) { const x = (i + 0.5) * (w / k); const q = R * (0.82 + r() * 0.42); const y = top + r() * R * 0.5 + R; for (const X of x < q ? [x, x + w] : x > w - q ? [x, x - w] : [x]) { a += `<circle cx="${n(X)}" cy="${n(y)}" r="${n(q)}" fill="${fill}"/>`; b += `<path d="M${n(X - q * 0.62)} ${n(y - q * 0.42)}A${n(q * 0.76)} ${n(q * 0.76)} 0 0 1 ${n(X + q * 0.1)} ${n(y - q * 0.75)}" fill="none" stroke="${shade}" stroke-width="${n(R * 0.07)}" stroke-linecap="round"/>`; } }
+    return `${a}<rect x="0" y="${n(top + R * 1.5)}" width="${w}" height="${n(h - top)}" fill="${fill}"/>${b}`;
+}
+save(D, 'smoke.svg', 800, 220, [smoke(800, 220, 6, 62, 5, '#F3A583', '#F7BFA5'), smoke(800, 220, 58, 56, 9, '#FBD3AE', '#FFE4C9'), smoke(800, 220, 112, 50, 14, CREAM, '#FFFFFF')]);
+/* Sky: stars in three sizes and shapes. */
+{ const r = rng(23); let o = ''; for (let i = 0; i < 90; i += 1) { const x = n(r() * 600); const y = n(((i * 0.618) % 1) * 600); const k = r(); o += k < 0.82 ? `<circle cx="${x}" cy="${y}" r="${n(0.9 + r() * 1.7)}" fill="${k < 0.2 ? GOLD : CREAM}" opacity="${n(0.4 + r() * 0.6)}"/>` : star(Math.min(585, Math.max(15, +x)), Math.min(585, Math.max(15, +y)), 9, 2.4, 4, 0, `fill="${k < 0.9 ? GOLD : CREAM}"`); } save(D, 'stars.svg', 600, 600, o); }
+const ringed = (x, y, R, id) => `${defs(`<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>`)}<g transform="rotate(-20 ${x} ${y})"><path d="M${n(x - R * 1.75)} ${y}A${n(R * 1.75)} ${n(R * 0.42)} 0 0 1 ${n(x + R * 1.75)} ${y}" fill="none" stroke="${GOLD}" stroke-width="${n(R * 0.17)}"/><g clip-path="url(#${id})"><circle cx="${x}" cy="${y}" r="${R}" fill="${CORAL}"/><path d="M${x - R} ${n(y - R * 0.5)}q${n(R * 0.5)} ${n(R * 0.2)} ${R} 0t${R} 0v${n(R * 0.26)}q${n(-R * 0.5)} ${n(R * 0.2)} ${-R} 0t${-R} 0ZM${x - R} ${n(y + R * 0.3)}q${n(R * 0.5)} ${n(R * 0.2)} ${R} 0t${R} 0v${n(R * 0.18)}q${n(-R * 0.5)} ${n(R * 0.2)} ${-R} 0t${-R} 0Z" fill="#FF8F70"/><circle cx="${n(x + R * 0.5)}" cy="${n(y + R * 0.3)}" r="${R}" fill="none" stroke="#8F2412" stroke-width="${n(R * 0.5)}" opacity=".2"/></g><path d="M${n(x - R * 1.75)} ${y}A${n(R * 1.75)} ${n(R * 0.42)} 0 0 0 ${n(x + R * 1.75)} ${y}" fill="none" stroke="${GOLD}" stroke-width="${n(R * 0.17)}"/></g>`;
+save(D, 'saturn.svg', 240, 200, ringed(120, 100, 60, 'c'));
+const moon = (x, y, R) => `<circle cx="${x}" cy="${y}" r="${R}" fill="${TEAL}"/><path d="M${n(x + R * 0.2)} ${n(y - R * 0.98)}A${R} ${R} 0 0 1 ${n(x + R * 0.2)} ${n(y + R * 0.98)}A${n(R * 1.3)} ${n(R * 1.3)} 0 0 0 ${n(x + R * 0.2)} ${n(y - R * 0.98)}Z" fill="#15695F" opacity=".45"/>${[[-0.35, -0.3, 0.2], [-0.1, 0.35, 0.26], [0.3, -0.1, 0.13], [-0.58, 0.2, 0.1]].map(([a, b, c]) => `<circle cx="${n(x + a * R)}" cy="${n(y + b * R)}" r="${n(c * R)}" fill="#23877D"/><path d="M${n(x + a * R - c * R * 0.8)} ${n(y + b * R + c * R * 0.55)}A${n(c * R)} ${n(c * R)} 0 0 0 ${n(x + a * R + c * R * 0.8)} ${n(y + b * R + c * R * 0.55)}" fill="none" stroke="#8FDDD5" stroke-width="${n(R * 0.05)}"/>`).join('')}`;
+save(D, 'moon.svg', 120, 120, moon(60, 60, 58));
+const comet = `<path d="M8 92L120 26" stroke="${GOLD}" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M34 100L124 44M40 58L112 20" stroke="${CREAM}" stroke-width="3" stroke-linecap="round" opacity=".45"/>${star(134, 22, 20, 9, 5, 0.2, `fill="${GOLD}"`)}`;
+save(D, 'comet.svg', 160, 110, comet);
+
+/* Default cover: the captain, a bear cub in a helmet. */
+{ const r = rng(41); let st = ''; for (let i = 0; i < 150; i += 1) { const x = n(r() * 1080); const y = n(((i * 0.618) % 1) * 1920); st += r() < 0.86 ? `<circle cx="${x}" cy="${y}" r="${n(1.6 + r() * 3)}" fill="${r() < 0.25 ? GOLD : CREAM}" opacity="${n(0.4 + r() * 0.6)}"/>` : star(x, y, 17, 4.6, 4, 0, `fill="${GOLD}"`); }
+    const FUR = '#B9713C'; const FD = '#8A4C22';
+    const bear = [`<path d="M250 1500C240 1300 330 1210 540 1210S840 1300 830 1500V1960H250Z" fill="${CREAM}"/><path d="M700 1236C800 1276 838 1370 830 1500V1960H740C760 1700 770 1400 700 1236Z" fill="#D9BC8C" opacity=".6"/>`,
+        `<rect x="440" y="1390" width="200" height="130" rx="22" fill="${CORAL}"/><circle cx="490" cy="1455" r="20" fill="${GOLD}"/><circle cx="542" cy="1455" r="20" fill="${TEAL}"/><rect x="576" y="1430" width="40" height="50" rx="8" fill="${CREAM}"/>`,
+        `<ellipse cx="540" cy="1232" rx="236" ry="58" fill="${GOLD}"/><ellipse cx="540" cy="1222" rx="200" ry="40" fill="#A8690F"/>`,
+        `<circle cx="540" cy="900" r="372" fill="#25477A"/>`, `<circle cx="352" cy="720" r="84" fill="${FUR}"/><circle cx="352" cy="720" r="46" fill="#F2B988"/><circle cx="728" cy="720" r="84" fill="${FUR}"/><circle cx="728" cy="720" r="46" fill="#F2B988"/>`,
+        `<path d="M540 660C720 660 806 790 800 930C794 1080 690 1160 540 1160S286 1080 280 930C274 790 360 660 540 660Z" fill="${FUR}"/>`, `<ellipse cx="540" cy="1010" rx="142" ry="112" fill="#F7D3A8"/>`,
+        `<path d="M492 950Q540 926 588 950Q590 990 540 1010Q490 990 492 950Z" fill="#3A1D0E"/><path d="M540 1008V1040M540 1040Q506 1078 470 1052M540 1040Q574 1078 610 1052" stroke="#3A1D0E" stroke-width="11" stroke-linecap="round" fill="none"/>`,
+        ...[[418, 880], [662, 880]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="35" fill="#2A150A"/><circle cx="${x + 12}" cy="${y - 12}" r="12" fill="#fff"/><circle cx="${x - 10}" cy="${y + 13}" r="6" fill="#fff"/>`), `<path d="M378 812Q414 790 448 808M702 812Q666 790 632 808" stroke="${FD}" stroke-width="12" stroke-linecap="round" fill="none"/>`,
+        '<circle cx="348" cy="968" r="40" fill="#F0583C" opacity=".45"/><circle cx="732" cy="968" r="40" fill="#F0583C" opacity=".45"/>',
+        `<circle cx="540" cy="900" r="372" fill="#BFE3F2" opacity=".12"/><circle cx="540" cy="900" r="380" fill="none" stroke="${CREAM}" stroke-width="30"/><circle cx="540" cy="900" r="398" fill="none" stroke="#C9A874" stroke-width="6"/><path d="M250 820C268 700 350 610 450 578" stroke="#fff" stroke-width="26" stroke-linecap="round" fill="none" opacity=".75"/><path d="M236 900V912" stroke="#fff" stroke-width="26" stroke-linecap="round" opacity=".6"/>`].join('');
+    save(D, 'hero-default.svg', 1080, 1920, [defs(lin('n', [[0, '#0E1F3B'], [1, '#2A5583']])), '<rect width="1080" height="1920" fill="url(#n)"/>', st, ringed(850, 330, 120, 'q'), moon(190, 420, 84), `<g transform="translate(400 130) scale(1.7)">${comet}</g>`, bear]); void NIGHT; void rad; }
