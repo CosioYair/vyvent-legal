@@ -8,8 +8,8 @@
  * The code is 8 characters of the link alphabet. It is shown `XXXX-XXXX` and
  * travels undashed.
  */
-import { svgEl } from '../../rsvp/js/dom.js?v=20261231b';
-import { matrixPath, QUIET_ZONE_MODULES } from '../../rsvp/js/qr.js?v=20261231b';
+import { svgEl } from '../../rsvp/js/dom.js?v=20261231c';
+import { matrixPath, QUIET_ZONE_MODULES } from '../../rsvp/js/qr.js?v=20261231c';
 
 export var CLAIM_CODE_LENGTH = 8;
 

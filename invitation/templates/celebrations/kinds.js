@@ -10,7 +10,7 @@
  * descriptors are DATA IN ONE MODULE PER KIND rather than one file per design:
  * a guest opening an invitation downloads eight small modules, not sixty.
  */
-import { WEDDING_PLACEMENTS, WEDDING_SECTIONS, WEDDING_LABELS } from '../placements.js?v=20261231b';
+import { WEDDING_PLACEMENTS, WEDDING_SECTIONS, WEDDING_LABELS } from '../placements.js?v=20261231c';
 
 const kind = (labels) => Object.freeze({ ...WEDDING_LABELS, ...labels });
 

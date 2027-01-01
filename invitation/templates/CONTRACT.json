@@ -28,7 +28,17 @@
     "can author something that cannot be drawn or cannot be stored."
   ],
   "contractVersion": 1,
-  "categories": ["wedding", "quince", "birthday", "carne_asada", "baptism", "communion", "graduation", "baby_shower", "custom"],
+  "categories": [
+    "wedding",
+    "quince",
+    "birthday",
+    "carne_asada",
+    "baptism",
+    "communion",
+    "graduation",
+    "baby_shower",
+    "custom"
+  ],
   "templates": [
     {
       "id": "wedding_envelope_v1",
@@ -101,6 +111,294 @@
       "contractVersion": 1,
       "label": "Romántica",
       "assetDir": "wedding-romantic"
+    },
+    {
+      "id": "baptism_stained_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_stained",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Vitral",
+      "assetDir": "baptism-stained"
+    },
+    {
+      "id": "baptism_shell_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_shell",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Concha",
+      "assetDir": "baptism-shell"
+    },
+    {
+      "id": "baptism_embroidery_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_embroidery",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Bordado",
+      "assetDir": "baptism-embroidery"
+    },
+    {
+      "id": "baptism_dove_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_dove",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Paloma",
+      "assetDir": "baptism-dove"
+    },
+    {
+      "id": "baptism_filigree_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_filigree",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Filigrana",
+      "assetDir": "baptism-filigree"
+    },
+    {
+      "id": "baptism_olive_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_olive",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Olivo",
+      "assetDir": "baptism-olive"
+    },
+    {
+      "id": "baptism_cloud_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_cloud",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Nubes",
+      "assetDir": "baptism-cloud"
+    },
+    {
+      "id": "baptism_linen_v1",
+      "categoryKey": "baptism",
+      "templateKey": "baptism_linen",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Lino",
+      "assetDir": "baptism-linen"
+    },
+    {
+      "id": "communion_missal_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_missal",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Misal",
+      "assetDir": "communion-missal"
+    },
+    {
+      "id": "communion_altarpiece_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_altarpiece",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Retablo",
+      "assetDir": "communion-altarpiece"
+    },
+    {
+      "id": "communion_candle_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_candle",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Cirio",
+      "assetDir": "communion-candle"
+    },
+    {
+      "id": "communion_radiance_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_radiance",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Resplandor",
+      "assetDir": "communion-radiance"
+    },
+    {
+      "id": "communion_crayon_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_crayon",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Crayón",
+      "assetDir": "communion-crayon"
+    },
+    {
+      "id": "communion_lilies_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_lilies",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Azucenas",
+      "assetDir": "communion-lilies"
+    },
+    {
+      "id": "communion_arch_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_arch",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Capilla blanca",
+      "assetDir": "communion-arch"
+    },
+    {
+      "id": "communion_rosary_v1",
+      "categoryKey": "communion",
+      "templateKey": "communion_rosary",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Rosario",
+      "assetDir": "communion-rosary"
+    },
+    {
+      "id": "graduation_varsity_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_varsity",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Generación",
+      "assetDir": "graduation-varsity"
+    },
+    {
+      "id": "graduation_diploma_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_diploma",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Diploma",
+      "assetDir": "graduation-diploma"
+    },
+    {
+      "id": "graduation_laurel_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_laurel",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Laurel",
+      "assetDir": "graduation-laurel"
+    },
+    {
+      "id": "graduation_caps_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_caps",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Birretes",
+      "assetDir": "graduation-caps"
+    },
+    {
+      "id": "graduation_boarding_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_boarding",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Pase de abordar",
+      "assetDir": "graduation-boarding"
+    },
+    {
+      "id": "graduation_newspaper_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_newspaper",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Primera plana",
+      "assetDir": "graduation-newspaper"
+    },
+    {
+      "id": "graduation_blueprint_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_blueprint",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Plano",
+      "assetDir": "graduation-blueprint"
+    },
+    {
+      "id": "graduation_chalk_v1",
+      "categoryKey": "graduation",
+      "templateKey": "graduation_chalk",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Pizarrón",
+      "assetDir": "graduation-chalk"
+    },
+    {
+      "id": "baby_shower_balloon_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_balloon",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Globo",
+      "assetDir": "baby-shower-balloon"
+    },
+    {
+      "id": "baby_shower_popup_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_popup",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Cuento",
+      "assetDir": "baby-shower-popup"
+    },
+    {
+      "id": "baby_shower_stork_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_stork",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Cigüeña",
+      "assetDir": "baby-shower-stork"
+    },
+    {
+      "id": "baby_shower_moon_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_moon",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Luna",
+      "assetDir": "baby-shower-moon"
+    },
+    {
+      "id": "baby_shower_citrus_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_citrus",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Limonada",
+      "assetDir": "baby-shower-citrus"
+    },
+    {
+      "id": "baby_shower_clothesline_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_clothesline",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Tendedero",
+      "assetDir": "baby-shower-clothesline"
+    },
+    {
+      "id": "baby_shower_forest_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_forest",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Bosque",
+      "assetDir": "baby-shower-forest"
+    },
+    {
+      "id": "baby_shower_mobile_v1",
+      "categoryKey": "baby_shower",
+      "templateKey": "baby_shower_mobile",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Móvil",
+      "assetDir": "baby-shower-mobile"
     },
     {
       "id": "custom_design_v1",
