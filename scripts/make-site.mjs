@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demoConfig } from '../invitation/js/demo-data.js';
 import { CATEGORIES, listTemplates } from '../invitation/js/registry.js';
-import { PACKAGES, SLUGS, STORES } from './site-data.mjs';
+import { KEEPING, PACKAGES, SLUGS, STORES } from './site-data.mjs';
 import { ICON, QR_FILE, esc, footer, head, navigation, qr, qrFile, stores, v } from './shell.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,7 +39,8 @@ const packageCard = (p) => `
                     </div>
                     <div class="pack__facts">
                         <p class="pack__price">${pesos(p.price)} <small>MXN por evento</small></p>
-                        <ul>${p.includes.map((x) => `<li>${ICON.check}${x}</li>`).join('')}</ul>
+                        <p class="pack__tag">${p.tagline}</p>
+                        <ul>${p.includes.map((x) => `<li>${ICON.check}<span><strong>${x.title}</strong>${x.detail}</span></li>`).join('')}</ul>
                     </div>
                 </li>`;
 const packages = `<ul class="packs">${PACKAGES.map(packageCard).join('')}
@@ -54,6 +55,19 @@ const TOUR = [
   ['lugares', 'Mesas', ICON.seat, 'Cada quien sabe dónde sentarse', 'La mesa va en el pase de cada invitado, junto a su código QR.', 'Lista de invitados con su mesa asignada'],
   ['itinerario', 'Itinerario', ICON.list, 'Nadie pregunta a qué hora es el vals', 'La misa, la cena y la pista, con horario y el mapa a un toque.', 'Itinerario del evento: misa, recepción, vals, cena y pista abierta'],
   ['galeria', 'Fotos', ICON.photo, 'Las fotos de todos, en un mismo álbum', 'Cada invitado sube las suyas, y se guardan en buena calidad.', 'Galería del evento con las fotos de la fiesta'],
+];
+/** What is asked in every group, and where it is already answered. */
+const GROUP = [
+  ['Hago otro grupo para la fiesta. ¿A quién me falta agregar?', 'Ni un grupo más', 'Tu evento trae su propio chat con la gente que va. No agregas a nadie ni silencias nada.'],
+  ['¿A qué hora era? Ya no encuentro el mensaje', 'Lo dices una sola vez', 'Fecha, lugar e itinerario están en tu evento. Si algo cambia, lo cambias ahí y todos lo ven.'],
+  ['Pásame otra vez la ubicación, porfa', 'Todos llegan fácil', 'Un toque y el lugar se abre en Google Maps, sin copiar direcciones ni pedir referencias.'],
+  ['¿Quién tiene las fotos? Las del chat se ven borrosas', 'Fotos y videos en buena calidad', 'Todos suben los suyos al mismo álbum. Ahí están cuando los busques, sin pedírselos a nadie.'],
+];
+/** The door. Every line is something the app does today (`features/eventAccess`, `check-in/`). */
+const DOOR = [
+  ['Pon a quien quieras en la puerta', 'Le mandas un enlace y su teléfono se vuelve el escáner. No instala nada ni hace cuenta.'],
+  ['Un pase, una entrada', 'Si alguien presenta un código ya usado o de otro evento, el escáner avisa al momento.'],
+  ['Sabes quién llegó y a qué hora', 'Cada ingreso queda registrado, también el de cada acompañante. Y cierras la puerta de un escáner cuando quieras.'],
 ];
 const HOME_TITLE = 'Orbiventt | Invitaciones digitales y todo tu evento en un solo lugar';
 const HOME_TEXT = 'Invitaciones digitales que se abren con un toque, confirmaciones, pases con QR, itinerario y las fotos de todos. Para tu boda, XV años, cumpleaños o carne asada. Descárgala gratis para iPhone y Android.';
@@ -84,8 +98,8 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
         <section class="hero">
             <a class="brand" href="index.html"><img class="logo" src="assets/site/logo.webp" alt="Orbiventt" width="560" height="197"></a>
             <div class="hero__words">
-                <h1>Todo tu evento en un solo lugar</h1>
-                <p>Manda una invitación que da gusto abrir, sabe quién viene, recíbelos con QR y junta las fotos de todos. Para tu boda, tus XV o la carne asada del sábado.</p>
+                <h1>Todo tu evento, sin crear otro grupo</h1>
+                <p>Manda una invitación que da gusto abrir, sabe quién viene, controla la entrada con QR y junta las fotos de todos. Para tu boda, tus XV o la carne asada del sábado.</p>
                 <div class="hero__actions">
                     <a class="btn" href="index.html#descargar">Descarga gratis</a>
                     <a class="btn secondary" href="index.html#pruebala">Pruébala con tu nombre</a>
@@ -105,6 +119,27 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                     </div>
                     <div class="tour__words" id="tour-words" aria-live="polite"><h2>${TOUR[0][3]}</h2><p>${TOUR[0][4]}</p></div>
                 </div>
+            </div>
+        </section>
+
+        <section class="group">
+            <h2>Lo que siempre se pregunta en el grupo ya está contestado</h2>
+            <ul>${GROUP.map(([ask, title, text]) => `
+                <li data-reveal><p class="group__ask">${ask}</p><h3>${title}</h3><p>${text}</p></li>`).join('')}
+            </ul>
+        </section>
+
+        <section class="door">
+            <div class="door__words">
+                <h2>Tu propio control de acceso</h2>
+                <p>El que usan los eventos grandes, en el tuyo y sin rentar equipo.</p>
+                <ul>${DOOR.map(([title, text]) => `
+                    <li>${ICON.check}<div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}
+                </ul>
+            </div>
+            <div class="door__scans" role="img" aria-label="Ejemplo del escáner: el pase de Mariana López queda registrado a las 7:42; el segundo intento avisa que ya se usó">
+                <div class="scan scan--ok" data-reveal><strong>Acceso registrado</strong><span>Mariana López</span><small>Mesa 4, pase 1 de 3</small></div>
+                <div class="scan scan--used" data-reveal><strong>Pase ya utilizado</strong><span>Mariana López</span><small>Registrado a las 7:42 p.m.</small></div>
             </div>
         </section>
 
@@ -146,7 +181,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                 <li data-reveal>
                     <div class="night__shot night__shot--itinerario"><img src="assets/site/app-itinerario.webp" width="640" height="1428" alt="" loading="lazy" decoding="async"></div>
                     <h3>Ese día</h3>
-                    <p>En la entrada se escanea el QR de cada pase. El itinerario y el chat del evento mantienen a todos al tanto mientras tú disfrutas.</p>
+                    <p>El itinerario y el chat del evento mantienen a todos al tanto mientras tú disfrutas.</p>
                 </li>
                 <li data-reveal>
                     <div class="night__shot night__shot--galeria"><img src="assets/site/app-galeria.webp" width="640" height="1428" alt="" loading="lazy" decoding="async"></div>
@@ -160,6 +195,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
             <h2>Un pago por evento, del tamaño de tu fiesta</h2>
             <p>${FREE} Tus invitados nunca pagan.</p>
             ${packages}
+            <p class="prices__keep">${KEEPING}</p>
             <p class="prices__soon">${SOON}</p>
             <a class="more" href="paquetes/">Comparar los paquetes ${ICON.arrow}</a>
         </section>
@@ -192,7 +228,7 @@ const QUESTIONS = [
   ['¿Cuándo pago?', 'Al activar tu evento. Crearlo, editarlo y preparar la invitación no cuesta; lo activas cuando quieras empezar a invitar. Es un solo pago por evento, no una suscripción.'],
   ['¿Mis invitados pagan algo?', 'No. Recibir la invitación, confirmar, entrar con su QR y ver las fotos no les cuesta.'],
   ['¿Qué incluye mi primer evento gratis?', 'Las funciones de Planeta para hasta 30 invitados. Es una vez por cuenta.'],
-  ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, mientras exista el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes conservarlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
+  ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, para siempre: no tienen fecha de vencimiento mientras conserves el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes conservarlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
   ['¿Cómo se paga?', 'Todavía no se cobra: el pago llegará pronto. Será dentro de la app, con tu cuenta de App Store o Google Play.'],
 ];
 const PACK_TITLE = 'Paquetes y precios | Orbiventt';
@@ -208,13 +244,14 @@ ${head({ title: PACK_TITLE, description: PACK_TEXT, path: 'paquetes/', css: ['as
             <h1>Un pago por evento, del tamaño de tu fiesta</h1>
             <p>${FREE} Tus invitados nunca pagan.</p>
             ${packages}
+            <p class="prices__keep">${KEEPING}</p>
             <p class="prices__soon">${SOON}</p>
         </section>
         <section class="compare">
             <h2>Lo que cambia entre uno y otro</h2>
             <table>
                 <thead><tr><td></td>${PACKAGES.map((p) => `<th scope="col">${p.name}</th>`).join('')}</tr></thead>
-                <tbody>${row('Invitados', PACKAGES.map((p) => `hasta ${p.guests}`))}${row('Duración de cada video', PACKAGES.map((p) => p.video))}${row('Espacio para fotos y videos', PACKAGES.map((p) => `${p.space} GB`))}${row('Invitación digital', [yes, yes, yes])}${row('Pases y acceso con QR', [yes, yes, yes])}${row('Itinerario, mesas y chat', [yes, yes, yes])}
+                <tbody>${row('Invitados', PACKAGES.map((p) => `hasta ${p.guests}`))}${row('Duración de cada video', PACKAGES.map((p) => p.video))}${row('Espacio para fotos y videos', PACKAGES.map((p) => `${p.space} GB`))}${row('Fotos guardadas', PACKAGES.map(() => 'para siempre'))}${row('Videos guardados', PACKAGES.map(() => '3 años, renovables'))}${row('Invitación digital', [yes, yes, yes])}${row('Pases y acceso con QR', [yes, yes, yes])}${row('Itinerario, mesas y chat', [yes, yes, yes])}${row('Proveedores en tu evento', [yes, yes, yes])}
                 </tbody>
             </table>
         </section>

@@ -41,9 +41,9 @@
  * the copy path carries the guest, which is the same fail-closed posture the
  * event-preview page has.
  */
-import { el, setText } from '../dom.js?v=20261231i';
-import { MODE } from '../route.js?v=20261231i';
-import { section } from './shell.js?v=20261231i';
+import { el, setText } from '../dom.js?v=20270101a';
+import { MODE } from '../route.js?v=20270101a';
+import { section } from './shell.js?v=20270101a';
 
 /**
  * The code as a guest should read it: XXXX-XXXX-XXXX for the canonical

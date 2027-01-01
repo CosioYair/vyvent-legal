@@ -1,5 +1,5 @@
 /* Demonstrations of Carne asada. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20261231i';
+import { celebrationDemos } from './build.js?v=20270101a';
 
 const photo = (name) => ({ source: 'demo', path: 'carne-asada-photos/' + name + '.jpg' });
 const ART = { source: 'template', assetKey: 'hero-default' };

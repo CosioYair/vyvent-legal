@@ -3,12 +3,36 @@
  * catalog: when one changes there, it changes here. */
 export const PACKAGES = [
   { slug: 'luna', name: 'Luna', guests: 30, price: 99, video: '30 segundos', space: 3, renewal: 49, sky: 'sky-luna', body: 'moon',
-    includes: ['Invitación digital y acceso con QR', 'Fotos en alta calidad y clips de 30 segundos', 'Proveedores, y videos guardados por 3 años'] },
+    tagline: 'Para celebrar con los tuyos, sin que falte nada.',
+    includes: [
+      { title: 'Invitación digital', detail: 'Más de 60 diseños para elegir' },
+      { title: 'Control de acceso', detail: 'Pases con QR y escáner' },
+      { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
+      { title: 'Videos de 30 segundos', detail: 'Guardados por 3 años' },
+      { title: 'Tus proveedores', detail: 'Música, foto y banquete' },
+    ] },
   { slug: 'planeta', name: 'Planeta', guests: 150, price: 249, video: '2 minutos', space: 10, renewal: 199, sky: 'sky-planeta', body: 'planet',
-    includes: ['Todo lo de Luna', 'Videos de hasta 2 minutos', 'Más espacio para fotos y videos'] },
+    tagline: 'Para la fiesta que llevas meses planeando.',
+    includes: [
+      { title: 'Todo lo de Luna', detail: 'Invitación, acceso y proveedores' },
+      { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
+      { title: 'Videos de hasta 2 minutos', detail: 'El brindis completo' },
+      { title: 'Videos por 3 años', detail: 'Y puedes renovarlos' },
+      { title: '10 GB para recuerdos', detail: 'Más del triple que Luna' },
+    ] },
   { slug: 'galaxia', name: 'Galaxia', guests: 500, price: 499, video: '5 minutos', space: 20, renewal: 399, sky: 'sky-galaxia', body: 'galaxy',
-    includes: ['Todo lo de Planeta', 'Videos de hasta 5 minutos', 'El mayor espacio para tu evento'] },
+    tagline: 'Para cuando vienen todos y nadie se quiere ir.',
+    includes: [
+      { title: 'Todo lo de Planeta', detail: 'Invitación, acceso y proveedores' },
+      { title: 'Fotos para siempre', detail: 'El álbum de todos, completo' },
+      { title: 'Videos de hasta 5 minutos', detail: 'El vals de principio a fin' },
+      { title: 'Videos por 3 años', detail: 'Y puedes renovarlos' },
+      { title: '20 GB para recuerdos', detail: 'El doble que Planeta' },
+    ] },
 ];
+
+/** What "para siempre" means: beside the packages, wherever they are shown. */
+export const KEEPING = 'Tus fotos se guardan para siempre: mientras conserves el evento y Orbiventt siga en operación. Los videos, 3 años, y puedes renovarlos.';
 
 export const STORES = {
   android: 'https://play.google.com/store/apps/details?id=com.vyvent.mobile',

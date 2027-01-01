@@ -26,15 +26,15 @@
  * shape checks, cooldown, single-flight, debounce — exists for battery and for
  * the operator's eyes. The one-time guarantee is a unique index in Postgres.
  */
-import { captureCapability, clearCapability, newNonce } from './session.js?v=20261231i';
-import { checkIn, resolveAccess, searchCheckins } from './backend.js?v=20261231i';
-import { describeCameraError, startCamera, stopCamera } from './camera.js?v=20261231i';
-import { createDecoder, createScanGate, isPassShape } from './decode.js?v=20261231i';
+import { captureCapability, clearCapability, newNonce } from './session.js?v=20270101a';
+import { checkIn, resolveAccess, searchCheckins } from './backend.js?v=20270101a';
+import { describeCameraError, startCamera, stopCamera } from './camera.js?v=20270101a';
+import { createDecoder, createScanGate, isPassShape } from './decode.js?v=20270101a';
 import {
     describeCounter, describeResult, describeHistoryRow, historyEmptyText,
     shouldStopCamera, isTerminalStatus, timeOf,
-} from './ui.js?v=20261231i';
-import { createStaleGuard, debounce, normalizeQuery } from './history.js?v=20261231i';
+} from './ui.js?v=20270101a';
+import { createStaleGuard, debounce, normalizeQuery } from './history.js?v=20270101a';
 
 var DECODE_INTERVAL_MS = 125; // ~8 decode attempts/second.
 var SEARCH_DEBOUNCE_MS = 300;

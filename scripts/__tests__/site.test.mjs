@@ -55,9 +55,19 @@ test('nothing from another company runs, draws or listens here', () => {
     }
 });
 
-test('we never promise "para siempre", and say what keeping depends on', () => {
-    for (const page of PRESENT) assert.doesNotMatch(read(page), /para siempre|ilimitad/i, page);
-    assert.match(read('paquetes/index.html'), /mientras Orbiventt siga en operación/);
+test('"para siempre" is said of the photos only, and always with what it depends on', () => {
+    for (const page of PRESENT) {
+        const html = read(page);
+        assert.doesNotMatch(html, /ilimitad/i, page);
+        if (/para siempre/i.test(html)) assert.match(html, /Orbiventt siga en operación/, page);
+    }
+    for (const p of PACKAGES) {
+        for (const l of p.includes) {
+            if (/3 años/.test(l.title + l.detail)) assert.match(l.title, /^Videos/, `${p.name}: only the videos have a date`);
+            if (/proveedores/i.test(l.title)) assert.doesNotMatch(l.detail, /años|siempre/);
+        }
+        assert.ok(p.includes.some((l) => /fotos.*para siempre/i.test(`${l.title} ${l.detail}`)), p.name);
+    }
 });
 
 test('both pages show the same packages, each with its price, its size and its gesture', () => {

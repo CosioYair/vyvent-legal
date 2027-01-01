@@ -14,11 +14,11 @@
  * code (`onAppCode`). The key goes in that request's body and nowhere else;
  * what the page shows and puts in the app's deep link is the code.
  */
-import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20261231i';
-import { normalizeCode } from '../../rsvp/js/session.js?v=20261231i';
-import { COPY, ownCard } from './ui.js?v=20261231i';
-import { answerFromCard } from './card.js?v=20261231i';
-import { validClaimCode } from './claim.js?v=20261231i';
+import { captureCode, rememberCode, clearCode, readCardKey, storeCardKey, validCardKey } from './session.js?v=20270101a';
+import { normalizeCode } from '../../rsvp/js/session.js?v=20270101a';
+import { COPY, ownCard } from './ui.js?v=20270101a';
+import { answerFromCard } from './card.js?v=20270101a';
+import { validClaimCode } from './claim.js?v=20270101a';
 
 /** An uploaded photo is reused on a retry while its ticket (10 min) lives. */
 var UPLOAD_REUSE_MS = 8 * 60000;
