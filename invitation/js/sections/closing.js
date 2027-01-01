@@ -4,8 +4,8 @@
  * purpose: the template gives it a deliberate ending rather than letting the
  * document just stop after the last set of buttons.
  */
-import { el, paragraphs } from '../dom.js?v=20270101f';
-import { section } from './shell.js?v=20270101f';
+import { el, paragraphs } from '../dom.js?v=20270101g';
+import { section } from './shell.js?v=20270101g';
 
 export default function renderClosing(data, ctx) {
     if (!data) return null;

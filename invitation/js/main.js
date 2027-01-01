@@ -15,18 +15,18 @@
  * `env.js` is loaded by the page for one reason only: the DEV badge. Its
  * Supabase fields are never read here.
  */
-import { parseRoute, MODE } from './route.js?v=20270101f';
+import { parseRoute, MODE } from './route.js?v=20270101g';
 import {
     resolveStored, RESULT, passSummaryRequest, normalizePassSummary,
-} from './resolve.js?v=20270101f';
-import { resolveTemplate } from './registry.js?v=20270101f';
-import { normalizeConfig } from './config.js?v=20270101f';
-import { renderInvitation } from './renderer.js?v=20270101f';
-import { moduleBases, templateResourceUrl } from './paths.js?v=20270101f';
-import { setText, clear } from './dom.js?v=20270101f';
-import { applyTry, readTry } from './try.js?v=20270101f';
-import { mountMotion, readyFonts } from './motion.js?v=20270101f';
-import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20270101f';
+} from './resolve.js?v=20270101g';
+import { resolveTemplate } from './registry.js?v=20270101g';
+import { normalizeConfig } from './config.js?v=20270101g';
+import { renderInvitation } from './renderer.js?v=20270101g';
+import { moduleBases, templateResourceUrl } from './paths.js?v=20270101g';
+import { setText, clear } from './dom.js?v=20270101g';
+import { applyTry, readTry } from './try.js?v=20270101g';
+import { mountMotion, readyFonts } from './motion.js?v=20270101g';
+import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20270101g';
 
 /* Both roots are derived from this module's own URL, so the same bytes work
  * under /vyvent-legal/invitation/ and under /invitation/. */
@@ -132,7 +132,7 @@ function revealDevBadge() {
  * The specifier is a constant. There is still no import path anywhere in this
  * module tree that is derived from input. */
 async function loadDemoConfig(demoId) {
-    const module = await import('./demo-data.js?v=20270101f');
+    const module = await import('./demo-data.js?v=20270101g');
     return module.demoConfig(demoId);
 }
 
