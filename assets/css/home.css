@@ -207,7 +207,7 @@ html { color-scheme: light; }
     .try__phone { width: 272px; }
     .try__more { grid-column: 1 / -1; }
     .try__designs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(54px, 1fr); margin: 0; padding: 6px 5px; }
-    .try__designs li { width: auto; max-width: 104px; margin: 0 auto; }
+    .try__designs li { width: 100%; max-width: 104px; margin: 0 auto; }
     .try__more .btn { justify-self: center; }
     .also { grid-template-columns: 1fr 1fr; gap: var(--orb-space-5); }
     .compare th, .compare td { font: var(--orb-type-body); }

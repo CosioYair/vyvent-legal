@@ -41,3 +41,11 @@ test('with nothing to wear it is the same example', () => {
     assert.equal(applyTry(c, null), c);
     assert.deepEqual(applyTry(c, { name: '', partner: '', date: '' }).sections, c.sections);
 });
+
+test('the short form of a name changes whole too, in every example', () => {
+    const say = (honoree, text, name) => applyTry({ categoryKey: 'x', sections: { hero: { honoree }, note: text } }, { name, partner: '', date: '' }).sections.note;
+    assert.equal(say('Paula y Andrés', 'Paula, Andrés y la abuela Toña', 'Ana y Luis'), 'Ana y Luis y la abuela Toña');
+    assert.equal(say('Los Cantú Bojórquez', 'En casa de Los Cantú hay lugar', 'Los Pérez'), 'En casa de Los Pérez hay lugar');
+    assert.equal(say('Paulina Arriaga', 'Paulina Sofía terminó la carrera', 'Ximena'), 'Ximena terminó la carrera');
+    assert.equal(say('La asada de Beto', 'La carne la pone Beto', 'El asador'), 'La carne la pone Beto');
+});

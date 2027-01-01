@@ -11,14 +11,14 @@
  * The visual system is the reply page's (rsvp/css/rsvp.css: cards, buttons,
  * fields, banners, itinerary); proveedor.css adds only what is new here.
  */
-import { el, svgEl, setText, clear, paragraphs } from '../../rsvp/js/dom.js?v=20261231h';
-import { text, whenLines, mapUrl } from '../../rsvp/js/ui.js?v=20261231h';
-import { itineraryList, itineraryNode } from '../../rsvp/js/itinerary.js?v=20261231h';
+import { el, svgEl, setText, clear, paragraphs } from '../../rsvp/js/dom.js?v=20261231i';
+import { text, whenLines, mapUrl } from '../../rsvp/js/ui.js?v=20261231i';
+import { itineraryList, itineraryNode } from '../../rsvp/js/itinerary.js?v=20261231i';
 import {
     LIMITS, OTHER, linkCopy, checkCard, categoryList, categoryById, serviceLabel, initials, initialsGround, safeLink,
-} from './card.js?v=20261231h';
-import { serviceIcon } from './icons.js?v=20261231h';
-import { displayClaimCode, claimDeepLink, claimQrNode } from './claim.js?v=20261231h';
+} from './card.js?v=20261231i';
+import { serviceIcon } from './icons.js?v=20261231i';
+import { displayClaimCode, claimDeepLink, claimQrNode } from './claim.js?v=20261231i';
 
 export var COPY = {
     offline: 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.',

@@ -25,14 +25,22 @@ export function readTry(win) {
 }
 
 const ISO = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}.*)$/;
-/** The name as a whole word: "Ana" never touches "Mañana". */
+const escaped = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** The name as a whole word ("Ana" never touches "Mañana"), and the short form
+ *  the example's own sentences use for it: "Paula, Andrés y la abuela" for
+ *  "Paula y Andrés", "Los Cantú" for "Los Cantú Bojórquez", and "Paulina" or
+ *  "Paulina Sofía" for "Paulina Arriaga". A name is never left half changed. */
 function swap(from, to) {
     if (!from || !to || from === to) return (s) => s;
-    const word = (w) => new RegExp('(?<![\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'gu');
-    const first = from.split(' ')[0];
+    const word = (pattern) => new RegExp('(?<![\\p{L}])' + pattern + '(?![\\p{L}])', 'gu');
+    const words = from.split(' ');
+    const pair = from.split(' y ');
+    const short = pair.length === 2 ? pair.map(escaped).join('(?:, | y )')
+        : /^(?:Los|Las|La|El)$/.test(words[0]) ? (words.length > 2 && /^\p{Lu}/u.test(words[1]) ? escaped(words.slice(0, 2).join(' ')) : '')
+            : words[0].length > 2 ? escaped(words[0]) + '(?: \\p{Lu}\\p{L}+)*' : '';
     return (s) => {
-        const whole = s.replace(word(from), () => to);
-        return whole !== s || first === from || first.length < 3 ? whole : s.replace(word(first), () => to);
+        const whole = s.replace(word(escaped(from)), () => to);
+        return whole !== s || !short ? whole : s.replace(word(short), () => to);
     };
 }
 
