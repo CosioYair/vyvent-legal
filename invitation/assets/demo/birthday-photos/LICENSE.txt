@@ -1,0 +1,18 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+cake-hero: https://images.unsplash.com/photo-1621303837174-89787a7d4729
+balloons-hero: https://images.unsplash.com/photo-1504196606672-aef5c9cefc92
+smile-hero: https://images.unsplash.com/photo-1494790108377-be9c29b29330
+denim-hero: https://images.unsplash.com/photo-1488426862026-3ee34a7d66df
+friends: https://images.unsplash.com/photo-1529333166437-7750a6dd5a70
+sprinkles: https://images.unsplash.com/photo-1464349095431-e9a21285b5f3
+toast: https://images.unsplash.com/photo-1519671482749-fd09be7ccebf
+mojito: https://images.unsplash.com/photo-1546171753-97d7676e4602
+party-table: https://images.unsplash.com/photo-1531956531700-dc0ee0f1f9a5
+popcorn: https://images.unsplash.com/photo-1578849278619-e73505e9610f
+ribbon: https://images.unsplash.com/photo-1549465220-1a8b9238cd48
+confetti-wide: https://images.unsplash.com/photo-1513151233558-d860c5398176
+patio-wide: https://images.unsplash.com/photo-1517457373958-b7bdd4587205
+records-wide: https://images.unsplash.com/photo-1483412033650-1015ddeb83d1

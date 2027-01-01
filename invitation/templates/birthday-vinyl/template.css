@@ -1,0 +1,87 @@
+/* TEMPLATE — birthday_vinyl, version 1 · "Vinilo".
+ *
+ * The photograph is the sleeve of a record; the record slides out and gives one
+ * turn. Four stripes run down the wall and along the floor, as in 1974.
+ *
+ * SCOPE: every rule sits under `.tpl-birthday-vinyl`. CONTRAST on #F9EBCB / #F3DCAB:
+ * ink 13.6 / 11.9, muted 6.9 / 6.1, rust 6.4 / 5.6; cream on rust 6.4, on brown 13.
+ * TEXT OVER PHOTOGRAPHS: none. MOTION: once each, under `.inv-motion`. */
+@font-face { font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Shrikhand-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Shrikhand-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Jost-400_700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Jost-400_700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-birthday-vinyl {
+    --inv-bg: #F9EBCB;
+    --inv-surface: #F3DCAB;
+    --inv-ink: #3B1C10;
+    --inv-muted: #6F4630;
+    --inv-accent: #E57A22;
+    --inv-accent-ink: #9C2E12;
+    --inv-line: rgba(59, 28, 16, 0.25);
+    --tpl-stripes: linear-gradient(#3B1C10 25%, #B5391A 25% 50%, #E57A22 50% 75%, #F0B03A 75%);
+    --inv-font-display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+    --inv-font-body: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+.tpl-birthday-vinyl .inv-invitation, .tpl-birthday-vinyl.inv-invitation { font-size: 1.2rem; line-height: 1.48; font-synthesis: none; }
+
+/* ── Hero: the record on the wall ───────────────────────────────────────── */
+.tpl-birthday-vinyl .inv-hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+.tpl-birthday-vinyl .inv-hero::before { content: ""; grid-area: 1 / 1; background: url('stripes.svg') 100% 100% / 390px auto no-repeat, linear-gradient(90deg, #F0B03A 25%, #E57A22 25% 50%, #B5391A 50% 75%, #3B1C10 75%) 100% 0 / 66.3px calc(100% - 290px) no-repeat, linear-gradient(#F0B03A 25%, #E57A22 25% 50%, #B5391A 50% 75%, #3B1C10 75%) 0 100% / calc(100% - 388px) 66.3px no-repeat; }
+.tpl-birthday-vinyl .inv-hero__media { position: relative; z-index: 1; grid-area: 1 / 1; align-self: center; width: min(66%, 23rem, 40svh); aspect-ratio: 1; margin: 2.2rem 0 6.6rem 1.25rem; container-type: size; filter: drop-shadow(0 14px 14px rgba(59, 28, 16, 0.4)); }
+.tpl-birthday-vinyl .inv-hero__media::before { content: ""; position: absolute; z-index: -1; left: 46%; top: 2.5%; width: 95%; aspect-ratio: 1; background: url('disc.svg') center / contain no-repeat; }
+/* The sleeve is square: the photograph keeps its 9:16 behind a square cut. */
+.tpl-birthday-vinyl .inv-hero__art { --f: 0.34; position: absolute; left: 0; top: calc(var(--f) * -77.78cqw); width: 100cqw; height: 177.78cqw; max-width: none; object-fit: cover; clip-path: inset(calc(var(--f) * 77.78cqw) 0 calc((1 - var(--f)) * 77.78cqw)); }
+.tpl-birthday-vinyl .inv-hero__art[src*="hero-default"] { --f: 0.62; }
+.tpl-birthday-vinyl .inv-hero__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 2.5%, rgba(0, 0, 0, 0.16) 4%, rgba(0, 0, 0, 0) 7%), linear-gradient(#F9EBCB, #F9EBCB) 0 0 / 100% 12% no-repeat; box-shadow: inset 0 0 0 1px rgba(59, 28, 16, 0.25); }
+.tpl-birthday-vinyl .inv-hero__veil::before { content: ""; position: absolute; left: 6%; right: 6%; top: 3.4%; height: 5.2%; background: linear-gradient(#B5391A 25%, transparent 25% 37%, #E57A22 37% 62%, transparent 62% 75%, #F0B03A 75%); }
+.tpl-birthday-vinyl .inv-hero__content { position: relative; z-index: 2; padding: 1.4rem 1.25rem 2.2rem; }
+.tpl-birthday-vinyl .inv-hero__eyebrow { font-size: 1.25rem; font-weight: 600; }
+.tpl-birthday-vinyl .inv-hero__names { margin-top: 0.1rem; font-size: 4.6rem; line-height: 1.02; color: var(--inv-accent-ink); text-shadow: 0.035em 0.035em 0 var(--inv-bg), 0.075em 0.075em 0 #F0B03A; }
+.tpl-birthday-vinyl .inv-hero .inv-hero__detail { margin-top: 0.35rem; font-family: var(--inv-font-display); font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1.1; color: var(--inv-ink); }
+.tpl-birthday-vinyl .inv-hero__flourish { display: block; width: 100%; height: 1.5px; margin: 0.9rem 0 0.8rem; background: var(--inv-ink); }
+.tpl-birthday-vinyl .inv-hero__date { font-size: 1.25rem; font-weight: 700; }
+.tpl-birthday-vinyl .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-birthday-vinyl .inv-heading { font-size: clamp(2.5rem, 11.4vw, 3.8rem); line-height: 1.02; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-birthday-vinyl .inv-rule { width: 9rem; height: 1.2rem; margin: 0.8rem auto 1.4rem; opacity: 1; border-radius: 0.6rem; background: var(--tpl-stripes); }
+.tpl-birthday-vinyl .inv-message { background: url('flower.svg') -3.4rem -3.2rem / 9rem no-repeat, url('flower.svg') calc(100% + 3.6rem) calc(100% + 3.2rem) / 10rem no-repeat, var(--inv-surface); }
+.tpl-birthday-vinyl .inv-message__body { font-size: 1.36rem; text-wrap: pretty; }
+.tpl-birthday-vinyl .inv-message__hosts { font-weight: 700; }
+.tpl-birthday-vinyl .inv-countdown-section, .tpl-birthday-vinyl .inv-passes { background: url('ogee.svg') 50% 0 / 92px; }
+.tpl-birthday-vinyl .inv-countdown-section .inv-section__inner { padding: 1.9rem 0.9rem 1.7rem; background: var(--inv-bg); border-radius: 1.8rem; }
+.tpl-birthday-vinyl .inv-countdown { gap: 0.4rem; }
+/* Four singles, each with its figure on the label. */
+.tpl-birthday-vinyl .inv-countdown__value { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, var(--inv-bg) 0 68%, #F0B03A 69% 74%, transparent 75%), url('disc.svg') center / cover; font-size: clamp(1.15rem, 5.9vw, 1.9rem); line-height: 1; letter-spacing: -0.02em; color: var(--inv-accent-ink); }
+.tpl-birthday-vinyl .inv-countdown__label { margin-top: 0.4rem; font-weight: 700; }
+.tpl-birthday-vinyl .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.3rem; line-height: 1.05; }
+.tpl-birthday-vinyl .inv-place__when { font-weight: 700; text-wrap: balance; }
+.tpl-birthday-vinyl .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.7rem, 7.6vw, 2.4rem); line-height: 1.1; text-wrap: balance; }
+.tpl-birthday-vinyl .inv-section--reception { --inv-muted: #3B1C10; --inv-accent-ink: #3B1C10; background: #F0B03A; }
+.tpl-birthday-vinyl .inv-dress { background: #3B1C10; color: var(--inv-bg); }
+.tpl-birthday-vinyl .inv-dress .inv-heading { color: #F0B03A; }
+.tpl-birthday-vinyl .inv-dress .inv-rule { background: linear-gradient(#F9EBCB 25%, #B5391A 25% 50%, #E57A22 50% 75%, #F0B03A 75%); }
+.tpl-birthday-vinyl .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.7rem; line-height: 1.1; }
+.tpl-birthday-vinyl .inv-dress__guideline { padding-left: 2.3rem; }
+.tpl-birthday-vinyl .inv-dress__guideline::before { top: 0.05em; width: 1.5rem; height: 1.5rem; background: url('flower.svg') center / contain no-repeat; }
+.tpl-birthday-vinyl .inv-interlude { border-block: 1.6rem solid transparent; aspect-ratio: auto; background: linear-gradient(#F0B03A 25%, #E57A22 25% 50%, #B5391A 50% 75%, #3B1C10 75%) 0 0 / 100% 1.6rem no-repeat border-box, var(--tpl-stripes) 0 100% / 100% 1.6rem no-repeat border-box; }
+.tpl-birthday-vinyl .inv-interlude__img { height: auto; aspect-ratio: 16 / 9; }
+.tpl-birthday-vinyl .inv-gallery__item { border-radius: 1.6rem; }
+.tpl-birthday-vinyl .inv-gallery__item:nth-child(4n + 1), .tpl-birthday-vinyl .inv-gallery__item:nth-child(4n) { border-radius: 50% 50% 1.6rem 1.6rem / 40% 40% 1.6rem 1.6rem; }
+.tpl-birthday-vinyl .inv-gifts-section { background: var(--inv-surface); }
+.tpl-birthday-vinyl .inv-passes .inv-section__inner { padding: 2rem 1.2rem; background: var(--inv-bg); border-radius: 1.8rem; }
+.tpl-birthday-vinyl .inv-passes__code-value { background: var(--inv-surface); border-radius: 0.6rem; }
+.tpl-birthday-vinyl .inv-btn { min-height: 52px; border-width: 2px; font-size: 1.14rem; font-weight: 700; letter-spacing: 0; }
+.tpl-birthday-vinyl .inv-closing { position: relative; padding-bottom: 13.6rem; overflow: hidden; }
+.tpl-birthday-vinyl .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(2.8rem, 14vw, 4.8rem); line-height: 1.02; color: var(--inv-accent-ink); }
+.tpl-birthday-vinyl .inv-closing__flourish { position: absolute; left: 50%; bottom: 0; width: 22rem; height: 11rem; margin-left: -11rem; background: url('arch.svg') 50% 100% / contain no-repeat; }
+.tpl-birthday-vinyl .inv-footer { border-top: 0.5rem solid #3B1C10; }
+
+/* ── Motion: the record comes out and turns once ────────────────────────── */
+.tpl-birthday-vinyl.inv-motion .inv-hero__media::before { transform: translateX(-47%) rotate(-250deg); }
+.tpl-birthday-vinyl.inv-started .inv-hero__media::before { transform: none; transition: transform 2.1s 0.45s cubic-bezier(0.3, 0.05, 0.15, 1); }
+.tpl-birthday-vinyl.inv-motion .inv-hero::before { clip-path: inset(0 0 100% 0); }
+.tpl-birthday-vinyl.inv-started .inv-hero::before { clip-path: inset(0); transition: clip-path 1.2s cubic-bezier(0.5, 0, 0.2, 1); }
+.tpl-birthday-vinyl.inv-motion .inv-hero__content > * { transform: translateX(-24px); opacity: 0; }
+.tpl-birthday-vinyl.inv-started .inv-hero__content > * { transform: none; opacity: 1; transition: transform 0.7s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s 0.8s ease; }
