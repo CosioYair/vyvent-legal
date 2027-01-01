@@ -15,8 +15,8 @@
  * description and one with only guidelines both render cleanly — no empty
  * heading, no bullet-less list, no stray margin.
  */
-import { el, paragraphs } from '../dom.js?v=20261231g';
-import { section } from './shell.js?v=20261231g';
+import { el, paragraphs } from '../dom.js?v=20261231h';
+import { section } from './shell.js?v=20261231h';
 
 export default function renderDressCode(data, ctx) {
     if (!data) return null;

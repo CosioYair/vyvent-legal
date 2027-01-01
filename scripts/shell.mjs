@@ -54,7 +54,7 @@ const TABS = [
   ['ayuda', 'support.html', 'Ayuda', ICON.help],
 ];
 export const navigation = (active) => `<nav class="tabs" aria-label="Principal">
-        <a class="tabs__brand" href="index.html"><img class="logo" src="assets/orbiventt-logo.png" alt="Orbiventt, inicio" width="1398" height="493"><img class="tabs__mark" src="apple-touch-icon.png" alt="" width="180" height="180"></a>
+        <a class="tabs__brand" href="index.html"><img class="logo" src="assets/site/logo.webp" alt="Orbiventt, inicio" width="560" height="197"><img class="tabs__mark" src="apple-touch-icon.png" alt="" width="180" height="180"></a>
         <ul>${TABS.map(([id, href, label, icon]) => `
             <li class="tabs__${id}"><a href="${href}"${id === active ? ' aria-current="page"' : ''}>${icon}<span>${label}</span></a></li>`).join('')}
         </ul>

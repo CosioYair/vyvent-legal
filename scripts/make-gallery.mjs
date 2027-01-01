@@ -55,7 +55,7 @@ ${head({ title: TITLE, description: DESCRIPTION, path: 'plantillas/', css: ['pla
     ${navigation('plantillas')}
     <main>
         <header class="gallery-hero">
-            <a class="brand" href="index.html"><img class="logo" src="assets/orbiventt-logo.png" alt="Orbiventt" width="1398" height="493"></a>
+            <a class="brand" href="index.html"><img class="logo" src="assets/site/logo.webp" alt="Orbiventt" width="560" height="197"></a>
             <div class="gallery-hero__words">
                 <h1>Elige la invitación que van a querer guardar</h1>
                 <p>Toca un diseño y ábrelo tal como lo verían tus invitados.</p>

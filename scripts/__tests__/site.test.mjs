@@ -73,6 +73,10 @@ test('both pages show the same packages, each with its price, its size and its g
     }
 });
 
+test('while nothing can be paid, the prices say so beside them', () => {
+    for (const page of ['index.html', 'paquetes/index.html']) assert.match(read(page), /class="prices__soon">El pago llegará pronto/, page);
+});
+
 test('"con tu nombre" keeps the words in the tab: the key both pages agree on, never an address', () => {
     const js = read('assets/site/home.js');
     assert.ok(js.includes(`const TRY_KEY = '${TRY_KEY}';`));
@@ -80,7 +84,8 @@ test('"con tu nombre" keeps the words in the tab: the key both pages agree on, n
     assert.ok(js.includes("frame.src = 'invitation/?demo=' + design.id;"));
     const kinds = JSON.parse(/id="designs">([\s\S]*?)<\/script>/.exec(read('index.html'))[1]);
     assert.deepEqual(kinds.flatMap((k) => k.designs.map((d) => d.id)), listTemplates().filter((t) => t.categoryKey !== 'custom').map((t) => t.id));
-    for (const k of kinds) assert.match(js, new RegExp(`\\b${k.key}: \\[`), k.key + ' has no question');
+    for (const k of kinds) for (const d of k.designs) assert.ok(d.name, d.id + ' suggests nobody');
+    for (const k of kinds) assert.match(js, new RegExp(`\\b${k.key}: '`), k.key + ' has no question');
 });
 
 test('movement is a courtesy: still for who asks for stillness, and never endless', () => {

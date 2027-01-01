@@ -213,7 +213,7 @@ describe('contrast', () => {
         // …and every page that shows the logo uses one of those two classes.
         let seen = 0;
         for (const page of PAGES) {
-            for (const m of read(page).matchAll(/<img[^>]*src="assets\/orbiventt-logo\.png"[^>]*>/g)) {
+            for (const m of read(page).matchAll(/<img[^>]*src="assets\/(?:orbiventt-logo\.png|site\/logo\.webp)"[^>]*>/g)) {
                 seen += 1;
                 assert.match(m[0], /class="(logo|inv-state__logo)"/, `${page}: a logo without its chip`);
             }

@@ -19,12 +19,12 @@
  * so an organizer flipping QR access on while the guest's phone was locked is
  * reflected the moment the guest looks back at the page.
  */
-import { captureCode, captureReturn, rememberCode, clearCode, normalizeCode } from './session.js?v=20261231g';
-import { resolveInvitation, respond, getPasses, backendConfig, storageUrlResolver } from './backend.js?v=20261231g';
-import { renderApp, COPY } from './ui.js?v=20261231g';
-import { itineraryList, syncItineraryStatus } from './itinerary.js?v=20261231g';
-import { photoList, viewerNode } from './gallery.js?v=20261231g';
-import { clear } from './dom.js?v=20261231g';
+import { captureCode, captureReturn, rememberCode, clearCode, normalizeCode } from './session.js?v=20261231h';
+import { resolveInvitation, respond, getPasses, backendConfig, storageUrlResolver } from './backend.js?v=20261231h';
+import { renderApp, COPY } from './ui.js?v=20261231h';
+import { itineraryList, syncItineraryStatus } from './itinerary.js?v=20261231h';
+import { photoList, viewerNode } from './gallery.js?v=20261231h';
+import { clear } from './dom.js?v=20261231h';
 
 var ENV = (typeof window !== 'undefined' && window.__ORB_ENV__) || {};
 var RETURN = (typeof window !== 'undefined' && window.__ORB_APP_RETURN__) || null;

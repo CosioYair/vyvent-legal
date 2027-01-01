@@ -20,23 +20,23 @@
  * three fields and the id agree, so a copy-paste mistake in a future entry
  * fails at load rather than mislabeling a stored invitation.
  */
-import weddingRomanticV1 from '../templates/wedding-romantic/template.js?v=20261231g';
-import weddingClassicGoldV1 from '../templates/wedding-classic-gold/template.js?v=20261231g';
-import weddingBotanicalV1 from '../templates/wedding-botanical/template.js?v=20261231g';
-import weddingEditorialV1 from '../templates/wedding-editorial/template.js?v=20261231g';
-import weddingCelestialV1 from '../templates/wedding-celestial/template.js?v=20261231g';
-import weddingEnvelopeV1 from '../templates/wedding-envelope/template.js?v=20261231g';
-import weddingHaciendaV1 from '../templates/wedding-hacienda/template.js?v=20261231g';
-import weddingCoverV1 from '../templates/wedding-cover/template.js?v=20261231g';
-import customDesignV1 from '../templates/custom-design/template.js?v=20261231g';
-import quince from '../templates/celebrations/quince.js?v=20261231g';
-import birthday from '../templates/celebrations/birthday.js?v=20261231g';
-import carneAsada from '../templates/celebrations/carne_asada.js?v=20261231g';
-import baptism from '../templates/celebrations/baptism.js?v=20261231g';
-import communion from '../templates/celebrations/communion.js?v=20261231g';
-import graduation from '../templates/celebrations/graduation.js?v=20261231g';
-import babyShower from '../templates/celebrations/baby_shower.js?v=20261231g';
-import { CONTRACT_VERSION } from './config.js?v=20261231g';
+import weddingRomanticV1 from '../templates/wedding-romantic/template.js?v=20261231h';
+import weddingClassicGoldV1 from '../templates/wedding-classic-gold/template.js?v=20261231h';
+import weddingBotanicalV1 from '../templates/wedding-botanical/template.js?v=20261231h';
+import weddingEditorialV1 from '../templates/wedding-editorial/template.js?v=20261231h';
+import weddingCelestialV1 from '../templates/wedding-celestial/template.js?v=20261231h';
+import weddingEnvelopeV1 from '../templates/wedding-envelope/template.js?v=20261231h';
+import weddingHaciendaV1 from '../templates/wedding-hacienda/template.js?v=20261231h';
+import weddingCoverV1 from '../templates/wedding-cover/template.js?v=20261231h';
+import customDesignV1 from '../templates/custom-design/template.js?v=20261231h';
+import quince from '../templates/celebrations/quince.js?v=20261231h';
+import birthday from '../templates/celebrations/birthday.js?v=20261231h';
+import carneAsada from '../templates/celebrations/carne_asada.js?v=20261231h';
+import baptism from '../templates/celebrations/baptism.js?v=20261231h';
+import communion from '../templates/celebrations/communion.js?v=20261231h';
+import graduation from '../templates/celebrations/graduation.js?v=20261231h';
+import babyShower from '../templates/celebrations/baby_shower.js?v=20261231h';
+import { CONTRACT_VERSION } from './config.js?v=20261231h';
 
 /** Categories the registry knows. Used by the editor in Milestone B.
  *  `custom` (Personalizada) is the bring-your-own-design category: one

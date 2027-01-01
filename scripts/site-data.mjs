@@ -3,7 +3,7 @@
  * catalog: when one changes there, it changes here. */
 export const PACKAGES = [
   { slug: 'luna', name: 'Luna', guests: 30, price: 99, video: '30 segundos', space: 3, renewal: 49, sky: 'sky-luna', body: 'moon',
-    includes: ['Invitación digital y acceso con QR', 'Fotos en alta calidad y clips de 30 segundos', 'Proveedores y guardado por 3 años'] },
+    includes: ['Invitación digital y acceso con QR', 'Fotos en alta calidad y clips de 30 segundos', 'Proveedores, y videos guardados por 3 años'] },
   { slug: 'planeta', name: 'Planeta', guests: 150, price: 249, video: '2 minutos', space: 10, renewal: 199, sky: 'sky-planeta', body: 'planet',
     includes: ['Todo lo de Luna', 'Videos de hasta 2 minutos', 'Más espacio para fotos y videos'] },
   { slug: 'galaxia', name: 'Galaxia', guests: 500, price: 499, video: '5 minutos', space: 20, renewal: 399, sky: 'sky-galaxia', body: 'galaxy',

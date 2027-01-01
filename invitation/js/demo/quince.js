@@ -1,5 +1,5 @@
 /* Demonstrations of XV años. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20261231g';
+import { celebrationDemos } from './build.js?v=20261231h';
 
 const photo = (name, alt) => ({ image: { source: 'demo', path: 'quince-photos/' + name + '.jpg' }, alt });
 const art = { source: 'template', assetKey: 'hero-default' };

@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { demoConfig } from '../invitation/js/demo-data.js';
 import { CATEGORIES, listTemplates } from '../invitation/js/registry.js';
 import { PACKAGES, SLUGS, STORES } from './site-data.mjs';
 import { ICON, QR_FILE, esc, footer, head, navigation, qr, qrFile, stores, v } from './shell.mjs';
@@ -21,6 +22,11 @@ const ground = (t) => /--inv-bg:\s*(#[0-9a-fA-F]{6})/.exec(readFileSync(join(ROO
 const kinds = Object.values(CATEGORIES)
   .map((c) => ({ ...c, slug: SLUGS[c.key], designs: listTemplates().filter((t) => t.categoryKey === c.key && existsSync(join(ROOT, cover(t.id)))) }))
   .filter((c) => c.designs.length > 0);
+/** Who each example is about: what the field suggests, and what it asks for. */
+const people = Object.fromEntries(await Promise.all(kinds.flatMap((k) => k.designs).map(async (t) => {
+  const { hero } = demoConfig(t.id).sections;
+  return [t.id, 'honoree' in hero ? { name: hero.honoree } : { name: hero.partnerA, partner: hero.partnerB }];
+})));
 const total = kinds.reduce((n, k) => n + k.designs.length, 0);
 
 const packageCard = (p) => `
@@ -38,6 +44,7 @@ const packageCard = (p) => `
                 </li>`;
 const packages = `<ul class="packs">${PACKAGES.map(packageCard).join('')}
             </ul>`;
+const SOON = 'El pago llegará pronto a la app. Mientras tanto, empieza con tu evento gratis.';
 const FREE = 'Tu primer evento es gratis, con todo lo de Planeta y hasta 30 invitados.';
 
 // ── Inicio ───────────────────────────────────────────────────────────────────
@@ -75,7 +82,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
     ${navigation('inicio')}
     <main>
         <section class="hero">
-            <a class="brand" href="index.html"><img class="logo" src="assets/orbiventt-logo.png" alt="Orbiventt" width="1398" height="493"></a>
+            <a class="brand" href="index.html"><img class="logo" src="assets/site/logo.webp" alt="Orbiventt" width="560" height="197"></a>
             <div class="hero__words">
                 <h1>Todo tu evento en un solo lugar</h1>
                 <p>Manda una invitación que da gusto abrir, sabe quién viene, recíbelos con QR y junta las fotos de todos. Para tu boda, tus XV o la carne asada del sábado.</p>
@@ -89,7 +96,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                 <div class="orbit" aria-hidden="true"><img src="assets/site/moon.webp" width="480" height="480" alt=""></div>
                 <div class="phone">
                     <div class="phone__screen">${TOUR.map(([id, , , , , alt], i) => `
-                        <img src="assets/site/app-${id}.webp" width="640" height="1428" alt="${esc(alt)}"${i ? ' loading="lazy" decoding="async"' : ' class="is-on" fetchpriority="high"'} data-screen="${id}">`).join('')}
+                        <img ${i ? 'data-src' : 'src'}="assets/site/app-${id}.webp" width="640" height="1428" alt="${esc(alt)}"${i ? '' : ' class="is-on" fetchpriority="high"'} data-screen="${id}">`).join('')}
                     </div>
                 </div>
                 <div class="tour__side">
@@ -115,6 +122,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                     <label for="try-date">Fecha</label>
                     <input id="try-date" type="date">
                     <button type="submit" class="btn">Ver mi invitación</button>
+                    <p class="try__note">Las demás palabras son de ejemplo: en la app las cambias todas.</p>
                 </form>
                 <noscript><p><a class="btn" href="plantillas/">Ver las plantillas</a></p></noscript>
             </div>
@@ -138,7 +146,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
                 <li data-reveal>
                     <div class="night__shot night__shot--itinerario"><img src="assets/site/app-itinerario.webp" width="640" height="1428" alt="" loading="lazy" decoding="async"></div>
                     <h3>Ese día</h3>
-                    <p>En la entrada se escanea el QR de cada pase. El itinerario y el chat del evento mantienen a todos en lo mismo, y tú en la pista.</p>
+                    <p>En la entrada se escanea el QR de cada pase. El itinerario y el chat del evento mantienen a todos al tanto mientras tú disfrutas.</p>
                 </li>
                 <li data-reveal>
                     <div class="night__shot night__shot--galeria"><img src="assets/site/app-galeria.webp" width="640" height="1428" alt="" loading="lazy" decoding="async"></div>
@@ -152,6 +160,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
             <h2>Un pago por evento, del tamaño de tu fiesta</h2>
             <p>${FREE} Tus invitados nunca pagan.</p>
             ${packages}
+            <p class="prices__soon">${SOON}</p>
             <a class="more" href="paquetes/">Comparar los paquetes ${ICON.arrow}</a>
         </section>
 
@@ -168,7 +177,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
         </section>
         ${footer}
     </main>
-    ${data('designs', kinds.map((k) => ({ slug: k.slug, key: k.key, designs: k.designs.map((t) => ({ id: t.id, label: t.label, ground: ground(t) })) })))}
+    ${data('designs', kinds.map((k) => ({ slug: k.slug, key: k.key, designs: k.designs.map((t) => ({ id: t.id, label: t.label, ground: ground(t), ...people[t.id] })) })))}
     <script type="module" src="${v('assets/site/site.js')}"></script>
     <script type="module" src="${v('assets/site/home.js')}"></script>
 </body>
@@ -184,7 +193,7 @@ const QUESTIONS = [
   ['¿Mis invitados pagan algo?', 'No. Recibir la invitación, confirmar, entrar con su QR y ver las fotos no les cuesta.'],
   ['¿Qué incluye mi primer evento gratis?', 'Las funciones de Planeta para hasta 30 invitados. Es una vez por cuenta.'],
   ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, mientras exista el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes conservarlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
-  ['¿Cómo se paga?', 'Dentro de la app, con tu cuenta de App Store o Google Play. El pago dentro de la app llegará pronto.'],
+  ['¿Cómo se paga?', 'Todavía no se cobra: el pago llegará pronto. Será dentro de la app, con tu cuenta de App Store o Google Play.'],
 ];
 const PACK_TITLE = 'Paquetes y precios | Orbiventt';
 const PACK_TEXT = `Luna, Planeta y Galaxia: un solo pago por evento, desde ${pesos(PACKAGES[0].price)}. Tu primer evento es gratis y tus invitados nunca pagan.`;
@@ -195,10 +204,11 @@ ${head({ title: PACK_TITLE, description: PACK_TEXT, path: 'paquetes/', css: ['as
     ${navigation('paquetes')}
     <main>
         <section class="prices prices--page">
-            <a class="brand" href="index.html"><img class="logo" src="assets/orbiventt-logo.png" alt="Orbiventt" width="1398" height="493"></a>
+            <a class="brand" href="index.html"><img class="logo" src="assets/site/logo.webp" alt="Orbiventt" width="560" height="197"></a>
             <h1>Un pago por evento, del tamaño de tu fiesta</h1>
             <p>${FREE} Tus invitados nunca pagan.</p>
             ${packages}
+            <p class="prices__soon">${SOON}</p>
         </section>
         <section class="compare">
             <h2>Lo que cambia entre uno y otro</h2>

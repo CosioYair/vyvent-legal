@@ -23,11 +23,12 @@ html { color-scheme: light; }
 /* ── Hero and tour ──────────────────────────────────────────────────────── */
 .hero { display: grid; gap: var(--orb-space-7); }
 .hero__actions { display: grid; gap: var(--orb-space-3); margin-top: var(--orb-space-5); }
+.hero__actions .btn { padding-left: var(--orb-space-3); padding-right: var(--orb-space-3); }
 .hero .hero__note { margin-top: var(--orb-space-4); font: var(--orb-type-body-sm); color: var(--orb-text-muted); }
 .hero__words { text-align: center; }
 .hero__words > p { margin-left: auto; margin-right: auto; }
 
-.tour { position: relative; display: grid; gap: var(--orb-space-5); overflow-x: clip; margin: 0 calc(var(--orb-gutter) * -1); padding: 0 var(--orb-gutter); }
+.tour { container-type: inline-size; position: relative; display: grid; gap: var(--orb-space-5); overflow-x: clip; margin: 0 calc(var(--orb-gutter) * -1); padding: 0 var(--orb-gutter); }
 .tour .phone__screen img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     opacity: 0; transform: translateX(18%); visibility: hidden;
@@ -50,7 +51,7 @@ html { color-scheme: light; }
 .tour__tabs button {
     display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 0; min-height: 58px; padding: 0;
     border: 1.5px solid transparent; border-radius: var(--orb-radius-sm); background: none; color: var(--orb-text-muted);
-    font: var(--orb-type-chip); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font: var(--orb-type-chip); font-size: min(var(--orb-fs-12), 3.3vw); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .tour__tabs svg { width: 22px; height: 22px; transition: transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .tour__tabs button:active svg { transform: scale(0.84); }
@@ -81,6 +82,7 @@ html { color-scheme: light; }
     padding-right: 44px; background-repeat: no-repeat; background-position: right 16px center; background-size: 18px;
     background-image: url('../site/chevron.svg');
 }
+.try__note { color: var(--orb-text-muted); font: var(--orb-type-caption); text-align: center; }
 .try__names { display: grid; gap: var(--orb-space-2); margin-top: var(--orb-space-2); }
 .try__names label { margin-top: 0; display: block; }
 .try__form .btn { margin-top: var(--orb-space-4); }
@@ -147,6 +149,7 @@ html { color-scheme: light; }
 @keyframes round { from { offset-distance: 22%; } to { offset-distance: 122%; } }
 @keyframes depth { 0% { z-index: 2; } 40% { z-index: 0; } 66% { z-index: 2; } 100% { z-index: 2; } }
 @keyframes spin { from { transform: rotate(-120deg) scale(0.86); } }
+.page-home .prices__soon, .page-packages .prices__soon { margin-top: var(--orb-space-5); color: var(--orb-text); font: var(--orb-type-body-strong); }
 .more { display: flex; align-items: center; justify-content: center; gap: var(--orb-space-2); min-height: var(--orb-tap); margin-top: var(--orb-space-5); font: var(--orb-type-button-lg); text-decoration: none; }
 .more svg { transition: transform 0.2s ease; }
 .more:hover svg { transform: translateX(4px); }
@@ -193,8 +196,9 @@ html { color-scheme: light; }
     .tour__words.is-new > * { animation: none; }
 }
 
-@media (max-width: 29.99em) { .orbit { --orbit: 0.84; } }
-@media (max-width: 22.5em) { .orbit { --orbit: 0.7; } }
+/* The orbit fits the column it is in, whatever the screen. */
+@container (max-width: 500px) { .orbit { --orbit: 0.9; } }
+@container (max-width: 385px) { .orbit { --orbit: 0.66; } }
 
 /* ── Wider ──────────────────────────────────────────────────────────────── */
 @media (min-width: 30em) { .hero__actions { grid-template-columns: 1fr 1fr; max-width: 480px; margin-left: auto; margin-right: auto; } .try__names:has(> :not([hidden]) + :not([hidden])) { grid-template-columns: 1fr 1fr; } }
@@ -202,12 +206,12 @@ html { color-scheme: light; }
     .try { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--orb-space-7); }
     .try__phone { width: 272px; }
     .try__more { grid-column: 1 / -1; }
-    .try__designs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(72px, 1fr); margin: 0; padding: 6px 5px; }
+    .try__designs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(54px, 1fr); margin: 0; padding: 6px 5px; }
     .try__designs li { width: auto; max-width: 104px; margin: 0 auto; }
     .try__more .btn { justify-self: center; }
     .also { grid-template-columns: 1fr 1fr; gap: var(--orb-space-5); }
     .compare th, .compare td { font: var(--orb-type-body); }
-    .tour { max-width: 560px; width: 100%; margin: 0 auto; padding: 0; overflow: visible; }
+    .tour { max-width: 560px; width: 100%; margin: 0 auto; padding: 0; }
     .try__words > h2, .try__words > p { text-align: left; }
 }
 @media (min-width: 60em) {

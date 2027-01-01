@@ -18,7 +18,7 @@ export function readTry(win) {
         if (win.parent === win || win.parent.location.origin !== win.location.origin) return null;
         const raw = JSON.parse(win.sessionStorage.getItem(TRY_KEY) || 'null');
         if (!raw || typeof raw !== 'object') return null;
-        const date = typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) && !Number.isNaN(Date.parse(raw.date)) ? raw.date : '';
+        const date = typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) && Date.parse(raw.date) < Date.now() + 3660 * DAY ? raw.date : '';
         const out = { name: clean(raw.name), partner: clean(raw.partner), date };
         return out.name || out.partner || out.date ? out : null;
     } catch (_) { return null; }

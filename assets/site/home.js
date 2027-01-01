@@ -13,12 +13,14 @@ const words = $('tour-words');
 // Where the moon stops: always beside the phone, never hidden behind it.
 const STOPS = ['0%', '7%', '47%', '53%', '60%'];
 let at = 0;
+const bringScreens = () => screens.forEach((screen) => { if (screen.dataset.src) { screen.src = screen.dataset.src; delete screen.dataset.src; } });
+if (document.readyState === 'complete') bringScreens(); else addEventListener('load', bringScreens, { once: true });
 function show(index) {
     if (index === at || index < 0 || index >= buttons.length) return;
     at = index;
+    bringScreens();
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     screens.forEach((screen, i) => {
-        screen.loading = 'eager';
         screen.classList.toggle('is-on', i === index);
         screen.classList.toggle('is-past', i < index);
     });
@@ -46,9 +48,8 @@ phone.addEventListener('click', () => show((at + 1) % buttons.length));
 // ── With your name ──────────────────────────────────────────────────────────
 const kinds = JSON.parse($('designs').textContent);
 const ASK = {
-    wedding: ['Tu nombre', 'Regina'], quince: ['¿Quién cumple XV?', 'Regina'], birthday: ['¿Quién cumple años?', 'Leonardo'],
-    carne_asada: ['¿Cómo se llama la reunión?', 'La asada de Beto'], baptism: ['¿A quién bautizan?', 'Emilia'],
-    communion: ['¿Quién la recibe?', 'Mateo'], graduation: ['¿Quién se gradúa?', 'Paulina'], baby_shower: ['¿Cómo se llama el bebé?', 'Leo'],
+    wedding: 'Tu nombre', quince: '¿Quién cumple XV?', birthday: '¿Quién cumple años?', carne_asada: '¿Cómo se llama la reunión?',
+    baptism: '¿A quién bautizan?', communion: '¿Quién la recibe?', graduation: '¿Quién se gradúa?', baby_shower: '¿Cómo se llama el bebé?',
 };
 const form = $('try-form');
 const holder = $('try-screen');
@@ -60,6 +61,9 @@ let live = false; // the example wakes up when the reader gets near it
 
 const today = new Date();
 field.date.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+const LAST = new Date(today); LAST.setFullYear(LAST.getFullYear() + 5);
+field.date.max = LAST.toISOString().slice(0, 10);
 
 const coverOf = (d) => 'invitation/assets/covers/' + d.id + '.jpg';
 function scale() { holder.style.setProperty('--k', String(holder.clientWidth / 390)); }
@@ -83,7 +87,15 @@ function open() {
     holder.style.setProperty('--ground', design.ground);
     const frame = document.createElement('iframe');
     frame.title = 'Tu invitación: ' + design.label;
-    frame.addEventListener('load', () => frame.classList.add('is-ready'), { once: true });
+    // Shown when the invitation is drawn, not when its file arrives.
+    frame.addEventListener('load', () => {
+        let tries = 0;
+        const look = setInterval(() => {
+            const root = frame.contentDocument && frame.contentDocument.getElementById('invitation-root');
+            tries += 1;
+            if ((root && !root.hidden && root.firstElementChild) || tries > 250) { clearInterval(look); frame.classList.add('is-ready'); }
+        }, 60);
+    }, { once: true });
     frame.src = 'invitation/?demo=' + design.id;
     holder.replaceChildren(cover(), frame);
 }
@@ -92,10 +104,16 @@ function mark() {
         if (link.dataset.id === design.id) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
     });
 }
+const said = {}; // what was answered to each question, kept for coming back to it
+let asked = '';
 function ask() {
-    const [label, example] = ASK[kind().key] || ASK.quince;
+    // Some baby showers are signed by the parents: those ask for them.
+    const label = kind().key === 'baby_shower' && / y /.test(design.name) ? '¿Quiénes esperan al bebé?' : ASK[kind().key];
+    if (asked && asked !== label) { said[asked] = field.name.value; field.name.value = said[label] || ''; }
+    asked = label;
     $('try-name-label').textContent = label;
-    field.name.placeholder = example;
+    field.name.placeholder = design.name;
+    field.partner.placeholder = design.partner || '';
     $('try-partner-box').hidden = kind().key !== 'wedding';
 }
 function choose() {
@@ -121,6 +139,7 @@ list.addEventListener('click', (event) => {
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     design = kind().designs.find((d) => d.id === link.dataset.id) || design;
+    ask();
     mark();
     open();
     bring();
