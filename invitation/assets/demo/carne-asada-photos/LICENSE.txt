@@ -1,0 +1,14 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+plate: https://images.unsplash.com/photo-1779414518295-b03b6c60921b
+toast: https://images.unsplash.com/photo-1436076863939-06870fe779c2
+steaks: https://images.unsplash.com/photo-1616252980327-ec70572e5df9
+flames: https://images.unsplash.com/photo-1614119068601-483274e9dcb7
+friends: https://images.unsplash.com/photo-1782500161728-3920566cd907
+lime: https://images.unsplash.com/photo-1565299585323-38d6b0865b47
+sliced: https://images.unsplash.com/photo-1558030006-450675393462
+table: https://images.unsplash.com/photo-1530062845289-9109b2c9c868
+fire: https://images.unsplash.com/photo-1787797690863-e6386c595dc1
+tacos: https://images.unsplash.com/photo-1599974579688-8dbdd335c77f

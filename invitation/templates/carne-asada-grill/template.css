@@ -1,0 +1,110 @@
+/* TEMPLATE — carne_asada_grill, version 1 · "La parrilla".
+ *
+ * The asador from above, at night. The guest lifts the enamel lid and the
+ * photograph sits where the coals were; the name is a branding iron.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-grill`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion` or the opening. */
+@font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/AlfaSlabOne-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/AlfaSlabOne-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Barlow-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Barlow-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Barlow-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Barlow-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-grill {
+    --inv-bg: #1B0E0A;
+    --inv-surface: #2B1710;
+    --inv-ink: #FFF1DC;
+    --inv-muted: #DCBDA0;
+    --inv-accent: #F2621A;
+    --inv-accent-ink: #FFA94D;
+    --inv-line: rgba(255, 169, 77, 0.35);
+    --inv-font-display: 'Alfa Slab One', 'Rockwell Extra Bold', Rockwell, serif;
+    --inv-font-body: 'Barlow', 'Segoe UI', Roboto, sans-serif;
+    --inv-radius: 10px;
+    --tpl-brand: linear-gradient(#FFF0C4 10%, #FFB654 52%, #F47A2C 92%);
+}
+.tpl-carne-asada-grill .inv-invitation, .tpl-carne-asada-grill.inv-invitation { font-size: 1.18rem; line-height: 1.55; }
+
+/* ── Hero: the grill, cropped by the top of the screen ──────────────────── */
+.tpl-carne-asada-grill .inv-hero { display: grid; grid-template-columns: 100%; grid-template-rows: auto 1fr; justify-items: center; padding-bottom: 1.6rem; background: radial-gradient(circle at 50% 26%, #7A2A0C, #2A120A 52%, var(--inv-bg) 72%); }
+.tpl-carne-asada-grill .inv-hero__media { position: relative; z-index: 1; width: min(124%, 42rem, 64svh); margin-top: max(-3.8rem, -8svh); aspect-ratio: 1; }
+.tpl-carne-asada-grill .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.tpl-carne-asada-grill .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -38.89%; bottom: auto; border-radius: 0; clip-path: ellipse(50% 28.125% at 50% 50%); }
+/* Steel lip, enamel wall, and the shade the wall throws on the coals. */
+.tpl-carne-asada-grill .inv-hero__veil { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 14px 34px 6px rgba(10, 2, 0, 0.85), inset 0 0 0 5px #0E0705, 0 0 0 5px #B9AEA5, 0 0 0 8px #3A2B25, 0 0 0 22px #A81E17, 0 0 0 26px #4E0808, 0 26px 70px 26px rgba(255, 98, 20, 0.34); }
+.tpl-carne-asada-grill .inv-hero::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 0; width: min(92%, 26rem); height: 52svh; margin-left: max(-46%, -13rem); background: url('smoke.svg') center / 100% 100% no-repeat; -webkit-mask: linear-gradient(transparent, #000 30% 55%, transparent 96%); mask: linear-gradient(transparent, #000 30% 55%, transparent 96%); opacity: 0.32; pointer-events: none; }
+.tpl-carne-asada-grill .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: url('embers.svg') 50% 0 / 390px repeat-x; pointer-events: none; }
+.tpl-carne-asada-grill .inv-hero__content { align-self: center; position: relative; z-index: 3; width: 100%; padding: 2.6rem 1.25rem 0; text-align: center; }
+.tpl-carne-asada-grill .inv-hero__eyebrow { font-size: 1.3rem; font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-grill .inv-hero__names { margin-top: 0.35rem; font-size: clamp(2.2rem, 12.6vw, 4.8rem); line-height: 1.02; text-wrap: balance; color: #FFB654; }
+@supports (-webkit-background-clip: text) { .tpl-carne-asada-grill .inv-hero__name { background: var(--tpl-brand); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(255, 98, 20, 0.55)); padding-bottom: 0.08em; } }
+.tpl-carne-asada-grill .inv-hero__detail { margin-top: 0.5rem; font-size: 1.2rem; }
+.tpl-carne-asada-grill .inv-hero__flourish, .tpl-carne-asada-grill .inv-rule { display: block; width: 10rem; height: 0.42rem; margin: 1.1rem auto 1rem; opacity: 1; border-radius: 99px; background: linear-gradient(90deg, #7A2A0C, #F2621A 18%, #FFD45C 50%, #F2621A 82%, #7A2A0C); box-shadow: 0 0 22px 2px rgba(255, 98, 20, 0.6); }
+.tpl-carne-asada-grill .inv-hero__date { font-size: 1.32rem; font-weight: 700; }
+.tpl-carne-asada-grill .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-carne-asada-grill .inv-heading { font-size: clamp(1.9rem, 8.4vw, 2.8rem); line-height: 1.08; letter-spacing: 0; text-transform: none; text-wrap: balance; }
+.tpl-carne-asada-grill .inv-rule { margin: 1rem auto 1.7rem; }
+.tpl-carne-asada-grill .inv-message__body { font-size: 1.3rem; text-wrap: pretty; }
+.tpl-carne-asada-grill .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+/* The countdown sits over live coals: a grate above and below it. */
+.tpl-carne-asada-grill .inv-countdown-section { position: relative; padding-block: 5rem; background: radial-gradient(ellipse at 50% 100%, rgba(242, 98, 26, 0.55), transparent 65%), #35160B; }
+.tpl-carne-asada-grill .inv-countdown-section::before, .tpl-carne-asada-grill .inv-countdown-section::after { content: ""; position: absolute; left: 0; right: 0; height: 1.6rem; background: url('bars.svg') 50% 50% / auto 100% repeat-x; }
+.tpl-carne-asada-grill .inv-countdown-section::before { top: 0; }
+.tpl-carne-asada-grill .inv-countdown-section::after { bottom: 0; }
+/* Four thermometers, like the one on the lid. */
+.tpl-carne-asada-grill .inv-countdown__unit { display: grid; align-content: center; justify-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #1B0E0A 61%, transparent 62%), conic-gradient(from 225deg, #FFD45C, #F2621A 40%, #C3241A 75%, #3A2B25 75%); box-shadow: 0 0 0 3px #0E0705, 0 0 0 5px #B9AEA5; }
+.tpl-carne-asada-grill .inv-countdown { gap: 0.95rem; }
+.tpl-carne-asada-grill .inv-countdown__value { font-size: clamp(1.15rem, 5.8vw, 2.4rem); line-height: 1; color: #FFE3B0; }
+.tpl-carne-asada-grill .inv-countdown__label { margin-top: 0.1rem; font-size: clamp(0.62rem, 2.9vw, 1rem); line-height: 1; color: var(--inv-ink); }
+.tpl-carne-asada-grill .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.1rem; color: var(--inv-accent-ink); }
+.tpl-carne-asada-grill .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-grill .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.45rem, 6.2vw, 2rem); line-height: 1.15; text-wrap: balance; }
+.tpl-carne-asada-grill .inv-section--reception { background: var(--inv-surface); }
+.tpl-carne-asada-grill .inv-dress { background: linear-gradient(#35160B, var(--inv-bg)); }
+.tpl-carne-asada-grill .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.45rem; line-height: 1.2; color: var(--inv-accent-ink); }
+.tpl-carne-asada-grill .inv-dress__guideline { padding: 0.9rem 1rem 0.9rem 3.4rem; border: 1px solid var(--inv-line); border-radius: 0.8rem; background: rgba(255, 169, 77, 0.07); }
+.tpl-carne-asada-grill .inv-dress__guideline::before { left: 1rem; top: 0.72rem; width: 1.5rem; height: 1.9rem; background: url('flame.svg') center / contain no-repeat; }
+.tpl-carne-asada-grill .inv-interlude { border-block: 1.1rem solid transparent; border-image: none; background: url('bars.svg') 50% 0 / auto 1.1rem repeat-x, url('bars.svg') 50% 100% / auto 1.1rem repeat-x #1B0A06; background-origin: border-box; aspect-ratio: auto; }
+.tpl-carne-asada-grill .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+.tpl-carne-asada-grill .inv-gallery__item { border-radius: 0.9rem; box-shadow: 0 0 0 2px #3A2B25, 0 0 0 4px #B9AEA5; }
+.tpl-carne-asada-grill .inv-gallery { gap: 1rem; }
+.tpl-carne-asada-grill .inv-passes .inv-section__inner { padding: 2.3rem 1.2rem; border-radius: 1rem; background: radial-gradient(circle at 1.1rem 1.1rem, #B9AEA5 0.28rem, transparent 0.32rem), radial-gradient(circle at calc(100% - 1.1rem) 1.1rem, #B9AEA5 0.28rem, transparent 0.32rem), radial-gradient(circle at 1.1rem calc(100% - 1.1rem), #B9AEA5 0.28rem, transparent 0.32rem), radial-gradient(circle at calc(100% - 1.1rem) calc(100% - 1.1rem), #B9AEA5 0.28rem, transparent 0.32rem), linear-gradient(160deg, #3A2117, #26130C); box-shadow: 0 0 0 2px #0E0705, 0 0 0 4px #6D5F56; }
+.tpl-carne-asada-grill .inv-passes__code-value { border: 2px solid var(--inv-accent-ink); border-radius: 0.5rem; }
+.tpl-carne-asada-grill .inv-btn { border-width: 2px; border-radius: 0.7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.tpl-carne-asada-grill .inv-closing { padding-bottom: 5rem; background: radial-gradient(ellipse at 50% 100%, #7A2A0C, var(--inv-bg) 70%); }
+.tpl-carne-asada-grill .inv-closing__signature { margin-top: 1.4rem; font-family: var(--inv-font-display); font-size: clamp(1.7rem, 7.6vw, 2.5rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-carne-asada-grill .inv-closing__flourish { display: block; width: min(80%, 17rem); aspect-ratio: 7 / 5; margin: 2.2rem auto 0; background: url('tools.svg') center / contain no-repeat; }
+
+/* ── The lid ────────────────────────────────────────────────────────────── */
+.tpl-carne-asada-grill .inv-envelope { background: radial-gradient(circle at 50% 52%, #7A2A0C, #2A120A 48%, var(--inv-bg) 74%); }
+.tpl-carne-asada-grill .inv-envelope__names { color: #FFD9A0; }
+.tpl-carne-asada-grill .inv-envelope__names, .tpl-carne-asada-grill .inv-envelope__hint { position: relative; z-index: 2; }
+.tpl-carne-asada-grill .inv-envelope__button { width: min(100%, 24rem, 56svh); }
+.tpl-carne-asada-grill .inv-envelope__back { inset: 0; border-radius: 50%; background: url('grate.svg') center / contain no-repeat; box-shadow: 0 0 0 5px #B9AEA5, 0 0 0 9px #3A2B25, 0 0 60px 18px rgba(255, 98, 20, 0.45); }
+.tpl-carne-asada-grill .inv-envelope__letter { inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 190, 80, 0.75), rgba(255, 98, 20, 0) 70%); opacity: 0; }
+.tpl-carne-asada-grill .inv-envelope__pocket { left: 4%; right: 4%; bottom: 20%; height: 120%; background: url('smoke.svg') center / 100% 100% no-repeat; opacity: 0; transform-origin: 50% 100%; }
+.tpl-carne-asada-grill .inv-envelope__flap { inset: -2.5%; background: url('lid.svg') center / contain no-repeat; filter: drop-shadow(0 16px 16px rgba(10, 2, 0, 0.65)); }
+.tpl-carne-asada-grill .inv-envelope__seal { left: 50%; top: 65%; width: 26%; aspect-ratio: 1; margin: -13% 0 0 -13%; display: grid !important; place-items: center; }
+.tpl-carne-asada-grill .inv-envelope__initial { font-family: var(--inv-font-display); font-size: min(3.1rem, 8svh); line-height: 1; color: #5A1408; text-shadow: 0 1px 0 #fff; }
+.tpl-carne-asada-grill .inv-envelope__button:active .inv-envelope__flap, .tpl-carne-asada-grill .inv-envelope__button:active .inv-envelope__seal { transform: scale(0.985); }
+.tpl-carne-asada-grill .is-opening .inv-envelope__flap { animation: carne-asada-grill-lid 1.25s cubic-bezier(0.5, -0.25, 0.4, 1) forwards; }
+.tpl-carne-asada-grill .is-opening .inv-envelope__seal { animation: carne-asada-grill-plate 1.25s cubic-bezier(0.5, -0.25, 0.4, 1) forwards; }
+.tpl-carne-asada-grill .is-opening .inv-envelope__letter { animation: carne-asada-grill-glow 1.8s 0.3s ease forwards; }
+.tpl-carne-asada-grill .is-opening .inv-envelope__pocket { animation: carne-asada-grill-smoke 2s 0.35s ease-out forwards; }
+@keyframes carne-asada-grill-lid { 18% { transform: translateY(3%) scale(1.02); } 100% { transform: translate(38%, -190%) rotate(38deg) scale(1.16); } }
+@keyframes carne-asada-grill-plate { 18% { transform: translateY(12%); } 100% { transform: translate(100%, -900%) rotate(38deg); } }
+@keyframes carne-asada-grill-glow { 40% { opacity: 1; } 100% { opacity: 0.4; transform: scale(1.5); } }
+@keyframes carne-asada-grill-smoke { 0% { opacity: 0; transform: scale(0.7, 0.4); } 35% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-34%) scale(1.5, 1.3); } }
+
+.tpl-carne-asada-grill.inv-motion .inv-hero__content { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tpl-carne-asada-grill.inv-started .inv-hero__content { opacity: 1; transform: none; }
+.tpl-carne-asada-grill.inv-started .inv-hero::before { animation: carne-asada-grill-wisp 5s ease-out both; }
+.tpl-carne-asada-grill.inv-started .inv-hero::after { animation: carne-asada-grill-embers 4.5s ease-out both; }
+@keyframes carne-asada-grill-wisp { from { opacity: 0; transform: translateY(26%); } 40% { opacity: 0.6; } }
+@keyframes carne-asada-grill-embers { from { opacity: 0; transform: translateY(45%); } }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-grill * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,90 @@
+/* TEMPLATE — quince_talavera, version 1 · "Talavera".
+ *
+ * A wall of cobalt tiles with the feast-day plate hung on it; the photograph
+ * is painted in its well and the name is the street plaque underneath.
+ *
+ * CONTRAST: on #FCFBF5 / #E8EFFA, ink 13.4 / 12.0, muted 7.0 / 6.3, cobalt 9.6 /
+ * 8.6; glaze on the cobalt blocks 10.6. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Elsie Swash Caps'; font-style: normal; font-weight: 900; font-display: swap; src: url('../../assets/fonts/ElsieSwashCaps-900-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Elsie Swash Caps'; font-style: normal; font-weight: 900; font-display: swap; src: url('../../assets/fonts/ElsieSwashCaps-900-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/NunitoSans-400_700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/NunitoSans-400_700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@property --quince-talavera-turn { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+
+:root.tpl-quince-talavera {
+    --inv-bg: #FCFBF5;
+    --inv-surface: #E8EFFA;
+    --inv-ink: #13234F;
+    --inv-muted: #44547C;
+    --inv-accent: #2C57B8;
+    --inv-accent-ink: #17337F;
+    --inv-line: rgba(23, 51, 127, 0.3);
+    --inv-font-display: 'Elsie Swash Caps', 'Bodoni 72', Georgia, serif;
+    --inv-font-body: 'Nunito Sans', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-quince-talavera .inv-invitation, .tpl-quince-talavera.inv-invitation { font-size: 1.14rem; line-height: 1.55; }
+/* The face joins «st» with a loop that reads as a stray ring. */
+.tpl-quince-talavera .inv-heading, .tpl-quince-talavera .inv-names, .tpl-quince-talavera [class*='inv-dress__'], .tpl-quince-talavera .inv-event__venue, .tpl-quince-talavera h2, .tpl-quince-talavera h3 { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.tpl-quince-talavera .inv-hero { display: grid; align-content: space-evenly; justify-items: center; gap: 1.2rem; padding: 1.6rem 1rem; background: linear-gradient(rgba(252, 251, 245, 0.34), rgba(252, 251, 245, 0.34)), url('tile.svg') 50% 0 / 6.1rem; }
+.tpl-quince-talavera .inv-hero__media { position: relative; width: min(94%, 29rem, 49svh); aspect-ratio: 1; container-type: size; filter: drop-shadow(0 14px 14px rgba(19, 35, 79, 0.42)); }
+.tpl-quince-talavera .inv-hero__art { position: absolute; top: 50%; left: 50%; width: 62.4cqw; height: 111cqw; max-width: none; object-fit: cover; translate: -50% -50%; clip-path: circle(31.1cqw at 50% 50%); }
+/* The painted well is drawn for the plate: its bouquet fills the circle. */
+.tpl-quince-talavera .inv-hero__veil { position: absolute; inset: 0; background: url('plate.svg') center / 100% 100% no-repeat; }
+.tpl-quince-talavera .inv-hero__content { position: relative; width: min(100%, 26rem); padding: 2.7rem 1.3rem 2.6rem; text-align: center; background: url('border.svg') 0 0 / auto 1.35rem repeat-x, url('border.svg') 0 100% / auto 1.35rem repeat-x, var(--inv-bg); border-radius: 0.3rem; box-shadow: 0 0 0 0.24rem var(--inv-bg), 0 0 0 0.42rem var(--inv-accent-ink), 0 14px 16px 4px rgba(19, 35, 79, 0.4); }
+.tpl-quince-talavera .inv-hero__eyebrow { font-size: 1.18rem; font-weight: 700; color: var(--inv-accent); }
+.tpl-quince-talavera .inv-hero__names { font-size: clamp(2.4rem, min(18vw - 1.05rem, 8.4svh), 4.7rem); line-height: 1.02; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-hero__detail { margin-top: 0.3rem; }
+.tpl-quince-talavera .inv-hero__flourish { display: block; width: 11rem; height: 2.75rem; margin: 0.25rem auto 0.2rem; background: url('ramo.svg') center / contain no-repeat; }
+.tpl-quince-talavera .inv-hero__date { font-weight: 700; }
+.tpl-quince-talavera .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-quince-talavera .inv-heading { font-size: clamp(2.2rem, 9.8vw, 3.2rem); line-height: 1.05; letter-spacing: 0; text-transform: none; text-wrap: balance; color: var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-rule { width: 14rem; height: 3.5rem; margin: 0.6rem auto 1.2rem; opacity: 1; background: url('ramo.svg') center / contain no-repeat; }
+.tpl-quince-talavera .inv-message__body { font-size: 1.26rem; text-wrap: pretty; }
+.tpl-quince-talavera .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+.tpl-quince-talavera .inv-countdown-section { background: url('border.svg') 0 0 / auto 2.2rem repeat-x, url('border.svg') 0 100% / auto 2.2rem repeat-x, var(--inv-accent-ink); padding-block: 5.4rem; color: #FCFBF5; }
+.tpl-quince-talavera .inv-countdown-section .inv-heading { color: #FCFBF5; }
+.tpl-quince-talavera .inv-countdown-section .inv-rule { width: 100%; max-width: 15rem; height: 2px; margin: 1rem auto 1.8rem; background: #8FB0E6; }
+/* Four little plates. */
+.tpl-quince-talavera .inv-countdown__value { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--inv-bg); box-shadow: inset 0 0 0 0.26rem var(--inv-bg), inset 0 0 0 0.42rem var(--inv-accent), inset 0 0 0 0.56rem var(--inv-bg), inset 0 0 0 0.62rem var(--inv-accent-ink); font-size: clamp(1.75rem, 8.6vw, 2.9rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-countdown__label { margin-top: 0.6rem; font-size: clamp(0.84rem, 3.6vw, 1rem); }
+.tpl-quince-talavera .inv-countdown__done, .tpl-quince-talavera .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(2.8rem, 13vw, 4rem); line-height: 1.05; }
+.tpl-quince-talavera .inv-place__when { font-weight: 700; color: var(--inv-accent); }
+.tpl-quince-talavera .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.55rem, 6.9vw, 2.05rem); line-height: 1.15; text-wrap: balance; }
+.tpl-quince-talavera .inv-section--reception, .tpl-quince-talavera .inv-gifts-section { background: var(--inv-surface); }
+.tpl-quince-talavera .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.6rem; }
+.tpl-quince-talavera .inv-dress__guideline { padding-left: 2.2rem; }
+.tpl-quince-talavera .inv-dress__guideline::before { top: 0.12em; width: 1.4rem; height: 1.4rem; background: url('tile.svg') center / cover; }
+.tpl-quince-talavera .inv-actions-section { padding-block: 1.6rem 2.6rem; }
+.tpl-quince-talavera .inv-hero__date, .tpl-quince-talavera .inv-hero__place, .tpl-quince-talavera .inv-envelope__hint, .tpl-quince-talavera .inv-section p { text-wrap: balance; }
+.tpl-quince-talavera .inv-interlude { aspect-ratio: auto; padding-block: 2rem; background: url('border.svg') 0 0 / auto 2rem repeat-x, url('border.svg') 0 100% / auto 2rem repeat-x; }
+.tpl-quince-talavera .inv-interlude__img { aspect-ratio: 16 / 9; height: auto; }
+/* Photographs set into the wall, tile by tile. */
+.tpl-quince-talavera .inv-gallery-section { background: linear-gradient(rgba(252, 251, 245, 0.34), rgba(252, 251, 245, 0.34)), url('tile.svg') 50% 0 / 6.1rem; }
+.tpl-quince-talavera .inv-gallery-section .inv-section__inner { padding: 2rem 1rem 1rem; background: var(--inv-bg); box-shadow: 0 0 0 0.18rem var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-gallery { gap: 1rem; }
+.tpl-quince-talavera .inv-gallery__item { border: 0.35rem solid var(--inv-bg); box-shadow: 0 0 0 2px var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-gallery { padding: 2px; }
+.tpl-quince-talavera .inv-passes .inv-section__inner { padding: 3.4rem 1.2rem; background: url('border.svg') 0 0 / auto 1.6rem repeat-x, url('border.svg') 0 100% / auto 1.6rem repeat-x, var(--inv-bg); box-shadow: 0 0 0 2px var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-passes__code-value { background: var(--inv-accent-ink); color: #FCFBF5; border-radius: 0.3rem; }
+.tpl-quince-talavera .inv-btn { min-height: 52px; border-width: 2px; border-radius: 0.35rem; font-size: 1.08rem; font-weight: 700; letter-spacing: 0; }
+.tpl-quince-talavera .inv-closing { position: relative; padding-bottom: 10rem; }
+.tpl-quince-talavera .inv-section .inv-closing__signature { margin-top: 1.3rem; color: var(--inv-accent-ink); }
+.tpl-quince-talavera .inv-closing__flourish { position: absolute; inset: auto 0 0; height: 6.1rem; background: url('tile.svg') 50% 0 / 6.1rem; border-top: 3px solid var(--inv-accent-ink); }
+
+/* ── Motion: a brush goes once round the rim ────────────────────────────── */
+.tpl-quince-talavera.inv-motion .inv-hero__media { opacity: 0; transform: scale(0.9); }
+.tpl-quince-talavera.inv-started .inv-hero__media { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1.1); }
+.tpl-quince-talavera .inv-hero__media::before { content: ""; position: absolute; inset: 0.6%; border-radius: 50%; background: var(--inv-bg); }
+.tpl-quince-talavera.inv-started .inv-hero__veil { animation: quince-talavera-paint 2.3s 0.35s cubic-bezier(0.4, 0, 0.3, 1) backwards; -webkit-mask: conic-gradient(#000 var(--quince-talavera-turn), transparent calc(var(--quince-talavera-turn) + 14deg)); mask: conic-gradient(#000 var(--quince-talavera-turn), transparent calc(var(--quince-talavera-turn) + 14deg)); }
+@keyframes quince-talavera-paint { from { --quince-talavera-turn: -14deg; } to { --quince-talavera-turn: 360deg; } }
+.tpl-quince-talavera.inv-motion .inv-hero__art { opacity: 0; }
+.tpl-quince-talavera.inv-started .inv-hero__art { opacity: 1; transition: opacity 0.9s 1.5s ease; }
+.tpl-quince-talavera.inv-motion .inv-hero__content { opacity: 0; transform: translateY(26px); }
+.tpl-quince-talavera.inv-started .inv-hero__content { opacity: 1; transform: none; transition: opacity 0.7s 0.7s ease, transform 0.9s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) { .tpl-quince-talavera * { animation: none !important; transition: none !important; } }

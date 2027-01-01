@@ -1,0 +1,17 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+night-gown: https://images.unsplash.com/photo-1763959944953-d8f723c34bff
+rose-walk: https://images.unsplash.com/photo-1793480784760-af9d63d8cf3f
+friends: https://images.unsplash.com/photo-1555819206-7b30da4f1506
+gown: https://images.unsplash.com/photo-1763625638533-7654a25f8555
+tiara: https://images.unsplash.com/photo-1615653868225-ce1d35288ec3
+cake: https://images.unsplash.com/photo-1535254973040-607b474cb50d
+friends-sunset: https://images.unsplash.com/photo-1529333166437-7750a6dd5a70
+mirror-ball: https://images.unsplash.com/photo-1617298748161-f59f6096f130
+rose: https://images.unsplash.com/photo-1518895949257-7621c3c786d7
+bouquet: https://images.unsplash.com/photo-1563241527-3004b7be0ffd
+table: https://images.unsplash.com/photo-1519225421980-715cb0215aed
+dance-floor: https://images.unsplash.com/photo-1566737236500-c8ac43014a67
+gown-wide: https://images.unsplash.com/photo-1763625639768-7282f4f0deb7

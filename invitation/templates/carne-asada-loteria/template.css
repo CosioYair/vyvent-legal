@@ -1,0 +1,114 @@
+/* TEMPLATE — carne_asada_loteria, version 1 · "Lotería".
+ *
+ * The whole cover is one card of a home-made lotería: the photograph is the
+ * picture and the name of the gathering is the name of the card. The charcoal,
+ * the salsa, the cooler and the compadre are our own drawings.
+ *
+ * SCOPE: every rule sits under `.tpl-carne-asada-loteria`. CONTRAST: every
+ * text is 4.5 or more on its own block of colour. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Rozha One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/RozhaOne-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rozha One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/RozhaOne-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Neuton'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Neuton-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Neuton'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Neuton-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Neuton'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Neuton-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Neuton'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Neuton-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-carne-asada-loteria {
+    --inv-bg: #FFF8E6;
+    --inv-surface: #FBEBC4;
+    --inv-ink: #1D2433;
+    --inv-muted: #51525C;
+    --inv-accent: #F7B733;
+    --inv-accent-ink: #A8261C;
+    --inv-line: rgba(29, 36, 51, 0.3);
+    --tpl-teal: #0F4C54;
+    --inv-font-display: 'Rozha One', 'Bodoni 72', Didot, serif;
+    --inv-font-body: 'Neuton', 'Palatino Linotype', Georgia, serif;
+    --inv-radius: 12px;
+}
+.tpl-carne-asada-loteria .inv-invitation, .tpl-carne-asada-loteria.inv-invitation { font-size: 1.42rem; line-height: 1.35; font-variant-numeric: lining-nums; }
+
+/* ── Hero: a dealt card ─────────────────────────────────────────────────── */
+.tpl-carne-asada-loteria .inv-hero { --card: min(84%, 25rem); display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 3.1rem 0 2.6rem; background: var(--tpl-teal) url('back.svg') 50% 50% / 88px; }
+/* Four more cards already on the table. */
+.tpl-carne-asada-loteria .inv-hero::before, .tpl-carne-asada-loteria .inv-hero::after { content: ""; position: absolute; width: min(56%, 17rem); aspect-ratio: 300 / 460; background: url('card-carbon.svg') center / contain no-repeat; filter: drop-shadow(0 8px 12px rgba(0, 20, 24, 0.5)); }
+.tpl-carne-asada-loteria .inv-hero::before { left: max(-13%, calc(50% - 21rem)); top: -1.6rem; transform: rotate(-13deg); }
+.tpl-carne-asada-loteria .inv-hero::after { right: max(-15%, calc(50% - 22rem)); bottom: -2.2rem; background-image: url('card-hielera.svg'); transform: rotate(-11deg); }
+.tpl-carne-asada-loteria .inv-hero__media, .tpl-carne-asada-loteria .inv-hero__content { position: relative; z-index: 2; width: var(--card); background: #FFFDF4; }
+.tpl-carne-asada-loteria .inv-hero__media { min-height: 17rem; border-radius: 1.1rem 1.1rem 0 0; box-shadow: 0 0 0 1px rgba(0, 20, 24, 0.25), 0 -4px 30px rgba(0, 20, 24, 0.45); }
+.tpl-carne-asada-loteria .inv-hero__art { position: absolute; inset: 0.95rem 0.95rem 0; width: calc(100% - 1.9rem); height: calc(100% - 0.95rem); object-fit: cover; object-position: 50% 45%; border-radius: 0.3rem; }
+/* The picture keeps 9:16 and is trimmed by the card's own window. */
+.tpl-carne-asada-loteria .inv-hero__media { overflow: hidden; }
+.tpl-carne-asada-loteria .inv-hero__art.inv-framed { inset: auto; left: 0.95rem; top: calc(50% + 0.475rem); height: auto; min-height: calc(100% - 0.95rem); aspect-ratio: 9 / 16; transform: translateY(-50%); clip-path: none; }
+.tpl-carne-asada-loteria .inv-hero__media:has(.inv-framed)::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 0.95rem; background: #FFFDF4; }
+.tpl-carne-asada-loteria .inv-hero__veil { position: absolute; z-index: 2; inset: 0.95rem 0.95rem 0; border: 3px solid var(--inv-ink); border-radius: 0.3rem; }
+.tpl-carne-asada-loteria .inv-hero__veil::before { content: "1"; position: absolute; left: 0.5rem; top: 0.5rem; display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--inv-ink); border-radius: 50%; background: #FFFDF4; color: var(--inv-ink); font-family: var(--inv-font-display); font-size: 1.9rem; line-height: 1; }
+.tpl-carne-asada-loteria .inv-hero__content { padding: 0.9rem 1rem 1.25rem; border-radius: 0 0 1.1rem 1.1rem; text-align: center; box-shadow: 0 18px 34px rgba(0, 20, 24, 0.5); }
+.tpl-carne-asada-loteria .inv-hero__eyebrow { font-size: 1.32rem; line-height: 1.2; color: var(--inv-accent-ink); font-weight: 700; }
+.tpl-carne-asada-loteria .inv-hero__names { margin: 0.1rem 0 0.25rem; font-size: clamp(1.9rem, 10.2vw, 3.9rem); line-height: 0.95; padding-top: 0.12em; text-transform: uppercase; text-wrap: balance; }
+.tpl-carne-asada-loteria .inv-hero__detail { font-size: 1.25rem; line-height: 1.25; }
+.tpl-carne-asada-loteria .inv-hero__flourish { display: block; height: 7px; margin: 0.75rem 0 0.7rem; border-block: 2px solid var(--inv-ink); }
+.tpl-carne-asada-loteria .inv-hero__date { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.tpl-carne-asada-loteria .inv-hero__place { font-size: 1.25rem; color: var(--inv-muted); }
+/* The bean that marks the square. */
+.tpl-carne-asada-loteria .inv-hero__content::after { content: ""; position: absolute; right: 0.7rem; top: -2.7rem; z-index: 3; width: 4.4rem; aspect-ratio: 10 / 7; background: url('bean.svg') center / contain no-repeat; transform: rotate(-16deg); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-carne-asada-loteria .inv-heading { font-size: clamp(2.1rem, 9.4vw, 3rem); line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.tpl-carne-asada-loteria .inv-rule { width: 7.6rem; height: 1.7rem; margin: 0.8rem auto 1.3rem; opacity: 1; background: url('bean.svg') 0 50% / 2.2rem no-repeat, url('bean.svg') 50% 50% / 2.2rem no-repeat, url('bean.svg') 100% 50% / 2.2rem no-repeat; }
+.tpl-carne-asada-loteria .inv-message__body { font-size: 1.55rem; text-wrap: pretty; }
+.tpl-carne-asada-loteria .inv-message__hosts { margin-top: 1.4rem; color: var(--inv-muted); }
+.tpl-carne-asada-loteria .inv-countdown-section { background: var(--tpl-teal) url('back.svg') 50% 50% / 88px; }
+.tpl-carne-asada-loteria .inv-countdown-section .inv-heading { display: inline-block; padding: 0.35rem 1.3rem 0.3rem; background: var(--tpl-teal); color: #FFF8E6; box-shadow: 0 0 0 2px #FFF8E6; border-radius: 0.3rem; }
+/* Four cards of a tabla. */
+.tpl-carne-asada-loteria .inv-countdown { gap: 0.55rem; }
+.tpl-carne-asada-loteria .inv-countdown__unit { padding: 0.3rem 0.3rem 0.5rem; background: #FFFDF4; border-radius: 0.55rem; box-shadow: 0 6px 12px rgba(0, 20, 24, 0.4); }
+.tpl-carne-asada-loteria .inv-countdown__value { padding: 1.15rem 0 1.05rem; border: 2px solid var(--inv-ink); border-radius: 0.25rem; background: #F7B733; font-size: clamp(1.65rem, 8.4vw, 3rem); line-height: 1; }
+.tpl-carne-asada-loteria .inv-countdown__unit:nth-child(2) .inv-countdown__value { background: #7CC9C3; }
+.tpl-carne-asada-loteria .inv-countdown__unit:nth-child(3) .inv-countdown__value { background: #F2A7B0; }
+.tpl-carne-asada-loteria .inv-countdown__unit:nth-child(4) .inv-countdown__value { background: #A8D08D; }
+.tpl-carne-asada-loteria .inv-countdown__label { margin-top: 0.4rem; color: var(--inv-ink); font-size: clamp(0.92rem, 3.9vw, 1.2rem); line-height: 1; }
+.tpl-carne-asada-loteria .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.3rem; color: #FFF8E6; }
+.tpl-carne-asada-loteria .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-carne-asada-loteria .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.6rem, 7vw, 2.2rem); line-height: 1.08; text-wrap: balance; }
+.tpl-carne-asada-loteria .inv-section--reception { background: var(--inv-surface); }
+.tpl-carne-asada-loteria .inv-dress .inv-section__inner::before { content: ""; display: block; width: 10.5rem; aspect-ratio: 300 / 460; margin: 0 auto 1.8rem; background: url('card-hielera.svg') center / contain no-repeat; transform: rotate(-4deg); filter: drop-shadow(0 0 1px rgba(29, 36, 51, 0.8)) drop-shadow(0 8px 10px rgba(29, 36, 51, 0.28)); }
+.tpl-carne-asada-loteria .inv-dress { background: #F7D9A0; --inv-muted: #474852; }
+.tpl-carne-asada-loteria .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.75rem; line-height: 1.1; }
+.tpl-carne-asada-loteria .inv-dress__guidelines { gap: 0; border: 3px solid var(--inv-ink); border-radius: 0.6rem; background: #FFFDF4; overflow: hidden; }
+.tpl-carne-asada-loteria .inv-dress__guideline { padding: 0.85rem 1rem 0.85rem 3.7rem; }
+.tpl-carne-asada-loteria .inv-dress__guideline + .inv-dress__guideline { border-top: 2px solid var(--inv-ink); }
+.tpl-carne-asada-loteria .inv-dress__guideline::before { left: 0.75rem; top: 0.95rem; width: 2.2rem; height: 1.5rem; background: url('bean.svg') center / contain no-repeat; }
+.tpl-carne-asada-loteria .inv-interlude { width: calc(100% - 2.4rem); margin-inline: auto; margin-block: 1.4rem; border: 0.6rem solid #FFFDF4; border-radius: 0.9rem; outline: 3px solid var(--inv-ink); outline-offset: -0.75rem; box-shadow: 0 0 0 1px var(--inv-line), 0 10px 20px rgba(29, 36, 51, 0.22); aspect-ratio: auto; }
+.tpl-carne-asada-loteria .inv-interlude > * { aspect-ratio: 16 / 9; height: auto; }
+/* Every photograph is a numbered card. */
+.tpl-carne-asada-loteria .inv-gallery { gap: 0.9rem; counter-reset: carta 1; }
+.tpl-carne-asada-loteria .inv-gallery__item { counter-increment: carta; border: 0.45rem solid #FFFDF4; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--inv-line), 0 8px 16px rgba(29, 36, 51, 0.22); }
+.tpl-carne-asada-loteria .inv-gallery__item::after { content: counter(carta); position: absolute; left: 0.4rem; top: 0.4rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 2px solid var(--inv-ink); border-radius: 50%; background: #FFFDF4; font-family: var(--inv-font-display); font-size: 1.25rem; line-height: 1; }
+.tpl-carne-asada-loteria .inv-gallery__item:nth-child(odd) { transform: rotate(-1.4deg); }
+.tpl-carne-asada-loteria .inv-gallery__item:nth-child(even) { transform: rotate(1.2deg); }
+.tpl-carne-asada-loteria.inv-motion .inv-gallery__item.inv-reveal:not(.is-in) { transform: translateY(40px) rotate(9deg); }
+.tpl-carne-asada-loteria.inv-motion .inv-gallery__item.inv-reveal.is-in:nth-child(odd) { transform: rotate(-1.4deg); }
+.tpl-carne-asada-loteria.inv-motion .inv-gallery__item.inv-reveal.is-in:nth-child(even) { transform: rotate(1.2deg); }
+.tpl-carne-asada-loteria .inv-gifts-section { background: var(--inv-surface); }
+.tpl-carne-asada-loteria .inv-passes { background: var(--tpl-teal) url('back.svg') 50% 50% / 88px; }
+.tpl-carne-asada-loteria .inv-passes .inv-section__inner { max-width: 25rem; padding: 2rem 1.3rem; background: #FFFDF4; border-radius: 1.1rem; outline: 3px solid var(--inv-ink); outline-offset: -0.8rem; }
+.tpl-carne-asada-loteria .inv-passes__code-value { border: 2px solid var(--inv-ink); border-radius: 0.3rem; }
+.tpl-carne-asada-loteria .inv-btn { border-width: 2px; border-radius: 0.5rem; font-size: 1.35rem; font-weight: 700; letter-spacing: 0; }
+.tpl-carne-asada-loteria .inv-actions-section { padding-bottom: 1.5rem; }
+.tpl-carne-asada-loteria .inv-closing { padding-bottom: 4rem; }
+.tpl-carne-asada-loteria .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(1.9rem, 8.4vw, 2.8rem); line-height: 1; text-transform: uppercase; color: var(--inv-accent-ink); }
+.tpl-carne-asada-loteria .inv-closing__flourish { display: block; position: relative; width: min(100%, 22rem); aspect-ratio: 1.45; margin: 2rem auto 0; background: url('card-carbon.svg') 0 60% / 34% no-repeat, url('card-salsa.svg') 100% 60% / 34% no-repeat; }
+.tpl-carne-asada-loteria .inv-closing__flourish::after { content: ""; position: absolute; left: 31%; top: 0; width: 38%; aspect-ratio: 300 / 460; background: url('card-compadre.svg') center / contain no-repeat; filter: drop-shadow(0 0 1px rgba(29, 36, 51, 0.9)) drop-shadow(0 8px 10px rgba(29, 36, 51, 0.35)); }
+
+/* ── Motion: the cards are dealt, the big one turns over, the bean lands ── */
+.tpl-carne-asada-loteria.inv-motion .inv-hero::before { transform: translate(-90%, -40%) rotate(-70deg); }
+.tpl-carne-asada-loteria.inv-motion .inv-hero::after { transform: translate(90%, 50%) rotate(60deg); }
+.tpl-carne-asada-loteria.inv-started .inv-hero::before { transform: rotate(-13deg); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tpl-carne-asada-loteria.inv-started .inv-hero::after { transform: rotate(-11deg); transition: transform 0.7s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tpl-carne-asada-loteria.inv-motion .inv-hero__media, .tpl-carne-asada-loteria.inv-motion .inv-hero__content { transform: scaleX(0.001); }
+.tpl-carne-asada-loteria.inv-started .inv-hero__media, .tpl-carne-asada-loteria.inv-started .inv-hero__content { transform: none; transition: transform 0.6s 0.5s cubic-bezier(0.2, 0.7, 0.3, 1.15); }
+.tpl-carne-asada-loteria.inv-started .inv-hero__content::after { animation: carne-asada-loteria-bean 0.6s 1.25s cubic-bezier(0.4, 0, 0.6, 1) both; }
+@keyframes carne-asada-loteria-bean { 0% { opacity: 0; transform: translateY(-9rem) rotate(-120deg); } 60% { opacity: 1; transform: rotate(-10deg); } 78% { transform: translateY(-0.9rem) rotate(-24deg); } 100% { transform: rotate(-16deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-carne-asada-loteria * { animation: none !important; transition: none !important; } }

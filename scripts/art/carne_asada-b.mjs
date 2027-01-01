@@ -1,0 +1,89 @@
+/* Norteña · Hielera · Mantel de cuadros · Día de partido */
+import * as K from './carne_asada-lib.mjs';
+const { save, at, P, L, C, O, R, wob, polar, rng, range, n, TAU } = K;
+
+/* ── 5 · Norteña ────────────────────────────────────────────────────────── */
+{
+    const B = '#1B0F12';
+    const S = { ink: B, sw: 6 };
+    // An accordion seen from the front, printed in one ink over the fluorescent ground.
+    const accordion = (c1, c2) => [P('M-150 -92L-60 -72V92L-150 112ZM150 -92L60 -72V92L150 112Z', c1, K.ink(S)), P('M-60 -72L-44 -80L-28 -72L-12 -80L4 -72L20 -80L36 -72L60 -72V92L36 92L20 100L4 92L-12 100L-28 92L-44 100L-60 92Z', c2, K.ink(S)), L('M-44 -80V100M-28 -72V92M-12 -80V100M4 -72V92M20 -80V100M36 -72V92', B, 4), ...range(10, (i) => C(-126 + (i % 2) * 24, -58 + Math.floor(i / 2) * 32, 8, '#FFF3D8', K.ink({ ink: B, sw: 3 }))), ...range(12, (i) => C(90 + (i % 3) * 18, -52 + Math.floor(i / 3) * 40, 6.5, '#FFF3D8', K.ink({ ink: B, sw: 3 }))), L('M-150 -92C-196 -40 -196 60 -150 112', B, 10)];
+    const bajo = (c1) => [P('M-14 -330H14V-60H-14Z', B), P('M-24 -400H24L18 -326H-18Z', c1, K.ink(S)), ...range(6, (i) => C(i % 2 ? 32 : -32, -386 + Math.floor(i / 2) * 24, 7, B)), P('M-20 -80C-90 -96 -104 -30 -76 6C-130 46 -132 160 0 164C132 160 130 46 76 6C104 -30 90 -96 20 -80Z', c1, K.ink(S)), C(0, 10, 32, B), R(-40, 92, 80, 14, B, 5), L('M-9 -390V96M-3 -390V96M3 -390V96M9 -390V96', '#FFF3D8', 1.8), P('M-62 -20C-96 30 -100 120 -40 140C-76 100 -74 40 -62 -20Z', '#fff', 'opacity=".25"')];
+    const boot = (c, d) => [P('M-60 -200C-30 -176 30 -176 60 -200L52 -40C60 0 130 6 176 34C190 44 188 66 176 68H40L30 60H-20V90H-62V56C-70 10 -56 -40 -58 -80Z', c, K.ink(S)), P('M-62 56H-20V90H-62Z', B), P('M-34 -160C-10 -150 10 -150 34 -160C28 -110 40 -90 20 -56C4 -80 -4 -80 -20 -56C-40 -90 -28 -110 -34 -160Z', d, 'opacity=".9"'), L('M60 20C90 22 120 34 150 52', d, 6)];
+    save('norte', 'hero-default.svg', 1080, 1920, ['<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0336E"/><stop offset=".45" stop-color="#FF7A2F"/><stop offset=".75" stop-color="#FFC23A"/></linearGradient></defs>', R(0, 0, 1080, 1920, 'url(#s)'),
+        ...range(28, (i) => { const p = (d, t) => polar(540, 900, d, i * TAU / 28 + t).map(n).join(' '); return P(`M${p(200, -0.055)}L${p(1500, -0.055)}L${p(1500, 0.055)}L${p(200, 0.055)}Z`, '#FFE07A', 'opacity=".55"'); }), C(540, 900, 330, '#FFF0B8'),
+        P('M0 1200L90 1120L170 1150L250 1010H420L470 1120L640 1090L760 1150L820 980H980L1010 1110L1080 1140V1500H0Z', '#C22350'), P('M0 1280Q300 1180 560 1270T1080 1240V1920H0Z', '#7E1742'), P('M0 1420Q360 1330 700 1410T1080 1390V1920H0Z', B),
+        at(120, 1400, K.saguaro(760, B, '#7E1742')), at(968, 1390, K.saguaro(520, B, '#7E1742')), at(930, 1480, K.nopalera(0.56, ['#4A2333', '#33182A'], '#FF7A2F', '#F0336E')), at(150, 1490, K.agave(0.9, ['#4A2333', B])),
+        at(330, 1140, bajo('#FF9A35'), -14, 1.25), at(560, 1240, accordion('#F0336E', '#FFC23A'), 4, 1.3), at(790, 1290, boot('#FFC23A', '#C22350'), 0, 1.05), at(572, 1010, K.hat('#FFF3D8', '#C98A4A', '#F0336E', S), -8, 1.05)]);
+    const hills = [P('M0 150L46 104L92 122L130 48H214L240 112L330 92L396 124L426 36H506L524 100L620 74L700 128L800 96V240H0Z', '#C22350'), P('M0 196Q210 126 420 184T800 160V320H0Z', '#7E1742'), P('M0 262Q260 206 520 254T800 238V320H0Z', B)];
+    save('norte', 'desert.svg', 800, 320, [hills, at(118, 262, K.saguaro(214, B, '#7E1742')), at(690, 250, K.saguaro(170, B, '#7E1742')), at(588, 262, K.nopalera(0.36, ['#4A2333', B], '#FF7A2F', '#F0336E')), at(230, 268, K.agave(0.42, ['#4A2333', B])), at(420, 262, K.agave(0.3, ['#4A2333', B])), at(30, 270, K.nopalera(0.28, ['#4A2333', B], '#FF7A2F', '#F0336E', 7))]);
+    save('norte', 'rays.svg', 600, 600, range(30, (i) => { const p = (d, t) => polar(300, 300, d, i * TAU / 30 + t).map(n).join(' '); return P(`M${p(0, 0)}L${p(440, -0.052)}L${p(440, 0.052)}Z`, '#FFE07A'); }));
+    save('norte', 'hat.svg', 440, 260, at(220, 176, K.hat('#FFF3D8', '#C98A4A', '#F0336E', S), 0, 1));
+    save('norte', 'band.svg', 760, 470, [at(150, 320, bajo('#FF9A35'), -10, 0.76), at(390, 340, accordion('#F0336E', '#FFC23A'), 0, 1.02), at(610, 362, boot('#FFC23A', '#C22350'), 0, 1), at(396, 206, K.hat('#FFF3D8', '#C98A4A', '#F0336E', S), -6, 0.74)]);
+    save('norte', 'dots.svg', 12, 12, [C(3, 3, 1.7, B), C(9, 9, 1.7, B)]);
+    save('norte', 'star.svg', 60, 60, P('M' + range(10, (i) => polar(30, 31, i % 2 ? 12 : 28, i * Math.PI / 5 - Math.PI / 2).map(n).join(' ')).join('L') + 'Z', B));
+}
+
+/* ── 6 · Hielera ────────────────────────────────────────────────────────── */
+{
+    const heap = (w, h, step, seed, tone, y0 = 0) => { const r = rng(seed); const o = []; for (let y = y0; y < h + step; y += step * 0.85) for (let x = 0; x < w + step; x += step * 1.05) o.push(at(x + (Math.round(y / step) % 2) * step * 0.5 + (r() - 0.5) * step * 0.4, y + (r() - 0.5) * step * 0.45, K.ice(step * (0.62 + r() * 0.12), Math.floor(r() * 1e6), tone), r() * 90 - 45)); return o; };
+    const deep = ['#BFE7F5', '#8CCDE6', '#5FAFD2', '#3A8CB8'];
+    const I = { ink: '#0B2F52', sw: 6 };
+    const glasses = [{ glass: '#9A4A18', dark: '#5F2809', band: '#D8261C' }, { glass: '#2F8F4E', dark: '#17552B', band: '#0E3A66', label: '#FFF6E0' }, { glass: '#E9A23B', dark: '#B06A14', band: '#0E3A66', label: '#fff' }];
+    const btl = (x, y, a, s, g, id) => at(x, y, K.bottle(I, { ...glasses[g], id }), a, s);
+    const drops = (r, k, x, y, w, h) => range(k, () => { const s = 3 + r() * 8; const px = x + r() * w; const py = y + r() * h; return [O(px, py, s, s * 1.25, '#fff', 'opacity=".55"'), O(px - s * 0.2, py - s * 0.3, s * 0.35, s * 0.45, '#fff')]; });
+    save('cooler', 'hero-default.svg', 1080, 1920, ['<defs><radialGradient id="v" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#3FB6E3"/><stop offset=".55" stop-color="#1272AE"/><stop offset="1" stop-color="#0A3763"/></radialGradient></defs>', R(0, 0, 1080, 1920, 'url(#v)'),
+        ...range(22, (i) => { const p = (d, t) => polar(540, 1000, d, -Math.PI + (i + 0.5) * Math.PI / 22 + t).map(n).join(' '); return P(`M${p(200, -0.035)}L${p(1500, -0.035)}L${p(1500, 0.035)}L${p(200, 0.035)}Z`, '#fff', 'opacity=".09"'); }),
+        heap(1080, 1000, 150, 5, deep, 860),
+        btl(180, 800, -20, 1.45, 2, 1), btl(905, 790, 19, 1.45, 1, 2), btl(368, 700, -8, 1.62, 1, 3), btl(735, 690, 9, 1.62, 0, 4), btl(550, 640, 1, 1.78, 0, 5), drops(rng(3), 34, 300, 520, 480, 420),
+        at(250, 1010, K.lime(82, I)), at(860, 1020, K.lime(78, I)), heap(1080, 1920, 158, 9, undefined, 1090), at(560, 1120, K.lime(88, I)), at(150, 1330, K.lime(76, I)), at(930, 1390, K.cap(74, '#FFD23F', '#D9DEE2', '#B8860B', '', I), 20)]);
+    const spill = (w, h, seed) => { const r = rng(seed); const o = []; [[0, 0.86], [1, 1]].forEach(([row]) => { for (let x = -30; x < w + 60; x += 62) o.push(at(x + row * 30 + r() * 14, 62 + row * 46 + (r() - 0.5) * 26 - Math.sin((x / w) * Math.PI) * -18, K.ice(42 + r() * 7, Math.floor(r() * 1e6)), r() * 90 - 45)); }); return [...o, R(0, 130, w, h - 130, '#DDF3FA')]; };
+    save('cooler', 'icebank.svg', 800, 190, [spill(800, 190, 12), at(150, 76, K.lime(36, I)), at(640, 82, K.cap(34, '#D8261C', '#E6EAED', '#8a1a14', '', I), -14)]);
+    save('cooler', 'cubes.svg', 420, 420, (() => { const r = rng(44); const o = []; for (let i = 0; i < 5; i += 1) for (let j = 0; j < 5; j += 1) { const x = i * 84 + 42 + (j % 2) * 20 - 10; o.push(at(x, j * 84 + 42 + (r() - 0.5) * 16, K.ice(35 + r() * 5, Math.floor(r() * 1e6), ['#fff', '#CFEBF6', '#AEDCEE', '#8FCBE3']), r() * 90 - 45)); } return [`<g opacity=".6">${o.join('')}</g>`]; })());
+    save('cooler', 'cap.svg', 300, 300, at(150, 150, K.cap(143, '#D8261C', '#E6EAED', '#8a1a14', [C(0, 0, 88, 'none', 'stroke="#FFD23F" stroke-width="5"'), ...range(28, (i) => { const [x, y] = polar(0, 0, 101, i * TAU / 28); return C(x, y, 2.8, '#FFD23F'); })].join(''))));
+    save('cooler', 'neck.svg', 320, 520, ['<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E1F08"/><stop offset=".22" stop-color="#B5601F"/><stop offset=".5" stop-color="#8F4415"/><stop offset="1" stop-color="#3B1605"/></linearGradient></defs>',
+        P('M104 0H216V168C216 260 306 276 316 400V520H4V400C14 276 104 260 104 168Z', 'url(#g)'), R(94, 0, 132, 30, 'url(#g)', 12), P('M104 86H216V160H104Z', '#FFF6E0'), R(104, 86, 112, 12, '#D8261C'), R(104, 148, 112, 12, '#D8261C'), P('M160 102L178 123L160 144L142 123Z', '#0E3A66'), P('M20 420C30 330 90 300 116 230C100 300 60 340 52 520H20Z', '#fff', 'opacity=".28"'), L('M122 40V78M122 172V204', '#fff', 10, 'opacity=".45"'), drops(rng(9), 46, 30, 260, 260, 250), drops(rng(5), 8, 112, 36, 90, 46)]);
+    save('cooler', 'foam.svg', 400, 420, (() => { const r = rng(7); return [P('M150 396C140 300 60 300 40 220C-10 200 10 120 60 120C60 50 140 40 170 70C200 0 290 20 290 80C350 70 390 140 350 180C380 250 300 290 250 396C262 414 236 424 222 412C212 424 188 424 178 412C164 424 138 414 150 396Z', '#fff'), ...range(60, () => { const x = 60 + r() * 290; const y = 70 + r() * 220; return C(x, y, 3 + r() * 13, r() < 0.5 ? '#FDF1CF' : '#fff', `opacity="${n(0.4 + r() * 0.5)}"`); }), ...range(18, () => { const [x, y] = polar(200, 150, 160 + r() * 60, -Math.PI * r()); return C(x, Math.max(16, y + r() * 60), 3 + r() * 7, '#fff'); })]; })());
+    save('cooler', 'opener.svg', 420, 170, [`<path fill-rule="evenodd" d="M70 30C130 22 150 52 210 52C270 52 290 34 340 34Q402 34 402 85Q402 136 340 136C290 136 270 118 210 118C150 118 130 148 70 140Q16 130 16 85Q16 40 70 30ZM74 58Q46 62 46 85Q46 108 74 112C104 116 128 104 128 92H104V76H128C128 66 104 54 74 58ZM352 62A23 23 0 1 0 352 108A23 23 0 1 0 352 62Z" fill="#C9D2D9" ${K.ink(I)}/>`, L('M150 66C180 76 240 76 300 62', '#fff', 7, 'opacity=".85"')]);
+}
+
+/* ── 7 · Mantel de cuadros ──────────────────────────────────────────────── */
+{
+    const I = { ink: '#4A1A12', sw: 5 }; const F = { f: { meat: '#8A3A20', char: '#4A1A12' } };
+    const taco = (seed, S) => { const r = rng(seed); return [at(0, 0, K.tortilla(150, S, seed), 0, 1, 0.98), P(wob(0, 0, 108, 78, 12, 0.18, seed + 2), '#8A3A20'), ...range(26, () => { const [x, y] = polar(0, 0, Math.sqrt(r()) * 92, r() * TAU); return at(x, y * 0.72, R(-15, -11, 30, 22, ['#A2472A', '#7A2E17', '#B65A35', '#5F2010'][Math.floor(r() * 4)], 6, 'stroke="#4A1A12" stroke-width="2.5"'), r() * 180); }), ...range(14, () => { const [x, y] = polar(0, 0, Math.sqrt(r()) * 88, r() * TAU); return R(x - 7, y * 0.7 - 6, 14, 11, '#fff', 3, 'stroke="#CDBFA5" stroke-width="1.5"'); }), ...range(8, () => { const [x, y] = polar(0, 0, Math.sqrt(r()) * 86, r() * TAU); return at(x, y * 0.7, P('M0 14C-16 8 -18 -8 -6 -10C-6 -20 8 -20 8 -10C20 -8 16 8 0 14Z', r() < 0.5 ? '#4F8A3C' : '#6FA84A', 'stroke="#2F6229" stroke-width="2"'), r() * 360); })]; };
+    save('gingham', 'hero-default.svg', 1080, 1920, [R(0, 0, 1080, 1920, '#FFFDF6'), O(540, 990, 600, 600, '#EFE6D4'), C(540, 960, 520, '#FFFDF6'), at(330, 790, taco(3, I), -12, 1.12), at(740, 770, taco(8, I), 20, 1.12), at(545, 1120, taco(13, I), 4, 1.2), at(840, 1080, K.lime(92, I)), at(250, 1120, K.radish(I), -30, 1.25), at(320, 1215, K.radish(I), 24, 1.05), at(530, 560, K.cilantro(I), 80, 1.2), at(850, 1220, K.chile(I), 40, 0.8)]);
+    const sh = (body, dx = 10, dy = 14) => [`<g transform="translate(${dx} ${dy})" opacity=".22" style="filter:brightness(0)">${[body].flat(9).join('')}</g>`, body];
+    save('gingham', 'molcajete.svg', 400, 400, sh(at(192, 188, K.molcajete(I))));
+    save('gingham', 'limes.svg', 300, 260, sh([at(92, 100, K.lime(72, I)), at(196, 168, K.lime(62, I)), at(224, 66, P('M-52 0C-52 -40 52 -40 52 0C52 40 -52 40 -52 0Z', '#4F8A3C', K.ink(I)), -24)], 7, 10));
+    save('gingham', 'tortillas.svg', 460, 420, sh([P('M30 210L120 40L330 24L436 190L350 380L120 392Z', '#2F6FA8', K.ink(I)), ...range(6, (i) => L(`M${70 + i * 56} ${120 - i * 14}L${100 + i * 56} ${380 - i * 6}`, '#FFFDF6', 9)), ...range(4, (i) => L(`M${64 + i * 10} ${130 + i * 62}H${396 + i * 4}`, '#FFFDF6', 5, 'opacity=".7"')), at(238, 216, K.tortilla(152, I, 6)), at(228, 204, K.tortilla(150, I, 2)), at(236, 192, K.tortilla(148, I, 9))]));
+    save('gingham', 'bottle.svg', 200, 520, sh(at(94, 252, K.bottle(I, { glass: '#8E4415', dark: '#54230A', band: '#C4201A', cap: '#E9B63A' })), 9, 12));
+    save('gingham', 'onions.svg', 400, 430, sh([at(150, 360, K.onion(I, -14), -14), at(210, 372, K.onion(I, 6), 3), at(266, 352, K.onion(I, 18), 16)], 7, 9));
+    const fork = [P('M-38 -240V-120C-38 -84 -22 -72 -14 -60L-20 180C-20 208 20 208 20 180L14 -60C22 -72 38 -84 38 -120V-240H22V-130H8V-240H-8V-130H-22V-240Z', '#DCE1E4', K.ink(I)), L('M-7 -40L-9 170', '#fff', 6)]; const knife = [P('M-16 -240C26 -210 34 -90 22 -20H-16Z', '#DCE1E4', K.ink(I)), P('M-18 -24H24L20 180C20 208 -16 208 -16 180Z', '#C4201A', K.ink(I)), C(2, 40, 5, '#fff'), C(2, 120, 5, '#fff'), L('M-4 -200V-50', '#fff', 6)];
+    save('gingham', 'fork.svg', 100, 470, sh(at(46, 248, fork), 6, 8)); save('gingham', 'knife.svg', 100, 470, sh(at(44, 248, knife), 6, 8));
+    save('gingham', 'chile.svg', 130, 280, sh(at(58, 150, K.chile(I, '#C4201A', '#4F8A3C')), 6, 8));
+}
+
+/* ── 8 · Día de partido ─────────────────────────────────────────────────── */
+{
+    const W = '#F4F7EE'; const line = (d, w = 7) => L(d, W, w, 'opacity=".92"');
+    // The stadium at night, floodlights on, and an asador on the penalty spot.
+    const S = { ink: '#07150D', sw: 7 };
+    const mast = (x, f) => at(x, 640, [P('M-9 0L-5 -330H5L9 0Z', '#0B1D14'), R(-86, -430, 172, 104, '#0B1D14', 8), ...range(12, (i) => C(-62 + (i % 4) * 41, -404 + Math.floor(i / 4) * 27, 11, '#FFFBE0'))], 0, f, 1);
+    const r = rng(12);
+    save('match', 'hero-default.svg', 1080, 1920, ['<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A2233"/><stop offset="1" stop-color="#1E5A54"/></linearGradient><radialGradient id="h"><stop offset="0" stop-color="#FFFBE0" stop-opacity=".95"/><stop offset=".25" stop-color="#FFF6C4" stop-opacity=".4"/><stop offset="1" stop-color="#FFF6C4" stop-opacity="0"/></radialGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE0" stop-opacity=".34"/><stop offset="1" stop-color="#FFFBE0" stop-opacity="0"/></linearGradient></defs>', R(0, 0, 1080, 1920, 'url(#n)'),
+'<g transform="translate(0 -290)">',P('M0 560Q540 470 1080 560V800H0Z', '#0E2A25'), ...range(560, () => { const x = r() * 1080; const y = 545 + r() * 190; return C(x, y, 3 + r() * 5, ['#E9C46A', '#D9534A', '#F4F7EE', '#3F8F6B', '#7FB7A3', '#17382F'][Math.floor(r() * 6)], `opacity="${n(0.35 + r() * 0.5)}"`); }), R(0, 736, 1080, 54, '#F2C230'), ...range(9, (i) => R(i * 130, 736, 65, 54, '#0B1D14')),
+        ...range(10, (i) => { const y = 790 + i * i * 9 + i * 34; const y2 = 790 + (i + 1) ** 2 * 9 + (i + 1) * 34; return R(0, y, 1080, y2 - y + 1, i % 2 ? '#2C8A43' : '#35994C'); }), R(0, 1890, 1080, 40, '#2C8A43'), R(0, 1900, 1080, 400, '#35994C'), '</g>',
+        P('M140 100L700 1500H-500Z', 'url(#b)'), P('M940 100L1580 1500H380Z', 'url(#b)'), at(0, -140, [mast(140, 1), mast(940, 1), C(140, 260, 300, 'url(#h)'), C(940, 260, 300, 'url(#h)')]),
+        '<g transform="translate(0 -290)">', line('M-40 846H1120M150 846L-60 1240H1140L930 846M330 846L270 960H810L750 846', 9), line('M370 1240A190 60 0 0 0 710 1240', 9),
+        P('M330 846V640H750V846', 'none', `stroke="${W}" stroke-width="17"`), L(range(14, (i) => `M${344 + i * 30} 652V840`).join('') + range(7, (i) => `M338 ${664 + i * 28}H742`).join(''), W, 2.5, 'opacity=".55"'),
+        O(540, 1240, 330, 40, '#07150D', 'opacity=".4"'),
+        at(540, 1010, [at(-150, -4, K.flame(), 0, 0.72), at(20, -4, K.flame(), 0, 0.95), at(180, -4, K.flame(), 0, 0.66), P('M-200 160L-236 240H-200L-160 170ZM200 160L236 240H200L160 170Z', '#5B6470', K.ink(S)), P('M-330 0H330V30C330 130 250 180 150 180H-150C-250 180 -330 130 -330 30Z', '#C8281F', K.ink(S)), P('M-306 40C-296 110 -220 150 -140 156H20C-140 140 -260 110 -306 40Z', '#fff', 'opacity=".25"'), at(-200, -30, K.skirt(S, 3), -4, 0.4), at(0, -44, K.tbone({ ...S, id: 3 }), 88, 0.36), at(190, -34, K.chorizo(S, 2), 90, 0.52), R(-356, -12, 712, 26, '#D5DADF', 13, K.ink(S))]),
+, '</g>']);
+    save('match', 'ball.svg', 260, 260, at(130, 130, K.ball(122, '#fff', '#0B1D14', { ink: '#0B1D14', sw: 7 })));
+    save('match', 'pitch.svg', 400, 600, [...range(8, (i) => R(0, i * 75, 400, 75, i % 2 ? '#1F6B34' : '#236F38')), line('M0 300H400M20 0V600M380 0V600', 4), C(200, 300, 80, 'none', `stroke="${W}" stroke-width="4" opacity=".92"`), C(200, 300, 6, W)]);
+    save('match', 'grass.svg', 200, 160, [R(0, 0, 200, 80, '#1F6B34'), R(0, 80, 200, 80, '#236F38')]);
+    // The manager's chalk board: how the arrachera gets from the grill to the tortilla.
+    const x = (px, py) => L(`M${px - 13} ${py - 13}l26 26M${px + 13} ${py - 13}l-26 26`, '#F2C230', 7); const o = (px, py) => C(px, py, 15, 'none', `stroke="${W}" stroke-width="6"`);
+    save('match', 'tactic.svg', 640, 260, [line('M10 10H630V250H10ZM320 10V250M10 70H90V190H10M630 70H550V190H630', 4), C(320, 130, 44, 'none', `stroke="${W}" stroke-width="4"`), o(120, 54), o(150, 200), o(230, 128), o(410, 60), x(208, 60), x(300, 206), x(470, 180), x(520, 80), L('M140 60C190 20 250 80 236 110', '#F2C230', 5, 'stroke-dasharray="12 11"'), L('M250 122C320 60 360 90 390 66M426 66C480 70 500 110 540 128', '#F2C230', 5, 'stroke-dasharray="12 11"'), L('M224 98l12 14l12 -14M378 58l14 8l-10 13M528 112l14 17l-20 6', '#F2C230', 5), at(588, 132, K.tbone({ ink: '#0B1D14', sw: 14, id: 7 }), 12, 0.13)]);
+    save('match', 'whistle.svg', 300, 200, [P('M30 60H190V34H232V60H262Q276 60 276 74V96H190C190 150 158 184 112 184C64 184 30 150 30 104Z', '#F2C230', K.ink({ ink: '#0B1D14', sw: 9 })), C(112, 112, 34, '#0B1D14'), C(120, 118, 16, '#F4F7EE'), L('M50 78H170', '#fff', 8, 'opacity=".6"')]);
+}

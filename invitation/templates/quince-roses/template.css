@@ -1,0 +1,98 @@
+/* TEMPLATE — quince_roses, version 1 · "Rosal".
+ *
+ * Seed-catalogue engraving in two inks: roses as large as the screen allows,
+ * opening one after another around the photograph.
+ *
+ * CONTRAST: on #FDF2EA / #F9D9CC, green ink 12.0 / 10.0, muted 7.4 / 6.2, rust
+ * 6.4 / 5.4; green on the coral cover 5.9, cream on bottle green 11.6.
+ * TEXT OVER PHOTOGRAPHS: none. MOTION: once each, all under `.inv-motion`. */
+@font-face { font-family: 'Rosarivo'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Rosarivo-i400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rosarivo'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Rosarivo-i400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rosarivo'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Rosarivo-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rosarivo'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Rosarivo-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-quince-roses {
+    --inv-bg: #FDF2EA;
+    --inv-surface: #F9D9CC;
+    --inv-ink: #12382E;
+    --inv-muted: #3D5A4E;
+    --inv-accent: #E0654F;
+    --inv-accent-ink: #A12F20;
+    --inv-line: rgba(18, 56, 46, 0.3);
+    --tpl-coral: #F49F8C;
+    --inv-font-display: 'Rosarivo', 'Palatino Linotype', Georgia, serif;
+    --inv-font-body: 'Rosarivo', 'Palatino Linotype', Georgia, serif;
+    --inv-section-y: 4.25rem;
+}
+.tpl-quince-roses .inv-invitation, .tpl-quince-roses.inv-invitation { font-size: 1.14rem; line-height: 1.6; }
+
+/* ── Hero: the photograph inside the rose bush ──────────────────────────── */
+.tpl-quince-roses .inv-hero { display: grid; align-content: space-evenly; justify-items: center; gap: 0; padding: 3.2rem 0 0; background: var(--tpl-coral); }
+.tpl-quince-roses .inv-hero__media { position: relative; z-index: 1; width: min(84%, 26rem, 47svh); aspect-ratio: 1 / 1.08; container-type: size; }
+.tpl-quince-roses .inv-hero__art { position: absolute; top: 50%; left: 50%; width: 100cqw; height: 177.78cqw; max-width: none; object-fit: cover; translate: -50% -42%; clip-path: ellipse(50cqw 50cqh at 50% 42%); }
+.tpl-quince-roses .inv-hero__veil { position: absolute; inset: -0.55rem; border: 2px solid var(--inv-ink); border-radius: 50%; }
+.tpl-quince-roses .inv-hero__media::before, .tpl-quince-roses .inv-hero__media::after { content: ""; position: absolute; z-index: 1; width: 82%; aspect-ratio: 520 / 440; background: url('bough.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-hero__media::before { left: -31%; bottom: -21%; }
+.tpl-quince-roses .inv-hero__media::after { right: -35%; top: -20%; width: 74%; transform: rotate(168deg); }
+.tpl-quince-roses .inv-hero::before, .tpl-quince-roses .inv-hero::after { content: ""; position: absolute; z-index: 2; aspect-ratio: 1; background: url('rose-cream.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-hero::before { left: -15%; top: -4.6rem; width: min(48%, 17rem); }
+.tpl-quince-roses .inv-hero::after { right: -13%; top: calc(3.4rem + min(41vw, 22svh, 12rem)); width: min(41%, 14rem); background-image: url('rose-coral.svg'); }
+.tpl-quince-roses .inv-hero__content { position: relative; z-index: 3; width: 100%; padding: 4rem 1.2rem 7.6rem; text-align: center; }
+.tpl-quince-roses .inv-hero__content::before, .tpl-quince-roses .inv-hero__content::after { content: ""; position: absolute; z-index: -1; bottom: -4.6rem; width: min(56%, 19rem); aspect-ratio: 520 / 440; background: url('bough.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-hero__content::before { left: -9%; rotate: -8deg; }
+.tpl-quince-roses .inv-hero__content::after { right: -9%; transform: scaleX(-1); rotate: 8deg; }
+.tpl-quince-roses .inv-hero__eyebrow { font-size: 1.3rem; }
+.tpl-quince-roses .inv-hero__names { font-size: clamp(3.3rem, min(16.5vw, 10svh), 6.4rem); font-style: italic; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.tpl-quince-roses .inv-hero__detail { margin-top: 0.4rem; }
+.tpl-quince-roses .inv-hero__flourish { display: block; width: 7rem; height: 2px; margin: 0.9rem auto 0.8rem; background: var(--inv-ink); }
+.tpl-quince-roses .inv-hero__date { font-size: 1.24rem; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-quince-roses .inv-heading { font-size: clamp(2.4rem, 10.6vw, 3.5rem); font-style: italic; line-height: 1.08; letter-spacing: -0.015em; text-transform: none; text-wrap: balance; }
+.tpl-quince-roses .inv-rule { width: 13rem; height: 4.6rem; margin: 0.8rem auto 1.4rem; opacity: 1; background: url('sprig.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-message__body { font-size: 1.22rem; text-wrap: pretty; }
+.tpl-quince-roses .inv-message__hosts { margin-top: 1.7rem; color: var(--inv-muted); font-style: italic; }
+.tpl-quince-roses .inv-countdown-section { --inv-ink: #FDF2EA; background: #12382E; color: #FDF2EA; }
+.tpl-quince-roses .inv-countdown { gap: 0.5rem; }
+/* Each unit is a rose seen from above, the number at its heart. */
+.tpl-quince-roses .inv-countdown__unit { position: relative; }
+.tpl-quince-roses .inv-countdown__value { display: grid; place-items: center; aspect-ratio: 1; font-size: clamp(1.9rem, 9.4vw, 3.1rem); line-height: 1; color: #12382E; background: radial-gradient(circle, #FDF2EA 0 52%, transparent 52.6%), url('rose-coral.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-countdown__unit:nth-child(even) .inv-countdown__value { background: radial-gradient(circle, #FDF2EA 0 52%, transparent 52.6%), url('rose-cream.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-countdown__label { margin-top: 0.55rem; font-size: clamp(0.86rem, 3.8vw, 1.05rem); font-weight: 400; }
+.tpl-quince-roses .inv-countdown__done, .tpl-quince-roses .inv-closing__signature { font-family: var(--inv-font-display); font-size: clamp(2.7rem, 12.5vw, 4rem); font-style: italic; line-height: 1.05; }
+.tpl-quince-roses .inv-place__when { color: var(--inv-accent-ink); }
+.tpl-quince-roses .inv-place__venue { font-size: clamp(1.6rem, 7vw, 2.1rem); font-style: italic; line-height: 1.2; text-wrap: balance; }
+.tpl-quince-roses .inv-section--reception { background: var(--inv-surface); }
+.tpl-quince-roses .inv-dress__title { font-size: 1.6rem; font-style: italic; }
+.tpl-quince-roses .inv-dress__guideline { padding-left: 2.3rem; }
+.tpl-quince-roses .inv-dress__guideline::before { top: 0.1em; width: 1.55rem; height: 1.55rem; background: url('rose-coral.svg') center / contain no-repeat; }
+.tpl-quince-roses .inv-actions-section { padding-block: 1.6rem 2.6rem; }
+.tpl-quince-roses .inv-hero__date, .tpl-quince-roses .inv-hero__place, .tpl-quince-roses .inv-envelope__hint, .tpl-quince-roses .inv-section p { text-wrap: balance; }
+.tpl-quince-roses .inv-interlude { border-block: 0.6rem solid var(--tpl-coral); outline: 2px solid var(--inv-ink); outline-offset: -0.75rem; aspect-ratio: auto; }
+.tpl-quince-roses .inv-interlude__img { aspect-ratio: 16 / 9; height: auto; }
+.tpl-quince-roses .inv-gallery { gap: 1rem; }
+.tpl-quince-roses .inv-gallery__item { border: 2px solid var(--inv-ink); border-radius: 50%; }
+.tpl-quince-roses .inv-gallery__item:nth-child(4n + 2), .tpl-quince-roses .inv-gallery__item:nth-child(4n + 3) { border-radius: 0.2rem; }
+.tpl-quince-roses .inv-gifts-section { background: var(--inv-surface); }
+.tpl-quince-roses .inv-passes .inv-section__inner { position: relative; padding: 2.4rem 1.3rem; border: 2px solid var(--inv-ink); outline: 1px solid var(--inv-ink); outline-offset: -8px; }
+.tpl-quince-roses .inv-passes__code-value { background: var(--inv-surface); }
+.tpl-quince-roses .inv-btn { min-height: 52px; border-width: 2px; border-color: var(--inv-ink); color: var(--inv-ink); font-size: 1.08rem; font-weight: 400; letter-spacing: 0; }
+.tpl-quince-roses .inv-btn--solid { background: var(--inv-ink); color: var(--inv-bg); }
+.tpl-quince-roses .inv-closing { position: relative; overflow: hidden; padding-bottom: 15rem; background: var(--tpl-coral); }
+.tpl-quince-roses .inv-closing__flourish { position: absolute; inset: auto 0 -3.4rem; height: 18rem; background: url('bough.svg') 50% 100% / 17.5rem auto no-repeat, url('rose-cream.svg') calc(50% - 10.4rem) 100% / 11rem auto no-repeat, url('rose-coral.svg') calc(50% + 10.6rem) 88% / 11.5rem auto no-repeat, url('bough.svg') calc(50% - 21rem) 80% / 17rem auto no-repeat, url('bough.svg') calc(50% + 22rem) 80% / 17rem auto no-repeat; }
+
+/* ── Motion: they open one after another, turning as roses do ───────────── */
+.tpl-quince-roses.inv-motion .inv-hero::before, .tpl-quince-roses.inv-motion .inv-hero::after, .tpl-quince-roses.inv-motion .inv-hero__media::before, .tpl-quince-roses.inv-motion .inv-hero__media::after { scale: 0.05; rotate: -110deg; opacity: 0; }
+.tpl-quince-roses.inv-started .inv-hero::before, .tpl-quince-roses.inv-started .inv-hero::after, .tpl-quince-roses.inv-started .inv-hero__media::before, .tpl-quince-roses.inv-started .inv-hero__media::after { scale: 1; rotate: 0deg; opacity: 1; transition: scale 1.5s 0.3s cubic-bezier(0.2, 0.8, 0.25, 1), rotate 1.7s 0.3s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.25s 0.3s linear; }
+.tpl-quince-roses.inv-started .inv-hero__media::after { transition-delay: 0.55s; }
+.tpl-quince-roses.inv-started .inv-hero::before { transition-delay: 0.8s; }
+.tpl-quince-roses.inv-started .inv-hero::after { transition-delay: 1.05s; }
+.tpl-quince-roses.inv-motion .inv-hero__art { scale: 0.86; opacity: 0; }
+.tpl-quince-roses.inv-started .inv-hero__art { scale: 1; opacity: 1; transition: scale 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.7s ease; }
+.tpl-quince-roses.inv-motion .inv-hero__content { opacity: 0; transform: translateY(18px); }
+.tpl-quince-roses.inv-started .inv-hero__content { opacity: 1; transform: none; transition: opacity 0.9s 1s ease, transform 1s 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (min-width: 40em) { .tpl-quince-roses .inv-hero::before { left: -4%; } .tpl-quince-roses .inv-hero::after { right: -3%; } .tpl-quince-roses .inv-gallery { gap: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .tpl-quince-roses * { animation: none !important; transition: none !important; } }
+/* On the shortest phones only the tips of the lower boughs would show. */
+@media (max-height: 42em) { .tpl-quince-roses .inv-hero__content { padding: 3.4rem 1.2rem 2rem; } .tpl-quince-roses .inv-hero__content::before, .tpl-quince-roses .inv-hero__content::after { display: none; } }

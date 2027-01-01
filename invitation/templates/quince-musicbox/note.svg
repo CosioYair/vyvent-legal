@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60">
+<path d="M10 34C60 14 90 50 120 30S180 14 230 34" fill="none" stroke="#C98F3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(64 30) scale(0.9)"><ellipse cx="0" cy="12" rx="7" ry="5" transform="rotate(-20 0 12)" fill="#E98468"/><path d="M6.4 10V-14Q16 -10 16 0" fill="none" stroke="#E98468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(176 24) scale(0.9)"><ellipse cx="0" cy="12" rx="7" ry="5" transform="rotate(-20 0 12)" fill="#E98468"/><path d="M6.4 10V-14Q16 -10 16 0" fill="none" stroke="#E98468" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="129" cy="30" r="6.6" fill="#F6A98F"/>
+<circle cx="124.5" cy="37.8" r="6.6" fill="#F6A98F"/>
+<circle cx="115.5" cy="37.8" r="6.6" fill="#F6A98F"/>
+<circle cx="111" cy="30" r="6.6" fill="#F6A98F"/>
+<circle cx="115.5" cy="22.2" r="6.6" fill="#F6A98F"/>
+<circle cx="124.5" cy="22.2" r="6.6" fill="#F6A98F"/>
+<circle cx="120" cy="30" r="5" fill="#FFF3D0"/>
+</svg>
