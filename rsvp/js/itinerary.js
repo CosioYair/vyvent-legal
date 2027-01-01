@@ -30,8 +30,8 @@
  * an ISO instant, or a Google Maps URL built from constants plus ONE encoded
  * query.
  */
-import { el, setText } from './dom.js?v=20261231c';
-import { lineIcon } from './gallery.js?v=20261231c';
+import { el, setText } from './dom.js?v=20261231d';
+import { lineIcon } from './gallery.js?v=20261231d';
 
 /** The payload itself is capped server-side at 200; the page never exceeds it. */
 export var ITEMS_MAX = 200;

@@ -1,5 +1,5 @@
 /* Demonstrations of Graduación. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20261231c';
+import { celebrationDemos } from './build.js?v=20261231d';
 
 const photo = (name, alt) => ({ image: { source: 'demo', path: 'graduation-photos/' + name + '.jpg' }, alt });
 const TASSEL = photo('tassel', 'Graduada de espaldas con su birrete');

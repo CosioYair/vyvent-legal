@@ -113,6 +113,150 @@
       "assetDir": "wedding-romantic"
     },
     {
+      "id": "quince_gala_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_gala",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Gran gala",
+      "assetDir": "quince-gala"
+    },
+    {
+      "id": "quince_monarch_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_monarch",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Monarca",
+      "assetDir": "quince-monarch"
+    },
+    {
+      "id": "quince_musicbox_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_musicbox",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Cajita musical",
+      "assetDir": "quince-musicbox"
+    },
+    {
+      "id": "quince_roses_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_roses",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Rosal",
+      "assetDir": "quince-roses"
+    },
+    {
+      "id": "quince_talavera_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_talavera",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Talavera",
+      "assetDir": "quince-talavera"
+    },
+    {
+      "id": "quince_disco_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_disco",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Pista",
+      "assetDir": "quince-disco"
+    },
+    {
+      "id": "quince_collage_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_collage",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Collage",
+      "assetDir": "quince-collage"
+    },
+    {
+      "id": "quince_tiara_v1",
+      "categoryKey": "quince",
+      "templateKey": "quince_tiara",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Tiara",
+      "assetDir": "quince-tiara"
+    },
+    {
+      "id": "carne_asada_loteria_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_loteria",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Lotería",
+      "assetDir": "carne-asada-loteria"
+    },
+    {
+      "id": "carne_asada_grill_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_grill",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "La parrilla",
+      "assetDir": "carne-asada-grill"
+    },
+    {
+      "id": "carne_asada_rotulo_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_rotulo",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Rótulo",
+      "assetDir": "carne-asada-rotulo"
+    },
+    {
+      "id": "carne_asada_cooler_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_cooler",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Hielera",
+      "assetDir": "carne-asada-cooler"
+    },
+    {
+      "id": "carne_asada_norte_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_norte",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Norteña",
+      "assetDir": "carne-asada-norte"
+    },
+    {
+      "id": "carne_asada_gingham_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_gingham",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Mantel de cuadros",
+      "assetDir": "carne-asada-gingham"
+    },
+    {
+      "id": "carne_asada_butcher_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_butcher",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Papel de carnicero",
+      "assetDir": "carne-asada-butcher"
+    },
+    {
+      "id": "carne_asada_match_v1",
+      "categoryKey": "carne_asada",
+      "templateKey": "carne_asada_match",
+      "templateVersion": 1,
+      "contractVersion": 1,
+      "label": "Día de partido",
+      "assetDir": "carne-asada-match"
+    },
+    {
       "id": "baptism_stained_v1",
       "categoryKey": "baptism",
       "templateKey": "baptism_stained",
