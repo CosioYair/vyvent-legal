@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demoConfig } from '../invitation/js/demo-data.js';
 import { CATEGORIES, listTemplates } from '../invitation/js/registry.js';
-import { KEEPING, PACKAGES, SLUGS, STORES } from './site-data.mjs';
+import { KEEPING, PACKAGES, GROWTH, SLUGS, STORES } from './site-data.mjs';
 import { ICON, QR_FILE, esc, footer, head, navigation, qr, qrFile, stores, v } from './shell.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -266,8 +266,19 @@ const QUESTIONS = [
   ['¿Mis invitados pagan algo?', 'No. Recibir la invitación, confirmar, entrar con su QR y ver las fotos no les cuesta.'],
   ['¿Qué incluye mi primer evento gratis?', 'Las funciones de Planeta para hasta 30 invitados. Es una vez por cuenta.'],
   ['¿Cuánto tiempo se guardan las fotos y los videos?', `Las fotos, para siempre: no tienen fecha de vencimiento mientras conserves el evento. Los videos, 3 años desde que lo activas; te avisamos antes de que venzan y puedes extenderlos 3 años más con un solo pago (${PACKAGES.map((p) => `${pesos(p.renewal)} en ${p.name}`).join(', ')}). Todo esto aplica mientras Orbiventt siga en operación, así que guarda también tu propia copia.`],
+  ['Mi fiesta creció, ¿puedo cambiar de paquete?', `Sí, pagando solo la diferencia: ${GROWTH.moves.map((m) => `de ${m.from} a ${m.to}, ${pesos(m.price)}`).join('; ')}. Puedes hacerlo antes, durante o después del evento, y todo lo que ya tienes se queda. Si empezaste con tu evento gratis, pagas lo mismo que desde Luna.`],
+  ['¿Qué pasa si se llena el espacio?', `Te avisamos antes de que se llene. Puedes subir de paquete o, si ya tienes Galaxia, agregar ${GROWTH.space.gb} GB por ${pesos(GROWTH.space.price)}, hasta dos veces. Lo que ya subieron se queda.`],
+  ['¿Quién puede extender los videos?', 'Cualquiera que participe en el evento, no solo quien lo organiza. Se puede desde 90 días antes de que venzan y hasta 30 días después; pasado ese plazo los videos se borran y las fotos se quedan.'],
   ['¿Cómo se paga?', 'Todavía no se cobra: el pago llegará pronto. Será dentro de la app, con tu cuenta de App Store o Google Play.'],
 ];
+const growth = [
+  ['Subir de paquete', GROWTH.moves.map((m) => [`De ${m.from} a ${m.to}`, m.price]), 'Antes, durante o después del evento.'],
+  ['Más espacio en Galaxia', [[`${GROWTH.space.gb} GB más`, GROWTH.space.price]], `Hasta dos veces: llegas a ${PACKAGES[2].space + GROWTH.space.gb * GROWTH.space.max} GB.`],
+  ['Videos 3 años más', [...PACKAGES.map((p) => [p.name, p.renewal]), ...GROWTH.bigRenewals.map((r) => [`Galaxia con ${r.gb} GB`, r.price])], 'Puede pagarlo cualquiera que participe en el evento.'],
+].map(([title, rows, note]) => `
+                <div class="grow__group"><h3>${title}</h3>
+                    <dl>${rows.map(([what, price]) => `<div><dt>${what}</dt><dd>${pesos(price)}</dd></div>`).join('')}</dl>
+                    <p>${note}</p></div>`).join('');
 const PACK_TITLE = 'Paquetes y precios | Orbiventt';
 const PACK_TEXT = `Luna, Planeta y Galaxia: un solo pago por evento, desde ${pesos(PACKAGES[0].price)}. Tu primer evento es gratis y tus invitados nunca pagan.`;
 const paquetes = `<!DOCTYPE html>
@@ -291,6 +302,12 @@ ${head({ title: PACK_TITLE, description: PACK_TEXT, path: 'paquetes/', css: ['as
                 <tbody>${row('Invitados', PACKAGES.map((p) => `hasta ${p.guests}`))}${row('Duración de cada video', PACKAGES.map((p) => p.video))}${row('Espacio para fotos y videos', PACKAGES.map((p) => `${p.space} GB`))}${row('Fotos guardadas', PACKAGES.map(() => 'para siempre'))}${row('Videos guardados', PACKAGES.map(() => '3 años'))}${row('Extender tus videos 3 años más', PACKAGES.map((p) => pesos(p.renewal)))}${row('Invitación digital', [yes, yes, yes])}${row('Pases y acceso con QR', [yes, yes, yes])}${row('Itinerario, mesas y chat', [yes, yes, yes])}${row('Proveedores en tu evento', [yes, yes, yes])}
                 </tbody>
             </table>
+        </section>
+        <section class="grow">
+            <h2>Si tu evento crece, tu paquete también</h2>
+            <p>Empieza con el que necesitas hoy. Después pagas solo lo que falta.</p>
+            <div class="grow__groups">${growth}
+            </div>
         </section>
         <section class="questions">
             <h2>Antes de elegir</h2>${QUESTIONS.map(([q, a]) => `

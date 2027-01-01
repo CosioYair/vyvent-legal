@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listTemplates } from '../../invitation/js/registry.js';
 import { TRY_KEY } from '../../invitation/js/try.js';
-import { PACKAGES } from '../site-data.mjs';
+import { PACKAGES, GROWTH } from '../site-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (file) => readFileSync(join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
@@ -82,6 +82,18 @@ test('both pages show the same packages, each with its price, its size and its g
             assert.ok(css.includes(`.pack--${p.slug}.is-moving`), p.name);
         }
     }
+});
+
+test('an event that grows: the prices of the server, and moving up costs the difference', () => {
+    const html = read('paquetes/index.html');
+    const price = (name) => PACKAGES.find((p) => p.name === name).price;
+    for (const m of GROWTH.moves) {
+        assert.ok(Math.abs(m.price - (price(m.to) - price(m.from))) <= 1, `${m.from} a ${m.to}`);
+        assert.ok(html.includes(`<dt>De ${m.from} a ${m.to}</dt><dd>$${m.price}</dd>`));
+    }
+    assert.ok(html.includes(`<dt>${GROWTH.space.gb} GB más</dt><dd>$${GROWTH.space.price}</dd>`));
+    for (const r of GROWTH.bigRenewals) assert.ok(html.includes(`<dt>Galaxia con ${r.gb} GB</dt><dd>$${r.price}</dd>`));
+    assert.deepEqual([...GROWTH.moves.map((m) => m.price), GROWTH.space.price, ...GROWTH.bigRenewals.map((r) => r.price)], [149, 249, 399, 299, 699, 999]);
 });
 
 test('while nothing can be paid, the prices say so beside them', () => {

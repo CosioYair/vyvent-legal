@@ -1,5 +1,5 @@
 /* Demonstrations of Bautizo. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20270101g';
+import { celebrationDemos } from './build.js?v=20270101h';
 
 const photo = (name, alt) => ({ image: { source: 'demo', path: 'baptism-photos/' + name + '.jpg' }, alt });
 const P = {

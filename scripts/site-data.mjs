@@ -31,6 +31,18 @@ export const PACKAGES = [
     ] },
 ];
 
+/** What an active event can still get, each with its price: the app's "Paquete y
+ *  espacio", charged by the server's catalog. */
+export const GROWTH = {
+  moves: [
+    { from: 'Luna', to: 'Planeta', price: 149 },
+    { from: 'Planeta', to: 'Galaxia', price: 249 },
+    { from: 'Luna', to: 'Galaxia', price: 399 },
+  ],
+  space: { gb: 10, price: 299, max: 2 },
+  bigRenewals: [{ gb: 30, price: 699 }, { gb: 40, price: 999 }],
+};
+
 /** What "para siempre" means: beside the packages, wherever they are shown. */
 export const KEEPING = 'Tus fotos se guardan para siempre: mientras conserves el evento y Orbiventt siga en operación. Los videos, 3 años, y puedes extenderlos.';
 
