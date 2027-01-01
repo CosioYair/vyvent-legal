@@ -243,6 +243,7 @@ html { color-scheme: light; }
     .try__more .btn { justify-self: center; }
     .group ul { grid-template-columns: 1fr 1fr; }
     .also { grid-template-columns: 1fr 1fr; gap: var(--orb-space-5); }
+    .also article:last-child { grid-column: 1 / -1; }
     .compare th, .compare td { font: var(--orb-type-body); }
     .tour { max-width: 560px; width: 100%; margin: 0 auto; padding: 0; }
     .try__words > h2, .try__words > p { text-align: left; }
@@ -252,7 +253,8 @@ html { color-scheme: light; }
     .hero__words { text-align: left; }
     .hero__words > p { margin-left: 0; }
     .hero__actions { margin-left: 0; }
-    .packs { grid-template-columns: repeat(3, 1fr); }
+    .packs, .also { grid-template-columns: repeat(3, 1fr); }
+    .also article:last-child { grid-column: auto; }
     .door { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding: var(--orb-space-7); }
     .night ol { grid-template-columns: repeat(3, 1fr); gap: var(--orb-space-5); }
     .night__shot { height: 340px; }

@@ -203,6 +203,7 @@ ${head({ title: HOME_TITLE, description: HOME_TEXT, path: '', css: ['assets/css/
         <section class="also">
             <article data-reveal><h2>¿Buscas plan?</h2><p>Descubre eventos públicos cerca de ti, en lista o en el mapa, y entérate de quién va.</p></article>
             <article data-reveal><h2>¿Trabajas en eventos?</h2><p>Música, foto, banquete o salón: arma tu perfil de proveedor y enseña tu portafolio a quien está organizando.</p></article>
+            <article data-reveal><h2>Gana seguidores</h2><p>Con tus eventos o con tus servicios, la gente te sigue. Publicas un evento nuevo y les llega el aviso, sin avisar uno por uno.</p></article>
         </section>
 
         <section class="get" id="descargar">

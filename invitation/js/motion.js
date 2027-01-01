@@ -17,7 +17,7 @@
  *
  * Every movement happens ONCE. There are no loops.
  */
-import { el } from './dom.js?v=20270101b';
+import { el } from './dom.js?v=20270101c';
 
 const REVEAL = [
     '.inv-heading', '.inv-rule', '.inv-interlude', '.inv-gallery__item',
