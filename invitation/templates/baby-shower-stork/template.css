@@ -95,3 +95,4 @@
 .tpl-baby-shower-stork.inv-motion .inv-hero__content > * { opacity: 0; transform: translateX(-18px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tpl-baby-shower-stork.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.5s; }
 .tpl-baby-shower-stork.inv-started .inv-hero__content > .inv-hero__date, .tpl-baby-shower-stork.inv-started .inv-hero__content > .inv-hero__place { transition-delay: 0.8s; }
+@media (min-width: 48em) { .tpl-baby-shower-stork .inv-hero { grid-template-columns: auto minmax(0, 21rem); align-items: center; align-content: center; justify-content: center; column-gap: 6rem; } .tpl-baby-shower-stork .inv-hero__media { width: min(19rem, 48svh); margin: 0; } .tpl-baby-shower-stork .inv-hero__content { padding-top: 0; } .tpl-baby-shower-stork .inv-hero::after { left: auto; right: 2.6rem; } }

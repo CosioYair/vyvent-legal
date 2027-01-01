@@ -32,7 +32,7 @@
 .tpl-graduation-boarding .inv-hero__veil { display: none; }
 .tpl-graduation-boarding .inv-hero__content { position: relative; z-index: 2; display: flex; flex-direction: column; width: min(100%, 27rem); padding: 0 1.25rem 1.3rem; border-radius: 0 0 1.2rem 1.2rem; background: var(--inv-bg); text-align: left; }
 .tpl-graduation-boarding .inv-hero .inv-hero__eyebrow { margin: 0 -1.25rem; padding: 0.7rem 4.6rem 0.65rem 1.25rem; background: url('avion-tinta.svg') right 1rem center / 3rem no-repeat, var(--tpl-sun); font-size: 1.125rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.tpl-graduation-boarding .inv-hero .inv-hero__names { margin-top: 1.05rem; font-size: clamp(1.55rem, 7.7vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; hyphens: auto; color: var(--inv-accent-ink); }
+.tpl-graduation-boarding .inv-hero .inv-hero__names { margin-top: 1.05rem; font-size: clamp(1.55rem, 7.7vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; color: var(--inv-accent-ink); }
 .tpl-graduation-boarding .inv-hero .inv-hero__detail { margin-top: 0.5rem; font-size: 1.15rem; line-height: 1.35; }
 /* The perforation, with the two notches where the stub tears. */
 .tpl-graduation-boarding .inv-hero__flourish { position: relative; height: 1.5rem; margin: 0.75rem -1.25rem 0.65rem; background: radial-gradient(circle at 0 50%, #0D3B45 0.74rem, transparent 0.78rem), radial-gradient(circle at 100% 50%, #0D3B45 0.74rem, transparent 0.78rem), linear-gradient(90deg, var(--inv-ink) 55%, transparent 55%) 50% 50% / 0.8rem 2px repeat-x; }

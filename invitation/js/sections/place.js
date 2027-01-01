@@ -18,7 +18,9 @@ export function renderPlace(id, heading, data, ctx) {
     const dateText = formatLongDate(data.startsAt.ms, ctx.locale, ctx.timeZone);
     const timeText = formatTime(data.startsAt.ms, ctx.locale, ctx.timeZone);
     // "sábado, 17 de abril de 2027 · 5:00 p.m." — the app's 12-hour clock.
-    const when = [dateText, timeText].filter(Boolean).join(' · ');
+    // A narrow column breaks this line, and a dot left alone at the end of it
+    // reads as a mistake: the celebration designs use a comma.
+    const when = [dateText, timeText].filter(Boolean).join(ctx.template && ctx.template.kit ? ', ' : ' · ');
 
     return section(id, heading, ctx, [
         when

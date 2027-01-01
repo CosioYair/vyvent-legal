@@ -22,7 +22,6 @@
     --inv-font-display: 'Gloock', 'Bodoni 72', Georgia, serif;
     --inv-font-body: 'Mulish', 'Segoe UI', Roboto, sans-serif;
 }
-.tpl-baptism-dove.inv-kit .inv-hero__names { hyphens: auto; }
 .tpl-baptism-dove .inv-section__inner p, .tpl-baptism-dove .inv-hero__date, .tpl-baptism-dove .inv-hero__place { text-wrap: balance; }
 @media (max-width: 350px) { .tpl-baptism-dove.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-dove.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
 .tpl-baptism-dove .inv-hero__media { container-type: size; }

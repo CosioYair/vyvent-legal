@@ -111,4 +111,5 @@
 .tpl-quince-gala.inv-started .inv-hero__content > .inv-hero__names ~ * { transition-delay: 0.65s; }
 
 @media (min-width: 40em) { .tpl-quince-gala .inv-gallery { gap: 2.2rem; } .tpl-quince-gala .inv-hero__media::before, .tpl-quince-gala .inv-hero__media::after { width: 26%; } }
+@media (max-width: 359px) { .tpl-quince-gala .inv-hero__media::before, .tpl-quince-gala .inv-hero__media::after { width: 24%; height: 88%; } }
 @media (prefers-reduced-motion: reduce) { .tpl-quince-gala * { animation: none !important; transition: none !important; } }

@@ -186,7 +186,54 @@ function mountFit(article, win) {
         }
     };
     fit();
-    win.addEventListener('resize', fit);
+    return fit;
+}
+
+/** A name is never cut in two. Whatever the design, its letters and the phone,
+ *  a word that broke onto another line or outgrew its column makes the whole
+ *  name step down until every word is in one piece. It only ever shrinks. */
+const NAME_FLOOR = 16;
+function hasCutWord(node, d) {
+    const limit = node.parentNode.getBoundingClientRect().width * 1.03;
+    const walker = d.createTreeWalker(node, 4 /* text */);
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        for (const word of text.data.matchAll(/\S+/g)) {
+            const range = d.createRange();
+            range.setStart(text, word.index);
+            range.setEnd(text, word.index + word[0].length);
+            const rects = Array.from(range.getClientRects()).filter((rect) => rect.width > 0.5);
+            if (rects.some((rect) => Math.abs(rect.top - rects[0].top) > rect.height * 0.5)) return true;
+            if (rects.some((rect) => rect.width > limit)) return true;
+        }
+    }
+    return false;
+}
+
+function keepNamesWhole(article, win, d) {
+    for (const name of article.querySelectorAll('.inv-hero__name')) {
+        let size = parseFloat(win.getComputedStyle(name).fontSize);
+        for (let step = 0; step < 50 && size > NAME_FLOOR && hasCutWord(name, d); step += 1) {
+            size = Math.max(NAME_FLOOR, size * 0.96);
+            name.style.setProperty('font-size', size.toFixed(1) + 'px', 'important');
+        }
+    }
+}
+
+function mountNames(article, win, d, fitNames) {
+    let refit = null;
+    if (fitNames) { try { refit = mountFit(article, win); } catch (_) { /* CSS size stands */ } }
+    const whole = () => { try { keepNamesWhole(article, win, d); } catch (_) { /* CSS size stands */ } };
+    whole();
+    let width = win.innerWidth;
+    win.addEventListener('resize', () => {
+        if (win.innerWidth === width) return;
+        width = win.innerWidth;
+        if (refit) refit();
+        else article.querySelectorAll('.inv-hero__name').forEach((name) => name.style.removeProperty('font-size'));
+        whole();
+    });
+    // The real letters may be wider than the ones the page was measured with.
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(whole, () => {});
 }
 
 /**
@@ -196,7 +243,7 @@ function mountFit(article, win) {
 export function mountMotion(o) {
     const { article, template, window: win, document: d } = o;
     const root = d.documentElement;
-    if (template.fitNames) { try { mountFit(article, win); } catch (_) { /* CSS size stands */ } }
+    try { mountNames(article, win, d, template.fitNames); } catch (_) { /* CSS size stands */ }
     // Without its stylesheet an envelope is a stray button: show the page.
     if (o.styled === false) return;
     if (!template.motion || prefersStill(win) || typeof win.IntersectionObserver !== 'function') return;

@@ -25,7 +25,6 @@
     --inv-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
     --inv-font-body: 'Quattrocento Sans', 'Segoe UI', Roboto, sans-serif;
 }
-.tpl-baptism-filigree.inv-kit .inv-hero__names { hyphens: auto; }
 .tpl-baptism-filigree .inv-section__inner p, .tpl-baptism-filigree .inv-hero__date, .tpl-baptism-filigree .inv-hero__place { text-wrap: balance; }
 @media (max-width: 350px) { .tpl-baptism-filigree.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-filigree.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
 .tpl-baptism-filigree .inv-hero__media { container-type: size; }
@@ -117,3 +116,4 @@
 .tpl-baptism-filigree.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(16px); transition: opacity 0.9s 0.5s ease, transform 0.9s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .tpl-baptism-filigree.inv-started .inv-hero__content > * { opacity: 1; transform: none; }
 @media (max-height: 30em) { .tpl-baptism-filigree .inv-envelope__seal { scale: 0.75; } }
+@media (min-width: 48em) { .tpl-baptism-filigree .inv-hero__media { width: min(100%, 25rem, 38svh); margin-top: 1.6rem; } .tpl-baptism-filigree .inv-hero__flourish { margin-block: 0.4rem 0.3rem; height: 2.4rem; } .tpl-baptism-filigree .inv-hero { padding-bottom: 1.4rem; } }

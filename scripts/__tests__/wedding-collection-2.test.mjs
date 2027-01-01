@@ -144,6 +144,25 @@ describe('the motion layer', () => {
             assert.ok(Math.abs(clipBottom / 100 * 16 / 9 - hidden * (1 - down)) < 0.003, id + ' bottom');
         }
     });
+    test('no design may hyphenate the name, and a cut word makes it step down', () => {
+        const base = readFileSync(join(INVITATION, 'css', 'base.css'), 'utf8');
+        assert.match(base, /\.inv-kit \.inv-hero__name \{[^}]*hyphens: manual/);
+        for (const t of listTemplates()) {
+            const rules = cssOf(t.id).match(/[^}]*\.inv-hero__names?\b[^{]*\{[^}]*\}/g) || [];
+            assert.ok(!rules.some((rule) => /hyphens: auto/.test(rule)), t.id);
+        }
+        // A word drawn on two lines until the letters reach 40 px.
+        let size = 64;
+        const name = { parentNode: { getBoundingClientRect: () => ({ width: 300 }) }, style: { setProperty: (_, v) => { size = parseFloat(v); } } };
+        const d = {
+            documentElement: { classList: { add() {}, remove() {} } },
+            createTreeWalker: () => { const q = [{ data: 'Tomás' }]; return { nextNode: () => q.shift() || null }; },
+            createRange: () => ({ setStart() {}, setEnd() {}, getClientRects: () => (size > 40 ? [{ top: 0, height: 60, width: 90 }, { top: 60, height: 60, width: 50 }] : [{ top: 0, height: 40, width: 120 }]) }),
+        };
+        const win = { innerWidth: 390, addEventListener() {}, getComputedStyle: () => ({ fontSize: size + 'px' }), matchMedia: () => ({ matches: true }) };
+        mountMotion({ article: { querySelectorAll: () => [name] }, template: {}, config: {}, document: d, window: win });
+        assert.ok(size <= 40 && size > 36, String(size));
+    });
     test('an error half-way undoes itself', () => {
         // The stub has no scrollTo / insertBefore: the envelope throws.
         assert.equal(stage({ matchMedia: () => ({ matches: false }), IntersectionObserver: class { observe() {} } }).size, 0);

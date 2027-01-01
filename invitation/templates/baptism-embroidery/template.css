@@ -23,7 +23,6 @@
     --inv-font-display: 'Courgette', 'Segoe Script', cursive;
     --inv-font-body: 'Cabin', 'Segoe UI', Roboto, sans-serif;
 }
-.tpl-baptism-embroidery.inv-kit .inv-hero__names { hyphens: auto; }
 .tpl-baptism-embroidery .inv-section__inner p, .tpl-baptism-embroidery .inv-hero__date, .tpl-baptism-embroidery .inv-hero__place { text-wrap: balance; }
 @media (max-width: 350px) { .tpl-baptism-embroidery.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-embroidery.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
 .tpl-baptism-embroidery .inv-hero__media { container-type: size; }

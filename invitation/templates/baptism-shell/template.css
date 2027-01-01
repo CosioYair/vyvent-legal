@@ -22,7 +22,6 @@
     --inv-font-display: 'Fraunces', 'Hoefler Text', Georgia, serif;
     --inv-font-body: 'Figtree', 'Segoe UI', Roboto, sans-serif;
 }
-.tpl-baptism-shell.inv-kit .inv-hero__names { hyphens: auto; }
 .tpl-baptism-shell .inv-section__inner p, .tpl-baptism-shell .inv-hero__date, .tpl-baptism-shell .inv-hero__place { text-wrap: balance; }
 @media (max-width: 350px) { .tpl-baptism-shell.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-shell.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
 .tpl-baptism-shell .inv-hero__media { container-type: size; }

@@ -390,7 +390,7 @@ a { color: var(--inv-accent-ink); }
 .inv-kit .inv-hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
 .inv-kit .inv-hero__names { margin: 0; font-family: var(--inv-font-display); font-weight: 400; overflow-wrap: break-word; }
 .inv-kit .inv-hero__names:focus { outline: none; }
-.inv-kit .inv-hero__name { display: block; }
+.inv-kit .inv-hero__name { display: block; hyphens: manual; }
 .inv-kit .inv-hero__amp { display: block; }
 .inv-kit .inv-hero p { margin: 0; }
 .inv-kit .inv-hero__date::first-letter, .inv-kit .inv-place__when::first-letter { text-transform: uppercase; }
@@ -418,7 +418,7 @@ a { color: var(--inv-accent-ink); }
 .inv-kit .inv-gifts { display: grid; justify-items: center; gap: 0.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .inv-kit .inv-gifts__item { width: 100%; max-width: 22rem; }
 .inv-kit .inv-gifts .inv-btn { width: 100%; }
-.inv-kit .inv-gifts__note { color: var(--inv-muted); }
+.inv-kit .inv-section .inv-gifts__note { margin-top: 1.4rem; color: var(--inv-muted); }
 
 .inv-kit .inv-passes__code-value { display: inline-block; max-width: 100%; padding: 0.55rem 0.9rem; background: var(--inv-bg); color: var(--inv-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(0.9rem, 4.3vw, 1.05rem); letter-spacing: 0.12em; overflow-wrap: anywhere; }
 .inv-kit .inv-passes__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; }

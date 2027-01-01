@@ -31,7 +31,7 @@
 /* ── Hero: the drawing ──────────────────────────────────────────────────── */
 .tpl-communion-crayon .inv-hero { --tpl-scene: min(14.6rem, 27.5svh); display: grid; align-content: center; justify-items: center; gap: 0.95rem; padding: 1.8rem 1.2rem calc(var(--tpl-scene) + 0.2rem); }
 .tpl-communion-crayon .inv-hero::before { content: ""; position: absolute; left: 0; top: 0; width: min(9.6rem, 19svh); aspect-ratio: 200 / 180; background: url('sol.svg') 0 0 / contain no-repeat; transform-origin: 30% 30%; }
-.tpl-communion-crayon .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--tpl-scene); background: url('escena.svg') 0 100% / auto 100% round no-repeat; }
+.tpl-communion-crayon .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--tpl-scene); background: url('escena.svg') 50% 100% / auto 100% no-repeat; }
 .tpl-communion-crayon .inv-hero__content { display: contents; }
 .tpl-communion-crayon .inv-hero__content > * { position: relative; z-index: 1; text-align: center; }
 .tpl-communion-crayon .inv-hero__eyebrow { order: 1; max-width: 12.5rem; margin: 0 0 0 auto !important; padding-right: 0.4rem; font-weight: 700; line-height: 1.3; color: var(--inv-accent-ink); }
@@ -87,7 +87,7 @@
 .tpl-communion-crayon .inv-passes__code-value { background: #FDF1C9; border-radius: 0.6rem; }
 .tpl-communion-crayon .inv-btn { border-width: 0.18rem; border-radius: 1.2rem 0.8rem 1.3rem 0.9rem / 0.9rem 1.3rem 0.8rem 1.2rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
 .tpl-communion-crayon .inv-closing { position: relative; padding-bottom: calc(min(14.2rem, 60vw) + 8.4rem); }
-.tpl-communion-crayon .inv-closing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: min(14.2rem, 60vw); background: url('escena.svg') 0 100% / auto 100% round no-repeat; }
+.tpl-communion-crayon .inv-closing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: min(14.2rem, 60vw); background: url('escena.svg') 50% 100% / auto 100% no-repeat; }
 .tpl-communion-crayon .inv-closing__signature { margin-top: 1rem; font-size: clamp(2.6rem, 12vw, 3.8rem); font-weight: 700; line-height: 1.1; background: var(--tpl-wax); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tpl-communion-crayon .inv-closing__flourish { position: absolute; left: 50%; bottom: calc(min(14.2rem, 60vw) + 1.2rem); width: 7.2rem; height: 6rem; margin-left: -3.6rem; background: url('paloma.svg') center / contain no-repeat; }
 
@@ -104,3 +104,4 @@
 .tpl-communion-crayon.inv-started .inv-hero__content > p { opacity: 1; }
 
 @media (min-width: 40em) { .tpl-communion-crayon .inv-gallery { gap: 2rem; } }
+@media (min-width: 30em) { .tpl-communion-crayon .inv-hero::after, .tpl-communion-crayon .inv-closing::after { background: url('escena.svg') 50% 100% / auto 100% no-repeat, url('pasto.svg') 50% 100% / 430px 2.6rem repeat-x; } }

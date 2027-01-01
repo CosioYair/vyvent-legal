@@ -98,3 +98,4 @@
 .tpl-graduation-caps.inv-motion { --inv-reveal-from: translateY(34px); }
 @media (min-width: 40em) { .tpl-graduation-caps .inv-hero__content { padding-inline: 2.25rem; } }
 .tpl-graduation-caps .inv-passes__note { font-size: 1.14rem; }
+@media (max-width: 359px) { .tpl-graduation-caps .inv-hero__content::before { width: 34%; top: -7.4rem; } .tpl-graduation-caps .inv-hero__flourish { width: 20%; } }

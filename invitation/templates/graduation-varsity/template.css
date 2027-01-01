@@ -32,7 +32,7 @@
 .tpl-graduation-varsity .inv-hero__content { display: contents; }
 .tpl-graduation-varsity .inv-hero__eyebrow { order: 1; font-family: var(--tpl-script); font-style: italic; font-size: clamp(1.45rem, 6.6vw, 2rem); line-height: 1.2; color: #F8C65A; transform: rotate(-3deg); text-shadow: 0 2px 0 rgba(40, 3, 12, 0.7); }
 /* Felt letters: cream on a mustard layer on a dark one. */
-.tpl-graduation-varsity .inv-hero .inv-hero__names { order: 2; width: 100%; margin: 0.15rem 0 0.5rem; padding: 0; font-size: clamp(2.2rem, 13vw, 4.6rem); line-height: 1.08; hyphens: auto; text-transform: uppercase; color: #FFF4DC; text-wrap: balance; -webkit-text-stroke: 0.045em #FFF4DC; text-shadow: 3px 0 #E39F1B, -3px 0 #E39F1B, 0 3px #E39F1B, 0 -3px #E39F1B, 2.2px 2.2px #E39F1B, -2.2px 2.2px #E39F1B, 2.2px -2.2px #E39F1B, -2.2px -2.2px #E39F1B, 0 8px 1px rgba(35, 2, 10, 0.75), 3px 7px 1px rgba(35, 2, 10, 0.75), -3px 7px 1px rgba(35, 2, 10, 0.75); }
+.tpl-graduation-varsity .inv-hero .inv-hero__names { order: 2; width: 100%; margin: 0.15rem 0 0.5rem; padding: 0; font-size: clamp(2.2rem, 13vw, 4.6rem); line-height: 1.08; text-transform: uppercase; color: #FFF4DC; text-wrap: balance; -webkit-text-stroke: 0.045em #FFF4DC; text-shadow: 3px 0 #E39F1B, -3px 0 #E39F1B, 0 3px #E39F1B, 0 -3px #E39F1B, 2.2px 2.2px #E39F1B, -2.2px 2.2px #E39F1B, 2.2px -2.2px #E39F1B, -2.2px -2.2px #E39F1B, 0 8px 1px rgba(35, 2, 10, 0.75), 3px 7px 1px rgba(35, 2, 10, 0.75), -3px 7px 1px rgba(35, 2, 10, 0.75); }
 /* A leather name strip, stitched on. */
 .tpl-graduation-varsity .inv-hero .inv-hero__detail { order: 5; z-index: 3; max-width: 94%; margin-top: -1.7rem; padding: 0.6rem 1.2rem; border-radius: 6px; background: #F9EDD2; color: var(--inv-ink); outline: 1.6px dashed #A8864B; outline-offset: -6px; font-size: 1.2rem; font-weight: 700; line-height: 1.2; box-shadow: 0 5px 9px rgba(35, 2, 10, 0.5); text-wrap: balance; }
 .tpl-graduation-varsity .inv-hero__media { order: 4; position: relative; width: min(74%, 17.5rem, 35svh); aspect-ratio: 4 / 5; margin: 0.4rem 0 0.8rem; transform: rotate(-2.2deg); }
@@ -116,3 +116,4 @@
 @media (max-width: 21.9em) { .tpl-graduation-varsity .inv-hero__name { font-size: 10.2vw !important; } }
 @media (min-width: 40em) { .tpl-graduation-varsity .inv-hero { gap: 0.8rem; } }
 .tpl-graduation-varsity .inv-passes__note { font-size: 1.14rem; }
+@media (max-height: 56em) { .tpl-graduation-varsity .inv-hero { gap: 0.35rem; padding-block: 4.3rem 4.4rem; } .tpl-graduation-varsity .inv-hero__media { width: min(70%, 17rem, 29svh); } }

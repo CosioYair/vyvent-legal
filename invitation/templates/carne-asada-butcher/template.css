@@ -98,4 +98,5 @@
 .tpl-carne-asada-butcher.inv-started .inv-hero__flourish { animation: carne-asada-butcher-stamp 0.5s 1.25s cubic-bezier(0.6, 0, 0.9, 0.6) both; }
 @keyframes carne-asada-butcher-stamp { 0% { opacity: 0; transform: rotate(-4deg) scale(2.3); } 72% { opacity: 1; transform: rotate(-17deg) scale(0.94); } 100% { transform: rotate(-16deg); } }
 @media (max-width: 379px) { .tpl-carne-asada-butcher .inv-hero__flourish { top: -4rem; } }
+@media (max-width: 359px) { .tpl-carne-asada-butcher .inv-hero__flourish { width: 5.4rem; top: -3.1rem; } .tpl-carne-asada-butcher .inv-btn { font-size: 1rem; padding-inline: 0.9rem; } }
 @media (prefers-reduced-motion: reduce) { .tpl-carne-asada-butcher * { animation: none !important; transition: none !important; } }

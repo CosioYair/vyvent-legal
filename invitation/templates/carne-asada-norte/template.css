@@ -105,4 +105,5 @@
 .tpl-carne-asada-norte .inv-hero__media { width: min(30rem, 40svh); margin-bottom: 4rem; }
 .tpl-carne-asada-norte .inv-hero__flourish { height: 17.4rem; }
 }
+@media (min-width: 700px) { .tpl-carne-asada-norte .inv-hero__flourish { background: url('desert.svg') 50% 100% / auto 9.4rem repeat-x; } }
 @media (prefers-reduced-motion: reduce) { .tpl-carne-asada-norte * { animation: none !important; transition: none !important; } }

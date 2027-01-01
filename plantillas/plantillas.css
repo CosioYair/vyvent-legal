@@ -50,6 +50,7 @@ html { color-scheme: light; }
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .kinds a:hover { border-color: var(--orb-brand-line); }
+.kinds a[aria-current] { border-color: var(--orb-brand-text); background: var(--orb-brand-tint); color: var(--orb-brand-text); }
 .kinds a:active { background: var(--orb-surface-raised); }
 
 /* ── The designs ────────────────────────────────────────────────────────── */

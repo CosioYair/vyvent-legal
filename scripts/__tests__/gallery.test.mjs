@@ -30,3 +30,12 @@ test('every cover belongs to a design', () => {
 test('every card works as a plain link, without the script', () => {
     for (const id of shown) assert.ok(html.includes(`href="invitation/?demo=${id}"`));
 });
+
+test('closing a design gives the reader their place back, and the bar lights the kind on screen', () => {
+    const js = readFileSync(join(ROOT, 'plantillas', 'plantillas.js'), 'utf8');
+    const css = readFileSync(join(ROOT, 'plantillas', 'plantillas.css'), 'utf8');
+    assert.match(js, /scrollRestoration = 'manual'/);
+    assert.match(js, /openedFrom = \{ index: current, y: scrollY \}/);
+    assert.match(js, /top: openedFrom\.y/);
+    assert.match(css, /\.kinds a\[aria-current\]/);
+});

@@ -23,7 +23,6 @@
     --inv-font-display: 'Alex Brush', 'Snell Roundhand', cursive;
     --inv-font-body: 'Crimson Text', 'Palatino Linotype', Georgia, serif;
 }
-.tpl-baptism-olive.inv-kit .inv-hero__names { hyphens: auto; }
 .tpl-baptism-olive .inv-section__inner p, .tpl-baptism-olive .inv-hero__date, .tpl-baptism-olive .inv-hero__place { text-wrap: balance; }
 @media (max-width: 350px) { .tpl-baptism-olive.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-olive.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
 .tpl-baptism-olive .inv-hero__media { container-type: size; }
