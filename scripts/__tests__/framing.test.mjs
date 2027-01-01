@@ -222,7 +222,6 @@ describe('F4 · every design, one engine', () => {
 
     test('the registry still lists exactly eight wedding designs', () => {
         assert.equal(allTemplates.length, 8);
-        assert.equal(listTemplates().length, 9);
     });
 
     for (const id of allTemplates) {

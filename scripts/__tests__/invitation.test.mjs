@@ -185,17 +185,15 @@ describe('1 + 2 · template registry', () => {
         assert.equal(mismatch.node, null);
     });
 
-    test('every WEDDING template ships a demo configuration, and vice versa', () => {
+    test('every drawn template ships a demo configuration, and vice versa', () => {
         // The custom category has NO demo on purpose: a demonstration of "your
         // own uploaded design" would have to invent a design, which is exactly
-        // the misleading predesigned invitation the category forbids. So the
-        // demo set equals the wedding set, and the one non-demo registration is
-        // exactly custom_design_v1 — anything else here is a template someone
-        // forgot to give (or deliberately deny) a demonstration.
-        const wedding = listTemplates().filter((t) => t.categoryKey === 'wedding');
-        assert.deepEqual(wedding.map((t) => t.id).sort(), listDemoIds().sort());
+        // the misleading predesigned invitation the category forbids. Every
+        // other category is drawn by us and owes one per design.
+        const drawn = listTemplates().filter((t) => t.categoryKey !== 'custom');
+        assert.deepEqual(drawn.map((t) => t.id).sort(), listDemoIds().sort());
         assert.deepEqual(
-            listTemplates().filter((t) => t.categoryKey !== 'wedding').map((t) => t.id),
+            listTemplates().filter((t) => t.categoryKey === 'custom').map((t) => t.id),
             ['custom_design_v1'],
         );
     });
@@ -538,6 +536,8 @@ describe('no real invitation can inherit demonstration content', () => {
         ];
         for (const { rel, source } of moduleSources()) {
             if (rel.endsWith('js/demo-data.js')) continue;
+            // The celebrations keep their fiction one file per kind, under js/demo/.
+            if (/(^|\/)js\/demo\/[a-z_]+\.js$/.test(rel)) continue;
             for (const needle of FICTION) {
                 assert.ok(!source.toLowerCase().includes(needle.toLowerCase()),
                     `${rel} contains the demonstration value "${needle}"`);
@@ -3973,13 +3973,13 @@ describe('the fifth wedding template', () => {
         assert.ok(safeAssetPath(cel.assets['hero-default']));
     });
 
-    test('an organizer photograph renders identically in every wedding design', () => {
+    test('an organizer photograph renders identically in every drawn design', () => {
         const shot = {
             source: 'storage', bucket: 'invitation-media', path: 'evt-1/aa.jpg',
             crop: { x: 0, y: 0.12, w: 1, h: 0.55 },
         };
         const ratios = [];
-        // The WEDDING designs — the set that shares the category geometry.
+        // The drawn designs — the set that shares the category geometry.
         for (const id of listDemoIds()) {
             const raw = demoConfig(id);
             raw.interludeImages.afterMessage.image = { ...shot };
@@ -3992,7 +3992,7 @@ describe('the fifth wedding template', () => {
             assert.ok(config.interludeImages.afterMessage.alt.length > 0);
             ratios.push(resolveTemplate(id).imagePlacements.interlude.aspectRatio);
         }
-        assert.equal(ratios.length, 8);
+        assert.equal(ratios.length, listTemplates().length - 1);
         assert.deepEqual([...new Set(ratios)], [16 / 9]);
     });
 
@@ -4311,7 +4311,7 @@ describe('the shared template contract', () => {
             // The contract's assetDir is where BOTH sides look for this
             // design's own artwork; the renderer states it as a file path.
             assert.equal(t.stylesheet, expected.assetDir + '/template.css');
-            if (expected.categoryKey === 'wedding') {
+            if (expected.categoryKey !== 'custom') {
                 assert.equal(t.assets['hero-default'], expected.assetDir + '/hero-default.jpg');
             } else {
                 // The custom template ships no artwork — the upload IS the art.
@@ -4328,7 +4328,7 @@ describe('the shared template contract', () => {
             // designs prove it with their demo; the custom design — which has
             // none — proves it with a minimal stored-shaped document.
             const template = resolveTemplate(expected.id);
-            const raw = expected.categoryKey === 'wedding'
+            const raw = expected.categoryKey !== 'custom'
                 ? demoConfig(expected.id)
                 : {
                     contractVersion: 1,
@@ -4349,7 +4349,7 @@ describe('the shared template contract', () => {
             const out = renderInvitation({
                 template,
                 config,
-                route: parseRoute(expected.categoryKey === 'wedding'
+                route: parseRoute(expected.categoryKey !== 'custom'
                     ? '?demo=' + expected.id
                     : '?i=abcd1234abcd1234'),
                 document: createDocument(),
@@ -4360,7 +4360,7 @@ describe('the shared template contract', () => {
                 pageUrl: 'x',
             });
             assert.equal(out.ok, true, expected.id + ' does not render');
-            if (expected.categoryKey === 'wedding') {
+            if (expected.categoryKey !== 'custom') {
                 assert.ok(statSync(join(INVITATION, 'templates', expected.assetDir,
                     'hero-default.jpg')).isFile());
             } else {
@@ -4384,20 +4384,11 @@ describe('the shared template contract', () => {
      * tuples the contract lists — the SQL suite proves the constraint itself
      * against the same document. */
     test('the contract yields the tuple set the constraint must allow', () => {
-        assert.deepEqual(
-            contract.templates.map((t) => [t.categoryKey, t.templateKey, t.templateVersion]),
-            [
-                ['wedding', 'wedding_envelope', 1],
-                ['wedding', 'wedding_hacienda', 1],
-                ['wedding', 'wedding_cover', 1],
-                ['wedding', 'wedding_celestial', 1],
-                ['wedding', 'wedding_botanical', 1],
-                ['wedding', 'wedding_editorial', 1],
-                ['wedding', 'wedding_classic_gold', 1],
-                ['wedding', 'wedding_romantic', 1],
-                ['custom', 'custom_design', 1],
-            ],
-        );
+        const tuple = (t) => [t.categoryKey, t.templateKey, t.templateVersion];
+        assert.deepEqual(contract.templates.map(tuple), listTemplates().map(tuple));
+        assert.equal(new Set(contract.templates.map((t) => tuple(t).join('|'))).size, contract.templates.length);
+        // One published version each so far: a second one needs its own row in SQL.
+        assert.ok(contract.templates.every((t) => t.templateVersion === 1));
     });
 });
 
@@ -4464,7 +4455,8 @@ describe('every design resets the lists its markup emits', () => {
             assert.ok(list, id + ' renders no gifts list');
             assert.equal(list.tagName.toLowerCase(), 'ul', id + ' gifts list is not a <ul>');
             const items = out.node.querySelectorAll('.inv-gifts__item');
-            assert.ok(items.length >= 2, id + ' gifts list lost its items');
+            // Against its own document: some demonstrations offer a single list.
+            assert.equal(items.length, config.sections.gifts.links.length, id + ' gifts list lost its items');
             for (const li of items) assert.equal(li.tagName.toLowerCase(), 'li');
         }
     });
@@ -4523,7 +4515,7 @@ describe('a document is only ever themed once', () => {
     test('every design resolves its stylesheet and artwork from its OWN directory', () => {
         for (const t of listTemplates()) {
             const dir = t.stylesheet.split('/')[0];
-            if (t.categoryKey === 'wedding') {
+            if (t.categoryKey !== 'custom') {
                 assert.equal(t.assets['hero-default'], dir + '/hero-default.jpg');
             } else {
                 // The custom template ships NO artwork: the organizer's upload
