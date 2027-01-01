@@ -1,7 +1,6 @@
 /* THE GALLERY OF INVITATION DESIGNS. The covers are the colour of this page;
  * everything around them stays quiet and comes from tokens.css. */
 html { color-scheme: light; }
-.page-gallery { padding-top: 0; }
 .page-gallery main { width: 100%; max-width: 1120px; margin: 0 auto; }
 .page-gallery ul { list-style: none; }
 
@@ -11,8 +10,6 @@ html { color-scheme: light; }
     padding: calc(var(--orb-space-5) + env(safe-area-inset-top)) 0 var(--orb-space-6);
     text-align: center; overflow: hidden;
 }
-.gallery-brand { width: 190px; }
-.gallery-brand .logo { width: 100%; max-width: none; margin: 0; }
 .gallery-hero h1 { font: var(--orb-type-title-xl); letter-spacing: var(--orb-track-title-xl); text-wrap: balance; max-width: 18em; }
 .gallery-hero p { margin-top: var(--orb-space-3); color: var(--orb-text-muted); font: var(--orb-type-reading); text-wrap: balance; }
 

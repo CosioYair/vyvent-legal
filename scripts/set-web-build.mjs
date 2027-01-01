@@ -49,12 +49,12 @@ const TOKEN_SHAPE = /^[a-z0-9][a-z0-9.-]{0,31}$/;
 /* The entry-document references that participate in the build version. */
 const HTML_ENTRIES = [
   'invitation/index.html', '404.html', 'check-in/index.html', 'rsvp/index.html', 'proveedor/index.html',
-  'plantillas/index.html',
+  'plantillas/index.html', 'paquetes/index.html',
   // The static pages carry no script, but they link the shared stylesheets,
   // and a restyle must reach them together with the pages above.
   'index.html', 'support.html', 'privacy-policy.html', 'terms-of-service.html', 'delete-account.html',
 ];
-const HTML_ASSETS = /(src|href)="(env\.js|app-return\.js|app-store-links\.js|invitation\/js\/main\.js|invitation\/css\/base\.css|check-in\/js\/main\.js|check-in\/js\/vendor\/jsqr\.js|check-in\/css\/scanner\.css|rsvp\/js\/main\.js|rsvp\/vendor\/qrcode-generator\.js|rsvp\/css\/rsvp\.css|proveedor\/js\/main\.js|proveedor\/css\/proveedor\.css|plantillas\/plantillas\.js|plantillas\/plantillas\.css|assets\/css\/tokens\.css|assets\/css\/site\.css)(\?v=[^"]*)?"/g;
+const HTML_ASSETS = /(src|href)="(env\.js|app-return\.js|app-store-links\.js|invitation\/js\/main\.js|invitation\/css\/base\.css|check-in\/js\/main\.js|check-in\/js\/vendor\/jsqr\.js|check-in\/css\/scanner\.css|rsvp\/js\/main\.js|rsvp\/vendor\/qrcode-generator\.js|rsvp\/css\/rsvp\.css|proveedor\/js\/main\.js|proveedor\/css\/proveedor\.css|plantillas\/plantillas\.js|plantillas\/plantillas\.css|assets\/css\/tokens\.css|assets\/css\/site\.css|assets\/css\/shell\.css|assets\/css\/home\.css|assets\/site\/site\.js|assets\/site\/home\.js)(\?v=[^"]*)?"/g;
 
 /* A relative .js specifier inside a static `from '…'` or dynamic `import('…')`. */
 const IMPORT_EDGE = /((?:from\s*|import\()\s*')(\.\.?\/[^']+?\.js)(\?v=[^']*)?(')/g;

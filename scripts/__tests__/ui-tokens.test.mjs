@@ -39,7 +39,7 @@ const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const EXEMPT = new Set(['dev-open-app-check.html']);
 const PAGES = readdirSync(ROOT)
     .filter((name) => name.endsWith('.html') && !EXEMPT.has(name))
-    .concat(['invitation/index.html', 'rsvp/index.html', 'proveedor/index.html', 'check-in/index.html', 'plantillas/index.html'])
+    .concat(['invitation/index.html', 'rsvp/index.html', 'proveedor/index.html', 'check-in/index.html', 'plantillas/index.html', 'paquetes/index.html'])
     .sort();
 
 /* The stylesheets that make up the site's own interface. */
@@ -51,6 +51,8 @@ const SITE_CSS = [
     'check-in/css/scanner.css',
     'invitation/css/base.css',
     'plantillas/plantillas.css',
+    'assets/css/shell.css',
+    'assets/css/home.css',
 ];
 
 const TOKENS = stripComments(read('assets/css/tokens.css'));

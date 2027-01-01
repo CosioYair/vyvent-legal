@@ -50,6 +50,9 @@ export const SHARED_FILES = [
   // the graph it versions.
   'scripts/set-web-build.mjs',
   'scripts/make-gallery.mjs',
+  'scripts/make-site.mjs',
+  'scripts/shell.mjs',
+  'scripts/site-data.mjs',
 ];
 
 /**
@@ -79,6 +82,9 @@ export const SHARED_DIRS = [
   'proveedor',
   // The public gallery of designs, generated from the registry.
   'plantillas',
+  // What the site is and costs, and the pictures and scripts of both.
+  'paquetes',
+  'assets/site',
 ];
 
 /**
@@ -148,7 +154,7 @@ export const PROD_ONLY_PATHS = [
  * crawlers on the invitation's public URL; this one fingerprints the CODE for
  * browsers on asset URLs. They share a letter and nothing else.
  */
-export const WEB_BUILD = '20261231f';
+export const WEB_BUILD = '20261231g';
 
 export const DEV_SUPABASE_REF = 'mfaymuisnpfdolqogktx';
 export const PROD_SUPABASE_REF = 'lehwxjbjlehsdkqxlzrb';

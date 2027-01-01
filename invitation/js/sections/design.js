@@ -23,9 +23,9 @@
  * path validation, project-origin pinning. Alt text is accessibility, never
  * visibility, exactly as everywhere else.
  */
-import { el } from '../dom.js?v=20261231f';
-import { resolveImage } from '../security.js?v=20261231f';
-import { section } from './shell.js?v=20261231f';
+import { el } from '../dom.js?v=20261231g';
+import { resolveImage } from '../security.js?v=20261231g';
+import { section } from './shell.js?v=20261231g';
 
 export default function renderDesign(data, ctx) {
     if (!data || !data.image) return null;

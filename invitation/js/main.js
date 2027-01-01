@@ -15,17 +15,18 @@
  * `env.js` is loaded by the page for one reason only: the DEV badge. Its
  * Supabase fields are never read here.
  */
-import { parseRoute, MODE } from './route.js?v=20261231f';
+import { parseRoute, MODE } from './route.js?v=20261231g';
 import {
     resolveStored, RESULT, passSummaryRequest, normalizePassSummary,
-} from './resolve.js?v=20261231f';
-import { resolveTemplate } from './registry.js?v=20261231f';
-import { normalizeConfig } from './config.js?v=20261231f';
-import { renderInvitation } from './renderer.js?v=20261231f';
-import { moduleBases, templateResourceUrl } from './paths.js?v=20261231f';
-import { setText, clear } from './dom.js?v=20261231f';
-import { mountMotion, readyFonts } from './motion.js?v=20261231f';
-import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20261231f';
+} from './resolve.js?v=20261231g';
+import { resolveTemplate } from './registry.js?v=20261231g';
+import { normalizeConfig } from './config.js?v=20261231g';
+import { renderInvitation } from './renderer.js?v=20261231g';
+import { moduleBases, templateResourceUrl } from './paths.js?v=20261231g';
+import { setText, clear } from './dom.js?v=20261231g';
+import { applyTry, readTry } from './try.js?v=20261231g';
+import { mountMotion, readyFonts } from './motion.js?v=20261231g';
+import { callRpc, backendConfig, storageUrlResolver } from './backend.js?v=20261231g';
 
 /* Both roots are derived from this module's own URL, so the same bytes work
  * under /vyvent-legal/invitation/ and under /invitation/. */
@@ -131,7 +132,7 @@ function revealDevBadge() {
  * The specifier is a constant. There is still no import path anywhere in this
  * module tree that is derived from input. */
 async function loadDemoConfig(demoId) {
-    const module = await import('./demo-data.js?v=20261231f');
+    const module = await import('./demo-data.js?v=20261231g');
     return module.demoConfig(demoId);
 }
 
@@ -318,7 +319,7 @@ async function renderDemo(route) {
     const template = resolveTemplate(route.demoId);
     if (!template) { showState(STATES.unknownTemplate); return; }
 
-    const raw = await loadDemoConfig(route.demoId);
+    const raw = applyTry(await loadDemoConfig(route.demoId), readTry(window));
     if (!raw) { showState(STATES.unknownTemplate); return; }
 
     const { ok, config } = normalizeConfig(raw);

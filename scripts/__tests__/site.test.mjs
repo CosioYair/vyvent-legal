@@ -1,0 +1,91 @@
+/* The pages that present Orbiventt: generated, true and safe. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { listTemplates } from '../../invitation/js/registry.js';
+import { TRY_KEY } from '../../invitation/js/try.js';
+import { PACKAGES } from '../site-data.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (file) => readFileSync(join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
+const PRESENT = ['index.html', 'paquetes/index.html', 'plantillas/index.html'];
+const WRITTEN = ['support.html', 'delete-account.html', 'privacy-policy.html', 'terms-of-service.html'];
+
+test('the pages are what the generator writes today', () => {
+    execFileSync(process.execPath, [join(ROOT, 'scripts', 'make-site.mjs'), '--check']);
+});
+
+test('every page has the same five destinations, and says where the reader is', () => {
+    for (const page of [...PRESENT, ...WRITTEN]) {
+        const nav = /<nav class="tabs"[\s\S]*?<\/nav>/.exec(read(page))?.[0] ?? '';
+        assert.deepEqual([...nav.matchAll(/<li[^>]*><a href="([^"]+)"/g)].map((m) => m[1]),
+            ['index.html', 'plantillas/', 'index.html#descargar', 'paquetes/', 'support.html'], page);
+        assert.equal((nav.match(/aria-current="page"/g) || []).length, 1, page);
+    }
+});
+
+test('every link of ours leads to a page and a place that exist', () => {
+    for (const page of [...PRESENT, ...WRITTEN]) {
+        for (const [, href] of read(page).matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+            if (/^(https:|mailto:)/.test(href)) continue;
+            const [, path, hash] = /^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/.exec(href);
+            const file = path === '' ? page : path.endsWith('/') ? path + 'index.html' : path;
+            assert.ok(existsSync(join(ROOT, file)), `${page} → ${href}`);
+            if (hash) assert.ok(new RegExp(`(?:id|data-id)="${hash}"`).test(read(file)), `${page} → ${href}`);
+        }
+    }
+});
+
+test('nothing from another company runs, draws or listens here', () => {
+    for (const page of PRESENT) {
+        const html = read(page);
+        const csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
+        for (const rule of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "connect-src 'none'", "object-src 'none'", "form-action 'none'"]) {
+            assert.ok(csp.includes(rule), page);
+        }
+        assert.doesNotMatch(csp, /https?:|unsafe/);
+        for (const [, src] of html.matchAll(/<(?:img|script|iframe)\b[^>]*\bsrc="([^"]+)"/g)) assert.doesNotMatch(src, /^(https?:)?\/\//, page);
+        assert.doesNotMatch(html, /\sstyle="|\son[a-z]+="/, page);
+    }
+    for (const js of ['assets/site/site.js', 'assets/site/home.js']) {
+        assert.doesNotMatch(read(js), /innerHTML|insertAdjacentHTML|fetch\(|document\.cookie|localStorage|eval\(/, js);
+    }
+});
+
+test('we never promise "para siempre", and say what keeping depends on', () => {
+    for (const page of PRESENT) assert.doesNotMatch(read(page), /para siempre|ilimitad/i, page);
+    assert.match(read('paquetes/index.html'), /mientras Orbiventt siga en operación/);
+});
+
+test('both pages show the same packages, each with its price, its size and its gesture', () => {
+    const css = read('assets/css/home.css');
+    for (const page of ['index.html', 'paquetes/index.html']) {
+        const html = read(page);
+        for (const p of PACKAGES) {
+            const from = html.indexOf(`pack--${p.slug}" data-gesture>`);
+            const card = html.slice(from, html.indexOf('\n                </li>', from));
+            assert.ok(from > 0 && card.includes(`>${p.name}</h3>`) && card.includes(`hasta ${p.guests} invitados`) && card.includes(`$${p.price} `), `${page} ${p.name}`);
+            assert.ok(css.includes(`.pack--${p.slug}.is-moving`), p.name);
+        }
+    }
+});
+
+test('"con tu nombre" keeps the words in the tab: the key both pages agree on, never an address', () => {
+    const js = read('assets/site/home.js');
+    assert.ok(js.includes(`const TRY_KEY = '${TRY_KEY}';`));
+    assert.match(js, /sessionStorage\.setItem\(TRY_KEY/);
+    assert.ok(js.includes("frame.src = 'invitation/?demo=' + design.id;"));
+    const kinds = JSON.parse(/id="designs">([\s\S]*?)<\/script>/.exec(read('index.html'))[1]);
+    assert.deepEqual(kinds.flatMap((k) => k.designs.map((d) => d.id)), listTemplates().filter((t) => t.categoryKey !== 'custom').map((t) => t.id));
+    for (const k of kinds) assert.match(js, new RegExp(`\\b${k.key}: \\[`), k.key + ' has no question');
+});
+
+test('movement is a courtesy: still for who asks for stillness, and never endless', () => {
+    for (const css of ['assets/css/shell.css', 'assets/css/home.css', 'plantillas/plantillas.css']) {
+        assert.match(read(css), /prefers-reduced-motion/);
+        assert.doesNotMatch(read(css), /infinite/);
+    }
+});

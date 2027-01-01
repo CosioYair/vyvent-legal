@@ -19,7 +19,7 @@
  * `message` written for the provider; they become `{status:'error', message}`
  * and the page shows them verbatim. Every other failure is null.
  */
-import { backendConfig, storageUrlResolver } from '../../rsvp/js/backend.js?v=20261231f';
+import { backendConfig, storageUrlResolver } from '../../rsvp/js/backend.js?v=20261231g';
 
 var RPCS = {
     provider_link_resolve: true,

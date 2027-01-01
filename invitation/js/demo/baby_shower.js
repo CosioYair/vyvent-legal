@@ -1,5 +1,5 @@
 /* Demonstrations of Baby shower. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20261231f';
+import { celebrationDemos } from './build.js?v=20261231g';
 
 const photo = (name) => ({ source: 'demo', path: 'baby-shower-photos/' + name + '.jpg' });
 const DRAWN = { source: 'template', assetKey: 'hero-default' };

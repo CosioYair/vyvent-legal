@@ -1,0 +1,225 @@
+/* THE PAGES THAT PRESENT ORBIVENTT: the start and the packages.
+ *
+ * The page is light and quiet; the sky belongs to what the brand is named
+ * after: the orbit round the phone, the three packages and the last call.
+ * Movement answers something the reader did, or happens once, on arrival. */
+html { color-scheme: light; }
+.page-home main, .page-packages main { width: 100%; max-width: 1120px; margin: 0 auto; }
+.page-home section, .page-packages section { margin-top: clamp(72px, 11vw, 128px); scroll-margin-top: var(--orb-space-5); }
+.page-home .hero, .page-packages .prices--page { margin-top: 0; }
+.page-home h1, .page-packages h1 { font-family: var(--orb-font-display); font-weight: 700; font-size: clamp(2.25rem, 5.2vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.page-home h2, .page-packages h2 { font-family: var(--orb-font-display); font-weight: 700; font-size: clamp(1.625rem, 3.2vw, 2.375rem); line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+.page-home p, .page-packages p { text-wrap: pretty; }
+.hero__words > p, .prices > p, .try__words > p { margin-top: var(--orb-space-4); max-width: 34em; color: var(--orb-text-muted); font: var(--orb-type-reading); font-size: var(--orb-fs-18); text-wrap: balance; }
+
+/* ── The phone ──────────────────────────────────────────────────────────── */
+.phone {
+    position: relative; width: min(272px, 74vw); padding: 9px; margin: 0 auto;
+    border-radius: 42px; background: #17122B;
+    box-shadow: 0 2px 6px rgba(23, 18, 43, 0.18), 0 30px 60px rgba(23, 18, 43, 0.24);
+}
+.phone__screen { position: relative; overflow: hidden; aspect-ratio: 640 / 1428; border-radius: 33px; background: var(--orb-surface-2); }
+
+/* ── Hero and tour ──────────────────────────────────────────────────────── */
+.hero { display: grid; gap: var(--orb-space-7); }
+.hero__actions { display: grid; gap: var(--orb-space-3); margin-top: var(--orb-space-5); }
+.hero .hero__note { margin-top: var(--orb-space-4); font: var(--orb-type-body-sm); color: var(--orb-text-muted); }
+.hero__words { text-align: center; }
+.hero__words > p { margin-left: auto; margin-right: auto; }
+
+.tour { position: relative; display: grid; gap: var(--orb-space-5); overflow-x: clip; margin: 0 calc(var(--orb-gutter) * -1); padding: 0 var(--orb-gutter); }
+.tour .phone__screen img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transform: translateX(18%); visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.42s;
+}
+.tour .phone__screen img.is-past { transform: translateX(-18%); }
+.tour .phone__screen img.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+/* The moon goes round the phone: one station per screen. */
+.orbit { position: absolute; z-index: 1; left: 50%; top: 50px; width: 420px; height: 420px; margin-left: -210px; transform: rotate(-16deg) scale(var(--orbit, 1)); pointer-events: none; }
+.orbit::before { content: ''; position: absolute; inset: 120px 0; border: 1.5px solid var(--orb-brand-line); border-radius: 50%; }
+.orbit img {
+    --at: 0%;
+    position: absolute; left: 0; top: 0; width: 58px; height: 58px;
+    offset-path: path('M 14 168 A 210 90 0 1 0 406 252 A 210 90 0 1 0 14 168'); offset-rotate: 0deg; offset-distance: var(--at);
+    transition: offset-distance 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.tour .phone { z-index: 2; }
+.tour__side { min-width: 0; }
+.tour__tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: var(--orb-space-1); border-radius: var(--orb-radius-md); background: var(--orb-surface-raised); }
+.tour__tabs button {
+    display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 0; min-height: 58px; padding: 0;
+    border: 1.5px solid transparent; border-radius: var(--orb-radius-sm); background: none; color: var(--orb-text-muted);
+    font: var(--orb-type-chip); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.tour__tabs svg { width: 22px; height: 22px; transition: transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.tour__tabs button:active svg { transform: scale(0.84); }
+.tour__tabs button[aria-pressed="true"] { background: var(--orb-surface); border-color: var(--orb-brand); color: var(--orb-brand-text); }
+.tour__words { display: grid; margin-top: var(--orb-space-4); min-height: 104px; align-content: start; text-align: center; }
+.page-home .tour__words h2 { font: var(--orb-type-title-m); letter-spacing: var(--orb-track-title-m); }
+.tour__words p { margin-top: var(--orb-space-1); color: var(--orb-text-muted); }
+.tour__words.is-new > * { animation: word-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes word-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ── With your name ─────────────────────────────────────────────────────── */
+.try { display: grid; gap: var(--orb-space-6); }
+.try > * { min-width: 0; }
+.try__words > h2, .try__words > p { text-align: center; }
+.night > h2 { text-align: center; }
+.try__form { display: grid; gap: var(--orb-space-2); margin-top: var(--orb-space-5); }
+.try__form label { font: var(--orb-type-body-sm-strong); margin-top: var(--orb-space-2); }
+.try__form input, .try__form select {
+    display: block; width: 100%; min-width: 0; height: 52px; padding: 0 var(--orb-space-4); margin-top: var(--orb-space-2);
+    border: 1px solid var(--orb-border-strong); border-radius: var(--orb-radius-sm); background-color: var(--orb-surface);
+    color: var(--orb-text); font: var(--orb-type-input); appearance: none; -webkit-appearance: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.try__form > input, .try__form > select { margin-top: 0; }
+.try__form input::placeholder { color: var(--orb-text-disabled); }
+.try__form input:focus, .try__form select:focus { outline: none; border-color: var(--orb-brand); box-shadow: 0 0 0 3px var(--orb-brand-line); }
+.try__form select {
+    padding-right: 44px; background-repeat: no-repeat; background-position: right 16px center; background-size: 18px;
+    background-image: url('../site/chevron.svg');
+}
+.try__names { display: grid; gap: var(--orb-space-2); margin-top: var(--orb-space-2); }
+.try__names label { margin-top: 0; display: block; }
+.try__form .btn { margin-top: var(--orb-space-4); }
+.try__phone .phone__screen { background: var(--ground, var(--orb-surface-2)); transition: background-color 0.4s ease; }
+.try__phone img, .try__phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* The whole cover, never a cut one, on its own ground. */
+.try__phone img { object-fit: contain; }
+/* The page inside is a real phone page, drawn smaller: nothing is re-laid. */
+.try__phone iframe { width: 390px; height: 870px; transform-origin: 0 0; transform: scale(var(--k, 0.65)); opacity: 0; transition: opacity 0.4s ease; }
+.try__phone iframe.is-ready { opacity: 1; }
+.try__more { display: grid; gap: var(--orb-space-5); }
+.try__designs { display: flex; gap: var(--orb-space-3); margin: 0 calc(var(--orb-gutter) * -1); padding: 6px var(--orb-gutter); overflow-x: auto; list-style: none; scrollbar-width: none; scroll-snap-type: x proximity; }
+.try__designs::-webkit-scrollbar { display: none; }
+.try__designs li { flex: none; width: 92px; scroll-snap-align: center; }
+.try__designs a { display: block; color: var(--orb-text); font: var(--orb-type-chip); text-align: center; text-decoration: none; }
+.try__designs img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: 6px; border-radius: var(--orb-radius-sm); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease; }
+.try__designs a:active img { transform: scale(0.95); }
+.try__designs a[aria-current] { color: var(--orb-brand-text); }
+.try__designs a[aria-current] img { box-shadow: 0 0 0 2px var(--orb-bg), 0 0 0 5px var(--orb-brand); }
+
+/* ── Before, that day, after ────────────────────────────────────────────── */
+.night ol { display: grid; gap: var(--orb-space-6); margin-top: var(--orb-space-6); padding: 0; list-style: none; }
+.night li { text-align: center; }
+.night h3 { margin-top: var(--orb-space-4); font: var(--orb-type-title-m); letter-spacing: var(--orb-track-title-m); }
+.night li p { max-width: 30em; margin: var(--orb-space-2) auto 0; color: var(--orb-text-muted); font: var(--orb-type-reading); }
+.night__shot { height: 300px; overflow: hidden; border-radius: var(--orb-radius-lg); background: var(--orb-surface-raised); padding: 28px 28px 0; }
+.night__shot img { display: block; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 20px 20px 0 0; box-shadow: 0 14px 34px rgba(23, 18, 43, 0.2); object-fit: cover; height: 100%; object-position: 0 var(--from, 12%); }
+.night__shot--lugares { --from: 22%; }
+.night__shot--itinerario { --from: 30%; }
+.night__shot--galeria { --from: 46%; }
+
+/* ── The packages ───────────────────────────────────────────────────────── */
+.prices > h2, .prices > h1, .prices > p { max-width: 20em; margin-left: auto; margin-right: auto; text-align: center; }
+.prices > p { max-width: 34em; }
+.prices--page .brand { margin-bottom: var(--orb-space-6); }
+.packs { display: grid; gap: var(--orb-space-5); margin-top: var(--orb-space-6); padding: 0; list-style: none; }
+.pack { display: flex; flex-direction: column; border-radius: var(--orb-radius-lg); background: var(--orb-surface); box-shadow: var(--orb-shadow-card), 0 0 0 1px var(--orb-border); overflow: hidden; }
+.pack__sky { position: relative; height: 190px; padding: var(--orb-space-5); overflow: hidden; isolation: isolate; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.pack__sky h3 { font-family: var(--orb-font-display); font-weight: 700; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+.pack__sky p { margin-top: 2px; font: var(--orb-type-body-strong); color: #fff; }
+.pack__stars { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pack__sky::after { content: ''; position: absolute; z-index: -2; inset: 0; background: linear-gradient(75deg, rgba(18, 10, 45, 0.55), rgba(18, 10, 45, 0) 62%); }
+.pack__body { position: absolute; z-index: -1; isolation: isolate; right: -6px; top: 8px; width: 176px; height: 176px; }
+.pack__body > img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+.pack--galaxia .pack__body { width: 226px; height: 226px; right: -28px; top: -18px; }
+.pack--planeta .pack__body { width: 196px; height: 196px; right: -14px; top: -8px; }
+.pack__orbit { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; }
+.pack__orbit img { position: absolute; left: 0; top: 0; width: 15px; height: 15px; offset-path: path('M 20 118 A 84 25 -17 0 0 180 69 A 84 25 -17 0 0 20 118'); offset-rotate: 0deg; offset-distance: 22%; }
+.pack__facts { flex: 1; display: flex; flex-direction: column; gap: var(--orb-space-4); padding: var(--orb-space-5); }
+.pack__price { font-family: var(--orb-font-display); font-weight: 700; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pack__price small { display: inline-block; font: var(--orb-type-body-sm); letter-spacing: 0; color: var(--orb-text-muted); }
+.pack ul { display: grid; gap: var(--orb-space-3); padding: 0; list-style: none; }
+.pack li { display: grid; grid-template-columns: 18px 1fr; gap: var(--orb-space-2); align-items: start; color: var(--orb-text-muted); }
+.pack li svg, .compare td svg { margin-top: 2px; color: var(--orb-brand-text); }
+@media (prefers-reduced-motion: no-preference) {
+    .pack.is-moving .pack__stars { animation: sky 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .pack--luna.is-moving .pack__body { animation: moonrise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .pack--planeta.is-moving .pack__orbit { animation: depth 2.4s steps(1) both; }
+    .pack--planeta.is-moving .pack__orbit img { animation: round 2.4s cubic-bezier(0.4, 0, 0.3, 1) both; }
+    .pack--galaxia.is-moving .pack__body > img { animation: spin 2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes sky { from { transform: scale(1.12); } }
+@keyframes moonrise { from { transform: translateY(120px) rotate(-24deg); } }
+@keyframes round { from { offset-distance: 22%; } to { offset-distance: 122%; } }
+@keyframes depth { 0% { z-index: 2; } 40% { z-index: 0; } 66% { z-index: 2; } 100% { z-index: 2; } }
+@keyframes spin { from { transform: rotate(-120deg) scale(0.86); } }
+.more { display: flex; align-items: center; justify-content: center; gap: var(--orb-space-2); min-height: var(--orb-tap); margin-top: var(--orb-space-5); font: var(--orb-type-button-lg); text-decoration: none; }
+.more svg { transition: transform 0.2s ease; }
+.more:hover svg { transform: translateX(4px); }
+
+/* ── Also ───────────────────────────────────────────────────────────────── */
+.also { display: grid; gap: var(--orb-space-6); }
+.also article { padding: var(--orb-space-6) var(--orb-space-5); border-radius: var(--orb-radius-lg); background: var(--orb-surface); box-shadow: var(--orb-shadow-card), 0 0 0 1px var(--orb-border); text-align: center; }
+.also p { margin-top: var(--orb-space-3); max-width: 30em; margin-left: auto; margin-right: auto; color: var(--orb-text-muted); font: var(--orb-type-reading); }
+
+/* ── The last call, at night ────────────────────────────────────────────── */
+.get {
+    display: grid; gap: var(--orb-space-5); align-items: center; padding: var(--orb-space-7) var(--orb-space-5);
+    border-radius: 28px; background: linear-gradient(rgba(22, 10, 56, 0.5), rgba(22, 10, 56, 0.5)), #2A1259 url('../site/sky-galaxia.webp') center / cover; color: #fff; text-align: center;
+}
+.page-home .get h2, .page-packages .get h2 { color: #fff; }
+.get p { margin-top: var(--orb-space-3); color: #fff; font: var(--orb-type-reading); }
+.get .stores { max-width: 560px; margin: var(--orb-space-5) auto 0; grid-template-columns: 1fr; }
+/* On a dark sky the button is the light: white, as the app does over photos. */
+.get .stores a { background: #fff; border-color: #fff; color: var(--orb-text); }
+.get__qr { display: none; }
+
+/* ── Compare, and what people ask ───────────────────────────────────────── */
+.compare table { width: 100%; margin-top: var(--orb-space-5); border-collapse: collapse; table-layout: fixed; }
+.compare th, .compare td { padding: var(--orb-space-3) var(--orb-space-1); text-align: center; font: var(--orb-type-body-sm); vertical-align: middle; }
+.compare thead th { font: var(--orb-type-title-s); }
+.compare tbody th { text-align: left; font: var(--orb-type-body-sm-strong); }
+.compare tbody tr:nth-child(odd) { background: var(--orb-surface); }
+.compare tbody th { border-radius: var(--orb-radius-sm) 0 0 var(--orb-radius-sm); padding-left: var(--orb-space-3); }
+.compare tbody td:last-child { border-radius: 0 var(--orb-radius-sm) var(--orb-radius-sm) 0; }
+.page-packages .questions { max-width: 720px; margin-left: auto; margin-right: auto; }
+.compare h2, .questions h2 { text-align: center; }
+.questions h2 { margin-bottom: var(--orb-space-3); }
+.questions p { color: var(--orb-text-muted); font: var(--orb-type-reading); }
+
+/* Things rise once as they come into view, where the browser does it alone. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+        @keyframes reveal { from { opacity: 0.2; transform: translateY(32px); } }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tour .phone__screen img, .orbit img, .tour__tabs svg, .try__designs img, .more svg { transition: none; }
+    .tour__words.is-new > * { animation: none; }
+}
+
+@media (max-width: 29.99em) { .orbit { --orbit: 0.84; } }
+@media (max-width: 22.5em) { .orbit { --orbit: 0.7; } }
+
+/* ── Wider ──────────────────────────────────────────────────────────────── */
+@media (min-width: 30em) { .hero__actions { grid-template-columns: 1fr 1fr; max-width: 480px; margin-left: auto; margin-right: auto; } .try__names:has(> :not([hidden]) + :not([hidden])) { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40em) {
+    .try { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--orb-space-7); }
+    .try__phone { width: 272px; }
+    .try__more { grid-column: 1 / -1; }
+    .try__designs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(72px, 1fr); margin: 0; padding: 6px 5px; }
+    .try__designs li { width: auto; max-width: 104px; margin: 0 auto; }
+    .try__more .btn { justify-self: center; }
+    .also { grid-template-columns: 1fr 1fr; gap: var(--orb-space-5); }
+    .compare th, .compare td { font: var(--orb-type-body); }
+    .tour { max-width: 560px; width: 100%; margin: 0 auto; padding: 0; overflow: visible; }
+    .try__words > h2, .try__words > p { text-align: left; }
+}
+@media (min-width: 60em) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: min(calc(100vh - 80px), 820px); gap: var(--orb-space-6); }
+    .hero__words { text-align: left; }
+    .hero__words > p { margin-left: 0; }
+    .hero__actions { margin-left: 0; }
+    .packs { grid-template-columns: repeat(3, 1fr); }
+    .night ol { grid-template-columns: repeat(3, 1fr); gap: var(--orb-space-5); }
+    .night__shot { height: 340px; }
+    .get { grid-template-columns: 1fr auto; padding: var(--orb-space-7); text-align: left; }
+    .get .stores { grid-template-columns: 1fr 1fr; margin-left: 0; }
+    .get__qr { display: grid; justify-items: center; gap: var(--orb-space-2); text-align: center; }
+    .get__qr p { margin: 0; font: var(--orb-type-body-sm-strong); }
+}
