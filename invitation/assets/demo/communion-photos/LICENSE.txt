@@ -1,0 +1,18 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+lace-rosary-hero: https://images.unsplash.com/photo-1625224700862-e296cd4486e4
+lilies-sky-hero: https://images.unsplash.com/photo-1652892342350-f907023f2406
+wheat-hand-hero: https://images.unsplash.com/photo-1756047890348-e3a5f8e9d9d0
+grapes: https://images.unsplash.com/photo-1694180846943-e0a08b95b0ce
+wheat-ear: https://images.unsplash.com/photo-1664673678053-3b388fc8f00c
+tapers: https://images.unsplash.com/photo-1705864821171-63fc75ee6c0e
+bread: https://images.unsplash.com/photo-1592708489203-86edb1b79d76
+lily: https://images.unsplash.com/photo-1674784708705-4667d407cc65
+cake: https://images.unsplash.com/photo-1781270777820-f880fd8442fc
+wheat-field-wide: https://images.unsplash.com/photo-1720615552697-4b1cb01c73b3
+candles-wide: https://images.unsplash.com/photo-1476873282730-9018f17bdf4e
+grapes-wide: https://images.unsplash.com/photo-1759399928192-128f831c5620
+pearls-wide: https://images.unsplash.com/photo-1769200420504-621f7c60a875
+chalice: https://images.unsplash.com/photo-1531631519656-6d36bcf70247

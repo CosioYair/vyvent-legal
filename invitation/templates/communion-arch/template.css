@@ -1,0 +1,93 @@
+/* TEMPLATE — communion_arch, version 1 · "Capilla blanca".
+ *
+ * A limewashed chapel at noon. The photograph is what is seen through a deep
+ * arched window, and the light it lets in crosses the wall to the name.
+ *
+ * CONTRAST on #F7F1E6 / #EBE1D1: ink 11.2 / 9.7, muted 6.2 / 5.4, clay 6.3 /
+ * 5.4. Lime on the clay block 6.3. TEXT OVER PHOTOGRAPHS: none. MOTION: once
+ * each; the light arrives, and stays. */
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 300; font-display: swap; src: url('../../assets/fonts/Jost-300-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 300; font-display: swap; src: url('../../assets/fonts/Jost-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Jost-300-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Jost-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Jost-300-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Jost-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-communion-arch {
+    --inv-bg: #F7F1E6;
+    --inv-surface: #EBE1D1;
+    --inv-ink: #3B342C;
+    --inv-muted: #635849;
+    --inv-accent: #C6734C;
+    --inv-accent-ink: #8C4526;
+    --inv-line: rgba(59, 52, 44, 0.2);
+    --tpl-lit: #FFFCF3;
+    --tpl-shade: #D6C9B6;
+    --inv-font-display: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+    --inv-font-body: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+.tpl-communion-arch .inv-invitation, .tpl-communion-arch.inv-invitation { font-size: 1.16rem; line-height: 1.55; }
+
+/* ── Hero: the wall ─────────────────────────────────────────────────────── */
+.tpl-communion-arch .inv-hero { --tpl-win: min(56%, 16rem, 29svh); display: grid; grid-template-rows: auto 1fr; padding: 2.6rem 1.6rem 8.4rem; background: linear-gradient(200deg, #DCD0BE, #E9DFCF 26%, #F1E9DB 60%, #E6DBC9); }
+.tpl-communion-arch .inv-hero__media { position: relative; z-index: 2; justify-self: end; width: var(--tpl-win); aspect-ratio: 260 / 410; }
+.tpl-communion-arch .inv-hero__art { position: absolute; left: 16.6%; top: 15.4%; width: 66.8%; height: 75.6%; object-fit: cover; object-position: 50% 45%; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+.tpl-communion-arch .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; bottom: auto; border-radius: 0; top: 0.18%; top: 15.4%; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+.tpl-communion-arch .inv-hero__veil { position: absolute; inset: 0; background: url('ventana.svg') center / 100% 100%; filter: drop-shadow(0 0.3rem 0.5rem rgba(90, 72, 50, 0.18)); }
+/* A cross pressed into the plaster: two grooves, lit from the window side. */
+.tpl-communion-arch .inv-hero::before { content: ""; position: absolute; left: 1.6rem; top: 5.4rem; width: 5.4rem; height: 8.4rem; background: linear-gradient(90deg, #B8AA94, #CDC0AC 40%, #FFFBF0 88%); clip-path: polygon(43% 0, 57% 0, 57% 30%, 100% 30%, 100% 39%, 57% 39%, 57% 100%, 43% 100%, 43% 39%, 0 39%, 0 30%, 43% 30%); }
+/* The floor, and the shadow line where it meets the wall. */
+.tpl-communion-arch .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5.6rem; background: linear-gradient(#A9572F 0 0.2rem, transparent 0.2rem), repeating-linear-gradient(90deg, rgba(90, 36, 16, 0.28) 0 1px, transparent 1px 4.4rem), linear-gradient(#C98060, #B76A47 60%, #A9593A); box-shadow: 0 -0.7rem 1rem -0.4rem rgba(120, 90, 60, 0.35); }
+.tpl-communion-arch .inv-hero__content { position: relative; z-index: 1; align-self: center; padding-top: 1.8rem; text-align: left; }
+/* The patch of light the window throws, fanlight and all. */
+.tpl-communion-arch .inv-hero__content::before { content: ""; position: absolute; z-index: -1; left: -1.6rem; top: -4.2rem; width: min(27rem, 100% + 1.2rem); aspect-ratio: 400 / 520; background: url('luz.svg') center / 100% 100%; }
+.tpl-communion-arch .inv-hero__eyebrow { font-size: 1.2rem; color: var(--inv-accent-ink); }
+.tpl-communion-arch .inv-hero__names { margin: 0 0 0.12em -0.05em; font-size: clamp(3rem, 17vw, 7rem); font-weight: 300; line-height: 0.98; letter-spacing: -0.02em; }
+.tpl-communion-arch .inv-hero__detail { max-width: 17rem; line-height: 1.4; color: var(--inv-muted); }
+.tpl-communion-arch .inv-hero__flourish { display: none; }
+.tpl-communion-arch .inv-hero .inv-hero__date { margin-top: 1.1rem; font-weight: 600; font-size: 1.2rem; }
+.tpl-communion-arch .inv-hero__place { color: var(--inv-muted); }
+.tpl-communion-arch .inv-hero__content::after { content: ""; position: absolute; right: -0.6rem; bottom: -6.6rem; width: 7rem; height: 8.4rem; background: url('jarron.svg') center bottom / contain no-repeat; }
+
+/* ── Sections: planes of wall, lit or in shade ──────────────────────────── */
+.tpl-communion-arch .inv-heading { font-size: clamp(2.3rem, 10.4vw, 3.4rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; text-transform: none; text-wrap: balance; }
+.tpl-communion-arch .inv-rule { width: 9.5rem; height: 2.85rem; margin: 0.4rem auto 0.9rem; opacity: 1; background: url('espiga.svg') center / contain no-repeat; }
+.tpl-communion-arch .inv-message { background: linear-gradient(200deg, var(--inv-surface) 34%, transparent 34.3%), linear-gradient(var(--tpl-lit), var(--inv-bg)); }
+.tpl-communion-arch .inv-message__body { font-size: 1.26rem; text-wrap: pretty; }
+.tpl-communion-arch .inv-message__hosts { margin-top: 1.5rem; color: var(--inv-muted); }
+.tpl-communion-arch .inv-countdown-section { background: linear-gradient(#E3D8C6, #EFE6D8); }
+/* Four niches in the wall. */
+.tpl-communion-arch .inv-countdown__unit { padding: 2.4rem 0.1rem 0.9rem; background: linear-gradient(95deg, #C7BAA6, #E0D5C4 45%, #FBF4E6); border-radius: 999px 999px 0 0; box-shadow: inset 0.35rem 0.5rem 0.7rem rgba(96, 76, 50, 0.32), 0 0.35rem 0 #FFFCF3, 0 0.5rem 0.4rem rgba(96, 76, 50, 0.24); }
+.tpl-communion-arch .inv-countdown__value { font-size: clamp(2rem, 9.8vw, 3rem); font-weight: 300; line-height: 1.05; }
+.tpl-communion-arch .inv-countdown__label { font-weight: 400; font-size: clamp(0.76rem, 3.3vw, 0.95rem); }
+.tpl-communion-arch .inv-countdown__done { font-size: 2rem; font-weight: 300; line-height: 1.15; }
+.tpl-communion-arch .inv-place__when { font-weight: 600; color: var(--inv-accent-ink); }
+.tpl-communion-arch .inv-place__venue { font-size: clamp(1.75rem, 7.6vw, 2.3rem); font-weight: 300; line-height: 1.15; text-wrap: balance; }
+.tpl-communion-arch .inv-section--ceremony { background: linear-gradient(165deg, var(--tpl-lit) 46%, var(--inv-bg) 46.3%); }
+.tpl-communion-arch .inv-section--reception { background: linear-gradient(200deg, var(--inv-surface) 58%, #F1E8DA 58.3%); }
+.tpl-communion-arch .inv-dress { --inv-accent-ink: #FFFCF3; background: linear-gradient(200deg, #8C4526 52%, #96502F 52.3%); color: #FFFCF3; }
+.tpl-communion-arch .inv-dress .inv-heading { color: #FFFCF3; }
+.tpl-communion-arch .inv-dress .inv-rule { filter: brightness(1.25); }
+.tpl-communion-arch .inv-dress__title { font-size: 1.55rem; font-weight: 400; color: #FFE6BC; }
+.tpl-communion-arch .inv-dress__guideline::before { width: 0.8rem; height: 1rem; top: 0.3em; border-radius: 999px 999px 0 0; background: #F3CFA0; }
+.tpl-communion-arch .inv-interlude { width: calc(100% - 2.6rem); margin-inline: auto; margin-block: 1.3rem; box-shadow: 0 0 0 0.55rem #FFFCF3, 0 0 0 0.65rem #CDBFA9, 0 0.9rem 1.2rem rgba(96, 76, 50, 0.25); }
+.tpl-communion-arch .inv-gallery { gap: 1.1rem 1rem; }
+.tpl-communion-arch .inv-gallery__item { border-radius: 999px 999px 0 0; box-shadow: 0 0.4rem 0 #FFFCF3, 0 0.55rem 0.5rem rgba(96, 76, 50, 0.3); }
+.tpl-communion-arch .inv-gallery__item::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0.5rem 0.6rem 0.9rem rgba(60, 40, 20, 0.45); }
+.tpl-communion-arch .inv-gifts-section { background: linear-gradient(165deg, var(--inv-surface) 40%, var(--inv-bg) 40.3%); }
+.tpl-communion-arch .inv-gifts__note { margin-top: 0.6rem; }
+.tpl-communion-arch .inv-passes .inv-section__inner { padding: 5rem 1.3rem 2rem; background: linear-gradient(200deg, #FFFCF3, #FBF3E3); border-radius: 999px 999px 0 0 / 11rem 11rem 0 0; box-shadow: 0 0 0 1px #D9CCB8, 0 1rem 1.4rem rgba(96, 76, 50, 0.18); }
+.tpl-communion-arch .inv-passes__code-value { border: 1px solid var(--inv-accent-ink); }
+.tpl-communion-arch .inv-btn { border-radius: 0; font-size: 1.08rem; font-weight: 600; letter-spacing: 0; }
+.tpl-communion-arch .inv-closing { position: relative; padding-bottom: 17rem; background: linear-gradient(195deg, #EADFCE 40%, #F4ECDF 40.3%); }
+.tpl-communion-arch .inv-closing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.2rem; background: linear-gradient(#A9572F 0 0.2rem, transparent 0.2rem), repeating-linear-gradient(90deg, rgba(90, 36, 16, 0.28) 0 1px, transparent 1px 4.4rem), linear-gradient(#C98060, #A9593A); }
+.tpl-communion-arch .inv-closing__signature { margin-top: 1.1rem; font-size: clamp(1.7rem, 7.6vw, 2.4rem); font-weight: 300; line-height: 1.15; color: var(--inv-accent-ink); }
+.tpl-communion-arch .inv-closing__flourish { position: absolute; z-index: 1; left: 50%; bottom: 2.2rem; width: 11rem; height: 13rem; margin-left: -5.5rem; background: url('jarron.svg') center bottom / contain no-repeat; }
+
+/* ── Motion: daylight crosses the wall ──────────────────────────────────── */
+.tpl-communion-arch.inv-motion .inv-hero__content::before { opacity: 0; transform: translate(44%, -36%) skewX(-12deg) scale(0.5); }
+.tpl-communion-arch.inv-started .inv-hero__content::before { opacity: 1; transform: none; transition: transform 2.4s 0.2s cubic-bezier(0.25, 0.5, 0.2, 1), opacity 0.7s 0.2s ease; }
+.tpl-communion-arch.inv-motion .inv-hero__content > * { opacity: 0; transition: opacity 1.2s ease; }
+.tpl-communion-arch.inv-started .inv-hero__content > * { opacity: 1; transition-delay: 1.05s; }
+
+@media (min-width: 40em) { .tpl-communion-arch .inv-hero { padding-inline: 3.4rem; } .tpl-communion-arch .inv-hero::before { left: 3.4rem; } .tpl-communion-arch .inv-gallery { gap: 1.8rem; } }

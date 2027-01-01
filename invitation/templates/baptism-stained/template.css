@@ -1,0 +1,95 @@
+/* TEMPLATE — baptism_stained, version 1 · "Vitral".
+ *
+ * A dark nave and one lancet of leaded glass that lights pane by pane. The dove
+ * comes down through a golden glory; its colours fall on the floor.
+ *
+ * CONTRAST on #14132A / #1E1C3C: ink 15.5, muted 10.5, gold 10.8 / 9.7; cream on
+ * the four glass roundels 5.6 or more. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, under `.inv-motion`.  */
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/GrenzeGotisch-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/GrenzeGotisch-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Spectral-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Spectral-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Spectral'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Spectral-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Spectral'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/Spectral-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-baptism-stained {
+    --inv-bg: #14132A;
+    --inv-surface: #1E1C3C;
+    --inv-ink: #F5EEDD;
+    --inv-muted: #C9C2D6;
+    --inv-accent: #E0A126;
+    --inv-accent-ink: #F2C25B;
+    --inv-line: rgba(242, 194, 91, 0.35);
+    --inv-font-display: 'Grenze Gotisch', 'Old English Text MT', Georgia, serif;
+    --inv-font-body: 'Spectral', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-baptism-stained.inv-kit .inv-hero__names { hyphens: auto; }
+.tpl-baptism-stained .inv-section__inner p, .tpl-baptism-stained .inv-hero__date, .tpl-baptism-stained .inv-hero__place { text-wrap: balance; }
+@media (max-width: 350px) { .tpl-baptism-stained.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-stained.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
+.tpl-baptism-stained .inv-hero__media { container-type: size; }
+.tpl-baptism-stained .inv-hero__art { position: absolute; left: 50%; top: var(--st, 50%); width: var(--sw); height: var(--sh); transform: translate(-50%, -50%); object-fit: cover; object-position: 50% 50%; }
+/* A framed photograph keeps its 9:16, covers the opening and is cut to it. */
+.tpl-baptism-stained .inv-hero__art.inv-framed { width: auto; height: max(var(--sh), calc(var(--sw) * 1.7778)); aspect-ratio: 9 / 16; clip-path: inset(calc((100% - var(--sh)) / 2) calc((100% - var(--sw)) / 2) round var(--round, 0)); }
+@property --baptism-stained-lit { syntax: '<angle>'; inherits: false; initial-value: 180deg; }
+.tpl-baptism-stained .inv-invitation, .tpl-baptism-stained.inv-invitation { font-size: 1.2rem; line-height: 1.55; }
+
+/* ── Hero: the window in the dark ───────────────────────────────────────── */
+.tpl-baptism-stained .inv-hero { display: grid; align-content: safe center; justify-items: center; gap: 1.1rem; padding: 1.6rem 1.25rem 2.4rem; background: radial-gradient(90% 46% at 50% 34%, #3B3468, rgba(20, 19, 42, 0) 100%), var(--inv-bg); }
+/* The colours of the glass, lying on the stone floor. */
+.tpl-baptism-stained .inv-hero::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -6%; height: 46%; background: radial-gradient(22% 40% at 26% 60%, rgba(179, 32, 44, 0.42), transparent), radial-gradient(24% 44% at 50% 72%, rgba(224, 161, 38, 0.36), transparent), radial-gradient(22% 40% at 74% 58%, rgba(31, 95, 168, 0.5), transparent), radial-gradient(18% 34% at 88% 80%, rgba(30, 128, 96, 0.4), transparent), radial-gradient(18% 34% at 10% 82%, rgba(110, 59, 142, 0.45), transparent); }
+.tpl-baptism-stained .inv-hero__media { --sw: 100cqw; --sh: 100cqh; position: relative; width: min(82%, 25rem, 38.5svh); aspect-ratio: 600 / 900; }
+.tpl-baptism-stained .inv-hero__art { -webkit-mask: url('arch.svg') center / var(--sw) var(--sh) no-repeat; mask: url('arch.svg') center / var(--sw) var(--sh) no-repeat; }
+.tpl-baptism-stained .inv-hero__media::before, .tpl-baptism-stained .inv-hero__media::after { content: ""; position: absolute; inset: 0; background: url('window.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-stained .inv-hero__media::before { filter: brightness(0.3) saturate(0.5); }
+.tpl-baptism-stained .inv-hero__media::after { z-index: 1; }
+.tpl-baptism-stained .inv-hero__content { position: relative; width: 100%; text-align: center; }
+.tpl-baptism-stained .inv-hero__eyebrow { font-size: 1.2rem; color: var(--inv-muted); }
+.tpl-baptism-stained .inv-hero__names { font-size: clamp(3.4rem, 19vw, 6.4rem); line-height: 0.92; color: #FBE3A4; text-shadow: 0 0 34px rgba(242, 194, 91, 0.4); }
+.tpl-baptism-stained .inv-hero__flourish { display: none; }
+.tpl-baptism-stained .inv-hero .inv-hero__date { margin-top: 0.85rem; font-size: 1.24rem; font-weight: 600; }
+.tpl-baptism-stained .inv-hero__place, .tpl-baptism-stained .inv-hero__detail { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-baptism-stained .inv-heading { font-size: clamp(2.5rem, 11.5vw, 3.6rem); line-height: 1; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-baptism-stained .inv-rule { width: 4.4rem; height: 4.4rem; margin: 1rem auto 1.4rem; opacity: 1; background: url('rose.svg') center / contain no-repeat; border-radius: 50%; box-shadow: 0 0 26px rgba(242, 194, 91, 0.35); }
+.tpl-baptism-stained .inv-message__body { font-size: 1.3rem; text-wrap: pretty; }
+.tpl-baptism-stained .inv-message__hosts { margin-top: 1.7rem; color: var(--inv-muted); }
+.tpl-baptism-stained .inv-countdown-section, .tpl-baptism-stained .inv-dress, .tpl-baptism-stained .inv-passes, .tpl-baptism-stained .inv-closing { position: relative; padding-top: calc(var(--inv-section-y) + 2.4rem); }
+.tpl-baptism-stained .inv-countdown-section, .tpl-baptism-stained .inv-dress, .tpl-baptism-stained .inv-passes { background: var(--inv-surface); }
+.tpl-baptism-stained .inv-countdown-section::before, .tpl-baptism-stained .inv-dress::before, .tpl-baptism-stained .inv-passes::before, .tpl-baptism-stained .inv-closing::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.4rem; background: url('course.svg') 50% 0 / auto 100% repeat-x; box-shadow: 0 10px 30px rgba(224, 161, 38, 0.22); }
+.tpl-baptism-stained .inv-countdown { gap: 0.6rem; max-width: 27rem; margin-inline: auto; }
+.tpl-baptism-stained .inv-countdown__unit { --g: #9A1D28; --h: #6B0F1B; display: grid; align-content: center; aspect-ratio: 1; border: 5px solid #0B0A14; border-radius: 50%; background: radial-gradient(circle at 42% 34%, var(--g), var(--h)); box-shadow: 0 0 0 2px var(--inv-accent), 0 0 22px var(--g); }
+.tpl-baptism-stained .inv-countdown__unit:nth-child(2) { --g: #1B5590; --h: #10315F; }
+.tpl-baptism-stained .inv-countdown__unit:nth-child(3) { --g: #17694E; --h: #0C4331; }
+.tpl-baptism-stained .inv-countdown__unit:nth-child(4) { --g: #653183; --h: #401B58; }
+.tpl-baptism-stained .inv-countdown__value { font-size: clamp(1.8rem, 9.5vw, 2.9rem); line-height: 0.95; color: #FFF6DE; }
+.tpl-baptism-stained .inv-countdown__label { font-size: clamp(0.72rem, 3vw, 0.86rem); font-weight: 600; color: #FFF6DE; }
+.tpl-baptism-stained .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.6rem; }
+.tpl-baptism-stained .inv-place__when { font-weight: 600; }
+.tpl-baptism-stained .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.05; color: #FBE3A4; text-wrap: balance; }
+.tpl-baptism-stained .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.9rem; line-height: 1.1; color: #FBE3A4; }
+.tpl-baptism-stained .inv-dress__guideline::before { background: linear-gradient(135deg, #F3C04F, #B3202C); border: 2px solid #0B0A14; box-shadow: 0 0 0 1px var(--inv-accent); transform: rotate(45deg); }
+.tpl-baptism-stained .inv-interlude { border-block: 6px solid #0B0A14; box-shadow: 0 0 0 2px var(--inv-accent); }
+/* Lancets, each with its own coloured fillet. */
+.tpl-baptism-stained .inv-gallery { gap: 1.1rem 0.9rem; }
+.tpl-baptism-stained .inv-gallery__item { --g: #E0A126; background: linear-gradient(160deg, #FFF1C2, var(--g) 40%); -webkit-mask: url('lancet.svg') center / 100% 100% no-repeat; mask: url('lancet.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-stained .inv-gallery__item:nth-child(6n + 2), .tpl-baptism-stained .inv-gallery__item:nth-child(6n + 5) { --g: #2F93B8; }
+.tpl-baptism-stained .inv-gallery__item:nth-child(6n + 3) { --g: #C93F33; }
+.tpl-baptism-stained .inv-gallery__item:nth-child(6n + 4) { --g: #1E8060; }
+.tpl-baptism-stained .inv-gallery__img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); -webkit-mask: url('lancet.svg') center / 100% 100% no-repeat; mask: url('lancet.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-stained .inv-passes .inv-section__inner { padding: 2rem 1.2rem 1.6rem; background: var(--inv-bg); border: 5px solid #0B0A14; box-shadow: 0 0 0 2px var(--inv-accent), 0 0 34px rgba(224, 161, 38, 0.2); }
+.tpl-baptism-stained .inv-passes__code-value { background: #0B0A14; color: #FBE3A4; border: 1px solid var(--inv-accent); }
+.tpl-baptism-stained .inv-btn { min-height: 52px; border: 2px solid var(--inv-accent-ink); border-radius: 4px; font-size: 1.12rem; letter-spacing: 0; }
+.tpl-baptism-stained .inv-closing { padding-bottom: 21rem; overflow: hidden; }
+.tpl-baptism-stained .inv-closing__flourish { position: absolute; left: 50%; bottom: 4.6rem; width: 13rem; height: 13rem; margin-left: -6.5rem; border-radius: 50%; background: url('rose.svg') center / contain no-repeat; box-shadow: 0 0 3.4rem rgba(242, 194, 91, 0.42); }
+.tpl-baptism-stained .inv-closing__signature { margin-top: 1.3rem; font-family: var(--inv-font-display); font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1; color: #FBE3A4; }
+
+/* ── Motion: the light climbs both sides of the window, pane by pane ────── */
+.tpl-baptism-stained.inv-motion .inv-hero__media::after { --baptism-stained-lit: 0deg; -webkit-mask: conic-gradient(from 180deg at 50% 58%, #000 var(--baptism-stained-lit), transparent 0 calc(360deg - var(--baptism-stained-lit)), #000 0); mask: conic-gradient(from 180deg at 50% 58%, #000 var(--baptism-stained-lit), transparent 0 calc(360deg - var(--baptism-stained-lit)), #000 0); }
+.tpl-baptism-stained.inv-started .inv-hero__media::after { animation: baptism-stained-light 2s 0.2s steps(12, end) forwards; }
+@keyframes baptism-stained-light { to { --baptism-stained-lit: 180deg; } }
+.tpl-baptism-stained.inv-motion .inv-hero__art { filter: brightness(0.16) saturate(0.5); }
+.tpl-baptism-stained.inv-started .inv-hero__art { filter: none; transition: filter 1.5s 1.5s ease; }
+.tpl-baptism-stained.inv-motion .inv-hero::before, .tpl-baptism-stained.inv-motion .inv-hero__content > * { opacity: 0; transition: opacity 1.3s 1.7s ease; }
+.tpl-baptism-stained.inv-started .inv-hero::before, .tpl-baptism-stained.inv-started .inv-hero__content > * { opacity: 1; }

@@ -1,0 +1,92 @@
+/* TEMPLATE — communion_rosary, version 1 · "Rosario".
+ *
+ * Fifty-nine pearls and a silver cross, strung one by one around an oval
+ * photograph; the family's lace runs along the edges of the linen.
+ *
+ * CONTRAST on #F1E9DF / #E4D8CA: ink 10.9 / 9.4, muted 5.6 / 4.8, teal 7.2 /
+ * 6.2. Cream on the teal block 9.1. TEXT OVER PHOTOGRAPHS: none. MOTION: once
+ * each; the beads follow the string. */
+@font-face { font-family: 'Alex Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/AlexBrush-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alex Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/AlexBrush-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/CrimsonPro-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/CrimsonPro-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/CrimsonPro-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/CrimsonPro-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@property --communion-rosary-turn { syntax: '<angle>'; inherits: true; initial-value: 372deg; }
+:root.tpl-communion-rosary {
+    --inv-bg: #F1E9DF;
+    --inv-surface: #E4D8CA;
+    --inv-ink: #2B3338;
+    --inv-muted: #565B5B;
+    --inv-accent: #B98C80;
+    --inv-accent-ink: #28545C;
+    --inv-line: rgba(43, 51, 56, 0.22);
+    --tpl-deep: #234A52;
+    --inv-font-display: 'Alex Brush', 'Snell Roundhand', cursive;
+    --inv-font-body: 'Crimson Pro', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-communion-rosary .inv-invitation, .tpl-communion-rosary.inv-invitation { font-size: 1.28rem; line-height: 1.45; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.tpl-communion-rosary .inv-hero { display: grid; align-content: space-evenly; justify-items: center; padding: 1.4rem 1.2rem 5.6rem; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(140, 116, 92, 0.07) 0 1px, transparent 1px 3px), radial-gradient(90% 60% at 50% 32%, #FBF6EF, #E9DED1); }
+/* Lace falls from the top edge and closes the page at the foot. */
+.tpl-communion-rosary .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5.2rem; background: url('encaje.svg') 50% 100% / auto 4.9rem repeat-x; transform: scaleY(-1); filter: drop-shadow(0 -2px 2px rgba(90, 66, 44, 0.3)); }
+.tpl-communion-rosary .inv-hero__media { position: relative; z-index: 1; width: min(100%, 25rem, 34.5svh); aspect-ratio: 390 / 660; }
+.tpl-communion-rosary .inv-hero__art { position: absolute; left: 14%; top: 6.6%; width: 72%; height: 50%; object-fit: cover; object-position: 50% 74%; border-radius: 50%; }
+.tpl-communion-rosary .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; top: -11.0%; border-radius: 0; clip-path: inset(25.09% 0 8.82% round 50% / 50%); }
+/* A thin silver rim and the photograph's own shadow on the linen. */
+.tpl-communion-rosary .inv-hero__media::before { content: ""; position: absolute; left: 12.6%; top: 5.7%; width: 74.8%; height: 51.8%; border-radius: 50%; background: #FFFDFA; box-shadow: 0 0 0 1px #AEB6B8, 0 0.6rem 1.3rem rgba(90, 66, 44, 0.3); }
+.tpl-communion-rosary .inv-hero__veil { position: absolute; inset: 0; background: url('rosario.svg') center / 100% 100%; }
+.tpl-communion-rosary .inv-hero__content { position: relative; z-index: 1; width: 100%; text-align: center; }
+.tpl-communion-rosary .inv-hero__eyebrow { font-size: 1.28rem; line-height: 1.2; color: var(--inv-muted); }
+.tpl-communion-rosary .inv-hero__names { margin: 0; font-size: clamp(3.8rem, 19.5vw, 6.4rem); line-height: 1.02; color: var(--inv-accent-ink); }
+.tpl-communion-rosary .inv-hero__detail { line-height: 1.25; color: var(--inv-muted); text-wrap: balance; }
+.tpl-communion-rosary .inv-hero__flourish { display: none; }
+.tpl-communion-rosary .inv-hero .inv-hero__date { margin-top: 0.7rem; font-size: 1.38rem; font-weight: 600; line-height: 1.25; }
+.tpl-communion-rosary .inv-hero__place { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-communion-rosary .inv-heading { font-size: clamp(3rem, 13.4vw, 4.2rem); line-height: 1.02; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-communion-rosary .inv-rule { width: 7.6rem; height: 1.9rem; margin: 0.5rem auto 1.1rem; opacity: 1; background: url('tres.svg') center / contain no-repeat; }
+.tpl-communion-rosary .inv-message__body { font-size: 1.42rem; text-wrap: pretty; }
+.tpl-communion-rosary .inv-message__hosts { margin-top: 1.5rem; color: var(--inv-muted); }
+.tpl-communion-rosary .inv-countdown-section { background: var(--inv-surface); }
+/* Four large pearls on one chain. */
+.tpl-communion-rosary .inv-countdown { position: relative; gap: 0.2rem; }
+.tpl-communion-rosary .inv-countdown::before { content: ""; position: absolute; left: -1.5rem; right: -1.5rem; top: 50%; height: 0; border-top: 2px dotted #7D888C; }
+.tpl-communion-rosary .inv-countdown__unit { position: relative; display: grid; align-content: center; aspect-ratio: 1; background: url('perla.svg') center / 100% 100%; }
+.tpl-communion-rosary .inv-countdown__value { font-family: var(--inv-font-body); font-size: clamp(1.7rem, 8.2vw, 2.7rem); font-weight: 600; line-height: 1; color: var(--inv-accent-ink); }
+.tpl-communion-rosary .inv-countdown__label { font-size: clamp(0.8rem, 3.5vw, 1.05rem); font-weight: 400; line-height: 1.15; }
+.tpl-communion-rosary .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.7rem; line-height: 1.05; }
+.tpl-communion-rosary .inv-place__when { font-weight: 600; color: var(--inv-accent-ink); }
+.tpl-communion-rosary .inv-place__venue { font-size: clamp(1.75rem, 7.6vw, 2.2rem); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+.tpl-communion-rosary .inv-section--reception, .tpl-communion-rosary .inv-gifts-section { background: linear-gradient(var(--inv-surface), #EDE3D7); }
+.tpl-communion-rosary .inv-dress { --inv-accent-ink: #FBF6EF; position: relative; padding-top: calc(var(--inv-section-y) + 3.2rem); background: var(--tpl-deep); color: #FBF6EF; }
+.tpl-communion-rosary .inv-dress::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4.2rem; background: url('encaje.svg') 50% 0 / auto 100% repeat-x; }
+.tpl-communion-rosary .inv-dress__title { font-size: 1.75rem; font-weight: 600; line-height: 1.15; color: #F4D9CE; }
+.tpl-communion-rosary .inv-dress__guideline::before { width: 1rem; height: 1rem; top: 0.28em; background: url('perla.svg') center / contain no-repeat; }
+.tpl-communion-rosary .inv-interlude { margin-block: 1.7rem; overflow: visible; }
+.tpl-communion-rosary .inv-interlude::before, .tpl-communion-rosary .inv-interlude::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 1.5rem; background: url('cuentas.svg') 50% 0 / auto 100% repeat-x; }
+.tpl-communion-rosary .inv-interlude::before { top: -0.75rem; }
+.tpl-communion-rosary .inv-interlude::after { bottom: -0.75rem; }
+.tpl-communion-rosary .inv-gallery { gap: 1.1rem; }
+.tpl-communion-rosary .inv-gallery__item { border: 0.45rem solid #FFFDFA; border-radius: 50%; box-shadow: 0 0 0 1px #AEB6B8, 0 0.4rem 0.9rem rgba(90, 66, 44, 0.24); }
+.tpl-communion-rosary .inv-gifts__note { margin-top: 0.5rem; }
+.tpl-communion-rosary .inv-passes .inv-section__inner { padding: 5.6rem 1.2rem 1.9rem; background: url('encaje.svg') 50% 0 / auto 4.2rem repeat-x, linear-gradient(#CBD6D3, #CBD6D3) 0 0 / 100% 3.1rem no-repeat, #FFFDFA; box-shadow: 0 0 0 1px #C9BDAF, 0 0.8rem 1.6rem rgba(90, 66, 44, 0.16); }
+.tpl-communion-rosary .inv-passes__code-value { border: 1px solid var(--inv-accent-ink); border-radius: 0.3rem; }
+.tpl-communion-rosary .inv-actions-section { padding-top: 0.5rem; }
+.tpl-communion-rosary .inv-btn { font-size: 1.2rem; font-weight: 600; letter-spacing: 0; }
+.tpl-communion-rosary .inv-closing { position: relative; overflow: hidden; padding-bottom: 8.4rem; background: linear-gradient(var(--inv-bg), #E4D8CA); }
+.tpl-communion-rosary .inv-closing__signature { margin-top: 0.8rem; font-family: var(--inv-font-display); font-size: clamp(3.2rem, 15vw, 4.6rem); line-height: 1.05; color: var(--inv-accent-ink); }
+.tpl-communion-rosary .inv-closing__flourish { position: absolute; left: 0; right: 0; bottom: 0; height: 5.2rem; background: url('encaje.svg') 50% 0 / auto 4.9rem repeat-x; transform: scaleY(-1); filter: drop-shadow(0 -2px 2px rgba(90, 66, 44, 0.3)); }
+
+/* ── Motion: the beads are strung from the cross upwards and around ─────── */
+.tpl-communion-rosary.inv-motion .inv-hero__veil { --communion-rosary-turn: 0deg; -webkit-mask: conic-gradient(from 172deg at 50% 31.5%, #000 var(--communion-rosary-turn), transparent calc(var(--communion-rosary-turn) + 3deg)); mask: conic-gradient(from 172deg at 50% 31.5%, #000 var(--communion-rosary-turn), transparent calc(var(--communion-rosary-turn) + 3deg)); }
+.tpl-communion-rosary.inv-started .inv-hero__veil { --communion-rosary-turn: 372deg; transition: --communion-rosary-turn 2.6s 0.2s cubic-bezier(0.45, 0.05, 0.4, 1); }
+.tpl-communion-rosary.inv-motion .inv-hero__art { opacity: 0; transition: opacity 1.2s ease; }
+.tpl-communion-rosary.inv-started .inv-hero__art { opacity: 1; }
+.tpl-communion-rosary.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(14px); transition: opacity 0.9s 0.7s ease, transform 0.9s 0.7s ease; }
+.tpl-communion-rosary.inv-started .inv-hero__content > * { opacity: 1; transform: none; }
+
+@media (min-width: 40em) { .tpl-communion-rosary .inv-countdown { gap: 1.2rem; } .tpl-communion-rosary .inv-gallery { gap: 1.8rem; } }

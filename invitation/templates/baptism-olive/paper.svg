@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+<defs><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="5" seed="4" stitchTiles="stitch"/><feDiffuseLighting lighting-color="#FFFFFF" surfaceScale="1.1"><feDistantLight azimuth="45" elevation="64"/></feDiffuseLighting></filter></defs><rect width="300" height="300" fill="#FBF8EF"/><rect width="300" height="300" filter="url(#p)" opacity=".16"/>
+</svg>

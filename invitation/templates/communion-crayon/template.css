@@ -1,0 +1,106 @@
+/* TEMPLATE — communion_crayon, version 1 · "Crayón".
+ *
+ * A school drawing: sun in the corner, church, wheat, two children with their
+ * candles. Wax strokes with paper showing through, on a squared notebook.
+ *
+ * CONTRAST on #FFFDF6 / #FDF1C9: ink 12.0 / 10.7, muted 6.6 / 5.9, blue 6.5 /
+ * 5.8. The name's five crayons are each 4.6 or more on the paper. Dark ink on
+ * the sky block 9.6. TEXT OVER PHOTOGRAPHS: none. MOTION: once each, in steps,
+ * the way a hand colours. */
+@font-face { font-family: 'Mali'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Mali-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Mali'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Mali-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Mali'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Mali-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Mali'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/Mali-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-communion-crayon {
+    --inv-bg: #FFFDF6;
+    --inv-surface: #FDF1C9;
+    --inv-ink: #3B3430;
+    --inv-muted: #5E554E;
+    --inv-accent: #F6BE22;
+    --inv-accent-ink: #1D5CA3;
+    --inv-line: rgba(59, 52, 48, 0.24);
+    --tpl-wax: repeating-linear-gradient(98deg, #C4252E 0 1.05em, #1D5CA3 1.12em 2.1em, #1F7A3D 2.17em 3.1em, #B04B0A 3.17em 4.1em, #7E3587 4.17em 5.1em, #C4252E 5.17em);
+    --tpl-grid: linear-gradient(rgba(70, 140, 190, 0.16) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(90deg, rgba(70, 140, 190, 0.16) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
+    --inv-font-display: 'Mali', 'Comic Sans MS', 'Chalkboard SE', cursive;
+    --inv-font-body: 'Mali', 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+:root.tpl-communion-crayon body { background: var(--tpl-grid), var(--inv-bg); }
+.tpl-communion-crayon .inv-invitation, .tpl-communion-crayon.inv-invitation { font-size: 1.14rem; line-height: 1.55; }
+
+/* ── Hero: the drawing ──────────────────────────────────────────────────── */
+.tpl-communion-crayon .inv-hero { --tpl-scene: min(14.6rem, 27.5svh); display: grid; align-content: center; justify-items: center; gap: 0.95rem; padding: 1.8rem 1.2rem calc(var(--tpl-scene) + 0.2rem); }
+.tpl-communion-crayon .inv-hero::before { content: ""; position: absolute; left: 0; top: 0; width: min(9.6rem, 19svh); aspect-ratio: 200 / 180; background: url('sol.svg') 0 0 / contain no-repeat; transform-origin: 30% 30%; }
+.tpl-communion-crayon .inv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--tpl-scene); background: url('escena.svg') 0 100% / auto 100% round no-repeat; }
+.tpl-communion-crayon .inv-hero__content { display: contents; }
+.tpl-communion-crayon .inv-hero__content > * { position: relative; z-index: 1; text-align: center; }
+.tpl-communion-crayon .inv-hero__eyebrow { order: 1; max-width: 12.5rem; margin: 0 0 0 auto !important; padding-right: 0.4rem; font-weight: 700; line-height: 1.3; color: var(--inv-accent-ink); }
+.tpl-communion-crayon .inv-hero__names { order: 2; margin: 0.05em 0 0; font-size: clamp(2.6rem, 14vw, 6rem); font-weight: 700; line-height: 1.05; background: var(--tpl-wax); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tpl-communion-crayon .inv-hero__media { order: 3; position: relative; z-index: 1; width: min(58%, 15rem, 25svh); aspect-ratio: 5 / 6; rotate: -1.5deg; }
+.tpl-communion-crayon .inv-hero__art { position: absolute; inset: 3%; width: 94%; height: 94%; object-fit: cover; object-position: 50% 42%; }
+.tpl-communion-crayon .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; bottom: auto; top: -14.1%; clip-path: inset(13.65% 0 18.85%); }
+.tpl-communion-crayon .inv-hero__veil { position: absolute; inset: -4%; background: url('marco.svg') center / 100% 100%; }
+.tpl-communion-crayon .inv-hero__detail { order: 4; max-width: 19rem; line-height: 1.35; text-wrap: balance; }
+.tpl-communion-crayon .inv-hero__flourish { display: none; }
+.tpl-communion-crayon .inv-hero__date { order: 5; font-weight: 700; font-size: 1.18rem; line-height: 1.35; }
+.tpl-communion-crayon .inv-hero__place { order: 6; margin-top: -0.9rem !important; color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-communion-crayon .inv-heading { font-size: clamp(2.1rem, 9.4vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: 0; text-transform: none; color: #C4252E; text-wrap: balance; }
+.tpl-communion-crayon .inv-section--ceremony .inv-heading, .tpl-communion-crayon .inv-gifts-section .inv-heading { color: #1D5CA3; }
+.tpl-communion-crayon .inv-section--reception .inv-heading, .tpl-communion-crayon .inv-passes .inv-heading { color: #1F7A3D; }
+.tpl-communion-crayon .inv-gallery-section .inv-heading { color: #7E3587; }
+.tpl-communion-crayon .inv-rule { width: 11rem; height: 1.3rem; margin: 0.4rem auto 1.1rem; opacity: 1; background: url('raya.svg') center / contain no-repeat; }
+.tpl-communion-crayon .inv-message__body { font-size: 1.22rem; text-wrap: pretty; }
+.tpl-communion-crayon .inv-message__hosts { margin-top: 1.4rem; color: var(--inv-muted); }
+.tpl-communion-crayon .inv-countdown-section { background: repeating-linear-gradient(-32deg, #CBE6F5 0 0.62rem, #D6ECF8 0.62rem 0.8rem, #C3E1F2 0.8rem 1.3rem); }
+.tpl-communion-crayon .inv-countdown { gap: 0.6rem; }
+.tpl-communion-crayon .inv-countdown__unit { padding: 0.8rem 0.1rem 0.7rem; background: var(--inv-bg); border: 0.22rem solid #C4252E; border-radius: 1.1rem 0.7rem 1.2rem 0.8rem / 0.8rem 1.2rem 0.7rem 1.1rem; }
+.tpl-communion-crayon .inv-countdown__unit:nth-child(2) { border-color: #1F7A3D; border-radius: 0.7rem 1.2rem 0.8rem 1.1rem; }
+.tpl-communion-crayon .inv-countdown__unit:nth-child(3) { border-color: #1D5CA3; }
+.tpl-communion-crayon .inv-countdown__unit:nth-child(4) { border-color: #B04B0A; border-radius: 0.7rem 1.2rem 0.8rem 1.1rem; }
+.tpl-communion-crayon .inv-countdown__value { font-size: clamp(1.7rem, 8vw, 2.7rem); font-weight: 700; line-height: 1.1; }
+.tpl-communion-crayon .inv-countdown__label { font-size: clamp(0.7rem, 3vw, 0.95rem); }
+.tpl-communion-crayon .inv-countdown__done { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.tpl-communion-crayon .inv-place__when { font-weight: 700; }
+.tpl-communion-crayon .inv-place__venue { font-size: clamp(1.5rem, 6.6vw, 2rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.tpl-communion-crayon .inv-section--reception { background: repeating-linear-gradient(-24deg, #FDF1C9 0 0.62rem, #FEF6DC 0.62rem 0.8rem, #FCEDBB 0.8rem 1.3rem); }
+.tpl-communion-crayon .inv-dress { background: repeating-linear-gradient(-32deg, #D5ECCB 0 0.62rem, #E0F2D8 0.62rem 0.8rem, #CCE7C0 0.8rem 1.3rem); }
+.tpl-communion-crayon .inv-dress .inv-heading { color: #1B6733; }
+.tpl-communion-crayon .inv-dress__title { font-size: 1.4rem; font-weight: 700; }
+.tpl-communion-crayon .inv-dress__guideline { padding-left: 2.2rem; }
+.tpl-communion-crayon .inv-dress__guideline::before { width: 1.5rem; height: 1.5rem; top: 0.08em; background: url('flor.svg') center / contain no-repeat; }
+/* Photographs are stuck in the notebook with tape. */
+.tpl-communion-crayon .inv-interlude { width: calc(100% - 2.8rem); margin: 1.4rem auto; overflow: visible; border: 0.5rem solid #FFFFFF; box-shadow: 0 0.2rem 0.7rem rgba(59, 52, 48, 0.3); rotate: -1deg; }
+.tpl-communion-crayon .inv-interlude::before, .tpl-communion-crayon .inv-interlude::after { content: ""; position: absolute; z-index: 1; top: -1.2rem; width: 4.6rem; height: 1.5rem; background: rgba(246, 190, 34, 0.72); }
+.tpl-communion-crayon .inv-interlude::before { left: -1rem; rotate: -28deg; }
+.tpl-communion-crayon .inv-interlude::after { right: -1rem; rotate: 28deg; }
+.tpl-communion-crayon .inv-gallery { gap: 1.5rem 1.1rem; padding-top: 0.5rem; }
+.tpl-communion-crayon .inv-gallery__item { overflow: visible; background: none; }
+.tpl-communion-crayon .inv-gallery__img { border: 0.45rem solid #FFFFFF; box-shadow: 0 0.2rem 0.6rem rgba(59, 52, 48, 0.3); }
+.tpl-communion-crayon .inv-gallery__item::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -0.6rem; width: 3.6rem; height: 1.2rem; margin-left: -1.8rem; background: rgba(120, 190, 226, 0.8); rotate: -3deg; }
+.tpl-communion-crayon .inv-gallery__item:nth-child(even)::before { background: rgba(236, 120, 126, 0.75); rotate: 4deg; }
+.tpl-communion-crayon .inv-gallery__item:nth-child(4n + 1) .inv-gallery__img, .tpl-communion-crayon .inv-gallery__item:nth-child(4n) .inv-gallery__img { rotate: -1.5deg; }
+.tpl-communion-crayon .inv-gallery__item:nth-child(4n + 2) .inv-gallery__img, .tpl-communion-crayon .inv-gallery__item:nth-child(4n + 3) .inv-gallery__img { rotate: 1.5deg; }
+.tpl-communion-crayon .inv-gifts__note { margin-top: 0.6rem; }
+.tpl-communion-crayon .inv-passes .inv-section__inner { padding: 2.6rem 1.7rem 2.4rem; background: var(--inv-bg); border: 0.25rem dashed #1F7A3D; border-radius: 1.6rem 1rem 1.8rem 1.1rem; }
+.tpl-communion-crayon .inv-passes__code-value { background: #FDF1C9; border-radius: 0.6rem; }
+.tpl-communion-crayon .inv-btn { border-width: 0.18rem; border-radius: 1.2rem 0.8rem 1.3rem 0.9rem / 0.9rem 1.3rem 0.8rem 1.2rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
+.tpl-communion-crayon .inv-closing { position: relative; padding-bottom: calc(min(14.2rem, 60vw) + 8.4rem); }
+.tpl-communion-crayon .inv-closing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: min(14.2rem, 60vw); background: url('escena.svg') 0 100% / auto 100% round no-repeat; }
+.tpl-communion-crayon .inv-closing__signature { margin-top: 1rem; font-size: clamp(2.6rem, 12vw, 3.8rem); font-weight: 700; line-height: 1.1; background: var(--tpl-wax); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tpl-communion-crayon .inv-closing__flourish { position: absolute; left: 50%; bottom: calc(min(14.2rem, 60vw) + 1.2rem); width: 7.2rem; height: 6rem; margin-left: -3.6rem; background: url('paloma.svg') center / contain no-repeat; }
+
+/* ── Motion: coloured in, stroke by stroke ──────────────────────────────── */
+.tpl-communion-crayon.inv-motion .inv-hero::before { opacity: 0; transform: scale(0.3) rotate(-60deg); }
+.tpl-communion-crayon.inv-started .inv-hero::before { opacity: 1; transform: none; transition: transform 0.9s steps(9), opacity 0.1s; }
+.tpl-communion-crayon.inv-motion .inv-hero::after { clip-path: inset(0 100% 0 0); }
+.tpl-communion-crayon.inv-started .inv-hero::after { clip-path: inset(0); transition: clip-path 1.9s 0.5s steps(26); }
+.tpl-communion-crayon.inv-motion .inv-hero__names { clip-path: inset(-10% 100% -20% 0); }
+.tpl-communion-crayon.inv-started .inv-hero__names { clip-path: inset(-10% -5% -20% 0); transition: clip-path 1.2s 0.35s steps(18); }
+.tpl-communion-crayon.inv-motion .inv-hero__media { clip-path: polygon(-10% -10%, -10% -10%, -10% -10%); }
+.tpl-communion-crayon.inv-started .inv-hero__media { clip-path: polygon(-10% -10%, 230% -10%, -10% 230%); transition: clip-path 1.3s 0.7s steps(20); }
+.tpl-communion-crayon.inv-motion .inv-hero__content > p { opacity: 0; transition: opacity 0.6s 1.1s ease; }
+.tpl-communion-crayon.inv-started .inv-hero__content > p { opacity: 1; }
+
+@media (min-width: 40em) { .tpl-communion-crayon .inv-gallery { gap: 2rem; } }

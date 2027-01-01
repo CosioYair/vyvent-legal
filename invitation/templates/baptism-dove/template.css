@@ -1,0 +1,100 @@
+/* TEMPLATE — baptism_dove, version 1 · "Paloma".
+ *
+ * Cut paper: four sheets with a cloud-shaped window, each casting its shadow on
+ * the one behind, and a dove assembled feather by feather that flies in.
+ *
+ * CONTRAST on #FBFCFC / #E9F0F4: ink 11, muted 6, accent-ink 6.7 / 5.9.
+ * TEXT OVER PHOTOGRAPHS: none; it sits on the front sheet. MOTION: once each.  */
+@font-face { font-family: 'Gloock'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Gloock-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Gloock'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Gloock-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Mulish'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Mulish-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Mulish'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Mulish-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-baptism-dove {
+    --inv-bg: #FBFCFC;
+    --inv-surface: #E9F0F4;
+    --inv-ink: #24394A;
+    --inv-muted: #4E6475;
+    --inv-accent: #8FB0C4;
+    --inv-accent-ink: #2F5F7C;
+    --inv-line: rgba(47, 95, 124, 0.22);
+    --tpl-lift: 0 1px 0 #fff, 0 6px 14px rgba(41, 67, 90, 0.24);
+    --inv-font-display: 'Gloock', 'Bodoni 72', Georgia, serif;
+    --inv-font-body: 'Mulish', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-baptism-dove.inv-kit .inv-hero__names { hyphens: auto; }
+.tpl-baptism-dove .inv-section__inner p, .tpl-baptism-dove .inv-hero__date, .tpl-baptism-dove .inv-hero__place { text-wrap: balance; }
+@media (max-width: 350px) { .tpl-baptism-dove.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-dove.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
+.tpl-baptism-dove .inv-hero__media { container-type: size; }
+.tpl-baptism-dove .inv-hero__art { position: absolute; left: 50%; top: var(--st, 50%); width: var(--sw); height: var(--sh); transform: translate(-50%, -50%); object-fit: cover; object-position: 50% 50%; }
+/* A framed photograph keeps its 9:16, covers the opening and is cut to it. */
+.tpl-baptism-dove .inv-hero__art.inv-framed { width: auto; height: max(var(--sh), calc(var(--sw) * 1.7778)); aspect-ratio: 9 / 16; clip-path: inset(calc((100% - var(--sh)) / 2) calc((100% - var(--sw)) / 2) round var(--round, 0)); }
+.tpl-baptism-dove .inv-invitation, .tpl-baptism-dove.inv-invitation { font-size: 1.14rem; line-height: 1.6; }
+.tpl-baptism-dove.inv-kit body { background: var(--inv-bg) url('paper.svg') 0 0 / 260px; }
+
+/* ── Hero: the window in the sheets ─────────────────────────────────────── */
+.tpl-baptism-dove .inv-hero { display: grid; grid-template-columns: 100%; align-content: start; background: #FBFCFC; }
+.tpl-baptism-dove .inv-hero__media { --sw: 42cqw; --sh: 99cqh; position: relative; left: 50%; width: max(100%, 112svh); aspect-ratio: 2000 / 1120; transform: translateX(-50%); justify-self: start; }
+.tpl-baptism-dove .inv-hero__media::before, .tpl-baptism-dove .inv-hero__media::after, .tpl-baptism-dove .inv-hero__veil { content: ""; position: absolute; inset: 0; background: url('sheet-1.svg') 50% 50% / 100% 100% no-repeat; }
+.tpl-baptism-dove .inv-hero__media::before { z-index: 1; }
+.tpl-baptism-dove .inv-hero__veil { z-index: 2; background-image: url('sheet-2.svg'); }
+.tpl-baptism-dove .inv-hero__media::after { z-index: 3; background-image: url('sheet-3.svg'); }
+.tpl-baptism-dove .inv-hero__content { position: relative; z-index: 4; margin-top: -3px; padding: 3px 1.4rem 2.6rem; background: #FBFCFC; text-align: center; }
+/* The dove rests on the lower lip of the window. */
+.tpl-baptism-dove .inv-hero__content::before { content: ""; display: block; width: min(56%, 15rem, 30svh); aspect-ratio: 600 / 460; margin: min(-31%, -9svh) auto 0.9rem; background: url('dove.svg') center / contain no-repeat; }
+.tpl-baptism-dove .inv-hero__eyebrow { font-size: 1.16rem; color: var(--inv-muted); }
+.tpl-baptism-dove .inv-hero__names { width: 62%; max-width: 20rem; margin: 0.15rem auto 0; font-size: clamp(2.9rem, 17vw, 5.6rem); line-height: 1; color: var(--inv-accent-ink); }
+/* A long name stops shrinking at 39px: from there it takes this size and more room. */
+.tpl-baptism-dove .inv-hero__names:has(> [style*=": 39px"]) { width: 100%; max-width: none; }
+.tpl-baptism-dove .inv-hero__names:has(> [style*=": 39px"]) .inv-hero__name { font-size: clamp(2rem, 11.4vw, 3.2rem) !important; }
+.tpl-baptism-dove .inv-hero__flourish { display: none; }
+.tpl-baptism-dove .inv-hero .inv-hero__date { margin-top: 0.9rem; font-size: clamp(1.02rem, 5.1vw, 1.18rem); font-weight: 700; }
+@media (min-width: 700px) { .tpl-baptism-dove .inv-hero__eyebrow { padding-top: 0.7rem; } }
+.tpl-baptism-dove .inv-hero__place, .tpl-baptism-dove .inv-hero__detail { color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-baptism-dove .inv-heading { font-size: clamp(2rem, 9vw, 2.9rem); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-baptism-dove .inv-rule { width: 11rem; height: 2.4rem; margin: 0.7rem auto 1.3rem; opacity: 1; background: url('sprig.svg') center / contain no-repeat; }
+.tpl-baptism-dove .inv-message__body { font-size: 1.24rem; text-wrap: pretty; }
+.tpl-baptism-dove .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+/* A blue sheet with the white one laid back over its foot. */
+.tpl-baptism-dove .inv-countdown-section, .tpl-baptism-dove .inv-dress { position: relative; padding-bottom: calc(var(--inv-section-y) + 5.6rem); background: #C9DAE4; }
+.tpl-baptism-dove .inv-countdown-section::before, .tpl-baptism-dove .inv-dress::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.1rem; box-shadow: inset 0 12px 14px -10px rgba(41, 67, 90, 0.5); }
+.tpl-baptism-dove .inv-countdown-section::after, .tpl-baptism-dove .inv-dress::after, .tpl-baptism-dove .inv-interlude::after, .tpl-baptism-dove .inv-interlude::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 5.6rem; background: url('edge.svg') 50% 100% / max(100%, 38rem) auto no-repeat; }
+.tpl-baptism-dove .inv-countdown-section .inv-heading, .tpl-baptism-dove .inv-dress .inv-heading { color: #1F4760; }
+.tpl-baptism-dove .inv-countdown { gap: 0.6rem; max-width: 26rem; margin-inline: auto; }
+/* Holes punched through the sheet: the shadow falls inwards. */
+.tpl-baptism-dove .inv-countdown__unit { display: grid; align-content: center; aspect-ratio: 1; background: #F4F8FA; border-radius: 50%; box-shadow: inset 0 7px 12px rgba(41, 67, 90, 0.38), inset 0 -2px 3px rgba(41, 67, 90, 0.12), 0 2px 0 rgba(255, 255, 255, 0.85); }
+.tpl-baptism-dove .inv-countdown__value { font-size: clamp(1.6rem, 8.2vw, 2.5rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-baptism-dove .inv-countdown__label { margin-top: 0.15rem; font-size: clamp(0.72rem, 3.1vw, 0.88rem); }
+.tpl-baptism-dove .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.1rem; }
+.tpl-baptism-dove .inv-place__when { font-weight: 700; }
+.tpl-baptism-dove .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.5rem, 6.6vw, 1.95rem); line-height: 1.18; text-wrap: balance; }
+.tpl-baptism-dove .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.5rem; line-height: 1.2; }
+.tpl-baptism-dove .inv-dress__guideline::before { width: 0.75rem; height: 0.75rem; background: #FBFCFC; border-radius: 50%; box-shadow: 0 2px 4px rgba(41, 67, 90, 0.4); }
+.tpl-baptism-dove .inv-interlude::before { bottom: auto; top: -1px; transform: rotate(180deg); }
+.tpl-baptism-dove .inv-interlude::before, .tpl-baptism-dove .inv-interlude::after { z-index: 1; height: 3.6rem; background-size: max(100%, 24rem) auto; }
+.tpl-baptism-dove .inv-gallery { gap: 1rem; }
+.tpl-baptism-dove .inv-gallery__item { border: 0.6rem solid #FFFFFF; border-radius: 1.1rem; box-shadow: var(--tpl-lift); }
+.tpl-baptism-dove .inv-gallery__item::after { content: ""; position: absolute; inset: 0; border-radius: 0.5rem; box-shadow: inset 0 5px 10px rgba(20, 40, 58, 0.42); }
+.tpl-baptism-dove .inv-gallery__img { border-radius: 0.5rem; }
+.tpl-baptism-dove .inv-btn { min-height: 52px; border: 0; border-radius: 999px; background: #FFFFFF; box-shadow: var(--tpl-lift); font-size: 1.08rem; font-weight: 700; letter-spacing: 0; }
+.tpl-baptism-dove .inv-btn--solid { background: var(--inv-accent-ink); color: #FFFFFF; }
+.tpl-baptism-dove .inv-passes { padding-block: 5rem; }
+.tpl-baptism-dove .inv-passes .inv-section__inner { padding: 2.2rem 1.2rem 1.8rem; background: #FFFFFF; border-radius: 1.6rem; box-shadow: 0 6px 12px rgba(41, 67, 90, 0.26), 0 0 0 0.55rem #DDE8EE, 0 8px 14px 0.55rem rgba(41, 67, 90, 0.24), 0 0 0 1.1rem #C3D6E2, 0 10px 18px 1.1rem rgba(41, 67, 90, 0.24); }
+.tpl-baptism-dove .inv-passes__code-value { background: #EEF4F7; border-radius: 0.7rem; box-shadow: inset 0 3px 6px rgba(41, 67, 90, 0.28); }
+.tpl-baptism-dove .inv-closing { position: relative; padding-top: 14rem; }
+.tpl-baptism-dove .inv-closing__flourish { position: absolute; top: 1rem; left: 50%; width: 15rem; height: 11.5rem; margin-left: -7.5rem; background: url('dove.svg') center / contain no-repeat; }
+.tpl-baptism-dove .inv-closing__signature { margin-top: 1.4rem; font-family: var(--inv-font-display); font-size: clamp(1.9rem, 8.5vw, 2.7rem); line-height: 1.1; color: var(--inv-accent-ink); }
+
+/* ── Motion: the sheets are laid one over another; the dove arrives ─────── */
+.tpl-baptism-dove.inv-motion .inv-hero__media::before, .tpl-baptism-dove.inv-motion .inv-hero__veil, .tpl-baptism-dove.inv-motion .inv-hero__media::after { opacity: 0; transform: scale(1.42); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease; }
+.tpl-baptism-dove.inv-started .inv-hero__media::before, .tpl-baptism-dove.inv-started .inv-hero__veil, .tpl-baptism-dove.inv-started .inv-hero__media::after { opacity: 1; transform: none; }
+.tpl-baptism-dove.inv-started .inv-hero__veil { transition-delay: 0.22s; }
+.tpl-baptism-dove.inv-started .inv-hero__media::after { transition-delay: 0.44s; }
+.tpl-baptism-dove.inv-motion .inv-hero__content::before { opacity: 0; transform: translate(-130%, 38%) rotate(-24deg) scale(0.7); }
+.tpl-baptism-dove.inv-started .inv-hero__content::before { animation: baptism-dove-fly 1.9s 0.85s cubic-bezier(0.2, 0.7, 0.25, 1) forwards; }
+@keyframes baptism-dove-fly { 0% { opacity: 0; transform: translate(-130%, 38%) rotate(-24deg) scale(0.7); } 18% { opacity: 1; } 62% { transform: translate(6%, -22%) rotate(-7deg) scale(1.03); } 100% { opacity: 1; transform: none; } }
+.tpl-baptism-dove.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-baptism-dove.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 1.25s; }
+@media (min-width: 40em) { .tpl-baptism-dove .inv-gallery { gap: 1.3rem; } }

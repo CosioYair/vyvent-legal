@@ -1,0 +1,97 @@
+/* TEMPLATE — baptism_cloud, version 1 · "Nubes".
+ *
+ * A sky at first light. The clouds cover everything, then drift apart, and the
+ * photograph rises behind them like the sun.
+ *
+ * CONTRAST on #FFFAF6 / #FDEDE4: ink 10, muted 5.8, accent-ink 6.1 / 5.6; ink on
+ * the bluest sky 6.7. TEXT OVER PHOTOGRAPHS: none. MOTION: once each.  */
+@font-face { font-family: 'Poiret One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/PoiretOne-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poiret One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/PoiretOne-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Nunito-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Nunito-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-baptism-cloud {
+    --inv-bg: #FFFAF6;
+    --inv-surface: #FDEDE4;
+    --inv-ink: #38365A;
+    --inv-muted: #615D80;
+    --inv-accent: #F3B25E;
+    --inv-accent-ink: #9C402D;
+    --inv-line: rgba(56, 54, 90, 0.18);
+    --tpl-dawn: linear-gradient(#C6D4F0, #E6D5E6 30%, #FBD3C4 58%, #FFE2AE 86%);
+    --inv-font-display: 'Poiret One', 'Century Gothic', sans-serif;
+    --inv-font-body: 'Nunito', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-baptism-cloud.inv-kit .inv-hero__names { hyphens: auto; }
+.tpl-baptism-cloud .inv-section__inner p, .tpl-baptism-cloud .inv-hero__date, .tpl-baptism-cloud .inv-hero__place { text-wrap: balance; }
+@media (max-width: 350px) { .tpl-baptism-cloud.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-cloud.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
+.tpl-baptism-cloud .inv-hero__media { container-type: size; }
+.tpl-baptism-cloud .inv-hero__art { position: absolute; left: 50%; top: var(--st, 50%); width: var(--sw); height: var(--sh); transform: translate(-50%, -50%); object-fit: cover; object-position: 50% 50%; }
+/* A framed photograph keeps its 9:16, covers the opening and is cut to it. */
+.tpl-baptism-cloud .inv-hero__art.inv-framed { width: auto; height: max(var(--sh), calc(var(--sw) * 1.7778)); aspect-ratio: 9 / 16; clip-path: inset(calc((100% - var(--sh)) / 2) calc((100% - var(--sw)) / 2) round var(--round, 0)); }
+.tpl-baptism-cloud .inv-invitation, .tpl-baptism-cloud.inv-invitation { font-size: 1.15rem; line-height: 1.6; }
+
+/* ── Hero: names in the sky, the photograph as the sun ──────────────────── */
+.tpl-baptism-cloud .inv-hero { display: grid; grid-template-columns: 100%; align-content: space-between; justify-items: center; gap: 1.6rem; padding: clamp(2.2rem, 7svh, 5rem) 1.25rem clamp(4.6rem, 13svh, 8rem); background: var(--tpl-dawn); }
+.tpl-baptism-cloud .inv-hero__content { position: relative; z-index: 2; width: 100%; text-align: center; }
+.tpl-baptism-cloud .inv-hero__eyebrow { font-size: 1.18rem; }
+.tpl-baptism-cloud .inv-hero__names { width: 60%; max-width: 20rem; margin-inline: auto; font-size: 4rem; line-height: 0.96; letter-spacing: -0.02em; color: #2C2A55; -webkit-text-stroke: 0.012em #2C2A55; }
+/* A long name stops shrinking at 39px: from there it takes this size and more room. */
+.tpl-baptism-cloud .inv-hero__names:has(> [style*=": 39px"]) { width: 100%; max-width: none; }
+.tpl-baptism-cloud .inv-hero__names:has(> [style*=": 39px"]) .inv-hero__name { font-size: clamp(2.4rem, 14.5vw, 4rem) !important; }
+.tpl-baptism-cloud .inv-hero__flourish { display: none; }
+.tpl-baptism-cloud .inv-hero .inv-hero__date { margin-top: 0.9rem; font-size: 1.2rem; font-weight: 700; }
+.tpl-baptism-cloud .inv-hero__media { --sw: 100cqw; --sh: 100cqh; --round: 999px; position: relative; order: 2; width: min(86%, 24rem, 45svh); aspect-ratio: 1; margin-top: 1.4rem; border-radius: 50%; box-shadow: 0 0 0 0.6rem rgba(255, 252, 240, 0.92), 0 0 0 1.7rem rgba(255, 246, 214, 0.55), 0 0 0 3.2rem rgba(255, 243, 208, 0.34), 0 0 5rem 4rem rgba(255, 236, 180, 0.55); }
+.tpl-baptism-cloud .inv-hero__art { border-radius: 50%; }
+.tpl-baptism-cloud .inv-hero__art.inv-framed { border-radius: 0; }
+.tpl-baptism-cloud .inv-hero__media::before, .tpl-baptism-cloud .inv-hero__media::after { content: ""; position: absolute; z-index: 1; width: 92%; aspect-ratio: 900 / 460; background: url('cloud-a.svg') center / contain no-repeat; }
+.tpl-baptism-cloud .inv-hero__media::before { left: -40%; bottom: -3%; }
+.tpl-baptism-cloud .inv-hero__media::after { right: -42%; bottom: 6%; background-image: url('cloud-b.svg'); }
+.tpl-baptism-cloud .inv-hero::after { content: ""; position: absolute; z-index: 1; left: 50%; bottom: -2px; width: max(100%, 34rem); aspect-ratio: 1200 / 520; transform: translateX(-50%); background: url('bank.svg') 50% 100% / 100% auto no-repeat; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-baptism-cloud .inv-heading { font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1.04; letter-spacing: -0.01em; text-transform: none; color: var(--inv-ink); -webkit-text-stroke: 0.014em currentColor; text-wrap: balance; }
+.tpl-baptism-cloud .inv-rule { width: 12rem; height: 2.7rem; margin: 0.6rem auto 1.2rem; opacity: 1; background: url('sun.svg') center / contain no-repeat; }
+.tpl-baptism-cloud .inv-message__body { font-size: 1.26rem; text-wrap: pretty; }
+.tpl-baptism-cloud .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+.tpl-baptism-cloud .inv-countdown-section, .tpl-baptism-cloud .inv-dress, .tpl-baptism-cloud .inv-closing { position: relative; overflow: hidden; background: var(--tpl-dawn); }
+.tpl-baptism-cloud .inv-countdown-section, .tpl-baptism-cloud .inv-dress { padding-block: 5rem 11rem; }
+.tpl-baptism-cloud .inv-countdown-section::after, .tpl-baptism-cloud .inv-dress::after, .tpl-baptism-cloud .inv-closing::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: max(100%, 30rem); aspect-ratio: 1200 / 520; transform: translateX(-50%); background: url('bank.svg') 50% 100% / 100% auto no-repeat; }
+/* The sky begins inside the page's own white: no hard edge. */
+.tpl-baptism-cloud .inv-countdown-section::before, .tpl-baptism-cloud .inv-dress::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4rem; background: linear-gradient(var(--inv-bg), rgba(255, 250, 246, 0)); }
+.tpl-baptism-cloud .inv-countdown-section .inv-section__inner, .tpl-baptism-cloud .inv-dress .inv-section__inner { position: relative; z-index: 1; }
+.tpl-baptism-cloud .inv-countdown { gap: 0.6rem; max-width: 27rem; margin-inline: auto; }
+.tpl-baptism-cloud .inv-countdown__unit { display: grid; align-content: center; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 253, 246, 0.92); box-shadow: 0 0 0 0.3rem rgba(255, 250, 232, 0.5), 0 8px 18px rgba(120, 80, 100, 0.16); }
+.tpl-baptism-cloud .inv-countdown__value { font-family: var(--inv-font-body); font-size: clamp(1.6rem, 8.2vw, 2.4rem); line-height: 1; }
+.tpl-baptism-cloud .inv-countdown__label { font-size: clamp(0.72rem, 3.1vw, 0.88rem); }
+.tpl-baptism-cloud .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.6rem; }
+.tpl-baptism-cloud .inv-place__when { font-weight: 700; color: var(--inv-accent-ink); }
+.tpl-baptism-cloud .inv-place__venue { font-size: clamp(1.45rem, 6.2vw, 1.8rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.tpl-baptism-cloud .inv-dress__title { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.tpl-baptism-cloud .inv-dress__guideline::before { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #FFFDF2; box-shadow: 0 0 0 3px var(--inv-accent); scale: 0.8; }
+.tpl-baptism-cloud .inv-interlude { width: calc(100% - 2.4rem); margin-inline: auto; border-radius: 999px; }
+/* Photographs as clouds: round shoulders, alternating. */
+.tpl-baptism-cloud .inv-gallery { gap: 0.9rem; }
+.tpl-baptism-cloud .inv-gallery__item { border-radius: 5rem 5rem 1.8rem 5rem; }
+.tpl-baptism-cloud .inv-gallery__item:nth-child(even) { border-radius: 5rem 5rem 5rem 1.8rem; }
+.tpl-baptism-cloud .inv-passes { padding-top: 8.5rem; }
+.tpl-baptism-cloud .inv-passes .inv-section__inner { position: relative; padding: 4.6rem 1.2rem 1.9rem; background: linear-gradient(#FFFFFF, #FDEDE4); border-radius: 2.4rem; box-shadow: 0 18px 40px rgba(150, 90, 90, 0.16); }
+.tpl-baptism-cloud .inv-passes .inv-section__inner::before { content: ""; position: absolute; left: 50%; top: -5.4rem; width: 19rem; max-width: 100%; aspect-ratio: 900 / 460; transform: translateX(-50%); background: url('cloud-a.svg') center / contain no-repeat; }
+.tpl-baptism-cloud .inv-passes__code-value { background: #FFFFFF; border: 1.5px solid var(--inv-accent); border-radius: 999px; padding-inline: 1.1rem; }
+.tpl-baptism-cloud .inv-btn { min-height: 52px; border-width: 1.5px; font-size: 1.08rem; font-weight: 700; letter-spacing: 0; }
+.tpl-baptism-cloud .inv-closing { padding-block: 5.5rem 15rem; background: linear-gradient(var(--inv-bg), #F6D3CF 26%, #FFE2AE 80%); }
+.tpl-baptism-cloud .inv-closing__flourish { position: absolute; left: 50%; bottom: 2.4rem; width: 11rem; height: 11rem; margin-left: -5.5rem; border-radius: 50%; background: #FFFBEC; box-shadow: 0 0 0 1.2rem rgba(255, 250, 226, 0.55), 0 0 0 2.6rem rgba(255, 250, 226, 0.34); }
+.tpl-baptism-cloud .inv-closing .inv-section__inner { position: relative; z-index: 2; }
+.tpl-baptism-cloud .inv-closing__flourish { bottom: -13rem; z-index: -1; }
+.tpl-baptism-cloud .inv-closing__signature { margin-top: 1.1rem; font-family: var(--inv-font-display); font-size: clamp(2.5rem, 11vw, 3.4rem); line-height: 1.02; -webkit-text-stroke: 0.014em currentColor; }
+
+/* ── Motion: the sky opens ──────────────────────────────────────────────── */
+.tpl-baptism-cloud.inv-motion .inv-hero__media::before { transform: translate(46%, -34%) scale(2.7); }
+.tpl-baptism-cloud.inv-motion .inv-hero__media::after { transform: translate(-48%, 10%) scale(2.7); }
+.tpl-baptism-cloud.inv-started .inv-hero__media::before, .tpl-baptism-cloud.inv-started .inv-hero__media::after { transform: none; transition: transform 2.4s 0.25s cubic-bezier(0.35, 0, 0.2, 1); }
+.tpl-baptism-cloud.inv-motion .inv-hero::before { content: ""; position: absolute; z-index: 3; left: -30%; top: -4%; width: 160%; aspect-ratio: 900 / 460; background: url('cloud-b.svg') center / contain no-repeat; }
+.tpl-baptism-cloud.inv-started .inv-hero::before { transform: translate(-120%, -30%); transition: transform 2.6s 0.2s cubic-bezier(0.45, 0, 0.35, 1); }
+.tpl-baptism-cloud.inv-motion .inv-hero__art { transform: translate(-50%, -20%); opacity: 0; }
+.tpl-baptism-cloud.inv-started .inv-hero__art { transform: translate(-50%, -50%); opacity: 1; transition: transform 2s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s 0.6s ease; }
+.tpl-baptism-cloud.inv-motion .inv-hero__content > * { opacity: 0; transition: opacity 1.1s 1.2s ease; }
+.tpl-baptism-cloud.inv-started .inv-hero__content > * { opacity: 1; }

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9E29A"/><stop offset=".5" stop-color="#D9A545"/><stop offset="1" stop-color="#A66E20"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6018"/><stop offset=".32" stop-color="#F6DA88"/><stop offset=".62" stop-color="#D29B3C"/><stop offset="1" stop-color="#85500F"/></linearGradient></defs>
+<path d="M99.8 56.4L119 60L99.8 63.6Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M99.4 66.8L111.2 73.7L97.6 73.8Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M96.3 76.8L111.1 89.5L92.7 83Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M90.7 85.6L97.5 97.5L85.6 90.7Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M83 92.7L89.5 111.1L76.8 96.3Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M73.8 97.6L73.7 111.2L66.8 99.4Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M63.6 99.8L60 119L56.4 99.8Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M53.2 99.4L46.3 111.2L46.2 97.6Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M43.2 96.3L30.5 111.1L37 92.7Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M34.4 90.7L22.5 97.5L29.3 85.6Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M27.3 83L8.9 89.5L23.7 76.8Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M22.4 73.8L8.8 73.7L20.6 66.8Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M20.2 63.6L1 60L20.2 56.4Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M20.6 53.2L8.8 46.3L22.4 46.2Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M23.7 43.2L8.9 30.5L27.3 37Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M29.3 34.4L22.5 22.5L34.4 29.3Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M37 27.3L30.5 8.9L43.2 23.7Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M46.2 22.4L46.3 8.8L53.2 20.6Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M56.4 20.2L60 1L63.6 20.2Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M66.8 20.6L73.7 8.8L73.8 22.4Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M76.8 23.7L89.5 8.9L83 27.3Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M85.6 29.3L97.5 22.5L90.7 34.4Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M92.7 37L111.1 30.5L96.3 43.2Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<path d="M97.6 46.2L111.2 46.3L99.4 53.2Z" fill="#E9BC5C" stroke="#3A170B" stroke-width="0.8" />
+<circle cx="60" cy="60" r="42" fill="url(#a)" stroke="#3A170B" stroke-width="1.4"/>
+<circle cx="60" cy="60" r="34" fill="#9C2420" stroke="#3A170B" stroke-width="1.2"/>
+<circle cx="98" cy="60" r="1.7" fill="#FFF4CF" />
+<circle cx="96.9" cy="69.1" r="1.7" fill="#FFF4CF" />
+<circle cx="93.6" cy="77.7" r="1.7" fill="#FFF4CF" />
+<circle cx="88.4" cy="85.2" r="1.7" fill="#FFF4CF" />
+<circle cx="81.6" cy="91.3" r="1.7" fill="#FFF4CF" />
+<circle cx="73.5" cy="95.5" r="1.7" fill="#FFF4CF" />
+<circle cx="64.6" cy="97.7" r="1.7" fill="#FFF4CF" />
+<circle cx="55.4" cy="97.7" r="1.7" fill="#FFF4CF" />
+<circle cx="46.5" cy="95.5" r="1.7" fill="#FFF4CF" />
+<circle cx="38.4" cy="91.3" r="1.7" fill="#FFF4CF" />
+<circle cx="31.6" cy="85.2" r="1.7" fill="#FFF4CF" />
+<circle cx="26.4" cy="77.7" r="1.7" fill="#FFF4CF" />
+<circle cx="23.1" cy="69.1" r="1.7" fill="#FFF4CF" />
+<circle cx="22" cy="60" r="1.7" fill="#FFF4CF" />
+<circle cx="23.1" cy="50.9" r="1.7" fill="#FFF4CF" />
+<circle cx="26.4" cy="42.3" r="1.7" fill="#FFF4CF" />
+<circle cx="31.6" cy="34.8" r="1.7" fill="#FFF4CF" />
+<circle cx="38.4" cy="28.7" r="1.7" fill="#FFF4CF" />
+<circle cx="46.5" cy="24.5" r="1.7" fill="#FFF4CF" />
+<circle cx="55.4" cy="22.3" r="1.7" fill="#FFF4CF" />
+<circle cx="64.6" cy="22.3" r="1.7" fill="#FFF4CF" />
+<circle cx="73.5" cy="24.5" r="1.7" fill="#FFF4CF" />
+<circle cx="81.6" cy="28.7" r="1.7" fill="#FFF4CF" />
+<circle cx="88.4" cy="34.8" r="1.7" fill="#FFF4CF" />
+<circle cx="93.6" cy="42.3" r="1.7" fill="#FFF4CF" />
+<circle cx="96.9" cy="50.9" r="1.7" fill="#FFF4CF" />
+</svg>

@@ -1,0 +1,125 @@
+/* TEMPLATE — communion_missal, version 1 · "Misal".
+ *
+ * An illuminated page: a vine climbs the margin, the name starts with a
+ * painted capital, the photograph is the miniature. It arrives inside a
+ * mother-of-pearl missal the guest opens (parts of the kit's envelope: back =
+ * page block, letter = first page, pocket = ribbon, flap = cover, seal = medal).
+ *
+ * CONTRAST on #FBF4E3 / #F4E8CC: ink 13.0 / 11.9, muted 7.0 / 6.4, rubric 7.0
+ * / 6.4. Cream on the blue block 9.1, on the wine block 9.6. Gold only
+ * decorates. TEXT OVER PHOTOGRAPHS: none. MOTION: once each. */
+@font-face { font-family: 'IM Fell Double Pica'; font-style: italic; font-weight: 400; font-display: swap; src: url('../../assets/fonts/IMFellDoublePica-i400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IM Fell Double Pica'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/IMFellDoublePica-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-communion-missal {
+    --inv-bg: #FBF4E3;
+    --inv-surface: #F4E8CC;
+    --inv-ink: #33211A;
+    --inv-muted: #5F4A3C;
+    --inv-accent: #C9973A;
+    --inv-accent-ink: #94261F;
+    --inv-line: rgba(74, 36, 18, 0.3);
+    --tpl-blue: #1F4468;
+    --tpl-wine: #622036;
+    --tpl-band: clamp(3.7rem, 19.5vw, 5.6rem);
+    --tpl-filler: linear-gradient(90deg, #94261F 0 0.55rem, #E3BC62 0 0.7rem, #1F4468 0 1.25rem, #E3BC62 0 1.4rem) 0 0 / 1.4rem 100%;
+    --inv-font-display: 'IM Fell Double Pica', 'Palatino Linotype', Georgia, serif;
+    --inv-font-body: 'IM Fell Double Pica', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-communion-missal .inv-invitation, .tpl-communion-missal.inv-invitation { font-size: 1.28rem; line-height: 1.45; }
+
+/* ── Hero: the illuminated page ─────────────────────────────────────────── */
+.tpl-communion-missal .inv-hero { display: grid; align-content: center; gap: 1.5rem; padding: 1.6rem 1.35rem 1.8rem calc(var(--tpl-band) + 0.9rem); background: radial-gradient(120% 60% at 100% 0, #FFFBF0, transparent), linear-gradient(#FBF4E3, #F7EBD0); }
+.tpl-communion-missal .inv-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--tpl-band); background: url('margen.svg') 0 0 / 100% auto repeat-y; }
+.tpl-communion-missal .inv-hero__media { position: relative; width: min(100% - 0.8rem, 36svh, 24rem); aspect-ratio: 4 / 5; margin: 0.35rem; }
+.tpl-communion-missal .inv-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.tpl-communion-missal .inv-hero__art.inv-framed { height: auto; aspect-ratio: 9 / 16; bottom: auto; border-radius: 0; top: -17.73%; clip-path: inset(12.47% 0 17.22%); }
+/* Gold leaf, a blue fillet, gold again. */
+.tpl-communion-missal .inv-hero__veil { position: absolute; inset: -0.35rem; border: 0.35rem solid #D9AE52; outline: 0.22rem solid var(--tpl-blue); box-shadow: inset 0 0 0 1px #6B4513, 0 0 0 0.32rem #D9AE52, 0 0.5rem 1.1rem 0.2rem rgba(74, 36, 18, 0.28); }
+.tpl-communion-missal .inv-hero__content { position: relative; }
+.tpl-communion-missal .inv-hero__eyebrow { font-size: 1.45rem; line-height: 1.2; font-style: italic; color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-hero__names { margin: 0.75rem 0 0.8rem; font-size: clamp(2.4rem, 13.2vw, 5.2rem); line-height: 1.18; }
+.tpl-communion-missal .inv-hero__name::first-letter { padding: 0.02em 0.14em 0.06em; margin-right: 0.07em; border: 0.05em solid #D9AE52; background: var(--tpl-blue); color: #F6DC8C; }
+.tpl-communion-missal .inv-hero__detail { font-size: 1.2rem; line-height: 1.3; color: var(--inv-muted); text-wrap: balance; }
+.tpl-communion-missal .inv-hero__flourish { display: block; width: 100%; max-width: 15.4rem; height: 0.42rem; margin: 0.95rem 0 0.85rem; background: var(--tpl-filler); box-shadow: 0 0 0 1px #6B4513; }
+.tpl-communion-missal .inv-hero__date { font-size: 1.35rem; line-height: 1.25; }
+.tpl-communion-missal .inv-hero__place { font-style: italic; color: var(--inv-muted); }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-communion-missal .inv-heading { font-size: clamp(2.2rem, 9.6vw, 3rem); line-height: 1.08; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-communion-missal .inv-rule { width: 8.4rem; height: 0.42rem; margin: 0.9rem auto 1.5rem; opacity: 1; background: var(--tpl-filler); box-shadow: 0 0 0 1px #6B4513; }
+/* The message keeps the vine: the same page, further down. */
+.tpl-communion-missal .inv-message { padding-left: calc(var(--tpl-band) + 0.9rem); padding-right: 1.35rem; background: url('margen.svg') 0 0 / var(--tpl-band) auto repeat-y, #F7EBD0; }
+.tpl-communion-missal .inv-message .inv-section__inner { text-align: left; }
+.tpl-communion-missal .inv-message .inv-rule { margin-left: 0; }
+.tpl-communion-missal .inv-message__body { font-size: 1.32rem; hyphens: manual; }
+.tpl-communion-missal .inv-message__body:first-of-type::first-letter { float: left; margin: 0.06em 0.12em 0 0; padding: 0.02em 0.14em 0.08em; border: 0.05em solid #D9AE52; background: var(--inv-accent-ink); color: #FBEFD0; font-size: 3.1em; line-height: 0.86; }
+.tpl-communion-missal .inv-message__hosts { margin-top: 1.6rem; font-style: italic; color: var(--inv-muted); }
+.tpl-communion-missal .inv-countdown-section { background: linear-gradient(45deg, transparent 49%, rgba(227, 188, 98, 0.35) 49% 51%, transparent 51%) 50% 0 / 2rem 2rem, linear-gradient(-45deg, transparent 49%, rgba(227, 188, 98, 0.35) 49% 51%, transparent 51%) 50% 0 / 2rem 2rem, var(--tpl-blue); }
+.tpl-communion-missal .inv-countdown-section .inv-section__inner { padding: 1.5rem 0.8rem 1.4rem; background: var(--inv-bg); border: 0.28rem solid #D9AE52; outline: 1px solid #6B4513; }
+.tpl-communion-missal .inv-countdown__unit + .inv-countdown__unit { border-left: 1px solid var(--inv-line); }
+.tpl-communion-missal .inv-countdown__value { font-size: clamp(2.3rem, 11vw, 3.3rem); line-height: 1.05; color: var(--tpl-blue); }
+.tpl-communion-missal .inv-countdown__label { font-size: clamp(0.95rem, 4vw, 1.1rem); font-weight: 400; font-style: italic; }
+.tpl-communion-missal .inv-countdown__done { font-size: 1.9rem; line-height: 1.15; color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-place__when { font-style: italic; color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-place__venue { font-size: clamp(1.65rem, 7.2vw, 2.1rem); line-height: 1.15; text-wrap: balance; }
+.tpl-communion-missal .inv-place__note { font-style: italic; }
+.tpl-communion-missal .inv-section--reception { background: var(--inv-surface); }
+.tpl-communion-missal .inv-dress { --inv-accent-ink: #FBEFD0; background: var(--tpl-wine); color: #FBEFD0; }
+.tpl-communion-missal .inv-dress__title { font-size: 1.7rem; line-height: 1.2; color: #F6DC8C; }
+.tpl-communion-missal .inv-dress__guideline::before { width: 0.62rem; height: 0.62rem; top: 0.45em; left: 0.15rem; background: #E3BC62; transform: rotate(45deg); }
+.tpl-communion-missal .inv-interlude { border-block: 0.3rem solid #D9AE52; box-shadow: 0 -0.22rem 0 var(--tpl-blue), 0 0.22rem 0 var(--tpl-blue); margin-block: 0.22rem; z-index: 1; }
+.tpl-communion-missal .inv-gallery { gap: 1.25rem 1.1rem; }
+.tpl-communion-missal .inv-gallery__item { border: 0.28rem solid #D9AE52; outline: 0.2rem solid var(--tpl-blue); box-shadow: 0 0 0 0.3rem #D9AE52; }
+.tpl-communion-missal .inv-gallery__item:nth-child(4n + 2), .tpl-communion-missal .inv-gallery__item:nth-child(4n + 3) { outline-color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-gifts-section { background: var(--inv-surface); }
+.tpl-communion-missal .inv-gifts__note, .tpl-communion-missal .inv-passes__note { font-style: italic; }
+.tpl-communion-missal .inv-gifts__note { margin-top: 0.6rem; }
+.tpl-communion-missal .inv-actions-section { padding-top: 0; }
+.tpl-communion-missal .inv-passes .inv-section__inner { padding: 1.9rem 1.2rem; background: #FFFBF0; border: 0.28rem solid #D9AE52; outline: 0.2rem solid var(--tpl-blue); box-shadow: 0 0 0 0.3rem #D9AE52; }
+.tpl-communion-missal .inv-passes__code-value { border: 1px solid var(--inv-accent-ink); }
+.tpl-communion-missal .inv-btn { border-radius: 2px; font-size: 1.2rem; font-weight: 400; letter-spacing: 0; }
+.tpl-communion-missal .inv-closing { padding-bottom: 2.5rem; background: linear-gradient(var(--inv-bg), #F2E2BC); }
+.tpl-communion-missal .inv-closing__signature { margin-top: 1.3rem; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1.05; font-style: italic; color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-closing__flourish { display: block; max-width: 22rem; margin: 1.8rem auto 0; aspect-ratio: 360 / 124; background: url('guirnalda.svg') center / contain no-repeat; }
+
+/* ── The missal ─────────────────────────────────────────────────────────── */
+.tpl-communion-missal .inv-envelope { background: radial-gradient(circle at 50% 45%, rgba(88, 108, 74, 0.75), rgba(20, 28, 18, 0.9) 78%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px), #3B4A34; }
+.tpl-communion-missal .inv-envelope p { color: #FBF4E3; }
+.tpl-communion-missal .inv-envelope__hint { font-style: italic; font-size: 1.3rem; }
+.tpl-communion-missal .inv-envelope__button { width: min(76%, 19rem, 46svh); aspect-ratio: 3 / 4; perspective: 1500px; filter: drop-shadow(0 1.4rem 1.5rem rgba(8, 14, 6, 0.55)); }
+/* Back cover and the gilded edges of the pages. */
+.tpl-communion-missal .inv-envelope__back { inset: 0 -3.4% -2.6% 0; border-radius: 3px 8px 8px 3px; background: linear-gradient(#EADFCF, #CDBDA6); box-shadow: inset 0 0 0 1px #A08A66; }
+.tpl-communion-missal .inv-envelope__back::after { content: ""; position: absolute; inset: 0.6% 1.4% 1.3% 0; border-radius: 2px 5px 5px 2px; background: repeating-linear-gradient(0deg, #C9973A 0 1px, #F3D98F 1px 3px); }
+.tpl-communion-missal .inv-envelope__button > .inv-envelope__letter { z-index: 1; inset: 0.6% 0.6% 0.8% 0; background: url('guirnalda.svg') 72% 92% / 66% auto no-repeat, url('margen.svg') 0 0 / 24% auto repeat-y, linear-gradient(90deg, rgba(74, 36, 18, 0.35), transparent 9%), #FBF4E3; }
+.tpl-communion-missal .inv-envelope__letter::before { content: ""; position: absolute; left: 34%; right: 10%; top: 9%; height: 52%; background: url('pagina.svg') center / cover; box-shadow: 0 0 0 4px #D9AE52, 0 0 0 5px #6B4513; }
+/* The silk ribbon that marks the page. */
+.tpl-communion-missal .inv-envelope__button > .inv-envelope__pocket { z-index: 0; left: 62%; bottom: -11%; width: 5.5%; height: 14%; background: linear-gradient(90deg, #7A1A22, #B1303A 45%, #7A1A22); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+.tpl-communion-missal .inv-envelope__button > .inv-envelope__flap, .tpl-communion-missal .inv-envelope__button > .inv-envelope__seal { z-index: 3; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
+.tpl-communion-missal .inv-envelope__flap::before, .tpl-communion-missal .inv-envelope__flap::after { content: ""; position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tpl-communion-missal .inv-envelope__flap::before { background: url('pasta.svg') center / 100% 100%; }
+.tpl-communion-missal .inv-envelope__flap::after { transform: rotateY(180deg); background: linear-gradient(45deg, transparent 49%, rgba(227, 188, 98, 0.4) 49% 51%, transparent 51%) 50% 50% / 1.5rem 1.5rem, linear-gradient(-45deg, transparent 49%, rgba(227, 188, 98, 0.4) 49% 51%, transparent 51%) 50% 50% / 1.5rem 1.5rem, #622036; }
+.tpl-communion-missal .inv-envelope__button > .inv-envelope__seal { z-index: 4; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tpl-communion-missal .inv-envelope__initial { display: grid; place-items: center; width: 33%; aspect-ratio: 1; margin-top: 6%; background: url('medalla.svg') center / contain no-repeat; font-family: var(--inv-font-display); font-size: clamp(2.2rem, min(12vw, 7svh), 3.1rem); line-height: 1; color: var(--inv-accent-ink); }
+.tpl-communion-missal .inv-envelope__button:active .inv-envelope__flap, .tpl-communion-missal .inv-envelope__button:active .inv-envelope__seal { transform: rotateY(-5deg); transition: transform 0.15s ease; }
+
+.tpl-communion-missal .is-opening .inv-envelope__button { animation: communion-missal-book 1.35s 0.05s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+.tpl-communion-missal .is-opening .inv-envelope__flap, .tpl-communion-missal .is-opening .inv-envelope__seal { animation: communion-missal-cover 1.35s 0.05s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+.tpl-communion-missal .inv-envelope.is-opening { animation: communion-missal-leave 0.8s 2.05s ease forwards; }
+@keyframes communion-missal-cover { to { transform: rotateY(-168deg); } }
+@keyframes communion-missal-book { to { transform: translateX(14%); } }
+@keyframes communion-missal-leave { to { opacity: 0; transform: scale(1.35); } }
+
+/* The vine grows down the margin; the miniature and the words follow. */
+.tpl-communion-missal.inv-motion .inv-hero::before { clip-path: inset(0 0 100% 0); }
+.tpl-communion-missal.inv-started .inv-hero::before { clip-path: inset(0); transition: clip-path 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.tpl-communion-missal.inv-motion .inv-hero__media, .tpl-communion-missal.inv-motion .inv-hero__content > * { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tpl-communion-missal.inv-started .inv-hero__media, .tpl-communion-missal.inv-started .inv-hero__content > * { opacity: 1; transform: none; transition-delay: 0.35s; }
+.tpl-communion-missal.inv-started .inv-hero__content > * { transition-delay: 0.6s; }
+
+@media (min-width: 40em) {
+    .tpl-communion-missal .inv-hero { grid-template-columns: auto 1fr; align-items: center; gap: 2.5rem; padding-right: 2.5rem; }
+    .tpl-communion-missal .inv-hero__media { width: 19rem; }
+    .tpl-communion-missal .inv-hero__names { font-size: 4.2rem; }
+    .tpl-communion-missal .inv-gallery { gap: 1.8rem; }
+}

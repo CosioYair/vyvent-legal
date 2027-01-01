@@ -1,0 +1,95 @@
+/* TEMPLATE — baptism_linen, version 1 · "Lino".
+ *
+ * Flax cloth, a hem of drawn thread and one cross pressed into the weave. Very
+ * little else: the space is the design.
+ *
+ * CONTRAST on #F1ECE2 / #E6DFD1: ink 10.9, muted 6.2, accent-ink 7 / 6.2; the
+ * weave varies less than 6% under the text. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, under `.inv-motion`.  */
+@font-face { font-family: 'Tenor Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/TenorSans-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Tenor Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/TenorSans-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/LibreCaslonText-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/LibreCaslonText-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/LibreCaslonText-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('../../assets/fonts/LibreCaslonText-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-baptism-linen {
+    --inv-bg: #F1ECE2;
+    --inv-surface: #E6DFD1;
+    --inv-ink: #3A3228;
+    --inv-muted: #5F5447;
+    --inv-accent: #B8AB97;
+    --inv-accent-ink: #5C482F;
+    --inv-line: rgba(92, 72, 47, 0.28);
+    --tpl-cloth: linear-gradient(rgba(241, 236, 226, 0.62), rgba(241, 236, 226, 0.62)), url('cloth.svg') 50% 0 / 180px;
+    --inv-font-display: 'Tenor Sans', 'Optima', 'Segoe UI', sans-serif;
+    --inv-font-body: 'Libre Caslon Text', 'Palatino Linotype', Georgia, serif;
+}
+.tpl-baptism-linen.inv-kit .inv-hero__names { hyphens: auto; }
+.tpl-baptism-linen .inv-section__inner p, .tpl-baptism-linen .inv-hero__date, .tpl-baptism-linen .inv-hero__place { text-wrap: balance; }
+@media (max-width: 350px) { .tpl-baptism-linen.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-linen.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
+.tpl-baptism-linen .inv-hero__media { container-type: size; }
+.tpl-baptism-linen .inv-hero__art { position: absolute; left: 50%; top: var(--st, 50%); width: var(--sw); height: var(--sh); transform: translate(-50%, -50%); object-fit: cover; object-position: 50% 50%; }
+/* A framed photograph keeps its 9:16, covers the opening and is cut to it. */
+.tpl-baptism-linen .inv-hero__art.inv-framed { width: auto; height: max(var(--sh), calc(var(--sw) * 1.7778)); aspect-ratio: 9 / 16; clip-path: inset(calc((100% - var(--sh)) / 2) calc((100% - var(--sw)) / 2) round var(--round, 0)); }
+.tpl-baptism-linen .inv-invitation, .tpl-baptism-linen.inv-invitation { font-size: 1.13rem; line-height: 1.72; }
+.tpl-baptism-linen.inv-kit body { background: var(--tpl-cloth); }
+
+/* ── Hero: the photograph, and the cloth laid over its foot ─────────────── */
+.tpl-baptism-linen .inv-hero { display: grid; grid-template-columns: 100%; grid-template-rows: minmax(38svh, 1fr) auto; background: var(--inv-surface); }
+.tpl-baptism-linen .inv-hero__media { --sw: 100cqw; --sh: 100cqh; position: relative; margin-bottom: -2.4rem; }
+.tpl-baptism-linen .inv-hero__content { position: relative; z-index: 1; display: grid; grid-template-columns: 100%; justify-items: center; padding: 3.6rem 1.5rem 3rem; background: linear-gradient(rgba(241, 236, 226, 0.45), rgba(241, 236, 226, 0.45)), url('cloth.svg') 50% 0 / 180px; box-shadow: 0 -10px 26px rgba(58, 42, 24, 0.34); text-align: center; }
+.tpl-baptism-linen .inv-hero__content::before { content: ""; position: absolute; left: 0; right: 0; top: 0.8rem; height: 1.35rem; background: url('hem.svg') 50% 0 / auto 100% repeat-x; }
+/* The cross belongs to the cloth: same colour, only light and shade. */
+.tpl-baptism-linen .inv-hero__flourish { order: -1; display: block; width: clamp(6.6rem, 17svh, 9.4rem); aspect-ratio: 300 / 400; margin-bottom: 1rem; background: url('cross.svg') center / contain no-repeat; }
+.tpl-baptism-linen .inv-hero__eyebrow { font-size: 1.12rem; line-height: 1.4; color: var(--inv-muted); }
+.tpl-baptism-linen .inv-hero__names { width: 66%; max-width: 19rem; margin: 0.5rem 0 0.7rem; font-size: clamp(2.1rem, 11.4vw, 3.9rem); line-height: 1.12; letter-spacing: 0.13em; text-indent: 0.13em; text-transform: uppercase; color: var(--inv-ink); }
+/* A long name stops shrinking at 39px: from there it takes this size and more room. */
+.tpl-baptism-linen .inv-hero__names:has(> [style*=": 39px"]) { width: 100%; max-width: none; }
+.tpl-baptism-linen .inv-hero__names:has(> [style*=": 39px"]) .inv-hero__name { font-size: clamp(1.45rem, 7.7vw, 2.4rem) !important; }
+.tpl-baptism-linen .inv-hero .inv-hero__date { font-size: clamp(1rem, 5vw, 1.14rem); font-weight: 700; }
+.tpl-baptism-linen .inv-hero__place, .tpl-baptism-linen .inv-hero__detail { color: var(--inv-muted); }
+
+/* ── Sections: generous margins, one thread between them ────────────────── */
+.tpl-baptism-linen .inv-section { padding-block: calc(var(--inv-section-y) + 1.4rem); }
+.tpl-baptism-linen .inv-heading { font-size: clamp(1.7rem, 7.6vw, 2.4rem); line-height: 1.25; letter-spacing: 0.03em; text-transform: none; text-wrap: balance; }
+.tpl-baptism-linen .inv-rule { width: 6.8rem; height: 1.25rem; margin: 1.1rem auto 1.8rem; opacity: 1; background: url('hem.svg') 50% 0 / auto 100% repeat-x; }
+.tpl-baptism-linen .inv-message__body { font-size: 1.2rem; text-wrap: pretty; }
+.tpl-baptism-linen .inv-message__hosts { margin-top: 1.9rem; color: var(--inv-muted); }
+.tpl-baptism-linen .inv-countdown-section, .tpl-baptism-linen .inv-gifts-section { background: rgba(255, 253, 247, 0.55); }
+.tpl-baptism-linen .inv-countdown { max-width: 27rem; margin-inline: auto; }
+.tpl-baptism-linen .inv-countdown__unit + .inv-countdown__unit { box-shadow: -1px 0 0 var(--inv-accent); }
+.tpl-baptism-linen .inv-countdown__value { font-size: clamp(2rem, 10vw, 3.1rem); line-height: 1.15; }
+.tpl-baptism-linen .inv-countdown__label { margin-top: 0.3rem; font-size: clamp(0.74rem, 3.1vw, 0.9rem); font-weight: 400; color: var(--inv-muted); }
+.tpl-baptism-linen .inv-countdown__done { font-family: var(--inv-font-display); font-size: 1.8rem; }
+.tpl-baptism-linen .inv-place__when { font-weight: 700; }
+.tpl-baptism-linen .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.4rem, 6vw, 1.8rem); line-height: 1.3; text-wrap: balance; }
+.tpl-baptism-linen .inv-dress { position: relative; background: #5C4B37; color: #F6F0E4; }
+.tpl-baptism-linen .inv-dress::before, .tpl-baptism-linen .inv-dress::after { content: ""; position: absolute; left: 0; right: 0; top: 0.7rem; height: 1.35rem; background: url('hem.svg') 50% 0 / auto 100% repeat-x; opacity: 0.55; }
+.tpl-baptism-linen .inv-dress::after { top: auto; bottom: 0.7rem; }
+.tpl-baptism-linen .inv-dress .inv-heading { color: #F6F0E4; }
+.tpl-baptism-linen .inv-dress .inv-rule { display: none; }
+.tpl-baptism-linen .inv-dress .inv-heading { margin-bottom: 1.4rem; }
+.tpl-baptism-linen .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.4rem; line-height: 1.3; }
+.tpl-baptism-linen .inv-dress__guideline::before { top: 0.85em; width: 0.9rem; height: 1px; background: #D9CCB6; }
+.tpl-baptism-linen .inv-gallery { gap: 1.1rem; }
+.tpl-baptism-linen .inv-gallery__item { border: 0.55rem solid #FBF8F1; box-shadow: 0 8px 18px rgba(58, 42, 24, 0.22); }
+.tpl-baptism-linen .inv-interlude { width: calc(100% - 3rem); margin-inline: auto; border: 0.55rem solid #FBF8F1; box-shadow: 0 8px 18px rgba(58, 42, 24, 0.22); }
+/* A woven label, tacked at its edges. */
+.tpl-baptism-linen .inv-passes .inv-section__inner { padding: 2.6rem 1.4rem 2rem; background: #FBF8F1; outline: 1.5px dashed var(--inv-accent-ink); outline-offset: -10px; box-shadow: 0 10px 24px rgba(58, 42, 24, 0.18); }
+.tpl-baptism-linen .inv-passes__code-value { background: var(--inv-bg); }
+.tpl-baptism-linen .inv-btn { min-height: 52px; border-radius: 0; font-size: 1.04rem; font-weight: 700; letter-spacing: 0; }
+.tpl-baptism-linen .inv-closing { position: relative; padding-top: 14.5rem; }
+.tpl-baptism-linen .inv-closing__flourish { position: absolute; top: 3rem; left: 50%; width: 7.8rem; height: 10.4rem; margin-left: -3.9rem; background: url('cross.svg') center / contain no-repeat; }
+.tpl-baptism-linen .inv-closing__signature { margin-top: 1.6rem; font-family: var(--inv-font-display); font-size: clamp(1.5rem, 7vw, 2.2rem); line-height: 1.25; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── Motion: the cloth is laid, then the cross takes the light ──────────── */
+.tpl-baptism-linen.inv-motion .inv-hero__content { transform: translateY(102%); }
+.tpl-baptism-linen.inv-started .inv-hero__content { transform: none; transition: transform 1.5s 0.15s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.tpl-baptism-linen .inv-hero__content::after { content: ""; position: absolute; inset: 0; background: linear-gradient(104deg, transparent 38%, rgba(255, 253, 244, 0.85) 48%, rgba(94, 74, 46, 0.2) 56%, transparent 66%) 150% 0 / 300% 100% no-repeat; pointer-events: none; }
+.tpl-baptism-linen.inv-started .inv-hero__content::after { animation: baptism-linen-light 2.1s 1.1s ease-in-out forwards; }
+@keyframes baptism-linen-light { to { background-position: -50% 0; } }
+.tpl-baptism-linen.inv-motion .inv-hero__flourish { opacity: 0; }
+.tpl-baptism-linen.inv-started .inv-hero__flourish { opacity: 1; transition: opacity 1.5s 1.5s ease; }
+.tpl-baptism-linen.inv-motion .inv-hero__art { filter: brightness(1.25) saturate(0.7); }
+.tpl-baptism-linen.inv-started .inv-hero__art { filter: none; transition: filter 1.8s ease; }

@@ -1,0 +1,105 @@
+/* TEMPLATE — baptism_embroidery, version 1 · "Bordado".
+ *
+ * Two hoops on yellow cloth: the small one holds the picture, the large one the
+ * name, worked in red satin stitch inside a garden of thread.
+ *
+ * CONTRAST on #FBF7EE / #F8E9BE: ink 13, muted 6.4, accent-ink 6.9 / 6.1; ink on
+ * the yellow cloth 10; cream on the red cloth 6.6. TEXT OVER PHOTOGRAPHS: none.
+ * MOTION: once each, under `.inv-motion`.  */
+@font-face { font-family: 'Courgette'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Courgette-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Courgette'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/Courgette-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cabin'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../assets/fonts/Cabin-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root.tpl-baptism-embroidery {
+    --inv-bg: #FBF7EE;
+    --inv-surface: #F8E9BE;
+    --inv-ink: #3B2A1E;
+    --inv-muted: #66503F;
+    --inv-accent: #EFB02E;
+    --inv-accent-ink: #A62828;
+    --inv-line: rgba(59, 42, 30, 0.22);
+    --tpl-satin: repeating-linear-gradient(98deg, #C5302D 0 1.4px, #A62828 1.4px 2.3px, #D8463E 2.3px 3.6px, #B32B2A 3.6px 4.5px);
+    --inv-font-display: 'Courgette', 'Segoe Script', cursive;
+    --inv-font-body: 'Cabin', 'Segoe UI', Roboto, sans-serif;
+}
+.tpl-baptism-embroidery.inv-kit .inv-hero__names { hyphens: auto; }
+.tpl-baptism-embroidery .inv-section__inner p, .tpl-baptism-embroidery .inv-hero__date, .tpl-baptism-embroidery .inv-hero__place { text-wrap: balance; }
+@media (max-width: 350px) { .tpl-baptism-embroidery.inv-kit .inv-countdown { gap: 0.35rem; } .tpl-baptism-embroidery.inv-kit .inv-countdown__label { font-size: 0.68rem; letter-spacing: -0.02em; } }
+.tpl-baptism-embroidery .inv-hero__media { container-type: size; }
+.tpl-baptism-embroidery .inv-hero__art { position: absolute; left: 50%; top: var(--st, 50%); width: var(--sw); height: var(--sh); transform: translate(-50%, -50%); object-fit: cover; object-position: 50% 50%; }
+/* A framed photograph keeps its 9:16, covers the opening and is cut to it. */
+.tpl-baptism-embroidery .inv-hero__art.inv-framed { width: auto; height: max(var(--sh), calc(var(--sw) * 1.7778)); aspect-ratio: 9 / 16; clip-path: inset(calc((100% - var(--sh)) / 2) calc((100% - var(--sw)) / 2) round var(--round, 0)); }
+@property --baptism-embroidery-sewn { syntax: '<angle>'; inherits: false; initial-value: 180deg; }
+.tpl-baptism-embroidery .inv-invitation, .tpl-baptism-embroidery.inv-invitation { font-size: 1.16rem; line-height: 1.55; }
+
+/* ── Hero: two hoops ────────────────────────────────────────────────────── */
+.tpl-baptism-embroidery .inv-hero { display: grid; grid-template-columns: 100%; align-content: safe center; justify-items: center; padding: 0.9rem 0.5rem 2rem; background: #F6DC93 url('yellow.svg') 50% 0 / 72px; }
+.tpl-baptism-embroidery .inv-hero__media { --sw: 88cqw; --sh: 88cqw; --st: 51%; --round: 999px; position: relative; z-index: 2; width: min(52%, 14rem, 26svh); aspect-ratio: 1000 / 1020; }
+.tpl-baptism-embroidery .inv-hero__art { border-radius: 50%; }
+.tpl-baptism-embroidery .inv-hero__art.inv-framed { border-radius: 0; }
+.tpl-baptism-embroidery .inv-hero__media::after { content: ""; position: absolute; inset: 0; background: url('hoop.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-embroidery .inv-hero__content { position: relative; z-index: 1; display: grid; grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) auto minmax(0, 0.95fr); justify-items: center; width: min(100%, 29rem, 55svh); min-width: 18.5rem; margin-top: max(-2.1rem, -4svh); text-align: center; }
+/* The cloth with its garden, then the wooden ring over it. */
+.tpl-baptism-embroidery .inv-hero__content::before { content: ""; z-index: -2; grid-area: 1 / 1 / 4 / 2; width: 100%; aspect-ratio: 1000 / 1020; background: url('stretched.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-embroidery .inv-hero__content::after { content: ""; z-index: -1; grid-area: 1 / 1 / 4 / 2; align-self: center; width: 85%; aspect-ratio: 1; margin-top: 2%; background: url('garden.svg') center / contain no-repeat; }
+.tpl-baptism-embroidery .inv-hero__eyebrow { grid-area: 1 / 1; align-self: end; max-width: 11rem; font-size: 1.12rem; line-height: 1.25; }
+.tpl-baptism-embroidery .inv-hero__names { grid-area: 2 / 1; width: 53%; font-size: 4rem; line-height: 1.02; color: var(--inv-accent-ink); }
+/* A long name stops shrinking at 39px: from there it takes this size and more room. */
+.tpl-baptism-embroidery .inv-hero__names:has(> [style*=": 39px"]) { width: 51%; }
+.tpl-baptism-embroidery .inv-hero__names:has(> [style*=": 39px"]) .inv-hero__name { font-size: clamp(1.35rem, 6.9vw, 1.75rem) !important; }
+@media (min-width: 700px) { .tpl-baptism-embroidery .inv-hero__names .inv-hero__name[style*=": 4"] { font-size: 2.1rem !important; } }
+.tpl-baptism-embroidery .inv-hero__name { padding: 0.06em 0.05em 0.14em; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) { .tpl-baptism-embroidery .inv-hero__name { background: var(--tpl-satin); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1.2px 0.6px rgba(74, 30, 14, 0.6)); } }
+.tpl-baptism-embroidery .inv-hero__flourish { grid-area: 3 / 1; align-self: start; width: 34%; aspect-ratio: 200 / 60; background: url('needle.svg') center / contain no-repeat; }
+.tpl-baptism-embroidery .inv-hero__detail { grid-area: 3 / 1; align-self: start; max-width: 11rem; margin-top: 2.4rem; font-size: 1.12rem; line-height: 1.2; }
+.tpl-baptism-embroidery .inv-hero .inv-hero__date { margin-top: 0.6rem; font-size: 1.24rem; font-weight: 700; }
+.tpl-baptism-embroidery .inv-hero__place { font-size: 1.12rem; }
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.tpl-baptism-embroidery .inv-heading { font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--inv-accent-ink); text-wrap: balance; }
+.tpl-baptism-embroidery .inv-rule { width: 12.5rem; height: 3.2rem; margin: 0.6rem auto 1.2rem; opacity: 1; background: url('sprig.svg') center / contain no-repeat; }
+.tpl-baptism-embroidery .inv-message__body { font-size: 1.26rem; text-wrap: pretty; }
+.tpl-baptism-embroidery .inv-message__hosts { margin-top: 1.6rem; color: var(--inv-muted); }
+.tpl-baptism-embroidery .inv-message, .tpl-baptism-embroidery .inv-countdown-section, .tpl-baptism-embroidery .inv-dress, .tpl-baptism-embroidery .inv-closing { position: relative; padding-top: calc(var(--inv-section-y) + 4rem); }
+.tpl-baptism-embroidery .inv-message::before, .tpl-baptism-embroidery .inv-countdown-section::before, .tpl-baptism-embroidery .inv-dress::before, .tpl-baptism-embroidery .inv-closing::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4.2rem; background: url('border.svg') 50% 50% / auto 3.6rem repeat-x, #FBF7EE url('manta.svg') 50% 0 / 72px; box-shadow: 0 3px 8px rgba(74, 48, 14, 0.22); }
+.tpl-baptism-embroidery .inv-countdown-section { background: #F6DC93 url('yellow.svg') 50% 0 / 72px; }
+/* Patches held with running stitch. */
+.tpl-baptism-embroidery .inv-countdown { gap: 0.6rem; max-width: 27rem; margin-inline: auto; }
+.tpl-baptism-embroidery .inv-countdown__unit { padding: 0.95rem 0.1rem 0.85rem; background: #FBF7EE url('manta.svg') 0 0 / 64px; border-radius: 0.6rem; outline: 2px dashed #B92B2B; outline-offset: -6px; box-shadow: 0 4px 8px rgba(74, 48, 14, 0.3); }
+.tpl-baptism-embroidery .inv-countdown__unit:nth-child(2) { outline-color: #2B6296; }
+.tpl-baptism-embroidery .inv-countdown__unit:nth-child(3) { outline-color: #38733F; }
+.tpl-baptism-embroidery .inv-countdown__unit:nth-child(4) { outline-color: #C2571B; }
+.tpl-baptism-embroidery .inv-countdown__value { font-size: clamp(1.5rem, 7.6vw, 2.4rem); line-height: 1.1; color: var(--inv-accent-ink); }
+.tpl-baptism-embroidery .inv-countdown__label { font-size: clamp(0.72rem, 3.1vw, 0.88rem); }
+.tpl-baptism-embroidery .inv-countdown__done { font-family: var(--inv-font-display); font-size: 2.2rem; }
+.tpl-baptism-embroidery .inv-place__when { font-weight: 700; color: #2A5C33; }
+.tpl-baptism-embroidery .inv-place__venue { font-family: var(--inv-font-display); font-size: clamp(1.5rem, 6.6vw, 1.95rem); line-height: 1.2; text-wrap: balance; }
+.tpl-baptism-embroidery .inv-dress { --inv-accent-ink: #FFF3D2; background: #A62828; color: #FFF8E9; }
+.tpl-baptism-embroidery .inv-dress__title { font-family: var(--inv-font-display); font-size: 1.55rem; line-height: 1.2; color: #FFDF8E; }
+.tpl-baptism-embroidery .inv-dress .inv-rule { display: none; }
+.tpl-baptism-embroidery .inv-dress .inv-heading { margin-bottom: 1.1rem; }
+.tpl-baptism-embroidery .inv-dress__guideline::before { height: 0.75rem; width: 0.75rem; background: linear-gradient(45deg, transparent 42%, #FFDF8E 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #FFDF8E 42% 58%, transparent 58%); scale: 1.25; }
+.tpl-baptism-embroidery .inv-interlude { width: calc(100% - 2.2rem); margin: 1.2rem auto; border: 0.55rem solid #FFFFFF; border-radius: 0.5rem; box-shadow: 0 5px 14px rgba(74, 48, 14, 0.3); }
+.tpl-baptism-embroidery .inv-interlude::after, .tpl-baptism-embroidery .inv-gallery__item::after { content: ""; position: absolute; inset: 5px; border: 2px dashed #FFF6DC; border-radius: 0.2rem; }
+.tpl-baptism-embroidery .inv-gallery { gap: 1rem; }
+.tpl-baptism-embroidery .inv-gallery__item { border: 0.5rem solid #FFFFFF; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(74, 48, 14, 0.28); }
+.tpl-baptism-embroidery .inv-passes { background: #F6DC93 url('yellow.svg') 50% 0 / 72px; }
+.tpl-baptism-embroidery .inv-passes .inv-section__inner { position: relative; padding: 8.4rem 1.3rem 2rem; background: url('corner.svg') 0.5rem 0.5rem / 8.6rem no-repeat, #FBF7EE url('manta.svg') 0 0 / 72px; border-radius: 0.8rem; outline: 2px dashed #B92B2B; outline-offset: -9px; box-shadow: 0 8px 20px rgba(74, 48, 14, 0.3); }
+.tpl-baptism-embroidery .inv-passes .inv-section__inner::before { content: ""; position: absolute; right: 0.5rem; top: 0.5rem; width: 8.6rem; height: 8.6rem; background: url('corner.svg') center / contain no-repeat; transform: scaleX(-1); }
+.tpl-baptism-embroidery .inv-passes__code-value { background: #FFFFFF; border: 2px dashed #B92B2B; border-radius: 0.5rem; }
+.tpl-baptism-embroidery .inv-btn { min-height: 52px; border-width: 2px; border-radius: 0.7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.tpl-baptism-embroidery .inv-closing { padding-bottom: 22rem; }
+.tpl-baptism-embroidery .inv-closing__flourish { position: absolute; left: 50%; bottom: 2rem; width: 18rem; height: 18.36rem; margin-left: -9rem; background: url('corner.svg') 52% 54% / 58% no-repeat, url('stretched.svg') center / 100% 100% no-repeat; }
+.tpl-baptism-embroidery .inv-closing__signature { margin-top: 1.2rem; font-family: var(--inv-font-display); font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1.12; color: var(--inv-accent-ink); }
+
+/* ── Motion: the garden is sewn both ways; the needle draws the name ────── */
+.tpl-baptism-embroidery.inv-motion .inv-hero__content::after { --baptism-embroidery-sewn: 0deg; -webkit-mask: conic-gradient(from 180deg, #000 var(--baptism-embroidery-sewn), transparent 0 calc(360deg - var(--baptism-embroidery-sewn)), #000 0); mask: conic-gradient(from 180deg, #000 var(--baptism-embroidery-sewn), transparent 0 calc(360deg - var(--baptism-embroidery-sewn)), #000 0); }
+.tpl-baptism-embroidery.inv-started .inv-hero__content::after { animation: baptism-embroidery-garden 1.9s 0.2s steps(26, end) forwards; }
+@keyframes baptism-embroidery-garden { to { --baptism-embroidery-sewn: 180deg; } }
+.tpl-baptism-embroidery.inv-motion .inv-hero__names { clip-path: inset(-10% 100% -20% 0); }
+.tpl-baptism-embroidery.inv-started .inv-hero__names { clip-path: inset(-10% -4% -20% 0); transition: clip-path 1.5s 0.8s linear; }
+.tpl-baptism-embroidery.inv-motion .inv-hero__flourish { transform: translateX(-110%); }
+.tpl-baptism-embroidery.inv-started .inv-hero__flourish { transform: none; transition: transform 1.5s 0.8s linear; }
+.tpl-baptism-embroidery.inv-motion .inv-hero__content > p { opacity: 0; transition: opacity 0.9s 1.4s ease; }
+.tpl-baptism-embroidery.inv-started .inv-hero__content > p { opacity: 1; }

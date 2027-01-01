@@ -1,0 +1,18 @@
+Demonstration photographs. Source: Unsplash (https://unsplash.com/license), free for
+commercial use without permission or attribution. Shown only by the ?demo= route; a real
+invitation can never reference this directory.
+
+hand-linen-hero: https://images.unsplash.com/photo-1758570183728-cac33ef2e943
+feet-towel-hero: https://images.unsplash.com/photo-1580301762395-21ce84d00bc6
+hand-held-hero: https://images.unsplash.com/photo-1578645096265-51bee68d32c1
+hand-held: https://images.unsplash.com/photo-1578645096265-51bee68d32c1
+feet-white: https://images.unsplash.com/photo-1630786781183-92141fd7d753
+olive-vase: https://images.unsplash.com/photo-1772146518546-315e5f80f706
+hydrangea: https://images.unsplash.com/photo-1620740167802-2519857467b4
+shoes: https://images.unsplash.com/photo-1602685365252-c13f549f1f5f
+candles: https://images.unsplash.com/photo-1732655398369-24cff6302efb
+font-stone: https://images.unsplash.com/photo-1767935320597-6b2752b1f787
+dove-wide: https://images.unsplash.com/photo-1768195355020-751b8f3e6799
+olive-wide: https://images.unsplash.com/photo-1669967282206-8883f5becbf2
+candles-wide: https://images.unsplash.com/photo-1476900164809-ff19b8ae5968
+chapel-wide: https://images.unsplash.com/photo-1739582766979-63daf50e43cd

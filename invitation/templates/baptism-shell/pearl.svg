@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><radialGradient id="pe" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".28" stop-color="#FFF6EE"/><stop offset=".55" stop-color="#F0DDDC"/><stop offset=".78" stop-color="#C9D5D8"/><stop offset=".92" stop-color="#E7CFC6"/><stop offset="1" stop-color="#B9A3A3"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#pe)"/><ellipse cx="67.4" cy="61.6" rx="23" ry="14.4" transform="rotate(-38 67.4 61.6)" fill="#fff" opacity=".95"/>
+</svg>
