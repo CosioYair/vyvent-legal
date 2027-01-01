@@ -4,8 +4,8 @@
  * one <p> per paragraph so the organizer's line breaks survive without a single
  * character of markup being generated from their text.
  */
-import { el, paragraphs } from '../dom.js?v=20270101h';
-import { section } from './shell.js?v=20270101h';
+import { el, paragraphs } from '../dom.js?v=20270101i';
+import { section } from './shell.js?v=20270101i';
 
 export default function renderMessage(data, ctx) {
     if (!data) return null;

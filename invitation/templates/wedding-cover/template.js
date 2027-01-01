@@ -10,7 +10,7 @@
  * js/motion.js. A visual change that would alter a published invitation ships
  * as version 2 with its own directory.
  */
-import { WEDDING_PLACEMENTS, WEDDING_SECTIONS, WEDDING_LABELS } from '../placements.js?v=20270101h';
+import { WEDDING_PLACEMENTS, WEDDING_SECTIONS, WEDDING_LABELS } from '../placements.js?v=20270101i';
 
 export default {
     id: 'wedding_cover_v1',

@@ -1,5 +1,5 @@
 /* Cumpleaños. Best first: the order of this list is the order of the app's picker. */
-import { celebration } from './kinds.js?v=20270101h';
+import { celebration } from './kinds.js?v=20270101i';
 
 export default [
     { key: 'birthday_pinata', label: 'Piñata', description: 'Estrella de siete picos con papel de China: un toque, se rompe y llueven dulces.', fonts: ['400 80px "Lilita One"', '500 18px "Nunito"'], opening: 'envelope', openingHint: 'Toca la piñata. ¡Dale, dale!', fitNames: true },

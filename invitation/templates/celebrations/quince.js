@@ -1,5 +1,5 @@
 /* XV años. Best first: the order of this list is the order of the app's picker. */
-import { celebration } from './kinds.js?v=20270101h';
+import { celebration } from './kinds.js?v=20270101i';
 
 export default [
     { key: 'quince_gala', label: 'Gran gala', description: 'Un telón de terciopelo esmeralda con flecos de oro que se abre al tocarlo.', fonts: ['400 80px "Bodoni Moda"', '400 20px "Marcellus"'], opening: 'envelope', openingHint: 'Toca el telón para abrirlo', fitNames: true },
