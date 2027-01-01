@@ -13,18 +13,18 @@
  * `passes` and `actions` are SHELL sections: they take no configuration section
  * of their own and read the route and the action flags from the context.
  */
-import renderHero from './hero.js?v=20270101e';
-import renderMessage from './message.js?v=20270101e';
-import renderCountdown from './countdown.js?v=20270101e';
-import { renderCeremony, renderReception } from './place.js?v=20270101e';
-import renderDressCode from './dressCode.js?v=20270101e';
-import renderGallery from './gallery.js?v=20270101e';
-import renderGifts from './gifts.js?v=20270101e';
-import renderPasses from './passes.js?v=20270101e';
-import renderActions from './actions.js?v=20270101e';
-import renderClosing from './closing.js?v=20270101e';
-import renderDesign from './design.js?v=20270101e';
-import { INTERLUDE_RENDERERS, interludeSectionId } from './interlude.js?v=20270101e';
+import renderHero from './hero.js?v=20270101f';
+import renderMessage from './message.js?v=20270101f';
+import renderCountdown from './countdown.js?v=20270101f';
+import { renderCeremony, renderReception } from './place.js?v=20270101f';
+import renderDressCode from './dressCode.js?v=20270101f';
+import renderGallery from './gallery.js?v=20270101f';
+import renderGifts from './gifts.js?v=20270101f';
+import renderPasses from './passes.js?v=20270101f';
+import renderActions from './actions.js?v=20270101f';
+import renderClosing from './closing.js?v=20270101f';
+import renderDesign from './design.js?v=20270101f';
+import { INTERLUDE_RENDERERS, interludeSectionId } from './interlude.js?v=20270101f';
 
 const RENDERERS = Object.create(null);
 RENDERERS.hero = { render: renderHero, shell: false };

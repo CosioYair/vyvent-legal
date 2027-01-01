@@ -1,5 +1,5 @@
 /* Carne asada. Best first: the order of this list is the order of the app's picker. */
-import { celebration } from './kinds.js?v=20270101e';
+import { celebration } from './kinds.js?v=20270101f';
 
 export default [
     { key: 'carne_asada_loteria', label: 'Lotería', description: 'La portada es una carta de lotería con el nombre de tu reunión; el carbón, la salsa y la hielera también juegan.', fonts: ['400 80px "Rozha One"', '400 24px "Neuton"'] },

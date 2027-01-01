@@ -81,14 +81,14 @@ html { color-scheme: light; }
 .door li svg { margin-top: 3px; color: #C9B4FF; }
 .door h3 { font: var(--orb-type-body-strong); color: #fff; }
 .door li p { font: var(--orb-type-body); }
-.door__demo { display: grid; justify-items: center; gap: var(--orb-space-5); }
-.door__demo .phone { width: 258px; box-shadow: 0 0 0 2px #6E5AA6, 0 26px 50px rgba(0, 0, 0, 0.45); }
-.door__demo .btn { width: 258px; }
+.door__demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--orb-space-5); }
+.door__demo .phone { width: 100%; max-width: 258px; box-shadow: 0 0 0 2px #6E5AA6, 0 26px 50px rgba(0, 0, 0, 0.45); }
+.door__demo .btn { width: 100%; max-width: 258px; }
 .scanner { display: flex; flex-direction: column; background: #0E0A1C; color: #fff; }
 .scanner__bar { display: flex; justify-content: space-between; gap: var(--orb-space-2); padding: 22px 18px 12px; font: var(--orb-type-caption-strong); }
 .page-home .scanner__bar { color: #fff; }
 .scanner__bar b { color: #7BE3AE; font-variant-numeric: tabular-nums; }
-.scanner__view { position: relative; display: grid; place-items: center; height: 240px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #55408F, #241A44 62%, #150F29); }
+.scanner__view { position: relative; display: grid; place-items: center; height: 220px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #55408F, #241A44 62%, #150F29); }
 .pass { display: grid; justify-items: center; gap: 8px; width: 148px; padding: 12px; border-radius: 16px; background: #fff; color: var(--orb-text); text-align: center; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
 .pass strong { font: var(--orb-type-caption-strong); }
 .pass img { display: block; width: 104px; height: 104px; }

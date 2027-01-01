@@ -75,7 +75,7 @@ async function scan() {
         const time = document.createElement('small'); time.textContent = now.time;
         row.className = 'is-new'; row.append(name, time);
         last.prepend(row);
-        while (last.children.length > 4) last.lastElementChild.remove();
+        while (last.children.length > 3) last.lastElementChild.remove();
     }
     door.classList.remove('is-reading');
     door.classList.add('is-read');

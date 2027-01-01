@@ -16,10 +16,10 @@
  * The item cap comes from the configuration contract (LIMITS.GALLERY_ITEMS) and
  * is applied during normalization, so this renderer draws whatever survived.
  */
-import { el } from '../dom.js?v=20270101e';
-import { resolveImage } from '../security.js?v=20270101e';
-import { framedArt } from '../framing.js?v=20270101e';
-import { section } from './shell.js?v=20270101e';
+import { el } from '../dom.js?v=20270101f';
+import { resolveImage } from '../security.js?v=20270101f';
+import { framedArt } from '../framing.js?v=20270101f';
+import { section } from './shell.js?v=20270101f';
 
 /** Fallback intrinsic size, used only if a template declares no placement. */
 const TILE_W = 800;

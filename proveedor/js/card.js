@@ -5,7 +5,7 @@
  * about a typo without a round trip. The SERVER stays the authority: whatever
  * it answers is shown as it comes.
  */
-import { text } from '../../rsvp/js/ui.js?v=20270101e';
+import { text } from '../../rsvp/js/ui.js?v=20270101f';
 
 export var LIMITS = { NAME: 80, CUSTOM_MIN: 3, CUSTOM_MAX: 40, NOTE: 500, LINK: 300 };
 export var OTHER = 'otro';

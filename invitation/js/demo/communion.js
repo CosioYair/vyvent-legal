@@ -1,5 +1,5 @@
 /* Demonstrations of Primera comunión. Fictional people, dates and places. */
-import { celebrationDemos } from './build.js?v=20270101e';
+import { celebrationDemos } from './build.js?v=20270101f';
 
 const photo = (name, alt) => ({ image: { source: 'demo', path: 'communion-photos/' + name + '.jpg' }, alt });
 const cover = { source: 'template', assetKey: 'hero-default' };
